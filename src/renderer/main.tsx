@@ -8,6 +8,11 @@ declare global {
     advisor?: {
       /** Subscribes to item text sent by the hotkey; returns an unsubscribe function. */
       onItemText: (cb: (text: string) => void) => () => void;
+      onPrices: (cb: (snap: import("../engine/prices").PriceSnapshot) => void) => () => void;
+      getPrices: () => Promise<import("../engine/prices").PriceSnapshot | null>;
+      refreshPrices: () => Promise<import("../engine/prices").PriceSnapshot | null>;
+      setLeague: (league: string) => Promise<void>;
+      getLeagues: () => Promise<string[]>;
     };
   }
 }

@@ -1,8 +1,16 @@
+import { useEffect, useState } from "react";
 import { gameData } from "../gameData";
+import { chooseLeague, savedLeague, usePrices } from "../priceStore";
 import { useI18n } from "../i18n/i18n";
 
 export function Settings() {
   const { t, lang, setLang } = useI18n();
+  const prices = usePrices();
+  const [leagues, setLeagues] = useState<string[]>([]);
+  const [league, setLeague] = useState(savedLeague());
+  useEffect(() => {
+    void window.advisor?.getLeagues().then(setLeagues);
+  }, []);
   return (
     <div className="panel-stack">
       <section className="card">
@@ -15,6 +23,34 @@ export function Settings() {
             Português (BR)
           </button>
         </div>
+      </section>
+      <section className="card">
+        <h3>{t("settings.prices")}</h3>
+        <label className="field">
+          <span>{t("settings.league")}</span>
+          <select id="league" value={league} onChange={(e) => { setLeague(e.target.value); chooseLeague(e.target.value); }}>
+            {[...new Set([league, ...leagues])].map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
+          </select>
+        </label>
+        {prices ? (
+          <dl className="facts">
+            <dt>{t("settings.rate")}</dt>
+            <dd>{prices.exaltedPerDivine.toFixed(0)}</dd>
+            <dt>{t("settings.prices")}</dt>
+            <dd>{new Date(prices.fetchedAt).toLocaleString()} · poe.ninja</dd>
+          </dl>
+        ) : (
+          <p className="small muted">{t("settings.noPrices")}</p>
+        )}
+        {window.advisor && (
+          <div className="row-actions">
+            <button onClick={() => void window.advisor?.refreshPrices()}>{t("settings.refresh")}</button>
+          </div>
+        )}
       </section>
       <section className="card">
         <h3>{t("settings.data")}</h3>

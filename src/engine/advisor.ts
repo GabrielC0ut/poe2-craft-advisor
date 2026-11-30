@@ -10,6 +10,24 @@ import { GameData, ladderKey } from "./data";
 import { buildPool, type AddAction, type PoolResult } from "./pool";
 import { compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
 import type { BaseItem, ItemMod, ItemState, Side } from "./types";
+import { costOfSteps, type PriceSnapshot } from "./prices";
+
+/** Prices for the current advise() call; null = rank by chance only. */
+let activePrices: PriceSnapshot | null = null;
+
+/** Expected cost to hit in Divine (cost per try / chance), or null when not priceable. */
+function expectedCost(c: { steps: StepItem[]; chance: number }): number | null {
+  if (!activePrices || c.chance <= 0) return null;
+  const cost = costOfSteps(c.steps, activePrices).divine;
+  return cost === null ? null : cost / c.chance;
+}
+
+/** Lower is better: expected cost when priced, otherwise negative chance. */
+function score(c: { steps: StepItem[]; chance: number }): number {
+  if (c.chance <= 0) return Infinity;
+  const e = expectedCost(c);
+  return e ?? -c.chance;
+}
 
 export type Verdict = "go" | "done" | "restart" | "check";
 
@@ -157,7 +175,10 @@ function bestAddVariant(
     if (!pool.check.legal) continue;
     const chance = hitChance(pool, wanted);
     const cand: Candidate = { steps: [{ key: v.key, omens }], chance, estimated: !pool.weightsKnown, aim: wanted };
-    if (!best || chance > best.chance * 1.1) best = cand;
+    if (!best) best = cand;
+    else if (activePrices && expectedCost(cand) !== null && expectedCost(best) !== null) {
+      if (score(cand) < score(best)) best = cand;
+    } else if (chance > best.chance * 1.1) best = cand; // no prices: prefer the cheaper orb unless clearly better
   }
   return best;
 }
@@ -173,7 +194,16 @@ function missingBySide(cmp: ItemVsTarget): Record<Side, TargetMod[]> {
   return out;
 }
 
-export function advise(data: GameData, item: ItemState, target: Target): Advice {
+export function advise(data: GameData, item: ItemState, target: Target, prices: PriceSnapshot | null = null): Advice {
+  activePrices = prices;
+  try {
+    return adviseInner(data, item, target);
+  } finally {
+    activePrices = null;
+  }
+}
+
+function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   const targetBase = data.basesById.get(target.baseId);
   const empty = (verdict: Verdict, why: string, cmp: ItemVsTarget, detail?: string): Advice => ({
@@ -356,6 +386,22 @@ function bestRemoval(
     if (chance > 0) options.push({ steps: [{ key: "chaos", omens: [sideOmen("erasure", side)] }], chance, estimated, aim: wanted });
   }
 
+  // Plain Chaos / plain Annulment (no omen): cheaper, removal from any side.
+  {
+    const all = item.explicits.filter((m) => !m.fractured && !m.unrevealed);
+    const chaos = all.reduce((acc, m) => acc + (bad.includes(m) ? reAdd(m) : 0), 0) / Math.max(1, all.length);
+    if (chaos > 0) options.push({ steps: [{ key: "chaos", omens: [] }], chance: chaos, estimated, aim: wanted });
+    let annul = 0;
+    let steps: StepItem[] = [];
+    for (const m of all) {
+      if (!bad.includes(m) || m.side !== side) continue;
+      const next = exaltAfter(m);
+      annul += (next?.chance ?? 0) / all.length;
+      if (next && !steps.length) steps = next.steps;
+    }
+    if (annul > 0) options.push({ steps: [{ key: "annul", omens: [] }, ...steps], chance: annul, estimated, aim: wanted.filter((w) => w.side === side) });
+  }
+
   // Side Annulment, then side Exaltation (two steps).
   {
     let chance = 0;
@@ -370,7 +416,7 @@ function bestRemoval(
       options.push({ steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, ...steps], chance, estimated, aim: wanted.filter((w) => w.side === side) });
     }
   }
-  return options.sort((a, b) => b.chance - a.chance)[0] ?? null;
+  return options.sort((a, b) => score(a) - score(b))[0] ?? null;
 }
 
 function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
@@ -388,7 +434,7 @@ function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
 }
 
 function pick(cands: Candidate[], cmp: ItemVsTarget, why: string): Advice {
-  const sorted = cands.filter((c) => c.chance > 0).sort((a, b) => b.chance - a.chance);
+  const sorted = cands.filter((c) => c.chance > 0).sort((a, b) => score(a) - score(b));
   const best = sorted[0];
   if (!best) {
     return { verdict: "check", why: "no_action", steps: [], aim: [], chance: null, tries: null, estimated: false, alternatives: [], comparison: cmp };

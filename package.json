@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "dev": "vite",
     "build:renderer": "vite build",
-    "build:main": "esbuild src/main/main.ts src/main/preload.ts --bundle --platform=node --format=cjs --external:electron --outdir=dist/main --out-extension:.js=.cjs",
+    "build:main": "esbuild src/main/main.ts src/main/preload.ts --bundle --platform=node --format=cjs --external:electron --external:uiohook-napi --outdir=dist/main --out-extension:.js=.cjs",
     "build": "npm run build:renderer && npm run build:main",
     "start": "npm run build && electron dist/main/main.cjs",
     "dist:win": "npm run build && electron-builder --win portable"
@@ -28,7 +28,6 @@
     },
     "files": [
       "dist/**",
-      "data/generated/**",
       "package.json"
     ],
     "win": {
@@ -39,7 +38,11 @@
     },
     "portable": {
       "artifactName": "PoE2-Craft-Advisor-${version}-portable.exe"
-    }
+    },
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**"
+    ],
+    "npmRebuild": false
   },
   "devDependencies": {
     "@types/node": "^22.10.1",
@@ -56,6 +59,7 @@
   },
   "dependencies": {
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "uiohook-napi": "^1.5.4"
   }
 }

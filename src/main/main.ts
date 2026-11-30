@@ -2,17 +2,22 @@
  * Electron main process.
  *
  * GGG overlay rule: read the clipboard only once per manual key press, never poll.
- * Current flow: the player presses Ctrl+Alt+C in game (the game copies the item), then
- * the app hotkey (Ctrl+Shift+D) makes the app read the clipboard once and show the item.
- * Phase 7 replaces this with a single hotkey that sends one Ctrl+Alt+C itself.
+ * Ctrl+D: hover an item in game and press it; the app sends one Ctrl+Alt+C and reads the item.
+ * Ctrl+Shift+D: fallback that reads item text already in the clipboard.
  */
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain } from "electron";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
+import { PriceService, fetchLeagues } from "./prices";
+import { captureItem, releaseKey } from "./capture";
 
+/** One key: hover an item in game and press it (sends Ctrl+Alt+C once, reads the item). */
+const CAPTURE_HOTKEY = "Control+D";
+/** Fallback: read whatever item text is already in the clipboard. */
 const HOTKEY = "CommandOrControl+Shift+D";
 let win: BrowserWindow | null = null;
+let prices: PriceService | null = null;
 
 function createWindow() {
   win = new BrowserWindow({
@@ -44,6 +49,15 @@ app.whenReady().then(() => {
     return JSON.parse(stdout);
   });
   createWindow();
+  globalShortcut.register(CAPTURE_HOTKEY, () => {
+    releaseKey("D");
+    void captureItem(["Ctrl"]).then((text) => {
+      if (text && win) {
+        win.webContents.send("item-text", text);
+        win.showInactive();
+      }
+    });
+  });
   globalShortcut.register(HOTKEY, () => {
     if (!win) return;
     const text = clipboard.readText(); // one read per key press
@@ -53,7 +67,24 @@ app.whenReady().then(() => {
     }
   });
   ipcMain.handle("app-version", () => app.getVersion());
+
+  // Prices: fetched here (main process) so the page itself never talks to other sites.
+  prices = new PriceService("Forbidden Rites", (snap) => win?.webContents.send("prices", snap));
+  ipcMain.handle("prices:get", () => prices?.current ?? null);
+  ipcMain.handle("prices:refresh", () => prices?.refresh() ?? null);
+  ipcMain.handle("prices:setLeague", (_e, league: string) => prices?.setLeague(league));
+  ipcMain.handle("leagues:get", async () => {
+    try {
+      return await fetchLeagues();
+    } catch {
+      return [];
+    }
+  });
+  prices.start();
 });
 
-app.on("will-quit", () => globalShortcut.unregisterAll());
+app.on("will-quit", () => {
+  globalShortcut.unregisterAll();
+  prices?.stop();
+});
 app.on("window-all-closed", () => app.quit());

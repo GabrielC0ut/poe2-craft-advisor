@@ -7,6 +7,7 @@ import { ActionPicker, toAction, type ActionChoice } from "./ActionPicker";
 import { PoolView } from "./PoolView";
 import { GuideCard } from "./GuideCard";
 import { useTarget } from "../targetStore";
+import { usePrices } from "../priceStore";
 
 function ModLine({ m }: { m: ItemMod }) {
   const { t } = useI18n();
@@ -58,7 +59,8 @@ export function ItemPanel() {
   const base = item?.baseId ? gameData.basesById.get(item.baseId) : undefined;
   const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
   const target = useTarget();
-  const advice = useMemo(() => (item && target ? advise(gameData, item, target) : null), [item, target]);
+  const prices = usePrices();
+  const advice = useMemo(() => (item && target ? advise(gameData, item, target, prices) : null), [item, target, prices]);
 
   const isMagic = item?.rarity === "Magic";
   const maxP = base ? (isMagic ? 1 : base.maxPrefixes) : 3;
@@ -76,7 +78,7 @@ export function ItemPanel() {
         rows={4}
       />
       {!target && <p className="notice small">{t("guide.noTarget")}</p>}
-      {advice && target && <GuideCard advice={advice} target={target} />}
+      {advice && target && <GuideCard advice={advice} target={target} prices={prices} />}
       {!item && <p className="muted">{t("item.empty")}</p>}
       {item && (
         <article className="item-card">

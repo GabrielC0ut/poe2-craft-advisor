@@ -146,3 +146,26 @@ describe("essences and alloys", () => {
     expect(a.steps.every((s) => !s.key.startsWith("item:"))).toBe(true);
   });
 });
+
+describe("price-aware choices", () => {
+  it("avoids an expensive omen when a cheap path has a similar expected cost", () => {
+    const base = data.findBase(BASE)!;
+    const life = topMod("prefix", "maximum Life");
+    const light = topMod("suffix", "Lightning Resistance");
+    const lowLight = data.ladders(base).get(ladderKey(data.modsById.get(light)!))!.at(-1)!.id;
+    const prices = {
+      league: "Test", fetchedAt: new Date().toISOString(), exaltedPerDivine: 400, source: "test",
+      items: Object.fromEntries(
+        [
+          ["Orb of Annulment", 0.2], ["Chaos Orb", 0.07], ["Exalted Orb", 0.0025], ["Greater Exalted Orb", 0.04],
+          ["Perfect Exalted Orb", 2.4], ["Omen of Dextral Annulment", 28], ["Omen of Dextral Exaltation", 0.09],
+          ["Omen of Dextral Erasure", 20], ["Omen of Whittling", 15], ["Omen of Light", 13], ["Omen of Sinistral Exaltation", 0.09],
+        ].map(([n, d]) => [n, { divine: d as number, image: null }]),
+      ),
+    };
+    const a = advise(data, item("Rare", [life, lowLight]), target([life, light]), prices);
+    const omens = a.steps.flatMap((s) => s.omens);
+    expect(omens).not.toContain("Omen of Dextral Annulment");
+    expect(omens).not.toContain("Omen of Whittling");
+  });
+});

@@ -10,3 +10,6 @@ export { advise } from "./advisor";
 export type { Advice, Verdict, StepItem } from "./advisor";
 export { compareToTarget, familiesForBase, validateTarget } from "./target";
 export type { Target, TargetMod, ItemVsTarget, TargetProgress, TargetStatus } from "./target";
+export { costOfSteps, formatPrice, iconUrl, stepItemName, STEP_ITEM_NAMES } from "./prices";
+export type { PriceSnapshot, PriceEntry, StepCost } from "./prices";
+export { craftedAllowance } from "./advisor";

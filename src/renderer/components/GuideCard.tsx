@@ -1,11 +1,16 @@
 import { useState } from "react";
-import { oneIn, type Advice, type Target } from "../../engine";
+import { costOfSteps, formatPrice, iconUrl, oneIn, stepItemName, type Advice, type PriceSnapshot, type Target } from "../../engine";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 
 const VERDICT_CLASS = { go: "go", done: "done", restart: "stop", check: "warn" } as const;
 
-function Steps({ steps }: { steps: Advice["steps"] }) {
+function Icon({ name, prices }: { name: string | null; prices: PriceSnapshot | null }) {
+  const url = name && prices ? iconUrl(prices.items[name]) : null;
+  return url ? <img src={url} alt="" width={18} height={18} /> : <i aria-hidden="true" />;
+}
+
+function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
   return (
     <div className="chips">
@@ -14,13 +19,13 @@ function Steps({ steps }: { steps: Advice["steps"] }) {
           {i > 0 && <span className="muted">{t("guide.then")}</span>}
           {s.omens.map((o) => (
             <span key={o} className="chip omen">
-              <i aria-hidden="true" />
+              <Icon name={o} prices={prices} />
               {o}
             </span>
           ))}
           {s.omens.length > 0 && <span className="muted">+</span>}
           <span className="chip currency">
-            <i aria-hidden="true" />
+            <Icon name={stepItemName(s.key)} prices={prices} />
             {s.key.startsWith("item:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey)}
           </span>
         </span>
@@ -29,8 +34,10 @@ function Steps({ steps }: { steps: Advice["steps"] }) {
   );
 }
 
-export function GuideCard({ advice, target }: { advice: Advice; target: Target }) {
+export function GuideCard({ advice, target, prices }: { advice: Advice; target: Target; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
+  const cost = costOfSteps(advice.steps, prices);
+  const ageMin = prices ? Math.max(0, Math.round((Date.now() - Date.parse(prices.fetchedAt)) / 60000)) : 0;
   const [showAlt, setShowAlt] = useState(false);
   const cls = VERDICT_CLASS[advice.verdict];
   return (
@@ -50,7 +57,7 @@ export function GuideCard({ advice, target }: { advice: Advice; target: Target }
       {advice.steps.length > 0 && (
         <div className="next">
           <span className="lbl">{t("guide.doThis")}</span>
-          <Steps steps={advice.steps} />
+          <Steps steps={advice.steps} prices={prices} />
           {advice.aim.length > 0 && (
             <div className="aim">
               {t("guide.aim")}: <b>{advice.aim.join(" / ")}</b>
@@ -68,6 +75,24 @@ export function GuideCard({ advice, target }: { advice: Advice; target: Target }
             </div>
           )}
         </div>
+      )}
+
+      {prices && cost.divine !== null && advice.steps.length > 0 && (
+        <div className="money">
+          <div>
+            <small>{t("guide.costTry")}</small>
+            <strong>{formatPrice(cost.divine, prices)}</strong>
+          </div>
+          <div>
+            <small>{t("guide.costExpected")}</small>
+            <strong>{advice.chance ? formatPrice(cost.divine / advice.chance, prices) : "—"}</strong>
+          </div>
+        </div>
+      )}
+      {prices && cost.missing.length > 0 && (
+        <p className="small muted pad">
+          {t("guide.priceMissing")} {cost.missing.join(", ")}
+        </p>
       )}
 
       <div className="progress">
@@ -94,13 +119,15 @@ export function GuideCard({ advice, target }: { advice: Advice; target: Target }
         ) : (
           <span />
         )}
-        <span className="small muted">{t("guide.pricesSoon")}</span>
+        <span className="small muted">
+          {prices ? t("guide.pricesFrom").replace("{league}", prices.league).replace("{age}", String(ageMin)) : t("guide.pricesSoon")}
+        </span>
       </footer>
       {showAlt && (
         <ul className="alts">
           {advice.alternatives.map((a, i) => (
             <li key={i}>
-              <Steps steps={a.steps} />
+              <Steps steps={a.steps} prices={prices} />
               {a.chance !== null && <span className="small muted">{oneIn(a.chance)}</span>}
             </li>
           ))}

@@ -1,0 +1,87 @@
+import type { BaseItem, EngineData, ModDef, Side } from "./types";
+
+/** Indexed view over EngineData with cached per-base lookups. */
+export class GameData {
+  readonly raw: EngineData;
+  readonly modsById = new Map<string, ModDef>();
+  readonly basesById = new Map<string, BaseItem>();
+  readonly basesByName = new Map<string, BaseItem>();
+  private spawnCache = new Map<string, ModDef[]>();
+  private ladderCache = new Map<string, Map<string, ModDef[]>>();
+
+  constructor(raw: EngineData) {
+    this.raw = raw;
+    for (const m of raw.mods) this.modsById.set(m.id, m);
+    for (const b of raw.bases) {
+      this.basesById.set(b.id, b);
+      // Several bases can share a display name (e.g. alternate art); keep the first released one.
+      if (!this.basesByName.has(b.name)) this.basesByName.set(b.name, b);
+    }
+  }
+
+  /** True when `mod` can spawn on `base`: the first spawn tag present on the base decides. */
+  static spawnsOn(mod: ModDef, base: BaseItem): boolean {
+    for (const [tag, weight] of mod.spawn) {
+      if (base.tags.includes(tag)) return weight > 0;
+    }
+    return false;
+  }
+
+  /** All prefix/suffix mods that can naturally spawn on this base (any item level). */
+  modsForBase(base: BaseItem): ModDef[] {
+    let list = this.spawnCache.get(base.id);
+    if (!list) {
+      list = this.raw.mods.filter((m) => !m.essenceOnly && GameData.spawnsOn(m, base));
+      this.spawnCache.set(base.id, list);
+    }
+    return list;
+  }
+
+  /**
+   * Tier ladders for a base: key `${domain}|${side}|${type}` -> mods sorted best first
+   * (highest required level first). In game, Tier 1 = the first entry.
+   */
+  ladders(base: BaseItem): Map<string, ModDef[]> {
+    let ladders = this.ladderCache.get(base.id);
+    if (!ladders) {
+      ladders = new Map();
+      for (const m of this.modsForBase(base)) {
+        const key = ladderKey(m);
+        const arr = ladders.get(key) ?? [];
+        arr.push(m);
+        ladders.set(key, arr);
+      }
+      for (const arr of ladders.values()) arr.sort((a, b) => b.level - a.level);
+      this.ladderCache.set(base.id, ladders);
+    }
+    return ladders;
+  }
+
+  /** In-game tier of a mod on a base (1 = best), or null if it cannot spawn there. */
+  tierOf(mod: ModDef, base: BaseItem): number | null {
+    const ladder = this.ladders(base).get(ladderKey(mod));
+    if (!ladder) return null;
+    const i = ladder.findIndex((m) => m.id === mod.id);
+    return i < 0 ? null : i + 1;
+  }
+
+  /** Community weight estimate for a mod on a base, or null when unknown. */
+  weightOf(mod: ModDef, base: BaseItem): number | null {
+    if (!base.weightPage) return null;
+    const w = this.raw.weightPages[base.weightPage]?.weights[mod.id];
+    return w === undefined ? null : w;
+  }
+
+  findBase(name: string): BaseItem | undefined {
+    return this.basesByName.get(name);
+  }
+
+  /** Mods with a given affix name and side that can spawn on the base. */
+  modsByAffixName(base: BaseItem, name: string, side: Side | null): ModDef[] {
+    return this.modsForBase(base).filter((m) => m.name === name && (side === null || m.side === side));
+  }
+}
+
+export function ladderKey(m: ModDef): string {
+  return `${m.domain}|${m.side}|${m.type}`;
+}

@@ -38,7 +38,12 @@ Grounding research: `reports/PoE2 crafting deep dive.md` (also the claude.ai doc
 - Every price shows its source, the Exalted per Divine rate and its age.
 - Stop rule: continue only if E[value after step] − step cost > sell value now; ignore sunk cost.
 
+## Decisions (2026-11-30)
+- UI in English and Portuguese.
+- Profit Finder scans shared between friends.
+- Repo stays public; no keys or personal data in it.
+- Real currency icons, loaded from GGG's image server and cached on each PC.
+- Owner tests each Windows build in game.
+
 ## Open questions
 - Which build or slots matter most to the group first?
-- Language of the UI (English / Portuguese)?
-- GitHub repo for durable storage and sharing builds with friends.

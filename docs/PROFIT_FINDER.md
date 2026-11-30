@@ -142,13 +142,13 @@ The trade site enforces limits through `X-Rate-Limit-*` headers, and Exiled Exch
 - **Manual mode only by default:** the scan runs when the player presses "Scan" or leaves the Profit Finder open, never silently in the background while playing.
 - Uses an identifying User-Agent as GGG asks; never logs in, never needs a session cookie.
 
-## 5. Sharing between friends (later)
+## 5. Sharing between friends (decided: yes)
 
 Every player's scans are useful to the others. Optional shared store:
 
 - Each client uploads anonymised scan results (opportunity id, league, time, listing count, price percentiles). No account names.
 - Clients merge recent shared results with their own, so the group covers more opportunities without anyone hitting limits.
-- Needs a small shared database (e.g. a claude.ai artifact data store, or a tiny free-tier backend). Decision open (PLAN section 10).
+- Needs a small shared database (e.g. a claude.ai artifact data store, or a tiny free-tier backend). Sharing was approved on Nov 30, 2026; the store choice is made when phase 9 starts.
 
 ## 6. Screens
 
@@ -197,5 +197,5 @@ Every player's scans are useful to the others. Optional shared store:
 
 1. Exact meaning of the `in_demand` listing flag.
 2. Whether poe.ninja build data can be used at all without breaking its terms (otherwise rely on the meta list).
-3. Shared store choice for friends.
+3. Shared store choice for friends (sharing itself is approved).
 4. Default risk profile (cautious vs aggressive) for ranking.

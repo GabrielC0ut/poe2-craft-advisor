@@ -119,9 +119,18 @@ Phases 1–3 come first because they keep working after game patches.
 | Overlay policy changes | App not allowed | One read per key press; recheck GGG docs at 1.0 |
 | AI-sourced info is wrong | Bad advice | Check every rule against poe2db or patch notes before merging |
 
-## 10. Decisions still open
+## 10. Decisions
 
-1. UI language: English, Portuguese or both.
-2. Whether to share data between friends (needs a small shared store).
-3. Which build or slots to support first.
-4. Whether to keep the GitHub repo public.
+Made on Nov 30, 2026:
+
+| Decision | Choice | What it means for the build |
+| --- | --- | --- |
+| UI language | **English and Portuguese (pt-BR)** | All UI text goes through translation files (`en`, `pt-BR`) from day one; language switch in Settings; item and mod names stay in English (they match the game client and trade site) unless a Portuguese game client is detected later |
+| Profit Finder sharing | **Shared between friends** | Plan a small shared store (scan results only, no account names); clients merge friends' recent scans with their own |
+| Repository | **Public** | Never commit keys or personal data; keys stay on each PC |
+| Currency icons | **Real icons** | Load official icons at runtime from GGG's image server (`web.poecdn.com`) using the icon paths that poe.ninja / poe2scout return; cache them on the player's PC; fall back to a coloured dot; do not store GGG images in the repo |
+| Windows testing | **The owner tests on Windows** | Each build is produced by a GitHub Actions Windows job and tested in game by the owner |
+
+Still open:
+
+1. Which items or slots to support first (proposal: the ones with the most recipes — ES armour with Putrefaction, bows, wands/staves, rings/amulets, jewels).

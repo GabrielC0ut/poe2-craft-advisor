@@ -30,7 +30,7 @@ Legend: ✅ ready · 🟡 have the source, needs converting during the build · 
 | Currency and omen prices | ✅ (API shapes) | poe.ninja, poe2scout, GGG exchange tested from the cloud |
 | Trade site stat ids (for rare pricing and Profit Finder) | 🟡 | Returns 403 to cloud servers; fetched on the player's PC at runtime |
 | Meta list for the Profit Finder | 🔴 | Needs curating per league; best done right after 1.0 starts |
-| Currency icons | 🔴 decision | Text and coloured dots work now; real icons from GGG's CDN are a licensing grey area |
+| Currency icons | ✅ | Decided: real icons loaded at runtime from `web.poecdn.com` via the icon paths in price API responses (tested: returns the PNG), cached locally, not stored in the repo |
 
 ## 3. Tools and environment
 
@@ -53,13 +53,8 @@ Legend: ✅ ready · 🟡 have the source, needs converting during the build · 
    - a **corrupted** item with an enchantment;
    - a **sanctified** item;
    - an item with a **rune or soul core** socketed.
-2. **Decisions** (PLAN §10):
-   - UI language: English, Portuguese or both?
-   - Share Profit Finder scans between friends?
-   - Which items or slots to support first?
-   - Keep the GitHub repo public or make it private?
-   - Currency icons: text only, or try real icons?
-3. **A tester on Windows** for each build (you or a friend).
+2. **Decisions** (PLAN §10): made on Nov 30 — English + Portuguese UI, shared Profit Finder, public repo, real icons, owner tests on Windows. Still open: which items or slots to support first.
+3. **Windows tester:** ✅ the owner.
 
 ## 5. Known limits (cannot be fixed by us)
 

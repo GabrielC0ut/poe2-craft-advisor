@@ -20,6 +20,7 @@ stop, sell or gamble. Built for me and my friends (non-commercial).
 | `docs/CRAFTING_RULES.md` | Consolidated crafting rules the engine will implement (with verified/unknown tags) |
 | `docs/REVIEW_GUIDE.md` | How to review this project's crafting knowledge |
 | `docs/reports/` | Research reports (crafting deep dive, app spec, recipes) |
+| `docs/reports/Video recipes addendum.md` | Recipes from XTheFarmerX and Fubgun videos (Gemini summaries, names checked) |
 | `docs/research/` | Raw research notes, saved poe2db/maxroll pages, transcripts |
 | `docs/app-page/` | Source of the app status page |
 | `data/repoe/` | RePoE PoE2 export (game 0.5.5.10): mods, mods by base, base items |

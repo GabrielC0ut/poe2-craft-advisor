@@ -99,6 +99,8 @@ General: an omen in your inventory modifies your next matching currency use and 
 - Catalysts: jewellery only, from the Genesis Tree; a different catalyst replaces existing quality. Value = base × (100 + quality) / 100, truncated (so +3 → +4 at 34%). [V] / [C] formula
 - Breach Ring: +20% max quality implicit, cap 40%. 60% with Essence of the Breach is unconfirmed. [V] / [?]
 
+- Catalyst quality also multiplies the weight of matching mods with Catalysing Exaltation (≈ ×2 at 20%, ×3 at 40%). [C] XTheFarmerX
+
 ## 5. Desecration
 
 | Rule | Status |
@@ -112,6 +114,7 @@ General: an omen in your inventory modifies your next matching currency use and 
 | At least one lord-exclusive option on item level 65+ when that class/side has lord mods | [C] |
 | Weights of the 3 options; duplicate families | [?] |
 | Armour (body, helmet, gloves, boots, shields, bucklers): lord mods are suffix-only. Sceptres: no lord mods. Wands and staves: no generic all-weapon lord mods | [V] game data |
+| Putrefaction reveals go prefixes first, then suffixes; a family taken on an earlier reveal is excluded later; a 5-mod item still gets 6 | [C] |
 | Patch 0.5.3 merged, buffed or disabled desecrated mods; use post-0.5.3 data | [V] |
 
 ## 6. Corruption and gambling

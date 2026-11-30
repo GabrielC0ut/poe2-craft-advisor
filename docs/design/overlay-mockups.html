@@ -1,0 +1,212 @@
+<title>Overlay Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: page explains three in-game panel options; each panel sits on a fake game backdrop. */
+:root{
+  --bg:#f4f3f0; --fg:#1d1b18; --muted:#6b665d; --line:#e0dcd3; --surface:#fff;
+  --scene:#0f0d0a; --panel:#17130e; --panel-2:#211b14; --edge:#5a4a2c; --ink:#ece4d2; --dim:#a69c87;
+  --go:#4fbf7a; --sell:#e3b341; --stop:#e0645a; --gamble:#b48cf0; --magic:#8fb3ff; --rare:#e3c25a;
+  --display:"Cinzel",Georgia,serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--fg:#ece8df;--muted:#a29c90;--line:#2e2b27;--surface:#1b1a18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121110;--fg:#ece8df;--muted:#a29c90;--line:#2e2b27;--surface:#1b1a18;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
+h1{font-family:var(--display);font-size:clamp(26px,4vw,34px);margin:0;color:var(--fg)}
+h2{font-size:18px;margin:0}
+p{margin:0;max-width:68ch}
+.lead{color:var(--muted)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:820px){.opt{grid-template-columns:1fr}}
+.notes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.scene{background:radial-gradient(120% 90% at 30% 20%,#2a2116 0%,var(--scene) 70%);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.scene .cap{color:var(--dim);font-size:12px}
+/* shared game panel bits */
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:8px;color:var(--ink);overflow:hidden;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--edge);font-size:12px;color:var(--dim)}
+.ph b{color:var(--rare);font-family:var(--display);font-size:14px;font-weight:700}
+.verdict{display:flex;align-items:center;gap:12px;padding:14px 14px 10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.vword{font-size:22px;font-weight:700;letter-spacing:.02em}
+.go .dot{background:var(--go)} .go .vword{color:var(--go)}
+.sell .dot{background:var(--sell)} .sell .vword{color:var(--sell)}
+.stop .dot{background:var(--stop)} .stop .vword{color:var(--stop)}
+.gam .dot{background:var(--gamble)} .gam .vword{color:var(--gamble)}
+.why{padding:0 14px 12px;color:var(--dim);font-size:13.5px}
+.next{margin:0 12px 12px;background:var(--panel-2);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.next .lbl{font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:99px;padding:3px 10px 3px 4px;background:#2a2219}
+.chip i{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
+.c-omen{background:#7d6bd6}.c-bone{background:#d9cfb8}.c-ess{background:#d06a4a}.c-orb{background:#e0b64a}
+.plus{color:var(--dim)}
+.target{font-size:13.5px}
+.target b{color:var(--magic)}
+.meter{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.bar{height:8px;border-radius:99px;background:#33291d;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--go);border-radius:99px}
+.money{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--edge)}
+.money div{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.money div+div{border-left:1px solid var(--edge)}
+.money small{color:var(--dim);font-size:11.5px}
+.money strong{font-size:17px;font-variant-numeric:tabular-nums}
+.foot{display:flex;justify-content:space-between;padding:7px 12px;border-top:1px solid var(--edge);font-size:11.5px;color:var(--dim)}
+/* option B strip */
+.strip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:9px 12px;color:var(--ink);font-size:14px;max-width:520px;width:100%;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.strip .vword{font-size:15px}
+.strip .sep{color:var(--edge)}
+.strip .muted{color:var(--dim)}
+/* option C steps */
+.steps{list-style:none;margin:0;padding:6px 12px 12px;display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:6px 6px;border-radius:6px;font-size:13.5px;color:var(--dim)}
+.steps li::before{counter-increment:s;content:counter(s);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:1px solid var(--edge);color:var(--dim)}
+.steps li.done{color:#8c8370;text-decoration:line-through}
+.steps li.done::before{content:"✓";background:#2b3a2b;border-color:#3f6b47;color:var(--go)}
+.steps li.now{background:var(--panel-2);color:var(--ink)}
+.steps li.now::before{background:var(--go);border-color:var(--go);color:#10140f;font-weight:700}
+.steps li .sub{display:block;color:var(--dim);font-size:12.5px;text-decoration:none}
+/* states row */
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mini{background:var(--panel);border:1px solid var(--edge);border-radius:8px;color:var(--ink);padding:12px;display:flex;flex-direction:column;gap:6px}
+.mini .verdict{padding:0}
+.mini .vword{font-size:18px}
+.mini p{color:var(--dim);font-size:13px}
+.compare{width:100%;border-collapse:collapse;font-size:14px}
+.cw{overflow-x:auto}
+.compare th,.compare td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.bar span{transition:width .4s ease}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="tag">PoE2 Craft Advisor · in-game panel</span>
+  <h1>Overlay Mockups</h1>
+  <p class="lead">Three simpler ways to show advice in game. Same example item each time: an ES helmet with a hidden desecrated suffix waiting to be revealed. All numbers are made up.</p>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+  <h2>What changed from the first mock-up</h2>
+  <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+    <li>One big answer first: <b>Keep going</b>, <b>Sell it</b>, <b>Stop</b> or <b>Gamble</b>, with a colour.</li>
+    <li>The next step is shown as items you click in game, not a sentence full of terms.</li>
+    <li>Odds in plain words ("about 1 in 5") with a bar, not "≈18% est.".</li>
+    <li>Money as two numbers side by side: sell now vs. if you keep going. No "EV" or ranges on the main view.</li>
+    <li>Your item's mods aren't repeated: the game already shows them.</li>
+  </ul>
+</section>
+
+<!-- OPTION A -->
+<section class="opt" aria-labelledby="a-h">
+  <div class="notes">
+    <span class="tag">Option A</span>
+    <h2 id="a-h">Answer card</h2>
+    <p>A small card next to the item. Big verdict, the exact things to use, the chance, and the money. Details (ranges, sources) open only if you click "Why?".</p>
+    <ul><li>Best for: most players, the default.</li><li>Size: about the size of an item tooltip.</li></ul>
+  </div>
+  <div class="scene">
+    <div class="panel">
+      <div class="ph"><b>Doom Spiral</b><span>ES helmet · next step</span></div>
+      <div class="verdict go"><span class="dot" aria-hidden="true"></span><span class="vword">Keep going</span></div>
+      <p class="why">Worth one more step: a good reveal roughly triples the price.</p>
+      <div class="next">
+        <span class="lbl">Do this</span>
+        <div class="chips"><span class="chip"><i class="c-omen"></i>Omen of Abyssal Echoes</span><span class="plus">then</span><span class="chip"><i class="c-bone"></i>Reveal at Well of Souls</span></div>
+        <div class="target">Pick <b>Critical Hit Chance</b> if offered. Reroll once if not.</div>
+        <div class="meter"><span>Chance to get it: <b>about 1 in 5</b></span><div class="bar" role="img" aria-label="20 percent"><span style="width:20%"></span></div></div>
+      </div>
+      <div class="money">
+        <div><small>Sell now</small><strong>4 div</strong></div>
+        <div><small>Average if you keep going</small><strong style="color:var(--go)">6.5 div</strong></div>
+      </div>
+      <div class="foot"><span>Why? · Other options</span><span>Prices 12 min old</span></div>
+    </div>
+    <span class="cap">Pressing the hotkey on the item opens this card.</span>
+  </div>
+</section>
+
+<!-- OPTION B -->
+<section class="opt" aria-labelledby="b-h">
+  <div class="notes">
+    <span class="tag">Option B</span>
+    <h2 id="b-h">One-line strip</h2>
+    <p>A single bar along the top or bottom of the screen. Glance and keep playing. Click it to open Option A.</p>
+    <ul><li>Best for: fast crafting sessions, bulk crafts like Putrefaction batches.</li><li>Size: one line.</li></ul>
+  </div>
+  <div class="scene">
+    <div class="strip">
+      <span class="verdict go" style="padding:0;gap:8px"><span class="dot" aria-hidden="true"></span><span class="vword">Keep going</span></span>
+      <span class="sep">|</span>
+      <span class="chips"><span class="chip"><i class="c-omen"></i>Echoes</span><span class="plus">+</span><span class="chip"><i class="c-bone"></i>Reveal</span></span>
+      <span class="sep">|</span>
+      <span>Crit: <b>1 in 5</b></span>
+      <span class="sep">|</span>
+      <span class="muted">Sell 4 → avg 6.5 div</span>
+    </div>
+    <div class="strip">
+      <span class="verdict sell" style="padding:0;gap:8px"><span class="dot" aria-hidden="true"></span><span class="vword">Sell it</span></span>
+      <span class="sep">|</span>
+      <span>450 ES + crit: target reached</span>
+      <span class="sep">|</span>
+      <span class="muted">List at ~12 div</span>
+    </div>
+    <span class="cap">Two examples: mid-craft, and a finished item.</span>
+  </div>
+</section>
+
+<!-- OPTION C -->
+<section class="opt" aria-labelledby="c-h">
+  <div class="notes">
+    <span class="tag">Option C</span>
+    <h2 id="c-h">Recipe checklist</h2>
+    <p>When you follow a recipe, the panel shows the steps as a checklist. Done steps are ticked, the current one is highlighted, and the verdict sits on top.</p>
+    <ul><li>Best for: learning a new craft, longer recipes like wands or 5-mod jewels.</li><li>Size: a narrow side panel.</li></ul>
+  </div>
+  <div class="scene">
+    <div class="panel">
+      <div class="ph"><b>Putrefaction ES helmet</b><span>Step 4 of 5</span></div>
+      <div class="verdict go"><span class="dot" aria-hidden="true"></span><span class="vword">Keep going</span></div>
+      <ol class="steps">
+        <li class="done">Buy ilvl 82 Ancestral Tiara</li>
+        <li class="done">20% quality, add socket</li>
+        <li class="done">Omen of Putrefaction + Preserved Rib</li>
+        <li class="now">Reveal suffixes<span class="sub">Echoes on: pick Crit chance (1 in 5). Prefixes already good: 412 ES.</span></li>
+        <li>Price check and list<span class="sub">450+ ES lists far higher; add an Iron Rune first.</span></li>
+      </ol>
+      <div class="money">
+        <div><small>Sell now</small><strong>4 div</strong></div>
+        <div><small>If crit hits</small><strong style="color:var(--go)">12 div</strong></div>
+      </div>
+    </div>
+    <span class="cap">Shown when a recipe is active.</span>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="s-h">
+  <h2 id="s-h">The four answers (any option)</h2>
+  <div class="scene">
+    <div class="states">
+      <div class="mini"><div class="verdict go"><span class="dot" aria-hidden="true"></span><span class="vword">Keep going</span></div><p>The next step is worth its cost on average. Shows what to use.</p></div>
+      <div class="mini"><div class="verdict sell"><span class="dot" aria-hidden="true"></span><span class="vword">Sell it</span></div><p>Your target is reached, or the next step loses value on average. Shows a listing price.</p></div>
+      <div class="mini"><div class="verdict stop"><span class="dot" aria-hidden="true"></span><span class="vword">Stop</span></div><p>Bricked or not worth more currency. Shows "dump tab", "reforge" or "vendor".</p></div>
+      <div class="mini"><div class="verdict gam"><span class="dot" aria-hidden="true"></span><span class="vword">Gamble?</span></div><p>Cheap to try, big payoff, but usually fails. Shows "needs better than 1 in X" so you decide.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="cmp-h">
+  <h2 id="cmp-h">Side by side</h2>
+  <div class="cw"><table class="compare">
+    <thead><tr><th>Option</th><th>Reading time</th><th>Screen space</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>A · Answer card</td><td>2–3 seconds</td><td>Tooltip-sized</td><td>Everyday use, default</td></tr>
+      <tr><td>B · One-line strip</td><td>Under 1 second</td><td>One line</td><td>Bulk and fast crafting</td></tr>
+      <tr><td>C · Recipe checklist</td><td>3–5 seconds</td><td>Side panel</td><td>Following and learning recipes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead">They can work together: B by default, click to open A, and C when a recipe is running.</p>
+</section>
+</div>

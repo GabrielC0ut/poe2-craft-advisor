@@ -7,7 +7,9 @@ For anyone (person or AI) reviewing this project's crafting knowledge before the
 2. `docs/reports/PoE2 crafting deep dive.md` — mechanics, affix system, data sources, prices, tools, app design implications.
 3. `docs/reports/PoE2 crafting recipes by item.md` — about 50 recipes, profit loops, engine rules (M-1 to M-15), reject list and checklist (C1–C13).
 4. `docs/reports/App idea spec.md` — what the app will do.
-5. `docs/research/` — raw notes behind the reports, saved poe2db/maxroll pages, transcripts.
+5. `docs/PLAN.md` — the build plan (architecture, phases, Profit Finder). Feedback welcome.
+6. `docs/reports/Video recipes addendum.md` — recipes from XTheFarmerX and Fubgun videos.
+7. `docs/research/` — raw notes behind the reports, saved poe2db/maxroll pages, transcripts.
 
 ## What we want checked
 - **Missing rules or mechanics** for patch 0.5.5 (and anything announced for 1.0 on Dec 11, 2026).

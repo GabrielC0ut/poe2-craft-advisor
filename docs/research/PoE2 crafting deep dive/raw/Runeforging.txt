@@ -1,0 +1,1516 @@
+
+Runeforging - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Runeforging /409
+Unique Runeforging /309
+Verisium Runeforging
+Runeforging /409
+Runeforged Rusted Cuirass
+Cost: Rusted Cuirass , Verisium x20
+Runeforged Fur Plate
+Cost: Fur Plate , Verisium x25
+Runeforged Iron Cuirass
+Cost: Iron Cuirass , Verisium x30
+Runeforged Raider Plate
+Cost: Raider Plate , Verisium x45
+Runeforged Maraketh Cuirass
+Cost: Maraketh Cuirass , Verisium x50
+Runeforged Steel Plate
+Cost: Steel Plate , Verisium x75
+Runeforged Full Plate
+Cost: Full Plate , Verisium x105
+Runeforged Vaal Cuirass
+Cost: Vaal Cuirass , Verisium x130
+Runeforged Juggernaut Plate
+Cost: Juggernaut Plate , Verisium x180
+Runeforged Chieftain Cuirass
+Cost: Chieftain Cuirass , Verisium x220
+Runeforged Leather Vest
+Cost: Leather Vest , Verisium x20
+Runeforged Quilted Vest
+Cost: Quilted Vest , Verisium x25
+Runeforged Pathfinder Coat
+Cost: Pathfinder Coat , Verisium x30
+Runeforged Shrouded Vest
+Cost: Shrouded Vest , Verisium x45
+Runeforged Rhoahide Coat
+Cost: Rhoahide Coat , Verisium x50
+Runeforged Studded Vest
+Cost: Studded Vest , Verisium x70
+Runeforged Scout's Vest
+Cost: Scout's Vest , Verisium x105
+Runeforged Serpentscale Coat
+Cost: Serpentscale Coat , Verisium x120
+Runeforged Corsair Vest
+Cost: Corsair Vest , Verisium x180
+Runeforged Smuggler Coat
+Cost: Smuggler Coat , Verisium x230
+Runeforged Tattered Robe
+Cost: Tattered Robe , Verisium x20
+Runeforged Feathered Robe
+Cost: Feathered Robe , Verisium x25
+Runeforged Hexer's Robe
+Cost: Hexer's Robe , Verisium x30
+Runeforged Bone Raiment
+Cost: Bone Raiment , Verisium x45
+Runeforged Silk Robe
+Cost: Silk Robe , Verisium x50
+Runeforged Keth Raiment
+Cost: Keth Raiment , Verisium x80
+Runeforged Votive Raiment
+Cost: Votive Raiment , Verisium x105
+Runeforged Altar Robe
+Cost: Altar Robe , Verisium x145
+Runeforged Elementalist Robe
+Cost: Elementalist Robe , Verisium x180
+Runeforged Mystic Raiment
+Cost: Mystic Raiment , Verisium x215
+Runeforged Chain Mail
+Cost: Chain Mail , Verisium x20
+Runeforged Rogue Armour
+Cost: Rogue Armour , Verisium x30
+Runeforged Vagabond Armour
+Cost: Vagabond Armour , Verisium x45
+Runeforged Cloaked Mail
+Cost: Cloaked Mail , Verisium x70
+Runeforged Explorer Armour
+Cost: Explorer Armour , Verisium x105
+Runeforged Scale Mail
+Cost: Scale Mail , Verisium x130
+Runeforged Knight Armour
+Cost: Knight Armour , Verisium x180
+Runeforged Ancestral Mail
+Cost: Ancestral Mail , Verisium x220
+Runeforged Pilgrim Vestments
+Cost: Pilgrim Vestments , Verisium x20
+Runeforged Pelt Mantle
+Cost: Pelt Mantle , Verisium x30
+Runeforged Mail Vestments
+Cost: Mail Vestments , Verisium x45
+Runeforged Shaman Mantle
+Cost: Shaman Mantle , Verisium x80
+Runeforged Ironclad Vestments
+Cost: Ironclad Vestments , Verisium x105
+Runeforged Sacrificial Mantle
+Cost: Sacrificial Mantle , Verisium x120
+Runeforged Cleric Vestments
+Cost: Cleric Vestments , Verisium x180
+Runeforged Tideseer Mantle
+Cost: Tideseer Mantle , Verisium x230
+Runeforged Hermit Garb
+Cost: Hermit Garb , Verisium x20
+Runeforged Waxed Jacket
+Cost: Waxed Jacket , Verisium x30
+Runeforged Marabout Garb
+Cost: Marabout Garb , Verisium x45
+Runeforged Wayfarer Jacket
+Cost: Wayfarer Jacket , Verisium x80
+Runeforged Anchorite Garb
+Cost: Anchorite Garb , Verisium x105
+Runeforged Scalper's Jacket
+Cost: Scalper's Jacket , Verisium x140
+Runeforged Scoundrel Jacket
+Cost: Scoundrel Jacket , Verisium x180
+Runeforged Ascetic Garb
+Cost: Ascetic Garb , Verisium x230
+Runeforged Elegant Plate
+Cost: Elegant Plate , Verisium x255
+Runeforged Heavy Plate
+Cost: Heavy Plate , Verisium x300
+Runeforged Stone Cuirass
+Cost: Stone Cuirass , Verisium x330
+Runeforged Layered Vest
+Cost: Layered Vest , Verisium x255
+Runeforged Runner Vest
+Cost: Runner Vest , Verisium x300
+Runeforged Lizardscale Coat
+Cost: Lizardscale Coat , Verisium x330
+Runeforged River Raiment
+Cost: River Raiment , Verisium x255
+Runeforged Adherent's Raiment
+Cost: Adherent's Raiment , Verisium x300
+Runeforged Ceremonial Robe
+Cost: Ceremonial Robe , Verisium x330
+Runeforged Mantled Mail
+Cost: Mantled Mail , Verisium x255
+Runeforged Trailblazer Armour
+Cost: Trailblazer Armour , Verisium x300
+Runeforged Golden Mail
+Cost: Golden Mail , Verisium x330
+Runeforged Occultist Mantle
+Cost: Occultist Mantle , Verisium x255
+Runeforged Plated Vestments
+Cost: Plated Vestments , Verisium x300
+Runeforged Heartcarver Mantle
+Cost: Heartcarver Mantle , Verisium x330
+Runeforged Itinerant Jacket
+Cost: Itinerant Jacket , Verisium x255
+Runeforged Hatungo Garb
+Cost: Hatungo Garb , Verisium x300
+Runeforged Hawker's Jacket
+Cost: Hawker's Jacket , Verisium x330
+Runeforged Rusted Greathelm
+Cost: Rusted Greathelm , Verisium x15
+Runeforged Soldier Greathelm
+Cost: Soldier Greathelm , Verisium x30
+Runeforged Wrapped Greathelm
+Cost: Wrapped Greathelm , Verisium x35
+Runeforged Spired Greathelm
+Cost: Spired Greathelm , Verisium x65
+Runeforged Elite Greathelm
+Cost: Elite Greathelm , Verisium x90
+Runeforged Warrior Greathelm
+Cost: Warrior Greathelm , Verisium x100
+Runeforged Commander Greathelm
+Cost: Commander Greathelm , Verisium x150
+Runeforged Fierce Greathelm
+Cost: Fierce Greathelm , Verisium x195
+Runeforged Shabby Hood
+Cost: Shabby Hood , Verisium x15
+Runeforged Felt Cap
+Cost: Felt Cap , Verisium x30
+Runeforged Lace Hood
+Cost: Lace Hood , Verisium x35
+Runeforged Swathed Cap
+Cost: Swathed Cap , Verisium x60
+Runeforged Hunter Hood
+Cost: Hunter Hood , Verisium x90
+Runeforged Viper Cap
+Cost: Viper Cap , Verisium x115
+Runeforged Corsair Cap
+Cost: Corsair Cap , Verisium x150
+Runeforged Leatherbound Hood
+Cost: Leatherbound Hood , Verisium x185
+Runeforged Twig Circlet
+Cost: Twig Circlet , Verisium x15
+Runeforged Wicker Tiara
+Cost: Wicker Tiara , Verisium x30
+Runeforged Beaded Circlet
+Cost: Beaded Circlet , Verisium x35
+Runeforged Chain Tiara
+Cost: Chain Tiara , Verisium x55
+Runeforged Feathered Tiara
+Cost: Feathered Tiara , Verisium x90
+Runeforged Gold Circlet
+Cost: Gold Circlet , Verisium x125
+Runeforged Vermeil Circlet
+Cost: Vermeil Circlet , Verisium x155
+Runeforged Jade Tiara
+Cost: Jade Tiara , Verisium x190
+Runeforged Brimmed Helm
+Cost: Brimmed Helm , Verisium x25
+Runeforged Guarded Helm
+Cost: Guarded Helm , Verisium x30
+Runeforged Visored Helm
+Cost: Visored Helm , Verisium x35
+Runeforged Cowled Helm
+Cost: Cowled Helm , Verisium x60
+Runeforged Shielded Helm
+Cost: Shielded Helm , Verisium x90
+Runeforged Closed Helm
+Cost: Closed Helm , Verisium x155
+Runeforged Iron Crown
+Cost: Iron Crown , Verisium x20
+Runeforged Horned Crown
+Cost: Horned Crown , Verisium x30
+Runeforged Cultist Crown
+Cost: Cultist Crown , Verisium x35
+Runeforged Martyr Crown
+Cost: Martyr Crown , Verisium x65
+Runeforged Heavy Crown
+Cost: Heavy Crown , Verisium x85
+Runeforged Spiritbone Crown
+Cost: Spiritbone Crown , Verisium x160
+Runeforged Hewn Mask
+Cost: Hewn Mask , Verisium x20
+Runeforged Face Mask
+Cost: Face Mask , Verisium x30
+Runeforged Hooded Mask
+Cost: Hooded Mask , Verisium x35
+Runeforged Veiled Mask
+Cost: Veiled Mask , Verisium x65
+Runeforged Tribal Mask
+Cost: Tribal Mask , Verisium x90
+Runeforged Solid Mask
+Cost: Solid Mask , Verisium x160
+Runeforged Elegant Greathelm
+Cost: Elegant Greathelm , Verisium x220
+Runeforged Noble Greathelm
+Cost: Noble Greathelm , Verisium x245
+Runeforged Wrapped Cap
+Cost: Wrapped Cap , Verisium x215
+Runeforged Deerstalker Hood
+Cost: Deerstalker Hood , Verisium x260
+Runeforged Sandsworn Tiara
+Cost: Sandsworn Tiara , Verisium x215
+Runeforged Jungle Tiara
+Cost: Jungle Tiara , Verisium x250
+Runeforged Cabalist Helm
+Cost: Cabalist Helm , Verisium x220
+Runeforged Gladiatorial Helm
+Cost: Cassis Helm , Verisium x255
+Runeforged Hallowed Crown
+Cost: Hallowed Crown , Verisium x205
+Runeforged Inquisitor Crown
+Cost: Inquisitor Crown , Verisium x255
+Runeforged Pariah Mask
+Cost: Pariah Mask , Verisium x215
+Runeforged Avian Mask
+Cost: Avian Mask , Verisium x245
+Runeforged Stocky Mitts
+Cost: Stocky Mitts , Verisium x10
+Runeforged Riveted Mitts
+Cost: Riveted Mitts , Verisium x20
+Runeforged Tempered Mitts
+Cost: Tempered Mitts , Verisium x20
+Runeforged Bolstered Mitts
+Cost: Bolstered Mitts , Verisium x40
+Runeforged Moulded Mitts
+Cost: Moulded Mitts , Verisium x55
+Runeforged Detailed Mitts
+Cost: Detailed Mitts , Verisium x105
+Runeforged Suede Bracers
+Cost: Suede Bracers , Verisium x10
+Runeforged Firm Bracers
+Cost: Firm Bracers , Verisium x20
+Runeforged Bound Bracers
+Cost: Bound Bracers , Verisium x20
+Runeforged Sectioned Bracers
+Cost: Sectioned Bracers , Verisium x40
+Runeforged Spined Bracers
+Cost: Spined Bracers , Verisium x60
+Runeforged Fine Bracers
+Cost: Fine Bracers , Verisium x95
+Runeforged Torn Gloves
+Cost: Torn Gloves , Verisium x10
+Runeforged Sombre Gloves
+Cost: Sombre Gloves , Verisium x20
+Runeforged Stitched Gloves
+Cost: Stitched Gloves , Verisium x25
+Runeforged Jewelled Gloves
+Cost: Jewelled Gloves , Verisium x40
+Runeforged Intricate Gloves
+Cost: Intricate Gloves , Verisium x60
+Runeforged Pauascale Gloves
+Cost: Pauascale Gloves , Verisium x95
+Runeforged Ringmail Gauntlets
+Cost: Ringmail Gauntlets , Verisium x15
+Runeforged Layered Gauntlets
+Cost: Layered Gauntlets , Verisium x25
+Runeforged Doubled Gauntlets
+Cost: Doubled Gauntlets , Verisium x55
+Runeforged Plate Gauntlets
+Cost: Plate Gauntlets , Verisium x100
+Runeforged Rope Cuffs
+Cost: Rope Cuffs , Verisium x15
+Runeforged Aged Cuffs
+Cost: Aged Cuffs , Verisium x25
+Runeforged Goldcast Cuffs
+Cost: Goldcast Cuffs , Verisium x55
+Runeforged Kalguuran Cuffs
+Cost: Kalguuran Cuffs , Verisium x105
+Runeforged Gauze Wraps
+Cost: Gauze Wraps , Verisium x15
+Runeforged Linen Wraps
+Cost: Linen Wraps , Verisium x25
+Runeforged Spiral Wraps
+Cost: Spiral Wraps , Verisium x60
+Runeforged Buckled Wraps
+Cost: Buckled Wraps , Verisium x95
+Runeforged Ancient Mitts
+Cost: Ancient Mitts , Verisium x140
+Runeforged Feathered Mitts
+Cost: Feathered Mitts , Verisium x170
+Runeforged Refined Bracers
+Cost: Refined Bracers , Verisium x145
+Runeforged Spiked Bracers
+Cost: Spiked Bracers , Verisium x155
+Runeforged Baroque Gloves
+Cost: Baroque Gloves , Verisium x135
+Runeforged Gold Gloves
+Cost: Gold Gloves , Verisium x165
+Runeforged Zealot Gauntlets
+Cost: Zealot Gauntlets , Verisium x160
+Runeforged Ornate Cuffs
+Cost: Ornate Cuffs , Verisium x160
+Runeforged Adorned Wraps
+Cost: Adorned Wraps , Verisium x160
+Runeforged Rough Greaves
+Cost: Rough Greaves , Verisium x15
+Runeforged Iron Greaves
+Cost: Iron Greaves , Verisium x25
+Runeforged Bronze Greaves
+Cost: Bronze Greaves , Verisium x30
+Runeforged Trimmed Greaves
+Cost: Trimmed Greaves , Verisium x50
+Runeforged Stone Greaves
+Cost: Stone Greaves , Verisium x70
+Runeforged Reefsteel Greaves
+Cost: Reefsteel Greaves , Verisium x135
+Runeforged Rawhide Boots
+Cost: Rawhide Boots , Verisium x15
+Runeforged Laced Boots
+Cost: Laced Boots , Verisium x25
+Runeforged Embossed Boots
+Cost: Embossed Boots , Verisium x30
+Runeforged Steeltoe Boots
+Cost: Steeltoe Boots , Verisium x55
+Runeforged Lizardscale Boots
+Cost: Lizardscale Boots , Verisium x70
+Runeforged Flared Boots
+Cost: Flared Boots , Verisium x125
+Runeforged Straw Sandals
+Cost: Straw Sandals , Verisium x15
+Runeforged Wrapped Sandals
+Cost: Wrapped Sandals , Verisium x25
+Runeforged Lattice Sandals
+Cost: Lattice Sandals , Verisium x30
+Runeforged Silk Slippers
+Cost: Silk Slippers , Verisium x50
+Runeforged Feathered Sandals
+Cost: Feathered Sandals , Verisium x75
+Runeforged Flax Sandals
+Cost: Flax Sandals , Verisium x125
+Runeforged Mail Sabatons
+Cost: Mail Sabatons , Verisium x20
+Runeforged Braced Sabatons
+Cost: Braced Sabatons , Verisium x30
+Runeforged Stacked Sabatons
+Cost: Stacked Sabatons , Verisium x70
+Runeforged Covered Sabatons
+Cost: Covered Sabatons , Verisium x130
+Runeforged Padded Leggings
+Cost: Padded Leggings , Verisium x20
+Runeforged Secured Leggings
+Cost: Secured Leggings , Verisium x30
+Runeforged Pelt Leggings
+Cost: Pelt Leggings , Verisium x75
+Runeforged Weaver Leggings
+Cost: Weaver Leggings , Verisium x125
+Runeforged Frayed Shoes
+Cost: Frayed Shoes , Verisium x20
+Runeforged Threaded Shoes
+Cost: Threaded Shoes , Verisium x30
+Runeforged Hunting Shoes
+Cost: Hunting Shoes , Verisium x70
+Runeforged Steelpoint Shoes
+Cost: Steelpoint Shoes , Verisium x130
+Runeforged Elegant Greaves
+Cost: Elegant Greaves , Verisium x170
+Runeforged Carved Greaves
+Cost: Carved Greaves , Verisium x215
+Runeforged Studded Boots
+Cost: Studded Boots , Verisium x175
+Runeforged Serpentscale Boots
+Cost: Serpentscale Boots , Verisium x200
+Runeforged Elegant Slippers
+Cost: Elegant Slippers , Verisium x180
+Runeforged Dunerunner Sandals
+Cost: Dunerunner Sandals , Verisium x210
+Runeforged Bastion Sabatons
+Cost: Bastion Sabatons , Verisium x215
+Runeforged Shamanistic Leggings
+Cost: Shamanistic Leggings , Verisium x200
+Runeforged Treerunner Shoes
+Cost: Treerunner Shoes , Verisium x205
+Runeforged Splintered Tower Shield
+Cost: Splintered Tower Shield , Verisium x15
+Runeforged Painted Tower Shield
+Cost: Painted Tower Shield , Verisium x25
+Runeforged Braced Tower Shield
+Cost: Braced Tower Shield , Verisium x30
+Runeforged Barricade Tower Shield
+Cost: Barricade Tower Shield , Verisium x40
+Runeforged Effigial Tower Shield
+Cost: Effigial Tower Shield , Verisium x45
+Runeforged Rampart Tower Shield
+Cost: Rampart Tower Shield , Verisium x70
+Runeforged Heraldric Tower Shield
+Cost: Heraldric Tower Shield , Verisium x95
+Runeforged Stone Tower Shield
+Cost: Stone Tower Shield , Verisium x110
+Runeforged Crucible Tower Shield
+Cost: Crucible Tower Shield , Verisium x155
+Runeforged Ancestor Tower Shield
+Cost: Ancestor Tower Shield , Verisium x195
+Runeforged Hardwood Targe
+Cost: Hardwood Targe , Verisium x20
+Runeforged Pelage Targe
+Cost: Pelage Targe , Verisium x30
+Runeforged Studded Targe
+Cost: Studded Targe , Verisium x40
+Runeforged Crescent Targe
+Cost: Crescent Targe , Verisium x60
+Runeforged Chiseled Targe
+Cost: Chiseled Targe , Verisium x95
+Runeforged Feathered Targe
+Cost: Feathered Targe , Verisium x120
+Runeforged Stratified Targe
+Cost: Stratified Targe , Verisium x170
+Runeforged Carved Targe
+Cost: Carved Targe , Verisium x200
+Runeforged Blazon Crest Shield
+Cost: Blazon Crest Shield , Verisium x20
+Runeforged Sigil Crest Shield
+Cost: Sigil Crest Shield , Verisium x25
+Runeforged Emblem Crest Shield
+Cost: Emblem Crest Shield , Verisium x40
+Runeforged Jingling Crest Shield
+Cost: Jingling Crest Shield , Verisium x70
+Runeforged Sectarian Crest Shield
+Cost: Sectarian Crest Shield , Verisium x95
+Runeforged Omen Crest Shield
+Cost: Omen Crest Shield , Verisium x105
+Runeforged Wayward Crest Shield
+Cost: Wayward Crest Shield , Verisium x155
+Runeforged Seer Crest Shield
+Cost: Seer Crest Shield , Verisium x190
+Runeforged Leather Buckler
+Cost: Leather Buckler , Verisium x20
+Runeforged Wooden Buckler
+Cost: Wooden Buckler , Verisium x25
+Runeforged Plated Buckler
+Cost: Plated Buckler , Verisium x30
+Runeforged Iron Buckler
+Cost: Iron Buckler , Verisium x40
+Runeforged Ridged Buckler
+Cost: Ridged Buckler , Verisium x45
+Runeforged Spiked Buckler
+Cost: Spiked Buckler , Verisium x65
+Runeforged Ringed Buckler
+Cost: Ringed Buckler , Verisium x95
+Runeforged Edged Buckler
+Cost: Edged Buckler , Verisium x125
+Runeforged Laminate Buckler
+Cost: Laminate Buckler , Verisium x160
+Runeforged Pearl Buckler
+Cost: Pearl Buckler , Verisium x195
+Runeforged Bulwark Tower Shield
+Cost: Bulwark Tower Shield , Verisium x230
+Runeforged Noble Tower Shield
+Cost: Noble Tower Shield , Verisium x270
+Runeforged Goldworked Tower Shield
+Cost: Goldworked Tower Shield , Verisium x280
+Runeforged Polished Targe
+Cost: Polished Targe , Verisium x225
+Runeforged Stone Targe
+Cost: Stone Targe , Verisium x265
+Runeforged Avian Targe
+Cost: Avian Targe , Verisium x305
+Runeforged Dekharan Crest Shield
+Cost: Dekharan Crest Shield , Verisium x230
+Runeforged Quartered Crest Shield
+Cost: Quartered Crest Shield , Verisium x275
+Runeforged Glowering Crest Shield
+Cost: Glowering Crest Shield , Verisium x285
+Runeforged Spikeward Buckler
+Cost: Spikeward Buckler , Verisium x230
+Runeforged Jingling Buckler
+Cost: Jingling Buckler , Verisium x275
+Runeforged Bladeguard Buckler
+Cost: Bladeguard Buckler , Verisium x285
+Runeforged Twig Focus
+Cost: Twig Focus , Verisium x20
+Runeforged Woven Focus
+Cost: Woven Focus , Verisium x25
+Runeforged Antler Focus
+Cost: Antler Focus , Verisium x30
+Runeforged Engraved Focus
+Cost: Engraved Focus , Verisium x40
+Runeforged Tonal Focus
+Cost: Tonal Focus , Verisium x45
+Runeforged Crystal Focus
+Cost: Crystal Focus , Verisium x60
+Runeforged Voodoo Focus
+Cost: Voodoo Focus , Verisium x95
+Runeforged Plumed Focus
+Cost: Plumed Focus , Verisium x115
+Runeforged Runed Focus
+Cost: Runed Focus , Verisium x160
+Runeforged Whorl Focus
+Cost: Whorl Focus , Verisium x210
+Runeforged Arrayed Focus
+Cost: Arrayed Focus , Verisium x235
+Runeforged Cultist Focus
+Cost: Cultist Focus , Verisium x265
+Runeforged Hallowed Focus
+Cost: Hallowed Focus , Verisium x290
+Runeforged Soldier Cuirass
+Cost: Soldier Cuirass , Verisium x405
+Runeforged Ornate Plate
+Cost: Ornate Plate , Verisium x480
+Runeforged Utzaal Cuirass
+Cost: Utzaal Cuirass , Verisium x460
+Runeforged Warlord Cuirass
+Cost: Warlord Cuirass , Verisium x465
+Runeforged Swiftstalker Coat
+Cost: Swiftstalker Coat , Verisium x405
+Runeforged Slipstrike Vest
+Cost: Slipstrike Vest , Verisium x475
+Runeforged Wyrmscale Coat
+Cost: Wyrmscale Coat , Verisium x485
+Runeforged Corsair Coat
+Cost: Corsair Coat , Verisium x470
+Runeforged Vile Robe
+Cost: Vile Robe , Verisium x390
+Runeforged Flowing Raiment
+Cost: Flowing Raiment , Verisium x490
+Runeforged Sacramental Robe
+Cost: Sacramental Robe , Verisium x485
+Runeforged Feathered Raiment
+Cost: Feathered Raiment , Verisium x480
+Runeforged Dastard Armour
+Cost: Dastard Armour , Verisium x390
+Runeforged Shrouded Mail
+Cost: Shrouded Mail , Verisium x465
+Runeforged Shrouded Mail
+Cost: Shrouded Mail , Verisium x480
+Runeforged Shrouded Mail
+Cost: Shrouded Mail , Verisium x475
+Runeforged Death Mail
+Cost: Death Mail , Verisium x485
+Runeforged Thane Mail
+Cost: Thane Mail , Verisium x475
+Runeforged Wolfskin Mantle
+Cost: Wolfskin Mantle , Verisium x390
+Runeforged Conjurer Mantle
+Cost: Conjurer Mantle , Verisium x475
+Runeforged Death Mantle
+Cost: Death Mantle , Verisium x465
+Runeforged Seastorm Mantle
+Cost: Seastorm Mantle , Verisium x470
+Runeforged Sleek Jacket
+Cost: Sleek Jacket , Verisium x390
+Runeforged Rambler Jacket
+Cost: Rambler Jacket , Verisium x470
+Runeforged Falconer's Jacket
+Cost: Falconer's Jacket , Verisium x475
+Runeforged Austere Garb
+Cost: Austere Garb , Verisium x470
+Runeforged Warmonger Greathelm
+Cost: Warmonger Greathelm , Verisium x315
+Runeforged Masked Greathelm
+Cost: Masked Greathelm , Verisium x380
+Runeforged Paragon Greathelm
+Cost: Paragon Greathelm , Verisium x420
+Runeforged Imperial Greathelm
+Cost: Imperial Greathelm , Verisium x460
+Runeforged Woven Cap
+Cost: Woven Cap , Verisium x290
+Runeforged Desert Cap
+Cost: Desert Cap , Verisium x375
+Runeforged Trapper Hood
+Cost: Trapper Hood , Verisium x410
+Runeforged Freebooter Cap
+Cost: Freebooter Cap , Verisium x470
+Runeforged Skycrown Tiara
+Cost: Skycrown Tiara , Verisium x300
+Runeforged Sorcerous Tiara
+Cost: Sorcerous Tiara , Verisium x375
+Runeforged Kamasan Tiara
+Cost: Kamasan Tiara , Verisium x410
+Runeforged Ancestral Tiara
+Cost: Ancestral Tiara , Verisium x495
+Runeforged Warded Helm
+Cost: Warded Helm , Verisium x295
+Runeforged Cryptic Helm
+Cost: Cryptic Helm , Verisium x365
+Runeforged Champion Helm
+Cost: Champion Helm , Verisium x415
+Runeforged Gladiatorial Helm
+Cost: Gladiatorial Helm , Verisium x470
+Runeforged Druidic Crown
+Cost: Druidic Crown , Verisium x295
+Runeforged Saintly Crown
+Cost: Saintly Crown , Verisium x380
+Runeforged Divine Crown
+Cost: Divine Crown , Verisium x415
+Runeforged Cryptic Crown
+Cost: Cryptic Crown , Verisium x465
+Runeforged Brigand Mask
+Cost: Brigand Mask , Verisium x305
+Runeforged Faridun Mask
+Cost: Faridun Mask , Verisium x380
+Runeforged Soaring Mask
+Cost: Soaring Mask , Verisium x425
+Runeforged Grinning Mask
+Cost: Grinning Mask , Verisium x480
+Runeforged Knightly Mitts
+Cost: Knightly Mitts , Verisium x215
+Runeforged Ornate Mitts
+Cost: Ornate Mitts , Verisium x250
+Runeforged Vaal Mitts
+Cost: Vaal Mitts , Verisium x290
+Runeforged Massive Mitts
+Cost: Massive Mitts , Verisium x330
+Runeforged Stalking Bracers
+Cost: Stalking Bracers , Verisium x220
+Runeforged Grand Bracers
+Cost: Grand Bracers , Verisium x275
+Runeforged Barbed Bracers
+Cost: Barbed Bracers , Verisium x295
+Runeforged Polished Bracers
+Cost: Polished Bracers , Verisium x335
+Runeforged Grim Gloves
+Cost: Grim Gloves , Verisium x225
+Runeforged Opulent Gloves
+Cost: Opulent Gloves , Verisium x265
+Runeforged Vaal Gloves
+Cost: Vaal Gloves , Verisium x305
+Runeforged Sirenscale Gloves
+Cost: Sirenscale Gloves , Verisium x335
+Runeforged Steelmail Gauntlets
+Cost: Steelmail Gauntlets , Verisium x205
+Runeforged Commander Gauntlets
+Cost: Commander Gauntlets , Verisium x280
+Runeforged Cultist Gauntlets
+Cost: Cultist Gauntlets , Verisium x295
+Runeforged Blacksteel Gauntlets
+Cost: Blacksteel Gauntlets , Verisium x355
+Runeforged Bound Cuffs
+Cost: Bound Cuffs , Verisium x215
+Runeforged Ancient Cuffs
+Cost: Ancient Cuffs , Verisium x255
+Runeforged Gleaming Cuffs
+Cost: Gleaming Cuffs , Verisium x295
+Runeforged Adherent Cuffs
+Cost: Adherent Cuffs , Verisium x350
+Runeforged War Wraps
+Cost: War Wraps , Verisium x210
+Runeforged Elegant Wraps
+Cost: Elegant Wraps , Verisium x275
+Runeforged Vaal Wraps
+Cost: Vaal Wraps , Verisium x310
+Runeforged Secured Wraps
+Cost: Secured Wraps , Verisium x330
+Runeforged Bulwark Greaves
+Cost: Bulwark Greaves , Verisium x255
+Runeforged Ornate Greaves
+Cost: Ornate Greaves , Verisium x325
+Runeforged Vaal Greaves
+Cost: Vaal Greaves , Verisium x365
+Runeforged Tasalian Greaves
+Cost: Tasalian Greaves , Verisium x430
+Runeforged Cinched Boots
+Cost: Cinched Boots , Verisium x270
+Runeforged Cavalry Boots
+Cost: Cavalry Boots , Verisium x335
+Runeforged Dragonscale Boots
+Cost: Dragonscale Boots , Verisium x375
+Runeforged Drakeskin Boots
+Cost: Drakeskin Boots , Verisium x415
+Runeforged Bound Sandals
+Cost: Bound Sandals , Verisium x265
+Runeforged Luxurious Slippers
+Cost: Luxurious Slippers , Verisium x325
+Runeforged Sandsworn Sandals
+Cost: Sandsworn Sandals , Verisium x390
+Runeforged Sekhema Sandals
+Cost: Sekhema Sandals , Verisium x430
+Runeforged Veteran Sabatons
+Cost: Veteran Sabatons , Verisium x265
+Runeforged Noble Sabatons
+Cost: Noble Sabatons , Verisium x330
+Runeforged Fortress Sabatons
+Cost: Fortress Sabatons , Verisium x370
+Runeforged Blacksteel Sabatons
+Cost: Blacksteel Sabatons , Verisium x405
+Runeforged Faithful Leggings
+Cost: Faithful Leggings , Verisium x280
+Runeforged Apostle Leggings
+Cost: Apostle Leggings , Verisium x315
+Runeforged Warlock Leggings
+Cost: Warlock Leggings , Verisium x385
+Runeforged Cryptic Leggings
+Cost: Cryptic Leggings , Verisium x405
+Runeforged Wanderer Shoes
+Cost: Wanderer Shoes , Verisium x255
+Runeforged Charmed Shoes
+Cost: Charmed Shoes , Verisium x325
+Runeforged Quickslip Shoes
+Cost: Quickslip Shoes , Verisium x365
+Runeforged Daggerfoot Shoes
+Cost: Daggerfoot Shoes , Verisium x435
+Runeforged Royal Tower Shield
+Cost: Royal Tower Shield , Verisium x330
+Runeforged Fortress Tower Shield
+Cost: Fortress Tower Shield , Verisium x365
+Runeforged Vaal Tower Shield
+Cost: Vaal Tower Shield , Verisium x435
+Runeforged Tawhoan Tower Shield
+Cost: Tawhoan Tower Shield , Verisium x465
+Runeforged Mammoth Targe
+Cost: Mammoth Targe , Verisium x330
+Runeforged Baroque Targe
+Cost: Baroque Targe , Verisium x360
+Runeforged Soaring Targe
+Cost: Soaring Targe , Verisium x425
+Runeforged Golden Targe
+Cost: Golden Targe , Verisium x480
+Runeforged Intricate Crest Shield
+Cost: Intricate Crest Shield , Verisium x335
+Runeforged Sekheman Crest Shield
+Cost: Sekheman Crest Shield , Verisium x355
+Runeforged Vaal Crest Shield
+Cost: Vaal Crest Shield , Verisium x420
+Runeforged Blacksteel Crest Shield
+Cost: Blacksteel Crest Shield , Verisium x475
+Runeforged Ornate Buckler
+Cost: Ornate Buckler , Verisium x325
+Runeforged Gutspike Buckler
+Cost: Gutspike Buckler , Verisium x380
+Runeforged Ancient Buckler
+Cost: Ancient Buckler , Verisium x415
+Runeforged Desert Buckler
+Cost: Desert Buckler , Verisium x490
+Runeforged Druidic Focus
+Cost: Druidic Focus , Verisium x335
+Runeforged Leyline Focus
+Cost: Leyline Focus , Verisium x360
+Runeforged Sacred Focus
+Cost: Sacred Focus , Verisium x410
+Runeforged Tasalian Focus
+Cost: Tasalian Focus , Verisium x475
+Runeforged Sacrificial Regalia
+Cost: Sacrificial Regalia , Exceptional Verisium x20
+Runeforged Sacrificial Regalia
+Cost: Sacrificial Regalia , Exceptional Verisium x20
+Runeforged Sacrificial Regalia
+Cost: Sacrificial Regalia , Exceptional Verisium x20
+Runeforged Sacrificial Regalia
+Cost: Sacrificial Regalia , Exceptional Verisium x20
+Eyes of the Runefather
+Cost: Venerable Starlit Ore
+The Unleashed
+Cost: Revered Starlit Ore
+Eventide Petals
+Cost: Veridical Starlit Ore
+Duality
+Cost: Warding Starlit Ore
+Serle's Grit
+Cost: Starlit Ore
+The Triskelion Reforged
+Cost: Shattered Triskelion
+The Triskelion Reforged
+Cost: Shattered Triskelion
+Runeforged Grasping Mail
+Cost: Grasping Mail , Exceptional Verisium x5
+Runeforged Grasping Mail
+Cost: Grasping Mail , Exceptional Verisium x5
+Runeforged Grasping Mail
+Cost: Grasping Mail , Exceptional Verisium x5
+Runeforged Grasping Mail
+Cost: Grasping Mail , Exceptional Verisium x5
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runemastered Grasping Mail
+Cost: Runeforged Grasping Mail , Exceptional Verisium x10
+Runefather's Grasping Mail
+Cost: Runemastered Grasping Mail , Exceptional Verisium x20
+Unique Runeforging /309
+Runeforged Wooden Club
+Cost: Brynhand's Mark Wooden Club , Verisium x205 , Medved's Crest of the Circle x1
+Runemastered Wooden Club
+Cost: Brynhand's Mark Runeforged Wooden Club , Verisium x460 , Medved's Crest of the Circle x1
+Runeforged Slim Mace
+Cost: Frostbreath Slim Mace , Verisium x430 , Vorana's Crest of the Scythe x1
+Runeforged Spiked Club
+Cost: Trenchtimbre Spiked Club , Verisium x550 , Vorana's Crest of the Scythe x1
+Runeforged Warpick
+Cost: Sculpted Suffering Warpick , Verisium x250 , Medved's Crest of the Circle x1
+Runeforged Morning Star
+Cost: Brutus' Lead Sprinkler Morning Star , Exceptional Verisium x3 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Felled Greatclub
+Cost: Hoghunt Felled Greatclub , Verisium x210 , Medved's Crest of the Circle x1
+Runemastered Felled Greatclub
+Cost: Hoghunt Runeforged Felled Greatclub , Verisium x805 , Vorana's Crest of the Scythe x1
+Runeforged Oak Greathammer
+Cost: Hrimnor's Hymn Oak Greathammer , Verisium x215 , Medved's Crest of the Circle x1
+Runemastered Oak Greathammer
+Cost: Hrimnor's Hymn Runeforged Oak Greathammer , Verisium x955 , Uhtred's Crest of the Chalice x1
+Runeforged Forge Maul
+Cost: Trephina Forge Maul , Verisium x475 , Medved's Crest of the Circle x1
+Runeforged Studded Greatclub
+Cost: Brain Rattler Studded Greatclub , Verisium x245 , Medved's Crest of the Circle x1
+Runemastered Studded Greatclub
+Cost: Brain Rattler Runeforged Studded Greatclub , Verisium x1835 , Vorana's Crest of the Scythe x1
+Runeforged Cultist Greathammer
+Cost: The Empty Roar Cultist Greathammer , Verisium x295 , Medved's Crest of the Circle x1
+Runeforged Temple Maul
+Cost: Shyaba Temple Maul , Verisium x1600 , Vorana's Crest of the Scythe x1
+Runeforged Leaden Greathammer
+Cost: Chober Chaber Leaden Greathammer , Verisium x485 , Medved's Crest of the Circle x1
+Runeforged Crumbling Maul
+Cost: Quecholli Crumbling Maul , Verisium x435 , Medved's Crest of the Circle x1
+Runeforged Pointed Maul
+Cost: Tidebreaker Pointed Maul , Verisium x5000 , Uhtred's Crest of the Chalice x1
+Runeforged Hardwood Spear
+Cost: Splinter of Lorrata Hardwood Spear , Exceptional Verisium x35 , Olroth's Crest of the Sun x1
+Runeforged Ironhead Spear
+Cost: Tyranny's Grip Ironhead Spear , Verisium x225 , Medved's Crest of the Circle x1
+Runemastered Ironhead Spear
+Cost: Tyranny's Grip Runeforged Ironhead Spear , Verisium x860 , Vorana's Crest of the Scythe x1
+Runeforged Hunting Spear
+Cost: Chainsting Hunting Spear , Verisium x220 , Medved's Crest of the Circle x1
+Runeforged Winged Spear
+Cost: Skysliver Winged Spear , Verisium x395 , Vorana's Crest of the Scythe x1
+Runeforged War Spear
+Cost: Daevata's Wind War Spear , Verisium x295 , Medved's Crest of the Circle x1
+Runeforged Forked Spear
+Cost: Tangletongue Forked Spear , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runeforged Barbed Spear
+Cost: Saitha's Spear Barbed Spear , Verisium x1600 , Uhtred's Crest of the Chalice x1
+Runeforged Wrapped Quarterstaff
+Cost: The Blood Thorn Wrapped Quarterstaff , Verisium x225 , Medved's Crest of the Circle x1
+Runeforged Long Quarterstaff
+Cost: Pillar of the Caged God Long Quarterstaff , Verisium x425 , Vorana's Crest of the Scythe x1
+Runemastered Long Quarterstaff
+Cost: Pillar of the Caged God Runeforged Long Quarterstaff , Exceptional Verisium x10 , Olroth's Crest of the Sun x1
+Runeforged Gothic Quarterstaff
+Cost: The Sentry Gothic Quarterstaff , Verisium x200 , Medved's Crest of the Circle x1
+Runemastered Gothic Quarterstaff
+Cost: The Sentry Runeforged Gothic Quarterstaff , Verisium x3500 , Uhtred's Crest of the Chalice x1
+Runeforged Crescent Quarterstaff
+Cost: Matsya Crescent Quarterstaff , Verisium x920 , Uhtred's Crest of the Chalice x1
+Runeforged Steelpoint Quarterstaff
+Cost: Nazir's Judgement Steelpoint Quarterstaff , Verisium x320 , Medved's Crest of the Circle x1
+Runeforged Crude Bow
+Cost: Widowhail Crude Bow , Exceptional Verisium x15 , Olroth's Crest of the Sun x1
+Runeforged Shortbow
+Cost: Quill Rain Shortbow , Verisium x200 , Medved's Crest of the Circle x1
+Runeforged Shortbow
+Cost: Quill Rain Runeforged Shortbow , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runeforged Warden Bow
+Cost: Ironbound Warden Bow , Verisium x245 , Vorana's Crest of the Scythe x1
+Runeforged Recurve Bow
+Cost: Splinterheart Recurve Bow , Verisium x205 , Medved's Crest of the Circle x1
+Runeforged Composite Bow
+Cost: Doomfletch Composite Bow , Exceptional Verisium x20 , Uhtred's Crest of the Chalice x1
+Runeforged Dualstring Bow
+Cost: Death's Harp Dualstring Bow , Verisium x570 , Vorana's Crest of the Scythe x1
+Runeforged Zealot Bow
+Cost: Slivertongue Zealot Bow , Verisium x775 , Uhtred's Crest of the Chalice x1
+Runeforged Makeshift Crossbow
+Cost: Mist Whisper Makeshift Crossbow , Verisium x210 , Medved's Crest of the Circle x1
+Runeforged Tense Crossbow
+Cost: Rampart Raptor Tense Crossbow , Verisium x285 , Medved's Crest of the Circle x1
+Runemastered Tense Crossbow
+Cost: Rampart Raptor Runeforged Tense Crossbow , Verisium x1845 , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runeforged Sturdy Crossbow
+Cost: Gatecrasher Sturdy Crossbow , Verisium x360 , Vorana's Crest of the Scythe x1
+Runeforged Dyad Crossbow
+Cost: Double Vision Dyad Crossbow , Verisium x605 , Vorana's Crest of the Scythe x1
+Runemastered Dyad Crossbow
+Cost: Double Vision Runeforged Dyad Crossbow , Verisium x2000 , Uhtred's Crest of the Chalice x1
+Runeforged Bombard Crossbow
+Cost: [DNT] Sanson's Pillars Bombard Crossbow , Verisium x1835 , Exceptional Verisium x9 , Uhtred's Crest of the Chalice x1
+Runeforged Changeling Talisman
+Cost: Amor Mandragora Changeling Talisman , Verisium x240 , Medved's Crest of the Circle x1
+Runeforged Nettle Talisman
+Cost: Spiteful Floret Nettle Talisman , Verisium x210 , Medved's Crest of the Circle x1
+Runemastered Nettle Talisman
+Cost: Spiteful Floret Runeforged Nettle Talisman , Verisium x1960 , Exceptional Verisium x9 , Uhtred's Crest of the Chalice x1
+Runeforged Familial Talisman
+Cost: Hysseg's Claw Familial Talisman , Verisium x225 , Medved's Crest of the Circle x1
+Runemastered Familial Talisman
+Cost: Hysseg's Claw Runeforged Familial Talisman , Verisium x1550 , Vorana's Crest of the Scythe x1
+Runeforged Vicious Talisman
+Cost: The Flesh Poppet Vicious Talisman , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Rusted Cuirass
+Cost: Bramblejack Rusted Cuirass , Verisium x230 , Medved's Crest of the Circle x1
+Runeforged Fur Plate
+Cost: Blackbraid Fur Plate , Verisium x400 , Vorana's Crest of the Scythe x1
+Runemastered Iron Cuirass
+Cost: Edyrn's Tusks Iron Cuirass , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Raider Plate
+Cost: The Road Warrior Raider Plate , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Maraketh Cuirass
+Cost: Titanrot Cataphract Maraketh Cuirass , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Steel Plate
+Cost: Wandering Reliquary Steel Plate , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Full Plate
+Cost: Kingsguard Full Plate , Verisium x320 , Medved's Crest of the Circle x1
+Runemastered Vaal Cuirass
+Cost: Greed's Embrace Vaal Cuirass , Verisium x820 , Vorana's Crest of the Scythe x1
+Runemastered Leather Vest
+Cost: Bristleboar Leather Vest , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Quilted Vest
+Cost: Foxshade Quilted Vest , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Pathfinder Coat
+Cost: Ashrend Pathfinder Coat , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Shrouded Vest
+Cost: Sands of Silk Shrouded Vest , Verisium x450 , Vorana's Crest of the Scythe x1
+Runemastered Rhoahide Coat
+Cost: Briskwrap Rhoahide Coat , Verisium x450 , Vorana's Crest of the Scythe x1
+Runemastered Studded Vest
+Cost: Dustbloom Studded Vest , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Scout's Vest
+Cost: The Rat Cage Scout's Vest , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Serpentscale Coat
+Cost: Quatl's Molt Serpentscale Coat , Verisium x3730 , Uhtred's Crest of the Chalice x1
+Runemastered Smuggler Coat
+Cost: Queen of the Forest Smuggler Coat , Verisium x5000 , Uhtred's Crest of the Chalice x1
+Runemastered Strider Vest
+Cost: Yriel's Fostering Strider Vest , Verisium x9200 , Exceptional Verisium x12 , Uhtred's Crest of the Chalice x1
+Runemastered Exquisite Vest
+Cost: The Auspex Exquisite Vest , Verisium x1300 , Vorana's Crest of the Scythe x1
+Runemastered Armoured Vest
+Cost: Hyrri's Ire Armoured Vest , Verisium x6760 , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runemastered Tattered Robe
+Cost: Ghostwrithe Tattered Robe , Verisium x1810 , Uhtred's Crest of the Chalice x1
+Runemastered Feathered Robe
+Cost: Bitterbloom Feathered Robe , Verisium x430 , Vorana's Crest of the Scythe x1
+Runemastered Hexer's Robe
+Cost: The Black Doubt Hexer's Robe , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Bone Raiment
+Cost: Necromantle Bone Raiment , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Silk Robe
+Cost: Cloak of Flame Silk Robe , Verisium x1820 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Silk Robe
+Cost: Temporalis Silk Robe , Verisium x2500 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Keth Raiment
+Cost: Prayers for Rain Keth Raiment , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Votive Raiment
+Cost: Tetzlapokal's Desire Votive Raiment , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Altar Robe
+Cost: The Covenant Altar Robe , Verisium x3830 , Uhtred's Crest of the Chalice x1
+Runemastered Elementalist Robe
+Cost: Gloamgown Elementalist Robe , Verisium x300 , Exceptional Verisium x1 , Medved's Crest of the Circle x1
+Runemastered Plated Raiment
+Cost: Vis Mortis Plated Raiment , Verisium x1150 , Vorana's Crest of the Scythe x1
+Runemastered Havoc Raiment
+Cost: Cloak of Defiance Havoc Raiment , Verisium x6140 , Uhtred's Crest of the Chalice x1
+Runemastered Enlightened Robe
+Cost: Silks of Veneration Enlightened Robe , Exceptional Verisium x55 , Uhtred's Crest of the Chalice x1
+Runemastered Chain Mail
+Cost: Coat of Red Chain Mail , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Rogue Armour
+Cost: The Barrow Dweller Rogue Armour , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Vagabond Armour
+Cost: Irongrasp Vagabond Armour , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Cloaked Mail
+Cost: Pariah's Embrace Cloaked Mail , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Explorer Armour
+Cost: Belly of the Beast Explorer Armour , Verisium x810 , Vorana's Crest of the Scythe x1
+Runemastered Explorer Armour
+Cost: Pragmatism Explorer Armour , Verisium x2500 , Uhtred's Crest of the Chalice x1
+Runemastered Scale Mail
+Cost: Doryani's Prototype Scale Mail , Verisium x830 , Vorana's Crest of the Scythe x1
+Runemastered Knight Armour
+Cost: Widow's Reign Knight Armour , Verisium x830 , Vorana's Crest of the Scythe x1
+Runemastered Knight Armour
+Cost: Perfidy Knight Armour , Verisium x750 , Vorana's Crest of the Scythe x1
+Runemastered Knight Armour
+Cost: The Sunken Vessel Knight Armour , Verisium x600 , Vorana's Crest of the Scythe x1
+Runemastered Ancestral Mail
+Cost: Lightning Coil Ancestral Mail , Verisium x1140 , Vorana's Crest of the Scythe x1
+Runemastered Heroic Armour
+Cost: The Coming Calamity Heroic Armour , Verisium x4920 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Pilgrim Vestments
+Cost: Enfolding Dawn Pilgrim Vestments , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Mail Vestments
+Cost: Icetomb Mail Vestments , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Shaman Mantle
+Cost: Reverie Shaman Mantle , Verisium x440 , Vorana's Crest of the Scythe x1
+Runemastered Ironclad Vestments
+Cost: Voll's Protector Plated Vestments , Verisium x820 , Vorana's Crest of the Scythe x1
+Runemastered Sacrificial Mantle
+Cost: Soul Mantle Sacrificial Mantle , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Cleric Vestments
+Cost: The Mutable Star Cleric Vestments , Verisium x470 , Medved's Crest of the Circle x1
+Runemastered Tideseer Mantle
+Cost: Waveshaper Tideseer Mantle , Verisium x1160 , Vorana's Crest of the Scythe x1
+Runemastered Gilded Vestments
+Cost: Couture of Crimson Gilded Vestments , Verisium x5360 , Uhtred's Crest of the Chalice x1
+Runemastered Revered Vestments
+Cost: Geofri's Sanctuary Runemastered Revered Vestments , Verisium x7150 , Uhtred's Crest of the Chalice x1
+Runemastered Corvus Mantle
+Cost: Sacrosanctum Corvus Mantle , Exceptional Verisium x24 , Uhtred's Crest of the Chalice x1
+Runemastered Ornate Ringmail
+Cost: Loreweave Ornate Ringmail , Verisium x3740 , Uhtred's Crest of the Chalice x1
+Runemastered Ancient Mail
+Cost: Decree of Loyalty Ancient Mail , Verisium x1300 , Vorana's Crest of the Scythe x1
+Runemastered Hermit Garb
+Cost: Apron of Emiran Hermit Garb , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Waxed Jacket
+Cost: Gloomform Waxed Jacket , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Marabout Garb
+Cost: Sierran Inheritance Marabout Garb , Verisium x450 , Vorana's Crest of the Scythe x1
+Runemastered Wayfarer Jacket
+Cost: The Dancing Mirage Wayfarer Jacket , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Anchorite Garb
+Cost: Redflare Conduit Anchorite Garb , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Scalper's Jacket
+Cost: Zerphi's Serape Scalper's Jacket , Verisium x3770 , Uhtred's Crest of the Chalice x1
+Runemastered Assassin Garb
+Cost: Cospri's Will Assassin Garb , Exceptional Verisium x28 , Uhtred's Crest of the Chalice x1
+Runemastered Primal Markings
+Cost: Forgotten Warden Primal Markings , Verisium x7500 , Exceptional Verisium x3 , Uhtred's Crest of the Chalice x1
+Runeforged Garment
+Cost: Tabula Rasa Garment , Verisium x50000 , Olroth's Crest of the Sun x1
+Runeforged Garment
+Cost: Skin of the Loyal Garment , Verisium x25000 , Olroth's Crest of the Sun x1
+Runemastered Grand Regalia
+Cost: Morior Invictus Grand Regalia , Verisium x580 , Exceptional Verisium x2 , Vorana's Crest of the Scythe x1
+Runemastered Sacrificial Regalia
+Cost: Atziri's Splendour Sacrificial Regalia , Verisium x560 , Exceptional Verisium x2 , Vorana's Crest of the Scythe x1
+Runemastered Rusted Greathelm
+Cost: Horns of Bynden Rusted Greathelm , Verisium x160 , Medved's Crest of the Circle x1
+Runemastered Rusted Greathelm
+Cost: Wings of Caelyn Rusted Greathelm , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Soldier Greathelm
+Cost: Ezomyte Peak Soldier Greathelm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Wrapped Greathelm
+Cost: Black Sun Crest Wrapped Greathelm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Spired Greathelm
+Cost: Thrillsteel Spired Greathelm , Verisium x1110 , Vorana's Crest of the Scythe x1
+Runemastered Elite Greathelm
+Cost: Deidbell Elite Greathelm , Verisium x330 , Medved's Crest of the Circle x1
+Runemastered Warrior Greathelm
+Cost: Corona of the Red Sun Warrior Greathelm , Verisium x320 , Medved's Crest of the Circle x1
+Runemastered Fierce Greathelm
+Cost: Blood Price Fierce Greathelm , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Shabby Hood
+Cost: Innsmouth Shabby Hood , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Felt Cap
+Cost: Goldrim Felt Cap , Verisium x320 , Vorana's Crest of the Scythe x1
+Runeforged Lace Hood
+Cost: Radiant Grief Lace Hood , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Hunter Hood
+Cost: Elevore Hunter Hood , Verisium x330 , Medved's Crest of the Circle x1
+Runemastered Viper Cap
+Cost: Constricting Command Viper Cap , Verisium x3710 , Uhtred's Crest of the Chalice x1
+Runemastered Corsair Cap
+Cost: The Black Insignia Corsair Cap , Verisium x3760 , Uhtred's Crest of the Chalice x1
+Runemastered Leatherbound Hood
+Cost: Starkonja's Head Leatherbound Hood , Verisium x2760 , Uhtred's Crest of the Chalice x1
+Runemastered Velvet Cap
+Cost: Heatshiver Velvet Cap , Verisium x3860 , Uhtred's Crest of the Chalice x1
+Runemastered Covert Hood
+Cost: Myris Uxor Covert Hood , Verisium x600 , Vorana's Crest of the Scythe x1
+Runemastered Armoured Cap
+Cost: Alpha's Howl Armoured Cap , Verisium x3710 , Uhtred's Crest of the Chalice x1
+Runemastered Twig Circlet
+Cost: Crown of Thorns Twig Circlet , Verisium x190 , Medved's Crest of the Circle x1
+Runemastered Wicker Tiara
+Cost: The Devouring Diadem Wicker Tiara , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Beaded Circlet
+Cost: Visage of Ayah Beaded Circlet , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Chain Tiara
+Cost: Sandstorm Visage Chain Tiara , Verisium x1450 , Uhtred's Crest of the Chalice x1
+Runemastered Feathered Tiara
+Cost: Mask of the Stitched Demon Feathered Tiara , Verisium x330 , Medved's Crest of the Circle x1
+Runemastered Gold Circlet
+Cost: Atziri's Disdain Gold Circlet , Verisium x3860 , Uhtred's Crest of the Chalice x1
+Runemastered Vermeil Circlet
+Cost: Crown of Eyes Vermeil Circlet , Verisium x840 , Vorana's Crest of the Scythe x1
+Runemastered Jade Tiara
+Cost: Scold's Bridle Jade Tiara , Verisium x620 , Medved's Crest of the Circle x1
+Runemastered Twilight Tiara
+Cost: Heretic's Veil Twilight Tiara , Verisium x1250 , Uhtred's Crest of the Chalice x1
+Runemastered Magus Tiara
+Cost: Indigon Magus Tiara , Verisium x1180 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Brimmed Helm
+Cost: Greymake Brimmed Helm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Guarded Helm
+Cost: Erian's Cobble Guarded Helm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Visored Helm
+Cost: Ironride Visored Helm , Verisium x320 , Medved's Crest of the Circle x1
+Runemastered Cowled Helm
+Cost: The Smiling Knight Cowled Helm , Verisium x530 , Vorana's Crest of the Scythe x1
+Runemastered Shielded Helm
+Cost: The Vile Knight Shielded Helm , Verisium x450 , Medved's Crest of the Circle x1
+Runemastered Decorated Helm
+Cost: The Bringer of Rain Decorated Helm , Verisium x4890 , Exceptional Verisium x10 , Uhtred's Crest of the Chalice x1
+Runemastered Ancient Visor
+Cost: Decree of Acuity Ancient Visor , Verisium x300 , Vorana's Crest of the Scythe x1
+Runemastered Grand Visage
+Cost: Solus Ipse Grand Visage , Verisium x310 , Vorana's Crest of the Scythe x1
+Runemastered Iron Crown
+Cost: Crown of the Victor Iron Crown , Verisium x330 , Vorana's Crest of the Scythe x1
+Runemastered Horned Crown
+Cost: Bronzebeard Horned Crown , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Cultist Crown
+Cost: Crown of the Pale King Cultist Crown , Verisium x310 , Vorana's Crest of the Scythe x1
+Runemastered Martyr Crown
+Cost: Veil of the Night Martyr Crown , Verisium x830 , Vorana's Crest of the Scythe x1
+Runemastered Heavy Crown
+Cost: Cornathaum Heavy Crown , Verisium x440 , Medved's Crest of the Circle x1
+Runemastered Tenebrous Crown
+Cost: Vestige of Darkness Tenebrous Crown , Verisium x300 , Medved's Crest of the Circle x1
+Runemastered Hewn Mask
+Cost: The Hollow Mask Hewn Mask , Verisium x330 , Vorana's Crest of the Scythe x1
+Runemastered Face Mask
+Cost: Mask of the Sanguimancer Face Mask , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Hooded Mask
+Cost: Leer Cast Hooded Mask , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Veiled Mask
+Cost: Atsak's Sight Veiled Mask , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Tribal Mask
+Cost: The Vertex Tribal Mask , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Tribal Mask
+Cost: Glimpse of Chaos Tribal Mask , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Solid Mask
+Cost: The Three Dragons Solid Mask , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Death Mask
+Cost: Mind of the Council Death Mask , Verisium x3370 , Exceptional Verisium x3 , Uhtred's Crest of the Chalice x1
+Runemastered Stocky Mitts
+Cost: Facebreaker Stocky Mitts , Verisium x240 , Vorana's Crest of the Scythe x1
+Runemastered Riveted Mitts
+Cost: Treefingers Riveted Mitts , Verisium x250 , Vorana's Crest of the Scythe x1
+Runemastered Tempered Mitts
+Cost: Lochtonial Caress Tempered Mitts , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Bolstered Mitts
+Cost: Dreadfist Bolstered Mitts , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Moulded Mitts
+Cost: Atziri's Acuity Moulded Mitts , Verisium x400 , Medved's Crest of the Circle x1
+Runemastered Moulded Mitts
+Cost: Hateforge Moulded Mitts , Verisium x400 , Medved's Crest of the Circle x1
+Runemastered Titan Mitts
+Cost: Empire's Grasp Titan Mitts , Verisium x400 , Vorana's Crest of the Scythe x1
+Runemastered Suede Bracers
+Cost: Northpaw Suede Bracers , Verisium x420 , Vorana's Crest of the Scythe x1
+Runemastered Firm Bracers
+Cost: Grip of Winter Firm Bracers , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Sectioned Bracers
+Cost: Idle Hands Sectioned Bracers , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Spined Bracers
+Cost: Snakebite Spined Bracers , Verisium x490 , Vorana's Crest of the Scythe x1
+Runemastered Fine Bracers
+Cost: Maligaro's Virtuosity Fine Bracers , Verisium x1740 , Exceptional Verisium x2 , Uhtred's Crest of the Chalice x1
+Runeforged Engraved Bracers
+Cost: Horror's Flight Runeforged Engraved Bracers , Verisium x330 , Exceptional Verisium x1 , Vorana's Crest of the Scythe x1
+Runemastered Torn Gloves
+Cost: Painter's Servant Torn Gloves , Verisium x240 , Vorana's Crest of the Scythe x1
+Runemastered Sombre Gloves
+Cost: Candlemaker Sombre Gloves , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Stitched Gloves
+Cost: Doedre's Tenure Stitched Gloves , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Jewelled Gloves
+Cost: Kitoko's Current Jewelled Gloves , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Intricate Gloves
+Cost: Demon Stitcher Intricate Gloves , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Pauascale Gloves
+Cost: Nightscale Pauascale Gloves , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Embroidered Gloves
+Cost: Leopold's Applause Embroidered Gloves , Verisium x1900 , Uhtred's Crest of the Chalice x1
+Runemastered Ringmail Gauntlets
+Cost: Jarngreipr Ringmail Gauntlets , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Layered Gauntlets
+Cost: Aurseize Layered Gauntlets , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Doubled Gauntlets
+Cost: Deathblow Doubled Gauntlets , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Plate Gauntlets
+Cost: Valako's Vice Plate Gauntlets , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Burnished Gauntlets
+Cost: Aerisvane's Wings Burnished Gauntlets , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Rope Cuffs
+Cost: Gravebind Rope Cuffs , Verisium x130 , Medved's Crest of the Circle x1
+Runemastered Aged Cuffs
+Cost: Shackles of the Wretched Aged Cuffs , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Goldcast Cuffs
+Cost: Blueflame Bracers Goldcast Cuffs , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Verisium Cuffs
+Cost: The Prisoner's Manacles Kalguuran Cuffs , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Gauze Wraps
+Cost: Plaguefinger Gauze Wraps , Verisium x230 , Vorana's Crest of the Scythe x1
+Runemastered Linen Wraps
+Cost: Killjoy Linen Wraps , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Spiral Wraps
+Cost: Hand of Wisdom and Action Spiral Wraps , Verisium x500 , Vorana's Crest of the Scythe x1
+Runemastered Furtive Wraps
+Cost: Essentia Sanguis Furtive Wraps , Verisium x1960 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Utility Wraps
+Cost: Thunderfist Utility Wraps , Verisium x2750 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Grand Manchettes
+Cost: Sine Aequo Grand Manchettes , Verisium x640 , Vorana's Crest of the Scythe x1
+Runemastered Rough Greaves
+Cost: Legionstride Rough Greaves , Verisium x360 , Medved's Crest of the Circle x1
+Runemastered Iron Greaves
+Cost: Corpsewade Iron Greaves , Verisium x370 , Vorana's Crest of the Scythe x1
+Runemastered Bronze Greaves
+Cost: The Infinite Pursuit Bronze Greaves , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Trimmed Greaves
+Cost: Trampletoe Trimmed Greaves , Verisium x5600 , Exceptional Verisium x20 , Olroth's Crest of the Sun x1
+Runemastered Stone Greaves
+Cost: Birth of Fury Stone Greaves , Verisium x400 , Medved's Crest of the Circle x1
+Runemastered Laced Boots
+Cost: Briarpatch Laced Boots , Verisium x710 , Vorana's Crest of the Scythe x1
+Runemastered Embossed Boots
+Cost: Gamblesprint Embossed Boots , Verisium x720 , Vorana's Crest of the Scythe x1
+Runemastered Lizardscale Boots
+Cost: Bushwhack Lizardscale Boots , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Cinched Boots
+Cost: Atziri's Step Cinched Boots , Verisium x530 , Medved's Crest of the Circle x1
+Runemastered Straw Sandals
+Cost: Luminous Pace Straw Sandals , Verisium x200 , Medved's Crest of the Circle x1
+Runemastered Wrapped Sandals
+Cost: Wanderlust Wrapped Sandals , Verisium x370 , Vorana's Crest of the Scythe x1
+Runemastered Lattice Sandals
+Cost: Bones of Ullr Lattice Sandals , Verisium x1690 , Vorana's Crest of the Scythe x1
+Runemastered Silk Slippers
+Cost: Wondertrap Silk Slippers , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Feathered Sandals
+Cost: Windscream Feathered Sandals , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Mail Sabatons
+Cost: The Knight-errant Mail Sabatons , Verisium x200 , Medved's Crest of the Circle x1
+Runemastered Braced Sabatons
+Cost: Darkray Vectors Braced Sabatons , Verisium x370 , Medved's Crest of the Circle x1
+Runemastered Stacked Sabatons
+Cost: Obern's Bastion Stacked Sabatons , Verisium x390 , Vorana's Crest of the Scythe x1
+Runemastered Covered Sabatons
+Cost: Shankgonne Covered Sabatons , Verisium x700 , Vorana's Crest of the Scythe x1
+Runemastered Secured Leggings
+Cost: Wake of Destruction Secured Leggings , Verisium x1680 , Vorana's Crest of the Scythe x1
+Runemastered Ancient Leggings
+Cost: Decree of Flight Ancient Leggings , Verisium x960 , Vorana's Crest of the Scythe x1
+Runemastered Threaded Shoes
+Cost: Ghostmarch Threaded Shoes , Verisium x220 , Vorana's Crest of the Scythe x1
+Runemastered Hunting Shoes
+Cost: Powertread Hunting Shoes , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Velour Shoes
+Cost: Beetlebite Velour Shoes , Verisium x520 , Medved's Crest of the Circle x1
+Runemastered Grand Cuisses
+Cost: Ab Aeterno Grand Cuisses , Verisium x540 , Medved's Crest of the Circle x1
+Runemastered Splintered Tower Shield
+Cost: Dionadair Splintered Tower Shield , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Painted Tower Shield
+Cost: Wulfsbane Painted Tower Shield , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Braced Tower Shield
+Cost: Doomgate Braced Tower Shield , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Barricade Tower Shield
+Cost: Window to Paradise Barricade Tower Shield , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Effigial Tower Shield
+Cost: The Wailing Wall Effigial Tower Shield , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Rampart Tower Shield
+Cost: Lycosidae Rampart Tower Shield , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Heraldric Tower Shield
+Cost: Redblade Banner Heraldric Tower Shield , Verisium x800 , Vorana's Crest of the Scythe x1
+Runemastered Glacial Fortress
+Cost: Nightfall Glacial Fortress , Verisium x5500 , Exceptional Verisium x2 , Uhtred's Crest of the Chalice x1
+Runemastered Vaal Tower Shield
+Cost: The Surrender Vaal Tower Shield , Verisium x6500 , Uhtred's Crest of the Chalice x1
+Runemastered Blacksteel Tower Shield
+Cost: Chernobog's Pillar Blacksteel Tower Shield , Verisium x5000 , Uhtred's Crest of the Chalice x1
+Runemastered Hardwood Targe
+Cost: Arvil's Wheel Hardwood Targe , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Crescent Targe
+Cost: Feathered Fortress Crescent Targe , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Blazon Crest Shield
+Cost: Alkem Eira Blazon Crest Shield , Verisium x380 , Vorana's Crest of the Scythe x1
+Runemastered Sigil Crest Shield
+Cost: Oaksworn Sigil Crest Shield , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Emblem Crest Shield
+Cost: Saffell's Frame Emblem Crest Shield , Verisium x420 , Vorana's Crest of the Scythe x1
+Runemastered Jingling Crest Shield
+Cost: Crest of Ardura Jingling Crest Shield , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Intricate Crest Shield
+Cost: Prism Guardian Intricate Crest Shield , Verisium x3500 , Uhtred's Crest of the Chalice x1
+Runemastered Omen Crest Shield
+Cost: Rise of the Phoenix Omen Crest Shield , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Leather Buckler
+Cost: Dunkelhalt Leather Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Wooden Buckler
+Cost: Nocturne Wooden Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Plated Buckler
+Cost: Rondel de Ezo Plated Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Iron Buckler
+Cost: Bloodbarrier Iron Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Ridged Buckler
+Cost: Kaltenhalt Ridged Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Spiked Buckler
+Cost: Silverthorne Spiked Buckler , Verisium x430 , Medved's Crest of the Circle x1
+Runemastered Ornate Buckler
+Cost: Calgyra's Arc Ornate Buckler , Verisium x1000 , Vorana's Crest of the Scythe x1
+Runemastered Array Buckler
+Cost: Sunsplinter Array Buckler , Verisium x1500 , Vorana's Crest of the Scythe x1
+Runemastered Twig Focus
+Cost: Deathrattle Twig Focus , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Woven Focus
+Cost: Threaded Light Woven Focus , Verisium x400 , Vorana's Crest of the Scythe x1
+Runemastered Antler Focus
+Cost: Effigy of Cruelty Antler Focus , Verisium x790 , Vorana's Crest of the Scythe x1
+Runemastered Engraved Focus
+Cost: Carrion Call Engraved Focus , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Tonal Focus
+Cost: Serpent's Lesson Tonal Focus , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Crystal Focus
+Cost: The Eternal Spark Crystal Focus , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Voodoo Focus
+Cost: Apep's Supremacy Voodoo Focus , Verisium x420 , Medved's Crest of the Circle x1
+Runemastered Plumed Focus
+Cost: Rathpith Globe Sacred Focus , Verisium x2500 , Exceptional Verisium x10 , Uhtred's Crest of the Chalice x1
+Runeforged Champion Cuirass
+Cost: The Brass Dome Champion Cuirass , Exceptional Verisium x39 , Uhtred's Crest of the Chalice x1
+Runeforged Conqueror Plate
+Cost: Kaom's Heart Conqueror Plate , Verisium x759 , Vorana's Crest of the Scythe x1
+Runemastered Crucible Tower Shield
+Cost: Svalinn Crucible Tower Shield , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Crucible Tower Shield
+Cost: Svalinn Crucible Tower Shield , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Crucible Tower Shield
+Cost: Svalinn Crucible Tower Shield , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Crucible Tower Shield
+Cost: Svalinn Crucible Tower Shield , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Spiritbone Crown
+Cost: Keeper of the Arc Spiritbone Crown , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Spiritbone Crown
+Cost: Keeper of the Arc Spiritbone Crown , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Spiritbone Crown
+Cost: Keeper of the Arc Spiritbone Crown , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Torment Club
+Cost: Olrovasara Torment Club , Exceptional Verisium x15 , Olroth's Crest of the Sun x1
+Runemastered Torment Club
+Cost: Olrovasara Torment Club , Exceptional Verisium x15 , Olroth's Crest of the Sun x1
+Runemastered Torment Club
+Cost: Olrovasara Torment Club , Exceptional Verisium x15 , Olroth's Crest of the Sun x1
+Runemastered Heavy Belt
+Cost: Waistgate Heavy Belt , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Heavy Belt
+Cost: Waistgate Heavy Belt , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Heavy Belt
+Cost: Waistgate Heavy Belt , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runemastered Heavy Belt
+Cost: Waistgate Heavy Belt , Exceptional Verisium x25 , Olroth's Crest of the Sun x1
+Runeforged Marching Mace
+Cost: Seeing Stars Marching Mace , Verisium x1140 , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runemastered Torment Club
+Cost: Mjölner Torment Club , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runemastered Torment Club
+Cost: Mjölner Torment Club , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runemastered Torment Club
+Cost: Mjölner Torment Club , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runemastered Aberrant Sledge
+Cost: Twisted Empyrean Aberrant Sledge , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Aberrant Sledge
+Cost: Twisted Empyrean Aberrant Sledge , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Aberrant Sledge
+Cost: Twisted Empyrean Aberrant Sledge , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Aberrant Sledge
+Cost: Twisted Empyrean Aberrant Sledge , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Venerable Defender
+Cost: Eyes of the Runefather Venerable Defender , Verisium x1800 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Venerable Defender
+Cost: Eyes of the Runefather Venerable Defender , Verisium x1800 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Venerable Defender
+Cost: Eyes of the Runefather Venerable Defender , Verisium x1800 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Revered Vestments
+Cost: The Unleashed Revered Vestments , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runemastered Revered Vestments
+Cost: The Unleashed Revered Vestments , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runemastered Revered Vestments
+Cost: The Unleashed Revered Vestments , Exceptional Verisium x30 , Olroth's Crest of the Sun x1
+Runemastered Veridical Chain
+Cost: Eventide Petals Veridical Chain , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Veridical Chain
+Cost: Eventide Petals Veridical Chain , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Veridical Chain
+Cost: Eventide Petals Veridical Chain , Exceptional Verisium x40 , Olroth's Crest of the Sun x1
+Runemastered Warding Quarterstaff
+Cost: Duality Warding Quarterstaff , Exceptional Verisium x20 , Olroth's Crest of the Sun x1
+Runemastered Warding Quarterstaff
+Cost: Duality Warding Quarterstaff , Exceptional Verisium x20 , Olroth's Crest of the Sun x1
+Runemastered Warding Quarterstaff
+Cost: Duality Warding Quarterstaff , Exceptional Verisium x20 , Olroth's Crest of the Sun x1
+Runemastered Runic Fork
+Cost: Runeseeker's Call Runic Fork , Exceptional Verisium x50 , Olroth's Crest of the Sun x1
+Runemastered Runic Fork
+Cost: Runeseeker's Call Runic Fork , Exceptional Verisium x50 , Olroth's Crest of the Sun x1
+Runemastered Runic Fork
+Cost: Runeseeker's Call Runic Fork , Exceptional Verisium x50 , Olroth's Crest of the Sun x1
+Community Wiki
+Edit
+Verisium Runeforging
+Follow The Runeseeker to unlock Verisum Runeforging in Act 1 this system allows you to add Runic Ward to your armours by spending verisium. Armours lower than level 55 gain Runic Ward with no downside. Armours above this level trade some of their regular base defences for Runic Ward.
+Added new defence: Runic Ward . This defence kicks in once you reach 1 life allowing you to continue to survive while your Runic Ward takes damage. Runic Ward regenerates independently of your life.
+Added 13 new Alloy currency items, which can be unlocked through Remnant encounters after completing Farrow's quest in Act 2. These items add various new crafted modifiers to items by replacing an existing modifier, similar to Perfect Essences.
+After unlocking Unique Verisium Runeforging in Act 3 you can upgrade the base type of Unique Weapons and Armours that drop at levels lower than 55. Upgraded Unique Weapons will have higher damage, and Upgraded Armours will have increased base defences as well as Runic Ward. Allowing them to be more competitive at higher levels. Unique Armours above level 55 can still be Runeforged to modify their defences to include Runic Ward at the cost of reducing their other defenses similar to the base types.
+Unique Verisium Runeforging has additional properties when used on Kalguuran Uniques.
+Unlocked
+Act1: Verisium Anvil Unlocked Runeforged Armours
+Act2: Runic Inscriptions Unlocked Alloys
+Act3: Runeforging Recipe Unlocked Unique Weapons and Armour
+Act4: Runic Inscriptions Unlocked Ancient Runes
+Expedition
+Runeforging Recipe Unlocked Kalguuran Unique Weapons
+Runeforging Recipe Unlocked Kalguuran Unique Armours
+Runeforging Recipe Unlocked Kalguuran Unique Jewellery
+Related items
+Verisium
+Medved's Crest of the Circle
+Vorana's Crest of the Scythe
+Uhtred's Crest of the Chalice
+Exceptional Verisium
+Olroth's Crest of the Sun
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

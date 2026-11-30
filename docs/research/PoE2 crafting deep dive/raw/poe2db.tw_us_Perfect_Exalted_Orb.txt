@@ -1,0 +1,113 @@
+
+Perfect_Exalted_Orb - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Perfect Exalted Orb CurrencyAddModToRare3
+Perfect Exalted Orb /3
+Runeshape Combinations /2
+CurrencyAddModToRare3 ">
+Perfect Exalted Orb
+Stackable Currency
+Stack Size: 1 / 20
+Minimum Modifier Level : 50
+Augments a Rare item with a new random modifier
+Right click this item then left click a rare item to apply it. Rare items can have up to six random modifiers.
+Shift click to unstack.
+Currency Exchange
+1000 Gold
+NoteCode
+perfect-exalted-orb
+DropLevel
+79
+BaseType
+Perfect Exalted Orb
+Class
+Stackable Currency
+Flags
+AlwaysAllocate
+Type
+Metadata/Items/Currency/CurrencyAddModToRare3
+Tags
+currency
+Icon
+Art/2DItems/Currency/CurrencyAddModToRare
+MTX Tab Stacks
+5000
+Base.base_level
+1
+Base.tag
+default, currency
+Base.x_size
+1
+Base.y_size
+1
+Perfect Exalted Orb /3
+US Realm Economy / Wiki
+24h Value 24h volume traded
+2.59 Divine Orb 1 Perfect Exalted Orb 1,276
+5.63 Chaos Orb 1 Perfect Exalted Orb 27
+606 Exalted Orb 1 Perfect Exalted Orb 7
+Perfect Exalted Orb /8
+US Realm Economy / Wiki
+24h Value 24h volume traded
+2.59 Divine Orb 1 Perfect Exalted Orb 1,276
+5.63 Chaos Orb 1 Perfect Exalted Orb 27
+2 Perfect Jeweller's Orb 1 Perfect Exalted Orb 7
+606 Exalted Orb 1 Perfect Exalted Orb 7
+1 Uncut Support Gem (Level 5) 5 Perfect Exalted Orb 5
+6 Preserved Collarbone 1 Perfect Exalted Orb 2
+6 Blacksmith's Whetstone 1 Perfect Exalted Orb 1
+9 Greater Chaos Orb 1 Perfect Exalted Orb 1
+Runeshape Combinations /2
+Perfect Exalted Orb x3 Lv70+
+7.72
+Perfect Exalted Orb Lv70+
+2.57
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

@@ -1,0 +1,235 @@
+
+Omen - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Omen Item /50
+Omen Ref /3
+Omen Item /50
+Omens
+Omens are Currency items that enable exclusive meta-crafting effects, allowing for more specialised crafting.
+Aldur's Saga Stack Size: 1 / 10
+While this item is active in your inventory your next Logbook /
+adds special modifiers to revealed Grand Expedition areas
+Medved's Saga Stack Size: 1 / 10
+While this item is active in your inventory your next Logbook /
+guarantees a Medved encounter in the revealed Biome
+Vorana's Saga Stack Size: 1 / 10
+While this item is active in your inventory your next Logbook /
+guarantees a Vorana encounter in the revealed Biome
+Uhtred's Saga Stack Size: 1 / 10
+While this item is active in your inventory your next Logbook /
+guarantees an Uhtred encounter in the revealed Biome
+Olroth's Saga Stack Size: 1 / 10
+While this item is active in your inventory your next Logbook /
+guarantees an Olroth encounter in the revealed Biome
+Omen of Refreshment Stack Size: 1 / 10
+While this item is active in your inventory will /
+fully recover your flask and charm charges when you reach Low Life
+Omen of Resurgence Stack Size: 1 / 10
+While this item is active in your inventory /
+fully recover your Life, Mana and Energy Shield when you reach Low Life
+Omen of Amelioration Stack Size: 1 / 10
+While this item is active in your inventory will /
+prevent 75% of Experience loss when you die
+Omen of Whittling Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will remove the lowest level modifier
+Omen of Sinistral Erasure Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will remove only prefix modifiers
+Omen of Dextral Erasure Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will remove only suffix modifiers
+Omen of Sinistral Alchemy Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Alchemy will result in the maximum number of prefix modifiers
+Omen of Dextral Alchemy Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Alchemy will result in the maximum number of suffix modifiers
+Omen of Sinistral Coronation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Regal Orb will add only prefix modifiers
+Omen of Dextral Coronation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Regal Orb will add only suffix modifiers
+Omen of Corruption Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Vaal Orb will always result in change
+Omen of Greater Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will add two random modifiers
+Omen of Sinistral Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will add only prefix modifiers
+Omen of Dextral Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will add only suffix modifiers
+Omen of Greater Annulment Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Annulment will remove two modifiers
+Omen of Sinistral Annulment Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Annulment will remove only prefix modifiers
+Omen of Dextral Annulment Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Annulment will remove only suffix modifiers
+Omen of Answered Prayers Stack Size: 1 / 10
+While this item is active in your inventory the next /
+Shrine you click on will grant an additional Effect
+Omen of Secret Compartments Stack Size: 1 / 10
+While this item is active in your inventory the next /
+Strongbox you click on will be reopenable
+Omen of the Hunt Stack Size: 1 / 10
+While this item is active in your inventory the next /
+Possessed monster you kill will Release and manifest all Azmeri Spirits
+Omen of Reinforcements Stack Size: 1 / 10
+While this item is active in your inventory the next /
+Rogue Exile you encounter will summon an ally
+Omen of Homogenising Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will add a Modifier of the same /
+type as an existing Modifier on the Item
+Omen of Homogenising Coronation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Regal Orb will add a Modifier of the same /
+type as an existing Modifier on the Item
+Omen of Gambling Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Gamble purchase will have a 50% chance of costing no Gold /
+and not consuming this Omen
+Omen of Bartering Stack Size: 1 / 10
+While this item is active in your inventory your next /
+sold item's Gold value will be incorrectly assessed by the Vendor
+Omen of Recombination
+Omen of the Blessed Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Divine Orb will only reroll Implicit Modifiers
+Omen of Chaotic Rarity Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will replace all Modifiers on a Waystone /
+with Modifiers that do not grant Item Rarity
+Omen of Chaotic Quantity Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will replace all Modifiers on a Waystone /
+with Modifiers that do not grant Pack Size
+Omen of Chaotic Monsters Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will replace all Modifiers on a Waystone /
+with Modifiers that do not grant Monster Rarity
+Omen of Chaotic Effectiveness Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Chaos Orb will replace all Modifiers on a Waystone /
+with Modifiers that do not grant Monster Effectiveness
+Omen of Chance Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Chance will not destroy the Item
+Omen of the Ancients Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Chance will upgrade the Item to a random /
+Unique of the same Item Class
+Omen of Sanctification Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Divine Orb used on a Rare item will Sanctify it
+Omen of Dextral Crystallisation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Perfect or Corrupted Essence will remove only Suffix modifiers
+Omen of Sinistral Crystallisation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Perfect or Corrupted Essence will remove only Prefix modifiers
+Omen of Catalysing Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will consume all Catalyst Quality to increase /
+the chance of the corresponding type of Modifier
+Omen of Abyssal Echoes Stack Size: 1 / 10
+While this item is active in your inventory the next time you /
+reveal Desecrated modifiers you can reroll the options once
+Omen of the Sovereign Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier
+Omen of the Liege Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier
+Omen of the Blackblooded Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier
+Omen of Putrefaction Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will replace all modifiers on the item /
+creating an item with up to 6 Unrevealed modifiers and Corrupting the item
+Omen of Light Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Annulment will remove only Desecrated modifiers
+Omen of Sinistral Necromancy Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will add only prefix modifiers
+Omen of Dextral Necromancy Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will add only suffix modifiers
+Omen Ref /3
+Omens
+Omens are Currency items that enable exclusive meta-crafting effects, allowing for more specialised crafting.
+Omen of Gambling Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Gamble purchase will have a 50% chance of costing no Gold /
+and not consuming this Omen
+Mysterious Rites
+Requires defeating the Ritual Pinnacle Boss
+SubTree: Ritual
+Rituals have a 8% chance to be the Queen's Ritual / The Queen's Ritual has more Favours to choose from / The Queen's Ritual has 10 additional Omens in the first set of Favours / The Queen's Ritual has an additional Idol from the Queen
+Abyssal Depths
+Abyssal Depths are an underground dungeon sometimes found when completing the final Abyss in the area. /
+/
+The Abyssal Depths contains many Abyssal monsters and all Rare monsters will have an Abyssal Modifier . /
+At the end of the Abyssal Depths is a more powerful Rare with both a Lichborn Modifier and an Abyssal Modifier. Defeating this Rare will unlock valuable chests nearby. /
+/
+The chests at the end of the Abyssal Depths can also drop pieces of Preserved Bone , but also can rarely drop additional exclusive Omens and Lineage Supports . /
+/
+At higher levels the Abyssal Depths can lead to powerful Boss Fights.
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

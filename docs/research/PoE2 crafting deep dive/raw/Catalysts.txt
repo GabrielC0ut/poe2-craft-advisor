@@ -1,0 +1,238 @@
+
+Catalysts - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Catalyst Item /26
+Catalyst Ref /1
+Catalysts Acronym
+Catalyst Item /26
+Catalysts
+Catalysts are Currency items that are exclusive drops from the Breach mechanic. Catalysts add Quality that affect certain modifiers on items. There are two categories of Catalyst, one that affects Jewellery and one that affects Jewels .
+Flesh Catalyst Stack Size: 1 / 20
+Adds quality that enhances Life modifiers on a ring or amulet /
+Replaces other quality types
+Neural Catalyst Stack Size: 1 / 20
+Adds quality that enhances Mana modifiers on a ring or amulet /
+Replaces other quality types
+Carapace Catalyst Stack Size: 1 / 20
+Adds quality that enhances Armour , Evasion and Energy Shield modifiers on a ring or amulet /
+Replaces other quality types
+Uul-Netol's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Physical modifiers on a ring or amulet /
+Replaces other quality types
+Xoph's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Fire modifiers on a ring or amulet /
+Replaces other quality types
+Tul's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Cold modifiers on a ring or amulet /
+Replaces other quality types
+Esh's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Lightning modifiers on a ring or amulet /
+Replaces other quality types
+Chayula's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Chaos modifiers on a ring or amulet /
+Replaces other quality types
+Reaver Catalyst Stack Size: 1 / 20
+Adds quality that enhances Attack modifiers on a ring or amulet /
+Replaces other quality types
+Sibilant Catalyst Stack Size: 1 / 20
+Adds quality that enhances Caster modifiers on a ring or amulet /
+Replaces other quality types
+Skittering Catalyst Stack Size: 1 / 20
+Adds quality that enhances Speed modifiers on a ring or amulet /
+Replaces other quality types
+Adaptive Catalyst Stack Size: 1 / 20
+Adds quality that enhances Attribute modifiers on a ring or amulet /
+Replaces other quality types
+Necrotic Catalyst Stack Size: 1 / 20
+Adds quality that enhances Minion modifiers on a ring or amulet /
+Replaces other quality types
+Refined Flesh Catalyst Stack Size: 1 / 20
+Adds quality that enhances Life modifiers on a jewel /
+Replaces other quality types
+Refined Neural Catalyst Stack Size: 1 / 20
+Adds quality that enhances Mana modifiers on a jewel /
+Replaces other quality types
+Refined Carapace Catalyst Stack Size: 1 / 20
+Adds quality that enhances Armour , Evasion and Energy Shield modifiers on a jewel /
+Replaces other quality types
+Refined Uul-Netol's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Physical modifiers on a jewel /
+Replaces other quality types
+Refined Xoph's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Fire modifiers on a jewel /
+Replaces other quality types
+Refined Tul's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Cold modifiers on a jewel /
+Replaces other quality types
+Refined Esh's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Lightning modifiers on a jewel /
+Replaces other quality types
+Refined Chayula's Catalyst Stack Size: 1 / 20
+Adds quality that enhances Chaos modifiers on a jewel /
+Replaces other quality types
+Refined Reaver Catalyst Stack Size: 1 / 20
+Adds quality that enhances Attack modifiers on a jewel /
+Replaces other quality types
+Refined Sibilant Catalyst Stack Size: 1 / 20
+Adds quality that enhances Caster modifiers on a jewel /
+Replaces other quality types
+Refined Skittering Catalyst Stack Size: 1 / 20
+Adds quality that enhances Speed modifiers on a jewel /
+Replaces other quality types
+Refined Adaptive Catalyst Stack Size: 1 / 20
+Adds quality that enhances Attribute modifiers on a jewel /
+Replaces other quality types
+Refined Necrotic Catalyst Stack Size: 1 / 20
+Adds quality that enhances Minion modifiers on a jewel /
+Replaces other quality types
+Catalyst Ref /1
+Catalysts
+Catalysts are Currency items that are exclusive drops from the Breach mechanic. Catalysts add Quality that affect certain modifiers on items. There are two categories of Catalyst, one that affects Jewellery and one that affects Jewels .
+Omen of Catalysing Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will consume all Catalyst Quality to increase /
+the chance of the corresponding type of Modifier
+Acronym ">
+Catalysts
+Catalysts are Currency items that are exclusive drops from the Breach mechanic. Catalysts add Quality that affect certain modifiers on items. There are two categories of Catalyst, one that affects Jewellery and one that affects Jewels .
+Heist Equipment mods /8
+Name Level Pre/Suf Description Weight
+of Spores 1 Suffix Heist Chests have a (6 — 7) % chance to Duplicate contained Blighted Maps and Catalysts heist_equipment_reward 1 / default 0 /
+of Fungi 45 Suffix Heist Chests have a (8 — 9) % chance to Duplicate contained Blighted Maps and Catalysts heist_equipment_reward 1 / default 0 /
+of Infestation 75 Suffix Heist Chests have a (10 — 12) % chance to Duplicate contained Blighted Maps and Catalysts heist_equipment_reward 1 / default 0 /
+of the Blight 83 Suffix Heist Chests have a (13 — 15) % chance to Duplicate contained Blighted Maps and Catalysts heist_equipment_reward 1 / default 0 /
+of Powders 1 Suffix Heist Chests have a (6 — 7) % chance to Duplicate contained Catalysts heist_equipment_reward 1 / default 0 /
+of Reactants 45 Suffix Heist Chests have a (8 — 9) % chance to Duplicate contained Catalysts heist_equipment_reward 1 / default 0 /
+of Concatenation 75 Suffix Heist Chests have a (10 — 12) % chance to Duplicate contained Catalysts heist_equipment_reward 1 / default 0 /
+of Catalysts 83 Suffix Heist Chests have a (13 — 15) % chance to Duplicate contained Catalysts heist_equipment_reward 1 / default 0 /
+Misc mods /2
+Name Level Domain Pre/Suf Description Weight
+1 Atlas Prefix Catalysts dropped by Metamorphs in your Maps are Duplicated / Metamorphs in your Maps have 100 % more Life / 3 uses remaining unique_map 0 / no_monster_packs 0 / default 1 /
+1 Atlas Prefix Catalysts dropped by Metamorphs in your Maps are Duplicated / Metamorphs in your Maps have 100 % more Life / 15 uses remaining unique_map 0 / no_monster_packs 0 / default 1 /
+Item /11
+Omen of Catalysing Exaltation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Exalted Orb will consume all Catalyst Quality to increase /
+the chance of the corresponding type of Modifier
+Runefather's Grasping Mail Runic Ward : 550
+Requires: Level 65 , 57 Str , 57 Dex , 57 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runemastered Grasping Mail Armour : 136
+Evasion Rating : 124
+Energy Shield : 38
+Base Movement Speed: -0.04
+Runic Ward : 322
+Requires: Level 65 , 41 Str , 41 Dex , 41 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runemastered Grasping Mail Energy Shield : 117
+Base Movement Speed: -0.04
+Runic Ward : 150
+Requires: Level 65 , 112 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runemastered Grasping Mail Evasion Rating : 384
+Base Movement Speed: -0.03
+Runic Ward : 150
+Requires: Level 65 , 112 Dex
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runemastered Grasping Mail Armour : 421
+Base Movement Speed: -0.04
+Runic Ward : 150
+Requires: Level 65 , 112 Str
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runeforged Grasping Mail Armour : 136
+Evasion Rating : 124
+Energy Shield : 38
+Base Movement Speed: -0.04
+Runic Ward : 215
+Requires: Level 65 , 41 Str , 41 Dex , 41 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runeforged Grasping Mail Armour : 232
+Energy Shield : 64
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 65 , 61 Str , 61 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runeforged Grasping Mail Evasion Rating : 211
+Energy Shield : 64
+Base Movement Speed: -0.03
+Runic Ward : 107
+Requires: Level 65 , 61 Dex , 61 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Runeforged Grasping Mail Armour : 232
+Evasion Rating : 211
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 65 , 61 Str , 61 Dex
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Grasping Mail Armour : 182
+Evasion Rating : 165
+Energy Shield : 50
+Base Movement Speed: -0.04
+Requires: Level 65 , 41 Str , 41 Dex , 41 Int
+Can roll Ring Modifiers
+Catalysts can be applied to this item
+Passive /2
+Complete Refinement
+Genesis: Currency
+Can only Birth Catalysts
+Enhanced Creation
+Genesis: Currency
+10 % chance for Birthed Catalysts to be Jewel Catalysts
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

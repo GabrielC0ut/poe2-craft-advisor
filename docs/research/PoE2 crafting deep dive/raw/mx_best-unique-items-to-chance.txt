@@ -1,0 +1,257 @@
+ The Best Unique Items to Chance for Path of Exile 2 Return of the Ancients 0.5.4 | Maxroll.gg 
+ Browse Games NEWS 
+ All News News 
+ ARPG 
+ Diablo IV ARPG 
+ Diablo III ARPG 
+ Diablo II: Resurrected ARPG 
+ Hell Clock ARPG 
+ Path of Exile ARPG 
+ Path of Exile 2 ARPG 
+ Last Epoch ARPG 
+ MMORPG 
+ Lost Ark MMORPG 
+ World of Warcraft MMORPG 
+ World of Warcraft: Forever MMORPG 
+ Blue Protocol: Star Resonance MMORPG 
+ LOOTER SHOOTER 
+ Borderlands 4 Looter Shooter 
+ RPG 
+ Clair Obscur: Expedition 33 RPG 
+ Home Home 
+ Getting Started Getting Started 
+ Build Guides Build Guides 
+ Tier Lists Tier Lists 
+ Meta Meta 
+ Currency Currency 
+ Resources Resources 
+ Tools Tools 
+ PoE2Planner PoE2Planner 
+ Community Builds Community Builds 
+ Path of Exile 2 
+ Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+ Path of Exile 2 
+ Meta 
+ The Best Unique Items to Chance 
+ Meta 
+ How the Orb of Chance Works 
+ Table of Contents
+ 1 . How the Orb of Chance Works 
+ 2 . Chance Orb Strategy 
+ 3 . Prices of Unique Items and Chance Orbs 
+ 4 . The Best Orb of Chance Unique Items 
+ 5 . Dropped from the List 
+ 6 . Why So Few Weapons and Armour? 
+ 7 . Guaranteed Profits for Orb of Chances 
+ 8 . Orbs of Chance in Solo Self Found 
+ 9 . How to Add Chancing Bases to Your Loot Filter 
+ 10 . Summary 
+ 11 . Credits 
+ 12 . Changelog 
+ The Best Unique Items to Chance for Path of Exile 2 Return of the Ancients 0.5.4
+ Early Access
+ Return of the Ancients 0.5.4
+ Updated June 17, 2026 Changelog Get Link 
+ Settings 
+ Follow 
+ Written by ZiggyD Content Creator 
+ About
+ ZiggyD's obsession is seeing other people "get it". To that end, he's shared his obsession for complex games like Path of Exile through videos, livestreams, and written guides his entire adult life. It began with competitive StarCraft 2, and then on to the mental playgrounds of Diablo 3, Path of Exile 1 & 2, and countless incredible indie games. The more complicated and rewarding, but harder to learn the game: the better. During his career ZiggyD has Shoutcasted countless Race events, such as the Exilecon Grand Finals. He's dug for insights from developers in dozens of hours of interviews and podcasts. And he's made some of the most meticulously detailed guides to some of the most complex games available. All of this in pursuit of that moment when other people become as obsessed as he is.
+ The Orb of Chance Orb of Chance in Path of Exile 2 allows you to have a chance of turning a Normal Rarity Item into a Unique Item ! You can use Chance Orbs to turn many different items into Uniques — ranging from low value but useful and common Uniques, as well as rare, powerful and extremely valuable ones. In this Orb of Chance strategy guide learn how Chance Orbs works, strategies for using them and what are some of the best Uniques options for Chancing.
+ The Orb of Chance can create some of the most valuable Unique items in Path of Exile 2! 
+ How the Orb of Chance Works
+ Orb of Chance Strategy Guide 
+ Chance Orb Mechanics and Notes 
+ The Orb of Chance (often colloquially referred to as "Chance Orb") converts a Normal Rarity Item (not Magic, Rare or Unique) into a Unique Item — or it destroys it. 
+ How to Get Orbs of Chance: Orbs of Chance can be obtained as random drops, by trading with other players, or by Disenchanting Unique Items at an NPC in town or your hideout to produce Chance Shards .
+ How to Chance Unique Items: The Normal Rarity item must have a Unique item associated with the specific item base type. In order to create a Ryslatha's Coil with a Chance Orb you must Chance a Normal Rarity Ornate Belt belt specifically (not just any belt).
+ You cannot chance "Advanced" and "Expert" bases into Uniques because they are considered distinct from the normal bases. This is only an issue while Cruel Difficulty and limited bases exist. In the future, more distinct base types will replace Advanced and Expert bases.
+ There are currently some Uniques that are on base item types that currently cannot be obtained, such as the "Solid Mask" for The Three Dragons . This is also going to change with the addition of Acts 4, 5 and 6 and the new bases associated with those Acts.
+ You Cannot Chance Boss Drops: You can only chance items that have a normal bases available that are also "global" drops, that is, random drops that aren't tied to a specific boss or encounter.
+ The Chance of Success Depends on the Rarity of the Item: Bases that can produce multiple Unique items result in you chancing more of the more common Unique — this should have no impact on chancing the rarer Unique.
+ Drop rates (and Chance Orb Rates) are based on a secret rarity tiering system, which is not revealed to the public directly. Tier 0 and 1 are the rarest, with Tiers 2+ being more common. There may also be Rarity adjustments for specific items within these tiers.
+ Market price also accounts for demand, not just rarity. While you may have the same odds of Chancing two different Tier 0 Uniques , they might have vastly different prices. This means it may not be economically wise to Chance for extremely rare (but low value) Uniques when more valuable options exist (with the same or lower rarity).
+ Chance Orb Strategy
+ Orb of Chance Strategy Guide 
+ How to Best Use Your Chance Orbs 
+ The Perfect Orb of Chance Strategy Requires Perfect Knowledge 
+ In theory, there is an economically "correct" Unique that you should always target with Orbs of Chance when trade is available — because you can always sell the profitable result and purchase the Unique you actually want. This theory only works if you have perfect knowledge of the chances of success of each item to compare with the prices they sell for (along with the cost of Chance Orbs) — and this perfect knowledge does not exist.
+ Instead, you should choose a Unique that is going to be profitable based on a rough idea of it's rarity compared to it's trade value. You should also consider the value of the base Normal Rarity items. Uncrafted Stellar Amulets , for example, may be more valuable if sold in bulk or crafted into Rare items (instead of being deleted by Chance Orbs). As prices of Uniques and Chance Orbs (and drop rates) can change, this guide aims to help you find your options and provide rough guidance on the likely most profitable targets.
+ Your Strategy Should Account for Your Risk vs Reward Tolerance 
+ Consider your tolerance for risk and your budget. If you only plan on using Chance Orbs sporadically you may find it fun to produce a "win" every so often, making more common (but mid-value) Uniques a better choice. 
+ If nothing else, consider this a guide to Normal Rarity Items to pick up and keep in your stash to Chance later.
+ Prices of Unique Items and Chance Orbs
+ Orb of Chance Strategy Guide 
+ How This List is Decided and Maintained 
+ At the time of this update (April 2025), Orbs of Chance are trading for around 10-13 Exalts in bulk. Only items that are worth well over 10 Exalted Orbs in trade value at this time are considered for the list.
+ Uniques are categorized as the following values, based on their typical trade prices (subject to change):
+ Insane Value: 20+ Divine Orbs.
+ Very high Value: 10 to 19 Divine Orbs.
+ High Value: 2 to 9 Divine Orbs.
+ Moderate Value: Around 1 Divine Orb.
+ Low Value: 10 Exalted Orbs to 1 Divine Orb.
+ Very Low Value: 1 to 9 Exalted Orbs.
+ Prices Change Regularly 
+ Treat these prices as a guideline and be sure to confirm prices for your current game mode before making any large economic decisions. This guide is going to receive regular updates to reflect major market shifts and patches, but the prices for Unique Items and Chance Orbs can vary hourly in Path of Exile 2.
+ The Best Orb of Chance Unique Items
+ Orb of Chance Strategy Guide 
+ A List of the Most Valuable Item Bases to Chance 
+ Utility Belt (New)
+ Mageblood - Insane Value.
+ Mageblood is the definitive long-shot gamble Chance Orb targets. It's exceedingly rare, exceedingly powerful, and nearly impossible to chance. But if you do get it... Chancing a Mageblood is winning the PoE 2 lottery. Lots of people like to play this game of chance with Utility Belts, so expect some fierce competition over the Normal Rarity bases!
+ Mageblood 
+ Final Rating: Risky longshot mega-gamble.
+ Heavy Belt
+ Headhunter - Insane Value.
+ Waistgate - Very Low Value.
+ Headhunter is a classic Path of Exile chase unique and Chance Orb target. It's also difficult to judge if it's Rarity is Tier 0 or Tier 1, but given market numbers it's likely more common than Astramentis (which is surely Tier 0). Waistgate is a new belt on the same base, and is common when chancing for Headhunters (though has no impact on your chances of getting a Headhunter). Zerphi's Genesis is also a Heavy Belt, but it is a boss drop and cannot be chanced.
+ Headhunter 
+ Final Rating: High risk, high reward gamble.
+ Chancing for Tier 0 Uniques 
+ It may take 1000s of Chance Orbs on average to produce one Tier 0 Unique such as Astramentis. If that concept is unappealing to you then look to the items below. These may have more realistic odds, needing closer to 10s or 100s of Chances.
+ Gold Ring
+ Ventor's Gamble - Very low to Insane Value (Modifier Dependent).
+ Andvarius - Low to Moderate Value.
+ Perandus Seal - Very Low Value.
+ As it's name suggests, chancing for Ventor's Gamble is a true gamble. While it's relatively common, the huge range on each of it's modifiers (including negative values!) makes it's value entirely dependent on rolls. The Range is 1 Chance Shard at the Vendor to 100s of Divines (or even priceless) for top rolls. Perandus Seal is strangely rare but has little to no value as a consolation prize. Andvarius maintains moderate value and is a bit more common, making it a solid consolation prize to offset Chance Orb costs. Ventor's Gamble is likely more common than Andvarius, but the latter gives a more consistent currency return. Ultimately Gold Rings are an economically solid (and fun) gamble.
+ Final Rating: For those who love gambling while they gamble.
+ Ornate Belt
+ Ryslatha's Coil - Medium to High Value (Roll Dependent).
+ Ryslatha's Coil is a fairly rare and decently valuable belt that can become very valuable with good rolls. It's not quite the pure gamble of a Ventor's Gamble, but it's a similar idea of Chancing for the chance at getting a Unique that then has the chance to become very valuable. Ryslatha's Coil's value is also more prone to price fluctuation based on build popularity as it is very powerful in specific circumstances (like Lucky Damage setups — see: Lightning Rod ). Popularity of Bleed Builds has increased — such as the Bleed-based Spear Huntress — and this has boosted demand for Ryslatha's Coil. Well-rolled, uncorrupted Ryslathas have moderate to high value. And well corrupted Ryslathas with high physical damage modifiers can be quite valuable.
+ Final Rating: Gamble your gambles, but not quite so much.
+ Solar Amulet
+ Fireflower - Low to Very High Value (Corruption Target)
+ Beacon of Azis - Low Value.
+ Fireflower is a somewhat low base value Unique Amulet with a potential 1 to 4 +Levels to Fire Skills. While a +4 is worth a fair bit more on trade, the real value is in successful Vaal Orb gambles. The outcome for Unique that "Divines" the roll ranges to potentially higher than normal can produce a +5 or +6 to Fire Skill Levels Amulet, which has Very High trade value. Beacon of Azis is about twice as common as Fireflower and holds some value due to it's popularity for Critical Strike Lightning Spear builds. Another factor you should keep in mind is that Solar Amulets are a good base to craft into Rares (especially with 15 Spirit Implicit rolls), so deleting them with Chance Orbs has an added opportunity cost.
+ Final Rating: A potentially exciting gamble opportunity where you're most likely to break even at best. But what if it works...
+ Gold Amulet
+ Eye of Chayula - Low Value.
+ Serpent's Egg - Very Low to Low Value.
+ Both of these Amulets are likely to be worth a bit more in a fresh economy but quickly see a price drop for one simple reason — they are niche. Both Amulets can be powerful on the right build, and players will pay a premium early on to get their build online. But long term competition for purchases dies down leaving the value dropping steadily over time (outside of unexpected meta fluctuations). Eye of Chayula is quite rare, so your odds of chancing one are not too great, but Serpent's Egg is reasonably common. 
+ Final Rating: A possibly profitable niche chancing target in a fresh economy (especially if you expect a popular build will be using one). Profits quickly evaporate as the market supply increases.
+ Low Item Level Attuned Wands
+ Lifesprig - Moderate Value (for Level Requirements below 5).
+ Lifesprigs that drop at endgame have high level requirements, making them useless for leveling new characters. This is because of a quirk with granted skills on items. Lifesprigs that have an item level of 5 or less only require level 3 to equip. Good leveling items that can be used from a low level can be quite valuable, especially in a fresh economy. Look out for any item level 1 to 5 Normal Rarity Attuned Wands while you level. Remember that the vendors reset every level up! Profit potential of items like this are likely to drop as more people become aware of it — but look out for other similar examples!
+ Final Rating: A cute, niche, but limited option.
+ Dropped from the List
+ Orb of Chance Strategy Guide 
+ Former Listings that Have Been Updated 
+ Sapphire Ring
+ Dream Fragments - High Value (Uncorrupted).
+ Polcirkeln - Low to Moderate Value.
+ Whisper of the Brotherhood - Very Low Value.
+ Dream Fragments 
+ After changes in 0.2 Dream Fragments has dropped down in value from Insane to High Value when uncorrupted. The Ring's Mana value was nerfed alongside overall changes to the build meta for Mana-stacking. As it's likely still a Tier-0 Rarity item (very difficult to Chance) it's a risky Chance Orb target without a large payoff to compensate. 
+ Final Rating: High Rarity, low payoff and no longer worth targeting. 
+ Emerald Ring
+ Thief's Torment - Very Low to Low Value.
+ Death Rush - Low to Moderate Value.
+ Thief's Torment is a popular leveling unique that's good enough to use at endgame. The consolation prize of Death Rush also holds some value, especially in fresh market resets as a leveling item. Death Rush is the more common of the two and Thief's Torment appears to be significantly more common than Tier 0 or even Tier 1. Both are almost worthless after an economy has matured beyond the first week of a fresh start.
+ Final Rating: Low payoff outside of a fresh economy.
+ Forked Spear - Nerfed 
+ Tangletongue - Low to High Value (Roll Dependent)
+ Tangletongue previously dominated the meta with the extremely popular Lightning Spear builds, making demand for it very high. However, in 0.3.0 it's critical hit chance was reduced heavily, reducing it's value. It's only really worth enough once successfully corrupted with higher than a 8.5% critical hit chance modifier. This change means it is no longer worth chancing for.
+ Final Rating: Low value, no longer worth chancing.
+ Avoid Scam Prices on Trade 
+ Grinding Gear Games sets the ratio of Divine Orbs to Exalted Orbs on the official trade site manually. This results in them sometimes being out of sync with the current real rates. Divine Orb listings can rise to the top of search results over far cheaper Exalted Orb listing prices. Avoid this by setting the buyout price to Exalted Orbs in filters if you suspect this is happening. 
+ Why So Few Weapons and Armour?
+ Orb of Chance Strategy Guide 
+ Why are Jewellery the Main Chance Orb Targets? 
+ In Path of Exile 2's Early Access the most high value Chanceable Unique items are predominantly Rings, Amulets and Belts. There are powerful Armour and Weapons in the game but many are boss drops or otherwise not available with Orbs of Chance. This is due to many of them being on higher level Base Item Types that are simply not available yet. Currently, there are many placeholder bases as a stop-gap measure while Act 4, 5 and 6 are not present. These will eventually be replaced with the missing bases — making them chanceable.
+ Guaranteed Profits for Orb of Chances
+ Orb of Chance Strategy Guide 
+ The Only Sure Way to Produce Profit Every Time 
+ The only surefire way to produce a profit with an Orb of Chance is to sell it. The risk-free approach is to use the Currency Exchange to convert them to Exalted Orbs. You can then spend the Currency on the gear you want. Of course, with this strategy you never get that big win moment. Many people prefer the slow and steady approach that eventually gets them to their goals, consider if this is what you would prefer. 
+ Orbs of Chance in Solo Self Found
+ Orb of Chance Strategy Guide 
+ When Trade Doesn't Exist What Do You Do? 
+ There are many common, useful Unique items that are not economically feasible to use Orb of Chance orbs to create. In Solo Self Found you are freed from the shackles of the economy. This means you can chance for whatever you want that you think could be useful for you. Here are some suggestions of approaches:
+ Refer to your build guide and any recommended Uniques it has.
+ Chance for powerful Utility Uniques that you could use in a variety of builds. 
+ Chance for powerful leveling Uniques (see our guide) for leveling alternate characters.
+ Chance for the high power gamble Uniques for fun (the items on this list)!
+ How to Add Chancing Bases to Your Loot Filter
+ Orb of Chance Strategy Guide 
+ Ensure You Find the Items to Chance Orb via Loot Filters 
+ Loot Filters are an essential tool that you should take advantage of when hunting Normal bases to Chance Orb. A Filter lets you ensure that Normal bases you want to see aren't hidden, and can even highlight them to make them easier to see. To get a Loot Filter and customize it to display desired bases follow these steps:
+ Go to Filterblade .
+ Create a new Filter.
+ Select a Strictness. Semi-strict is the recommend starting place for newer players. Higher strictness filters hide more items.
+ Select a style (color scheme), if desired.
+ Navigate to "Customize" at the top of the screen.
+ Open the "Chancing" option under "Basics".
+ Open the "Chancing Bases" sub-section.
+ Check if your desired base already in the list. If it is not, then add it by typing in the text box and clicking "Add".
+ Optionally, customize the colors, size, and other display features of the chancing category. 
+ Make any other changes you want to your Loot Filter. You can use the "Simulate" option at the top of the page to test.
+ Click "Export to PoE" at the top of the page and follow the instructions to sync (or download) your Loot Filter!
+ The "Chancing" section on Filterblade allows you to customize a Loot Filter to display and highlight your desired Chance Orb bases! 
+ Summary
+ Orb of Chance Strategy Guide 
+ To decide the best Unique Items to target when using your Orb of Chances in Path of Exile 2 you need to consider the price of Chance Orbs, the value of the Uniques, their Rarity, and your risk tolerance. This guide has given you the knowledge and some suggested options for choosing a strategy right for you.
+ Choosing a moderately common Unique is likely the most satisfying strategy for many PoE 2 players. Especially when there are several good outcomes on the same base! The Emerald Ring is a good example of this with two decently valuable options that aren't exceedingly Rare. 
+ Tier 0 Uniques like Headhunter and Mageblood are extremely rare. You should only Chance for them if you are comfortable with that fact.
+ In Solo Self Found chance for what's useful, rather than what's valuable in trade. 
+ The only surefire way to not lose currency on a Chance Orb is the sell it via the Currency Exchange.
+ Credits
+ Orb of Chance Strategy Guide 
+ Written by: ZIGGYD 
+Content Reviewed by: Jerrin 
+Language Reviewed by: Tenkiei 
+ Changelog
+ June 17, 2026 
+ 0.5.2 Update:
+- Added Mageblood
+- Removed Astramentis
+- Removed Atziri's Acuity
+ May 27, 2026 
+ Initial 0.5.0 update and speculations.
+- Added new and changed uniques section as a rough watchlist.
+- Other uniques will be re-evaluated as 0.5.0 progresses.
+ September 3, 2025 
+ 0.3.0 Update in progress.
+- Tangletongue had it's critical hit chance reduced substantially and it's value has fallen as a result. Will be removed from the list in the future, for now remains as a note that it's value has dropped.
+- Ryslatha's repriced.
+- Small updates on time-based evaluations.
+ April 28, 2025 
+ 0.2.0+ Update:
+- Adjusted the value of several uniques to reflect economic shifts.
+- Mana and direct nerfs have seen Dream Fragments heavily depreciated.
+- New uniques added, including Tangletongue. 
+ April 6, 2025 
+ 0.2.0 Initial Update - new uniques currently in evaluation. 
+- The Everlasting Gaze was heavily nerfed and is now removed from this list entirely dropping to only a few exalts in value.
+ January 18, 2025 
+ Added several low to mid chance orb options, mostly for variety.
+- Moulded Mitts for Atziri's Acuity
+- Solar Amulet for Fireflower
+- Gold Amulet for Eye of Chayula and Serpent's Egg
+Added a section on how to modify a Loot Filter to highlight Chance Orb bases in Path of Exile 2.
+ January 9, 2025 
+ Orb of Chance Meta Strategy Guide Written and Published for Path of Exile 2.
+   Show more   
+ Advertisement
+ This website is supported by ads. 
+ Related Posts
+ The Comprehensive League Start Leveling Guide Getting Started 
+ Path of Exile 2 Campaign Walkthrough Getting Started 
+ The Best Leveling Uniques Meta 
+ 0.3.0 Patch Notes - The Third Edict News 
+ 0.5.0 Patch Notes - Return of the Ancients News 
+ Minion Army Infernalist 
+ Hot Topics
+ Minion Disciple of Varashta 
+ Minion Army Shaman 
+ Minion Army Spirit Walker 
+ Poisonburst Arrow Acolyte of Chayula Build Guides 
+ Hollow Focus Storm Wave Martial Artist 
+ Join the Community
+ Terms of Service 
+ Privacy Policy 
+ Accessibility 
+ Refund Policy 
+ Contact Us 
+ Cookie Policy 
+ © 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. 
+No part of this website or its content may be reproduced without the copyright owner's permission.
+ Maxroll is a registered trademark of IGN Entertainment, Inc.

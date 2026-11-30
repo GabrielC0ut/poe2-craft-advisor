@@ -1,0 +1,23 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+date: Mon, 30 Nov 2026 13:39:33 GMT
+content-type: application/json
+content-length: 24930
+cache-control: public, max-age=1800, stale-while-revalidate=300, stale-if-error=86400
+content-security-policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+etag: W/c0c314b0bba67cd52b9fcd32885afcb7
+referrer-policy: strict-origin-when-cross-origin
+server: cloudflare
+strict-transport-security: max-age=86400
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+age: 1436
+accept-ranges: bytes
+cf-cache-status: HIT
+vary: accept-encoding
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=FnUDyekC%2BkCmDZozj1QE8AgN%2F0A%2B%2FCbC5NnYVnyr1ywoBKL29TKvCfytvtjlJPhGJOkviOgiICbD1fVJdyh8PclPB%2B7bEjgiQqtMFkW9gOZogidM%2BY%2FB1srauQ%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a62a42467b3235ac-ORD
+alt-svc: h3=":443"; ma=86400
+

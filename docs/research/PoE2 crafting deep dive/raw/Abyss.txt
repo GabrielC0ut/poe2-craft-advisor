@@ -1,0 +1,633 @@
+
+Abyss - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Abyss Unique /14
+Minimap Icons /9
+Abyss Item /27
+Abyss Quest /4
+Abyss Doodad Category /1
+Text Audio /3
+ContainsAbyss Ref /21
+Abyss MTX /22
+Abyss Archnemesis Mods /23
+Abyss
+Abyss Unique /14
+Belts Jewels Rings Staves Tablet
+Darkness Enthroned Fine Belt
+Belts
+Requires: Level 62
+Has (1 — 3) Charm Slots
+Flasks gain 0.17 charges per Second
+(50 — 100) % increased effect of Socketed Augment Items
+This item gains bonuses from Socketed Items as though it was a Body Armour
+Has 2 Augment Sockets (Hidden)
+Darkness Enthroned Fine Belt
+Belts
+Requires: Level 62
+Has (1 — 3) Charm Slots
+Flasks gain 0.17 charges per Second
+(50 — 100) % increased effect of Socketed Augment Items
+This item gains bonuses from Socketed Items as though it was a Helmet
+Has 2 Augment Sockets (Hidden)
+Darkness Enthroned Fine Belt
+Belts
+Requires: Level 62
+Has (1 — 3) Charm Slots
+Flasks gain 0.17 charges per Second
+(50 — 100) % increased effect of Socketed Augment Items
+This item gains bonuses from Socketed Items as though it was Gloves
+Has 2 Augment Sockets (Hidden)
+Darkness Enthroned Fine Belt
+Belts
+Requires: Level 62
+Has (1 — 3) Charm Slots
+Flasks gain 0.17 charges per Second
+(50 — 100) % increased effect of Socketed Augment Items
+This item gains bonuses from Socketed Items as though it was Boots
+Has 2 Augment Sockets (Hidden)
+Darkness Enthroned Fine Belt
+Belts
+Requires: Level 62
+Has (1 — 3) Charm Slots
+Flasks gain 0.17 charges per Second
+(50 — 100) % increased effect of Socketed Augment Items
+This item gains bonuses from Socketed Items as though it was a Shield
+Has 2 Augment Sockets (Hidden)
+Grip of Kulemak Abyssal Signet
+Rings
+Requires: Level 1
+Inflict Abyssal Wasting on Hit
+(20 — 30) % reduced Presence Area of Effect
+(20 — 30) % reduced Light Radius
+Grip of Kulemak Abyssal Signet
+Rings
+Requires: Level 1
+Inflict Abyssal Wasting on Hit
+(20 — 30) % reduced Presence Area of Effect
+(20 — 30) % reduced Light Radius
+[Can gain 1 custom Desecrated Modifiers]
+Grip of Kulemak Abyssal Signet
+Rings
+Requires: Level 1
+Inflict Abyssal Wasting on Hit
+(20 — 30) % reduced Presence Area of Effect
+(20 — 30) % reduced Light Radius
+[Can gain 2 custom Desecrated Modifiers]
+Grip of Kulemak Abyssal Signet
+Rings
+Requires: Level 1
+Inflict Abyssal Wasting on Hit
+(20 — 30) % reduced Presence Area of Effect
+(20 — 30) % reduced Light Radius
+[Can gain 3 custom Desecrated Modifiers]
+Grip of Kulemak Abyssal Signet
+Rings
+Requires: Level 1
+Inflict Abyssal Wasting on Hit
+(20 — 30) % reduced Presence Area of Effect
+(20 — 30) % reduced Light Radius
+[Can gain 4 custom Desecrated Modifiers]
+Heart of the Well Diamond
+Jewels
+[Custom Desecrated prefix]
+[Custom Desecrated prefix]
+[Custom Desecrated suffix]
+[Custom Desecrated suffix]
+The Unborn Lich Ravenous Staff
+Staves
+Requires: Level 65 , 114 Int
+Grants Skill: Feast of Flesh
+(60 — 80) % increased Desecrated Modifier magnitudes
+[Custom Desecrated prefix]
+[Lich's Desecrated prefix]
+[Lich's Desecrated suffix]
+[Lich's Desecrated suffix]
+Undying Hate Timeless Jewel
+Jewels
+Glorifying the defilement of (79 — 30977) souls in tribute to Amanamu / Passives in radius are Conquered by the Abyssals / Desecration makes this item unstable
+Historic
+Unforeseen Consequences Abyss Tablet
+Tablet
+Adds Abysses to a Map / 1 uses remaining
+Map contains (14 — 18) additional Abysses
+Map is overrun by the Abyssal
+map abyss tower augment quantity +% final from overrun unique tablet [-75]
+Minimap Icons /9
+AbyssChestInactive
+AbyssChestActive
+AbyssWellOfSouls The Well of Souls
+AbyssPitInactive
+AbyssPitActive
+AbyssCrackInactive
+AbyssCrackActive
+AbyssCrack
+Abyss
+Abyss Item /27
+Abyss
+An Abyss is a pit which leads deep underground with multiple fissures branching from it. Any monsters spawned near an Abyss will be weakened by it. /
+Defeating these weakened monsters will cause the fissures to close. /
+Once the fissures have closed all the way to the pit, the pit will activate and spawn a large number of Abyssal monsters. Defeating these monsters will close the pit. /
+/
+Each closed pit has a chance to spawn an Abyssal Trove which can grant pieces of Preserved Bone to craft onto your Items. The final Abyss in the area has a chance to instead open an underground dungeon called an Abyssal Depths . /
+/
+There are three separate groups of Abyssal Monsters: the Lightless, the Blackblooded and the Legion of the Pit, each area generally contains one of these groups. /
+The rarity of the monsters spawned depends on the rarity of the slain weakened monsters and the emerging Abyssal will steal some or all of the modifiers from them. /
+Any of the modifiers stolen by Rare Abyssal can be upgraded to Abyssal Modifiers .
+Kulemak's Invitation
+Kulemak's Invitation
+Abyss Tablet Adds Abysses to a Map / 10 uses remaining
+Gnawed Jawbone Stack Size: 1 / 20
+Maximum Item Level : 64
+Desecrates a Rare Weapon or Quiver
+Preserved Jawbone Stack Size: 1 / 20
+Desecrates a Rare Weapon or Quiver
+Ancient Jawbone Stack Size: 1 / 20
+Minimum Modifier Level : 40
+Desecrates a Rare Weapon or Quiver
+Gnawed Rib Stack Size: 1 / 20
+Maximum Item Level : 64
+Desecrates a Rare Armour
+Preserved Rib Stack Size: 1 / 20
+Desecrates a Rare Armour
+Ancient Rib Stack Size: 1 / 20
+Minimum Modifier Level : 40
+Desecrates a Rare Armour
+Gnawed Collarbone Stack Size: 1 / 20
+Maximum Item Level : 64
+Desecrates a Rare Amulet, Ring or Belt
+Preserved Collarbone Stack Size: 1 / 20
+Desecrates a Rare Amulet, Ring or Belt
+Ancient Collarbone Stack Size: 1 / 20
+Minimum Modifier Level : 40
+Desecrates a Rare Amulet, Ring or Belt
+Preserved Cranium Stack Size: 1 / 20
+Desecrates a Rare Jewel
+Preserved Vertebrae Stack Size: 1 / 20
+Desecrates a Rare Waystone
+Altered Collarbone Stack Size: 1 / 20
+Desecrates a Rare Amulet, Ring or Belt with a /
+chance for otherworldly modifiers
+Omen of Abyssal Echoes Stack Size: 1 / 10
+While this item is active in your inventory the next time you /
+reveal Desecrated modifiers you can reroll the options once
+Omen of the Sovereign Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier
+Omen of the Liege Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier
+Omen of the Blackblooded Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier
+Omen of Putrefaction Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will replace all modifiers on the item /
+creating an item with up to 6 Unrevealed modifiers and Corrupting the item
+Omen of Light Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Orb of Annulment will remove only Desecrated modifiers
+Omen of Sinistral Necromancy Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will add only prefix modifiers
+Omen of Dextral Necromancy Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will add only suffix modifiers
+Amanamu's Gaze Limited to: 1 Ancient Augment
+Requires: Level 60
+Helmets : Remove a Damaging Ailment when you use a Command Skill
+Body Armours : +2 to Armour per 1 Spirit
+Boots : 1 % increased Movement Speed per 15 Spirit , up to a maximum of 40% / Other Modifiers to Movement Speed except for Sprinting do not apply
+Tecrod's Gaze Limited to: 1 Ancient Augment
+Requires: Level 60
+Body Armours : Regenerate 1.5 % of maximum Life per second
+Gloves : 25 % increased Life Cost Efficiency
+Boots : 10 % increased Movement Speed when on Low Life
+Kurgal's Gaze Limited to: 1 Ancient Augment
+Requires: Level 60
+Helmets : Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate
+Gloves : 40 % increased effect of Arcane Surge on you
+Boots : 15 % increased Mana Cost Efficiency if you haven't Dodge Rolled Recently
+Ulaman's Gaze Limited to: 1 Ancient Augment
+Requires: Level 60
+Helmets : +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet
+Gloves : Critical Hit chance is Lucky against Parried enemies
+Body Armours : Prevent +3 % of Damage from Deflected Hits
+Abyss Quest /4
+Cracks in the Earth
+Normal
+Act 1
+Reward: 100 Gold, Uncut Support Gem
+The Well of Souls
+Optional
+Act 2
+Find the source of the Abyssal fissures.
+[DNT] Endgame Abyss Quest
+Normal
+Map
+Abyssal Power
+Normal
+Map
+Reward: Kulemak's Invitation
+Speak to the Lurking Creature.
+Abyss Doodad Category /1
+Abyss Sigil Decoration
+Abyss
+Cost: 40
+Creates an object in your hideout
+Text Audio /3
+Type Name Quantity
+Abyss Tecrod 4
+Abyss Lurking Creature 51
+Abyss Kulemak 121
+ContainsAbyss Ref /21
+Abyss
+An Abyss is a pit which leads deep underground with multiple fissures branching from it. Any monsters spawned near an Abyss will be weakened by it. /
+Defeating these weakened monsters will cause the fissures to close. /
+Once the fissures have closed all the way to the pit, the pit will activate and spawn a large number of Abyssal monsters. Defeating these monsters will close the pit. /
+/
+Each closed pit has a chance to spawn an Abyssal Trove which can grant pieces of Preserved Bone to craft onto your Items. The final Abyss in the area has a chance to instead open an underground dungeon called an Abyssal Depths . /
+/
+There are three separate groups of Abyssal Monsters: the Lightless, the Blackblooded and the Legion of the Pit, each area generally contains one of these groups. /
+The rarity of the monsters spawned depends on the rarity of the slain weakened monsters and the emerging Abyssal will steal some or all of the modifiers from them. /
+Any of the modifiers stolen by Rare Abyssal can be upgraded to Abyssal Modifiers .
+Tablet
+Unforeseen Consequences Abyss Tablet
+Tablet
+Adds Abysses to a Map / 1 uses remaining
+Map contains (14 — 18) additional Abysses
+Map is overrun by the Abyssal
+map abyss tower augment quantity +% final from overrun unique tablet [-75]
+Abyss Tablet Adds Abysses to a Map / 10 uses remaining
+Depths Chance
+SubTree: Abyss
+Quantity: 17
+Abysses have 10 % increased chance to lead to an Abyssal Depths
+Depths Chance
+SubTree: Abyss
+Quantity: 17
+Abysses have 10 % increased chance to lead to an Abyssal Depths
+Stir the Swarm
+Requires closing the Southern Abyssal Wounds
+SubTree: Abyss
+5 % chance on completing Abysses in your Maps for a nearby map to be Overrun by the Abyssal
+Close to the Surface
+SubTree: Abyss
+Explicit Modifiers on your Waystones apply to Abyssal Depths in the Map area
+Abyss Tablets also grant Abyssal Depths 25 % increased chance for Monsters to have Abyssal Modifiers
+Abyss Tablets also grant Abyssal Depths 25 % increased chance for Monsters to have Lichborn Modifiers
+Abyss Tablets also grant Abyssal Depths 4 % increased Pack Size
+Sprawling Rupture
+SubTree: Abyss
+Abysses spawn 25 % increased Monsters
+Unholy Influence
+Requires closing the Northern Abyssal Wounds
+SubTree: Abyss
+100 % increased chance for Abyssal monsters to have Abyssal Modifiers
+100 % increased chance for Abyssal monsters to have Lichborn Modifiers
+Dark Bloodlines
+Requires closing the Northern Abyssal Wounds
+SubTree: Abyss
+Abyss Pits have 25 % chance to spawn all Monsters as at least Magic
+Abyss Cracks have 25 % chance to spawn all Monsters as at least Magic
+Shadow of Undeath
+Requires closing the Northern Abyssal Wounds
+SubTree: Abyss
+50 % increased chance of Rogue Exiles being influenced by Abysses
+50 % increased chance of Essences being influenced by Abysses
+Balance of Power
+SubTree: Abyss
+Select the Abyss Faction you encounter in non- Fissure Abysses
+Amanamu
+Kurgal
+Ulaman
+Any Faction
+Ghastly Relics
+SubTree: Abyss
+Large Abyssal Chests from Abyss Pits are instead an Abyssal Strongbox
+From Below
+SubTree: Abyss
+Abysses contain 1 additional Pits
+Dark Depths
+SubTree: Abyss
+Abysses have a 30 % chance to contain 2 additional Pits
+Abysses have a 20 % chance to contain 3 additional Pits
+Abysses have a 10 % chance to contain 4 additional Pits
+Lord of the Pit
+SubTree: Abyss
+Manipulate Abyss Pits throughout Areas
+Abyss Pits are scattered throughout Areas with Abysses
+Abyssal Monsters have 10 % increased Effectiveness for each closed Pit, up to 100%
+Abysses have a 20 % chance to contain an additional Abyss
+Strange Aversions
+SubTree: Abyss
+Abyssal Factions now only have different types of chests: / - Ulaman may have Currency Chests / - Kurgal may have Weapons Chests / - Amanamu may have Armour Chests / - Any Faction may have Basic and Jewellery Chests
+Armaments of Evil
+Requires closing the Northern Abyssal Wounds
+SubTree: Abyss
+Tier 5 Rare Equipment dropped by Abyssal monsters have a Desecrated Modifier
+Endless War
+Requires closing the Southern Abyssal Wounds
+SubTree: Abyss
+50 % chance on completing Overrun Abysses for an adjacent map to be Overrun by the Abyssal
+Abyssal Modifiers
+Abyssal Monsters spawned from Abysses steal modifiers from monsters killed near their pit, these modifiers can be upgraded to Abyssal Modifiers. /
+/
+Abyssal Modifiers rarely have a chance to become a more powerful Lichborn Modifier.
+Abyssal Depths
+Abyssal Depths are an underground dungeon sometimes found when completing the final Abyss in the area. /
+/
+The Abyssal Depths contains many Abyssal monsters and all Rare monsters will have an Abyssal Modifier . /
+At the end of the Abyssal Depths is a more powerful Rare with both a Lichborn Modifier and an Abyssal Modifier. Defeating this Rare will unlock valuable chests nearby. /
+/
+The chests at the end of the Abyssal Depths can also drop pieces of Preserved Bone , but also can rarely drop additional exclusive Omens and Lineage Supports . /
+/
+At higher levels the Abyssal Depths can lead to powerful Boss Fights.
+Abyssal Fissure
+Abyssal Fissures are a group of areas which contain Abysses . /
+/
+These Abysses are always of a single faction, with the final area leading to that faction's boss. Abyssal monsters become stronger and more frequent further along the Fissure.
+Abyss MTX /22
+Abyssal Volcano Effect
+Volcano Skin , Abyss
+Cost: 110
+Your Volcano becomes an Abyssal Effect.
+Abyssal Tornado Effect
+Tornado Skin , Abyss
+Cost: 100
+Your Tornado becomes an Abyssal Effect.
+Abyssal Lightning Bolt Effect
+Lightning Bolt Skin , Abyss
+Cost: 95
+Your Lightning Bolt becomes an Abyssal Effect.
+Abyssal Thunderstorm Effect
+Thunderstorm Skin , Abyss
+Cost: 105
+Your Thunderstorm becomes an Abyssal Effect.
+Abyssal Snap Effect
+Snap Skin , Abyss
+Cost: 70
+Your Snap becomes an Abyssal Effect.
+Helmet of the Abyssal
+Helmet Skin , Abyss
+Twitch Drops: The Third Edict Launch
+Changes the appearance of any equipped helmet to the Helmet of the Abyssal.
+Lich's Gaze Shield
+Shield Skin , Abyss
+Cost: 130
+Changes the appearance of any equipped shield to the Lich's Gaze Shield.
+Cape of the Abyssal
+Body Armour Attachment , Abyss
+Twitch Drops: The Third Edict Launch
+Adds the Cape of the Abyssal back attachment to any equipped body armour.
+Abyssal Fleshwarden Helmet
+Helmet Skin , Abyss
+Cost: 90
+Changes the appearance of any equipped helmet to the Abyssal Fleshwarden Helmet.
+Abyssal Fleshwarden Boots
+Boots Skin , Abyss
+Cost: 50
+Changes the appearance of any equipped boots to the Abyssal Fleshwarden Boots.
+Abyssal Fleshwarden Gloves
+Gloves Skin , Abyss
+Cost: 50
+Changes the appearance of any equipped gloves to the Abyssal Fleshwarden Gloves.
+Abyssal Fleshwarden Body Armour
+Body Armour Skin , Abyss
+Cost: 240
+Changes the appearance of any equipped body armour to the Abyssal Fleshwarden Body Armour.
+Blackblood Abyssal Halo Helmet Attachment
+Helmet Attachment , Abyss
+Adds the Blackblood Abyssal Halo Helmet Attachment to your headdress.
+Lightless Abyssal Halo Helmet Attachment
+Helmet Attachment , Abyss
+Adds the Lightless Abyssal Halo Helmet Attachment to your headdress.
+Abyssal Halo of the Pit Helmet Attachment
+Helmet Attachment , Abyss
+Adds the Abyssal Halo of the Pit Helmet Attachment to your headdress.
+Abyssal Eye of Winter Effect
+Eye of Winter Skin , Abyss
+Cost: 85
+Your Eye of Winter becomes an Abyssal Effect.
+Abyssal Comet Effect
+Comet Skin , Abyss
+Cost: 90
+Your Comet becomes an Abyssal Effect.
+Abyssal Frostbolt Effect
+Frostbolt Skin , Abyss
+Cost: 80
+Your Frostbolt becomes an Abyssal Effect.
+Abyssal Ice Nova Effect
+Ice Nova Skin , Abyss
+Cost: 95
+Your Ice Nova becomes an Abyssal Effect.
+Abyssal Frost Darts Effect
+Frost Darts Skin , Abyss
+Cost: 80
+Your Frost Darts becomes an Abyssal Effect.
+Abyssal Elemental Weakness Effect
+Elemental Weakness Skin , Abyss
+Cost: 80
+Your Elemental Weakness becomes an Abyssal Effect.
+Abyssal Soulshatter Rare Finisher Effect
+Finisher Effect , Abyss
+Adds the Abyssal Soulshatter Rare Finisher Effect to any weapon. It amplifies the deaths of Rare Monsters you kill.
+Abyss Archnemesis Mods /23
+Soul Eater
+Volatile Souls
+Soul Siphoner
+Kurgal's Last Gasp
+Undying Will
+ignore cannot be damaged by enemies [1]
+Lithomantic Runes
+Meteoric Demise
+Kulemak's Desecration
+Ulaman's Legion
+Amanamu's Void
+Lifestealer Aura
+Unstable Revenants
+Bubonic Trail
+Crystalline Barrier
+Soulflame Geysers
+Shade Walker
+Eruption of Souls
+Corrupted
+Corrupted
+hits against you have decimating strike [1]
+Corrupted
+Corrupted
+hits against you have culling strike [1]
+Corrupted
+cannot be dominated [1] / corpse cannot be destroyed [1] / monster raises after death [1]
+Corrupted
+is gigantic [1]
+Community Wiki
+Edit
+Abyss
+Created by forbidden necromantic magic during the age of the Precursors, the Abyssal have been biding their time underground. Now, obeying the will of their General, they are emerging from the depths through fissures spreading across all of Wraeclast. Fight this ancient evil, seal the fissures.
+Storyline
+There are now large Abyss cracks on the atlas. Completing Atlas Abysses will close them and always give you an Abyssal Depths with a boss fight.
+The Abyss Atlas Tree has been revamped with many new nodes and changes to existing nodes.
+Kulemak's Invitation is now always allocated to the Map owner.
+Abyss Omens no longer drop in areas below level 65.
+Modifiers to the number of chests found now apply to Chests found in Abyss. These also apply to the chance to find an Abyssal Depths, so the chance to find an Abyssal Depths does not decrease with more chests in the area.
+Adjusted the damage of the Meteoric Demise Abyss Monster modifier.
+Lithomantic Runes from the Lithomantic Runes Abyss Monster modifier are now active after a longer Delay.
+Seal the Abyss
+In your travels throughout Wraeclast you will encounter fissures in the ground, sapping the life force of the monsters above. Slaying these monsters will trigger the Abyssal to emerge, enhanced with extra necromantic abilities from those who power they were draining. You will need to defeat them to close the Abyss.
+Abysses increase in size, power and variety as you go through the game. Closing them will reveal Abyssal troves with valuable items, and sometimes allow you to travel underground to engage with the Abyssal directly.
+Harness the Well of Souls
+As you close the Abysses, you may find ancient bones that can be used to imbue your items with abyssal magic, adding hidden Abyssal modifiers. Using the Well of Souls, which you discover in Act Two, you can reveal the Desecrated modifier and choose to transform it by selecting one of three different options. During the campaign this allows you to more easily craft additional regular mods onto your items.
+New Bosses and a New Pinnacle
+During the endgame, new and powerful mods that were not previously possible to craft will be unlocked.The Well of Souls can also affect your Waystones, granting new modifiers that will push difficulty and rewards to new heights
+Delve into the Abyssal Depths, swarming with legions of the undead and guarding powerful rewards. Discover an ominous Ancient Spire and challenge the Abyssal commanders in their attempt to plunge Wraeclast into a lightless void.
+Abyssal bosses
+Tasgul, Swallower of Light
+Vandroth, Blackblooded Enslaver
+Igrulog, the Incubator Queen
+Pinnable Boss
+Vessel of Kulemak
+Abyssal Lich
+When Lich jump in Well of Souls
+You enter... my Well of Souls... Lichborn woman... prove to me... you are worthy of Darkness...
+https://www.youtube.com/watch?v=mRV81BRwZ2o
+Related items
+Base items
+Omen of Abyssal Echoes
+Omen of the Sovereign
+Omen of the Liege
+Omen of the Blackblooded
+Omen of Sinistral Necromancy
+Omen of Dextral Necromancy
+Omen of Putrefaction
+Omen of Light
+Ancient Bones
+Gnawed Jawbone
+Preserved Jawbone
+Ancient Jawbone
+Preserved Rib
+Gnawed Rib
+Ancient Rib
+Preserved Collarbone
+Gnawed Collarbone
+Ancient Collarbone
+Preserved Cranium
+Preserved Vertebrae
+Socket
+Amanamu's Gaze
+Tecrod's Gaze
+Kurgal's Gaze
+Ulaman's Gaze
+Uniques
+Darkness Enthroned
+Undying Hate
+Grip of Kulemak
+Heart of the Well
+Lineage Supports
+Amanamu's Tithe
+Kurgal's Leash
+Tecrod's Revenge
+Kulemak's Dominion
+Others
+Kulemak's Invitation
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Abyss
+Mechanism
+Abyssal Power
+Abyss
+Desecrated Modifiers
+Abyssal Lich
+Item
+Kulemak's Invitation
+Abyss Tablet
+Omen of Abyssal Echoes
+Omen of the Sovereign
+Omen of the Liege
+Omen of the Blackblooded
+Omen of Putrefaction
+Omen of Light
+Omen of Sinistral Necromancy
+Omen of Dextral Necromancy
+Amanamu's Gaze
+Tecrod's Gaze
+Kurgal's Gaze
+Ulaman's Gaze
+Currency
+Gnawed Jawbone
+Preserved Jawbone
+Ancient Jawbone
+Gnawed Rib
+Preserved Rib
+Ancient Rib
+Gnawed Collarbone
+Preserved Collarbone
+Ancient Collarbone
+Preserved Cranium
+Preserved Vertebrae
+Altered Collarbone
+Unique
+Darkness Enthroned
+Undying Hate
+Darkness Enthroned
+Darkness Enthroned
+Darkness Enthroned
+Darkness Enthroned
+Grip of Kulemak
+Heart of the Well
+The Unborn Lich
+Unforeseen Consequences
+Grip of Kulemak
+Grip of Kulemak
+Grip of Kulemak
+Grip of Kulemak
+Boss
+Vessel of Kulemak
+Tasgul, Swallower of Light
+Vandroth, Blackblooded Enslaver
+Igrulog, the Incubator Queen
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

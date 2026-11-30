@@ -1,0 +1,533 @@
+
+Divine_Orb - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Divine Orb CurrencyModValues
+Divine Orb Acronym
+Divine Orb /2
+Runeshape Combinations /4
+CurrencyModValues ">
+Divine Orb
+Stackable Currency
+Stack Size: 1 / 10
+Randomises the numeric values of modifiers on an item
+Right click this item then left click an item to apply it.
+Shift click to unstack.
+Currency Exchange
+800 Gold
+NoteCode
+divine
+DropLevel
+35
+BaseType
+Divine Orb
+Class
+Stackable Currency
+Flags
+AlwaysAllocate
+Type
+Metadata/Items/Currency/CurrencyModValues
+Sound
+Audio/Sound Effects/ItemSounds/4.0/Currency/Orbs/OrbUse.ogg
+Tags
+currency
+Icon
+Art/2DItems/Currency/CurrencyModValues
+MTX Tab Stacks
+5000
+Base.base_level
+1
+Base.tag
+default, currency
+Base.x_size
+1
+Base.y_size
+1
+Acronym ">
+Trinket mods /4
+Name Level Pre/Suf Description Weight
+Lucky 83 Prefix 1 % chance in Heists for Chaos Orbs to drop as Divine Orbs instead default 1 /
+Lucky 60 Prefix 2 % chance in Heists for Regal Orbs to drop as Divine Orbs instead default 1 /
+Lucky 75 Prefix 3 % chance in Heists for Regal Orbs to drop as Divine Orbs instead default 1 /
+Lucky 80 Prefix 4 % chance in Heists for Regal Orbs to drop as Divine Orbs instead default 1 /
+Item /3
+Convention Treasure You've found a Divine Orb Pin!
+Omen of the Blessed Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Divine Orb will only reroll Implicit Modifiers
+Omen of Sanctification Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Divine Orb used on a Rare item will Sanctify it
+Passive /2
+Known Value
+Genesis: Currency
+Cannot Birth Divine Orbs
+Cannot Birth Orbs of Augmentation
+Nurture Divinity
+Genesis: Currency
+100 % increased chance to Birth Divine Orbs
+Divine Orb /2
+US Realm Economy / Wiki
+24h Value 24h volume traded
+7.58 Chaos Orb 1 Divine Orb 14,532
+522 Exalted Orb 1 Divine Orb 1,192
+Divine Orb /400
+US Realm Economy / Wiki
+24h Value 24h volume traded
+1 Mirror of Kalandra 5750 Divine Orb 51,751
+1 Omen of Light 8.23 Divine Orb 26,182
+1 Omen of Whittling 12.5 Divine Orb 24,748
+7.58 Chaos Orb 1 Divine Orb 14,532
+1 Garukhan's Resolve 400 Divine Orb 11,612
+1 Omen of Sinistral Erasure 23.9 Divine Orb 10,367
+1 Aldur's Saga 51.2 Divine Orb 9,530
+1 Hinekora's Lock 2241 Divine Orb 8,965
+1 Omen of Dextral Erasure 19.4 Divine Orb 8,158
+1 Omen of Sinistral Annulment 22.3 Divine Orb 7,661
+1 Aldur's Legacy 347 Divine Orb 6,936
+1 Atziri's Communion 261 Divine Orb 6,271
+1 Rakiata's Flow 86.8 Divine Orb 6,160
+1 Preserved Cranium 10.1 Divine Orb 4,255
+1 Simulacrum 3.16 Divine Orb 4,104
+1 Architect's Orb 8.64 Divine Orb 4,007
+1 Fracturing Orb 6.18 Divine Orb 4,004
+1 Dialla's Desire 129 Divine Orb 3,991
+1 Perfect Chaos Orb 5.44 Divine Orb 3,920
+2.2 Orb of Annulment 1 Divine Orb 3,515
+1 Perfect Exalted Orb 2.59 Divine Orb 3,307
+1 Her Declaration 186 Divine Orb 2,784
+1 Uul-Netol's Embrace 548 Divine Orb 2,740
+1 Omen of Dextral Annulment 9.35 Divine Orb 2,673
+1 Refined Reaver Catalyst 11.4 Divine Orb 2,648
+1 Celestial Alloy 9.93 Divine Orb 2,432
+1 Breachlord Sac 14 Divine Orb 2,359
+1 Rigwald's Ferocity 126 Divine Orb 2,150
+1 Raven-Touched Shard 116 Divine Orb 2,082
+1 Refined Sibilant Catalyst 12.8 Divine Orb 1,931
+1 Head of the King 4.23 Divine Orb 1,852
+2.68 Greater Chaos Orb 1 Divine Orb 1,693
+1 Ancient Jawbone 3.43 Divine Orb 1,661
+1 Origin Core 15.8 Divine Orb 1,615
+1 Uncut Skill Gem (Level 20) 7.65 Divine Orb 1,529
+1 Ancient Collarbone 2.77 Divine Orb 1,504
+1 Tangmazu's Reliquary Key 51.3 Divine Orb 1,489
+1 Perfect Flux 48.9 Divine Orb 1,368
+1 Uhtred's Exodus 325 Divine Orb 1,299
+1 Potent Liquid Ferocity 5.81 Divine Orb 1,260
+1 Tul's Stillness 104 Divine Orb 1,245
+1.01 Perfect Jeweller's Orb 1 Divine Orb 1,207
+522 Exalted Orb 1 Divine Orb 1,192
+1 Vaal Catalysing Infuser 8.27 Divine Orb 1,182
+1 Faded Crisis Fragment 3.37 Divine Orb 1,117
+1 Crystallised Corruption 5.52 Divine Orb 1,055
+1 Ancient Rib 2.02 Divine Orb 948
+1 Origin Spark 6.14 Divine Orb 940
+1 Origin Cradle 5.56 Divine Orb 840
+1 Kulemak's Invitation 1.51 Divine Orb 704
+1 Expedition Logbook 1.19 Divine Orb 653
+1 Victorious Fate 3.68 Divine Orb 622
+1 Breachlord's Amalgam 37.5 Divine Orb 600
+1 Uncut Spirit Gem (Level 20) 7.44 Divine Orb 573
+1 Cowardly Fate 4.35 Divine Orb 566
+1 Esh's Radiance 77.3 Divine Orb 541
+1 Vaal Cultivation Orb 1.45 Divine Orb 516
+2.96 Call of the Shadows 1 Divine Orb 496
+1 Ancient Potent Liquid Contempt 7.79 Divine Orb 475
+1 Vorana's Siege 13 Divine Orb 469
+1 Seraph's Heart 226 Divine Orb 451
+1 Ancient Crisis Fragment 1.82 Divine Orb 447
+1 Vaal Armourer's Infuser 1.11 Divine Orb 432
+1 Adaptive Alloy 4.71 Divine Orb 424
+1 Carved Majesty 211 Divine Orb 421
+1 Potent Liquid Contempt 2.12 Divine Orb 410
+1 Uhtred's Augury 39.5 Divine Orb 395
+1 Sovereign Alloy 4.27 Divine Orb 393
+1 Xoph's Pyre 98 Divine Orb 392
+1 Core Destabiliser 1.76 Divine Orb 381
+2.29 Reaver Catalyst 1 Divine Orb 361
+1 Deadly Fate 3.69 Divine Orb 347
+1 Olroth's Conviction 29.5 Divine Orb 325
+5.76 Uncut Support Gem (Level 5) 1 Divine Orb 323
+1 Breachstone 1.76 Divine Orb 321
+1 Weathered Crisis Fragment 1.06 Divine Orb 318
+5.83 Sibilant Catalyst 1 Divine Orb 311
+5.49 Omen of Chaotic Rarity 1 Divine Orb 303
+1 Emergent Possibility 142 Divine Orb 284
+1 Omen of Chance 8.16 Divine Orb 261
+1.02 Masterwork Rune 1 Divine Orb 249
+5.47 Omen of Bartering 1 Divine Orb 247
+10.1 Omen of Abyssal Echoes 1 Divine Orb 244
+14.5 Liquid Verisium 1 Divine Orb 238
+1 Refined Necrotic Catalyst 1.43 Divine Orb 223
+13.1 Gemcutter's Prism 1 Divine Orb 220
+6.43 Omen of Amelioration 1 Divine Orb 217
+1 Omen of Sanctification 3.64 Divine Orb 204
+11.1 Perfect Orb of Augmentation 1 Divine Orb 195
+5.52 Omen of Chaotic Quantity 1 Divine Orb 193
+1 Fox Idol 7.15 Divine Orb 193
+9.38 Arcanist's Etcher 1 Divine Orb 190
+1 Astrid's Creativity 2.74 Divine Orb 189
+16.4 Orb of Chance 1 Divine Orb 187
+1 Concentrated Liquid Isolation 2.54 Divine Orb 180
+1 Protective Alloy 1.79 Divine Orb 175
+3.05 Twilight Reliquary Key 1 Divine Orb 172
+1 Khatal's Rejuvenation 7.39 Divine Orb 170
+1.54 Refined Carapace Catalyst 1 Divine Orb 169
+1 Perfect Iron Rune 4.88 Divine Orb 166
+1.29 Greater Jeweller's Orb 1 Divine Orb 165
+27.6 Greater Exalted Orb 1 Divine Orb 156
+1 Uhtred's Omen 10.1 Divine Orb 152
+1 Essence of Delirium 1.3 Divine Orb 151
+1 Concentrated Liquid Suffering 2.15 Divine Orb 144
+1 Kurgal's Gaze 15.9 Divine Orb 143
+10.2 Artificer's Orb 1 Divine Orb 138
+7.03 Esh's Catalyst 1 Divine Orb 137
+9.36 Omen of Chaotic Monsters 1 Divine Orb 135
+85.4 Vaal Orb 1 Divine Orb 131
+1 Guatelitzi's Soul Core of Endurance 130 Divine Orb 130
+1 Olroth's Crest of the Sun 1.78 Divine Orb 130
+16.5 Blacksmith's Whetstone 1 Divine Orb 124
+1 Amanamu's Tithe 8.71 Divine Orb 122
+2.39 Preserved Collarbone 1 Divine Orb 120
+22.2 Exceptional Verisium 1 Divine Orb 115
+2.49 Omen of Dextral Crystallisation 1 Divine Orb 112
+1 Quipolatl's Soul Core of Flow 21.4 Divine Orb 107
+1 Brutus' Brain 5.1 Divine Orb 102
+2.22 Omen of Sinistral Crystallisation 1 Divine Orb 100
+1.46 Uhtred's Saga 1 Divine Orb 100
+1 Altered Collarbone 3.92 Divine Orb 98
+1 Ahn's Citadel 6.13 Divine Orb 98
+1 Ritualistic Reliquary Key 10.6 Divine Orb 95
+1 Uncut Spirit Gem (Level 14) 1.88 Divine Orb 94
+3.91 Carapace Catalyst 1 Divine Orb 93
+126 Armourer's Scrap 1 Divine Orb 86
+1 Cadigan's Epiphany 2.32 Divine Orb 86
+1.46 Prismatic Alloy 1 Divine Orb 81
+1 Guatelitzi's Thesis 80 Divine Orb 80
+1 Medved's Felling 24.3 Divine Orb 73
+1 Orb of Extraction 1.2 Divine Orb 73
+10252 Verisium 1 Divine Orb 72
+1 Tecrod's Gaze 3.18 Divine Orb 70
+1 Warding Starlit Ore 7 Divine Orb 70
+2.99 Refined Flesh Catalyst 1 Divine Orb 70
+1.04 Mystic Alloy 1 Divine Orb 68
+1 Greater Rune of Leadership 6.09 Divine Orb 67
+1 Greater Rune of Tithing 4.92 Divine Orb 64
+1.52 Refined Esh's Catalyst 1 Divine Orb 63
+2.21 Vaal Blacksmith's Infuser 1 Divine Orb 61
+16.1 An Audience with the King 1 Divine Orb 59
+9.75 Omen of Sinistral Exaltation 1 Divine Orb 57
+1 Perfect Desert Rune 6.33 Divine Orb 57
+2.96 Refined Adaptive Catalyst 1 Divine Orb 55
+1.56 Cryptic Key 1 Divine Orb 55
+1 Uncut Skill Gem (Level 7) 1.8 Divine Orb 54
+1 Uncut Spirit Gem (Level 8) 18 Divine Orb 54
+43.7 Simulacrum Splinter 1 Divine Orb 53
+3.4 Omen of Resurgence 1 Divine Orb 53
+2.9 Refined Tul's Catalyst 1 Divine Orb 52
+40.6 Neural Catalyst 1 Divine Orb 52
+5.6 Necrotic Catalyst 1 Divine Orb 52
+1.26 Refined Xoph's Catalyst 1 Divine Orb 50
+1 Atalui's Bloodletting 4 Divine Orb 48
+1 Uncut Spirit Gem (Level 9) 9.6 Divine Orb 48
+1 Runic Alloy 1.21 Divine Orb 47
+4.98 Tul's Catalyst 1 Divine Orb 47
+14.5 Glassblower's Bauble 1 Divine Orb 45
+1 Styrn's Ferocity 6.43 Divine Orb 45
+1 Uncut Skill Gem (Level 1) 2.44 Divine Orb 44
+1 Idol of Ralakesh 4.2 Divine Orb 42
+1 Soul Core of Citaqualotl 1 Divine Orb 42
+1 Sione's Temper 3.82 Divine Orb 42
+10 Adaptive Catalyst 1 Divine Orb 41
+1 Arbiter's Ignition 4.56 Divine Orb 41
+197 Orb of Alchemy 1 Divine Orb 41
+1 Expansive Alloy 1.52 Divine Orb 41
+1 Rabbit Idol 1.24 Divine Orb 41
+1 Perfect Storm Rune 4.56 Divine Orb 41
+3.45 Uncut Skill Gem (Level 19) 1 Divine Orb 40
+1 Amanamu's Gaze 5.71 Divine Orb 40
+1.28 Transcendent Alloy 1 Divine Orb 39
+1 Atziri's Allure 19.5 Divine Orb 39
+1 Idol of Sirrius 2.44 Divine Orb 39
+10 Omen of the Ancients 1 Divine Orb 39
+1 Esh's Prowess 2.92 Divine Orb 38
+1 Perfect Body Rune 4.63 Divine Orb 37
+1.44 Uncut Spirit Gem (Level 19) 1 Divine Orb 36
+1 Perfect Mind Rune 5 Divine Orb 35
+1 Thaumaturgic Flux (Level 20) 3.89 Divine Orb 35
+1 Uncut Spirit Gem (Level 5) 5.83 Divine Orb 35
+1 Soul Core of Azcapa 1.06 Divine Orb 34
+1 Uncut Spirit Gem (Level 10) 3.09 Divine Orb 34
+1.32 Ancient Infuser 1 Divine Orb 34
+1 Serle's Triumph 4.71 Divine Orb 33
+2.85 Flesh Catalyst 1 Divine Orb 33
+1 Refined Skittering Catalyst 1 Divine Orb 31
+1 Perfect Glacial Rune 4.43 Divine Orb 31
+10 Omen of Chaotic Effectiveness 1 Divine Orb 31
+1 Perfect Vision Rune 6 Divine Orb 30
+7.27 Perfect Regal Orb 1 Divine Orb 30
+1 Uncut Skill Gem (Level 15) 6 Divine Orb 30
+1 Uhtred's Constellation 3.33 Divine Orb 30
+1 Storm Rune 1 Divine Orb 27
+1 Kopec's Orb of Sacrifice 3 Divine Orb 27
+1 Idol of Eramir 5.4 Divine Orb 27
+1 Kaom's Madness 2.45 Divine Orb 27
+1 Soul Core of Jiquani 1 Divine Orb 26
+1 Carved Cunning 6.5 Divine Orb 26
+2 Perfect Essence of Battle 1 Divine Orb 25
+1 The Runebinder's Alloy 1.67 Divine Orb 25
+15.8 Omen of Greater Exaltation 1 Divine Orb 24
+200 Regal Orb 1 Divine Orb 24
+2.08 Olroth's Saga 1 Divine Orb 24
+2.38 Cyclonic Alloy 1 Divine Orb 24
+4.46 Refined Neural Catalyst 1 Divine Orb 24
+110 Greater Orb of Augmentation 1 Divine Orb 23
+1 Carved Tenacity 3.83 Divine Orb 23
+1.45 Omen of the Blessed 1 Divine Orb 22
+1 Rune of Foundations 1.62 Divine Orb 21
+1 Perfect Robust Rune 5.25 Divine Orb 21
+6.35 Uncut Spirit Gem (Level 18) 1 Divine Orb 20
+1 Uncut Spirit Gem (Level 13) 10 Divine Orb 20
+168 Orb of Augmentation 1 Divine Orb 19
+5 Skittering Catalyst 1 Divine Orb 19
+1 Warding Rune of Reinforcement 1.2 Divine Orb 18
+1 Xopec's Soul Core of Power 9 Divine Orb 18
+1 Soul Core of Cholotl 3.6 Divine Orb 18
+1 Hedgewitch Assandra's Rune of Wisdom 1 Divine Orb 18
+1 Uncut Spirit Gem (Level 7) 9 Divine Orb 18
+1 Idol of Eeshta 1.7 Divine Orb 17
+1 Soul Core of Ticaba 2.83 Divine Orb 17
+31.6 Perfect Orb of Transmutation 1 Divine Orb 17
+30.6 Uul-Netol's Catalyst 1 Divine Orb 16
+1.13 Uncut Skill Gem (Level 16) 1 Divine Orb 16
+1 Mórrigan's Insight 2 Divine Orb 16
+1 Carved Mischief 8 Divine Orb 16
+1 Soul Core of Zantipi 3 Divine Orb 15
+1 Medved's Tending 2.5 Divine Orb 15
+17.1 Omen of Dextral Exaltation 1 Divine Orb 15
+1 Idol of Grold 1.88 Divine Orb 15
+1 Ailith's Chimes 1.67 Divine Orb 15
+1 Lesser Essence of Abrasion 15 Divine Orb 15
+1 Countess Seske's Rune of Archery 1 Divine Orb 14
+1.43 Saqawal's Rune of the Sky 1 Divine Orb 14
+6.36 Xoph's Catalyst 1 Divine Orb 14
+4.86 Concentrated Liquid Fear 1 Divine Orb 14
+1.07 Soul Core of Quipolatl 1 Divine Orb 14
+2.62 Uncut Skill Gem (Level 14) 1 Divine Orb 13
+3.38 Essence of the Breach 1 Divine Orb 13
+1.5 Refined Chayula's Catalyst 1 Divine Orb 12
+4 Soul Core of Tacati 1 Divine Orb 12
+2 Uncut Skill Gem (Level 9) 1 Divine Orb 12
+1 Perfect Ward Rune 6 Divine Orb 12
+1 Soul Core of Zalatl 1 Divine Orb 12
+47.5 Omen of Dextral Necromancy 1 Divine Orb 12
+1 Uncut Spirit Gem (Level 11) 12 Divine Orb 12
+151 Breach Splinter 1 Divine Orb 11
+9.18 Essence of the Abyss 1 Divine Orb 11
+1 Emergent Protection 11 Divine Orb 11
+1.91 Uncut Spirit Gem (Level 17) 1 Divine Orb 11
+1 Xesht's Reliquary Key 11 Divine Orb 11
+1.3 Rune of the Blossom 1 Divine Orb 10
+1.2 Kolr's Hunt 1 Divine Orb 10
+1 Trickster's Shard 1 Divine Orb 10
+1 Quipolatl's Thesis 5 Divine Orb 10
+111 Greater Orb of Transmutation 1 Divine Orb 10
+1 Breachlord's Rift 10 Divine Orb 10
+1 Opiloti's Soul Core of Assault 2.5 Divine Orb 10
+1 Perfect Resolve Rune 5 Divine Orb 10
+1 Thane Grannell's Rune of Mastery 1.29 Divine Orb 9
+1 Zerphi's Infamy 1 Divine Orb 9
+6.44 Medved's Saga 1 Divine Orb 9
+2.22 Farrul's Rune of Grace 1 Divine Orb 9
+45 Preserved Rib 1 Divine Orb 9
+3.5 Swift Alloy 1 Divine Orb 8
+2 Void Flux 1 Divine Orb 8
+1 Perfect Inspiration Rune 4 Divine Orb 8
+6.38 Essence of Hysteria 1 Divine Orb 8
+1 Atmohua's Soul Core of Retreat 2.67 Divine Orb 8
+30.1 Uncut Skill Gem (Level 18) 1 Divine Orb 8
+1 Uncut Skill Gem (Level 11) 8 Divine Orb 8
+1 The Greatwolf's Rune of Willpower 1.75 Divine Orb 7
+73.3 Greater Regal Orb 1 Divine Orb 7
+1.86 Doedre's Undoing 1 Divine Orb 7
+4.71 Greater Iron Rune 1 Divine Orb 7
+1 The Runefather's Alloy 1 Divine Orb 7
+1 Craiceann's Rune of Warding 1 Divine Orb 7
+1.14 Uncut Skill Gem (Level 4) 1 Divine Orb 7
+13 Chayula's Catalyst 1 Divine Orb 7
+1 Warding Rune of Heart 1.5 Divine Orb 6
+1 Veridical Starlit Ore 3 Divine Orb 6
+1 Revered Starlit Ore 3 Divine Orb 6
+8 Vaal Arcanist's Infuser 1 Divine Orb 6
+1 Uncut Spirit Gem (Level 15) 2 Divine Orb 6
+1.17 Fenumus' Rune of Agony 1 Divine Orb 6
+4.83 Vorana's Saga 1 Divine Orb 6
+1 Uncut Spirit Gem (Level 16) 1 Divine Orb 6
+1.83 Idol of the Pharisee 1 Divine Orb 6
+1 Perfect Adept Rune 6 Divine Orb 6
+1 Prototype Seventeen 1.25 Divine Orb 5
+2.4 Ancient Potent Liquid Melancholy 1 Divine Orb 5
+1 Idol of the Sycophant 1 Divine Orb 5
+1 Venerable Starlit Ore 1.25 Divine Orb 5
+3 Fenumus' Rune of Spinning 1 Divine Orb 5
+4.6 Ancient Concentrated Liquid Suffering 1 Divine Orb 5
+1364 Orb of Transmutation 1 Divine Orb 5
+1 Hayoxi's Fulmination 1.67 Divine Orb 5
+10.4 Greater Essence of Enhancement 1 Divine Orb 5
+5 Refined Uul-Netol's Catalyst 1 Divine Orb 5
+11.4 Omen of Catalysing Exaltation 1 Divine Orb 5
+14 Omen of Refreshment 1 Divine Orb 4
+1.5 Primate Idol 1 Divine Orb 4
+2.75 Crackling Flux 1 Divine Orb 4
+1 Zarokh's Refrain 2 Divine Orb 4
+1 Estazunti's Soul Core of Convalescence 2 Divine Orb 4
+1 Idol of Thruldana 1 Divine Orb 4
+1.25 Gnawed Rib 1 Divine Orb 4
+5 Soul Core of Opiloti 1 Divine Orb 3
+45.3 Preserved Jawbone 1 Divine Orb 3
+1 Ixchel's Torment 1.5 Divine Orb 3
+1 Dominus' Grasp 1 Divine Orb 3
+1 Courtesan Mannan's Rune of Cruelty 1 Divine Orb 3
+35.7 Omen of Sinistral Necromancy 1 Divine Orb 3
+1 Uncut Spirit Gem (Level 12) 1.5 Divine Orb 3
+2.33 Chilling Flux 1 Divine Orb 3
+1 Idol of Oak 1 Divine Orb 3
+2 Farrul's Rune of the Chase 1 Divine Orb 3
+1 Olroth's Hubris 1.5 Divine Orb 3
+1 Saqawal's Rune of Erosion 1 Divine Orb 3
+6 Greater Essence of Opulence 1 Divine Orb 3
+10 Greater Robust Rune 1 Divine Orb 3
+2 Essence of Horror 1 Divine Orb 3
+1.33 Uruk's Smelting 1 Divine Orb 3
+1 Tzamoto's Soul Core of Ferocity 1 Divine Orb 3
+2.33 Ancient Concentrated Liquid Isolation 1 Divine Orb 3
+1.67 Arjun's Medal 1 Divine Orb 3
+2 Rune of Renown 1 Divine Orb 3
+2 Rune of the Prism 1 Divine Orb 3
+10 Uhtred's Crest of the Chalice 1 Divine Orb 3
+4.67 Kamasa's Orb of Sacrifice 1 Divine Orb 3
+1 Catha's Brilliance 1 Divine Orb 3
+1 Kurgal's Leash 1 Divine Orb 2
+8.5 Liquid Despair 1 Divine Orb 2
+1 Tangmazu's Thurible 1 Divine Orb 2
+3 Vilenta's Propulsion 1 Divine Orb 2
+13 Greater Essence of Ruin 1 Divine Orb 2
+1 Xipocado's Soul Core of Dominion 1 Divine Orb 2
+1 Uhtred's Sidereus 1 Divine Orb 2
+7 Bhatair's Vengeance 1 Divine Orb 2
+19 Uncut Skill Gem (Level 17) 1 Divine Orb 2
+3.5 Thrud's Might 1 Divine Orb 2
+1 Arbiter's Reach 1 Divine Orb 2
+13 Omen of Putrefaction 1 Divine Orb 2
+2 Cirel's Cultivation 1 Divine Orb 2
+22 Medved's Crest of the Circle 1 Divine Orb 2
+3 Atziri's Impatience 1 Divine Orb 2
+1.5 Tecrod's Revenge 1 Divine Orb 2
+1 Rune of Accumulation 1 Divine Orb 2
+1 Katla's Gloom 1 Divine Orb 2
+7 Farrul's Rune of the Hunt 1 Divine Orb 2
+5 Greater Essence of Thawing 1 Divine Orb 2
+1.5 Blazing Flux 1 Divine Orb 2
+2 Soul Core of Tzamoto 1 Divine Orb 2
+3.5 Passion of Aldur 1 Divine Orb 2
+1 Greater Rune of Alacrity 2 Divine Orb 2
+1 Kulemak's Dominion 1 Divine Orb 1
+4 Bear Idol 1 Divine Orb 1
+1 Uhtred's Rite 1 Divine Orb 1
+2 Thaumaturgic Flux (Level 19) 1 Divine Orb 1
+1 Craiceann's Rune of Recovery 1 Divine Orb 1
+5 Wolf Idol 1 Divine Orb 1
+1 Vorana's Carnage 1 Divine Orb 1
+1 Glacial Rune 1 Divine Orb 1
+1 Tul's Avalanche 1 Divine Orb 1
+1 Rune of Acrobatics 1 Divine Orb 1
+1 Idol of Egrin 1 Divine Orb 1
+3 Greater Adept Rune 1 Divine Orb 1
+16 Liquid Paranoia 1 Divine Orb 1
+1 Warding Rune of Stability 1 Divine Orb 1
+1 Thane Girt's Rune of Wildness 1 Divine Orb 1
+1 Idol of the Martyr 1 Divine Orb 1
+1 Xibaqua's Rending 1 Divine Orb 1
+1 Thane Leld's Rune of Spring 1 Divine Orb 1
+4 Soul Core of Topotante 1 Divine Orb 1
+3 Perfect Essence of Abrasion 1 Divine Orb 1
+3 Thaumaturgic Flux (Level 18) 1 Divine Orb 1
+21 Greater Essence of Ice 1 Divine Orb 1
+1 Idol of Yeena 1 Divine Orb 1
+1 Uncut Skill Gem (Level 6) 1 Divine Orb 1
+1 Rune of Culmination 1 Divine Orb 1
+1 Ancient Rune of Retaliation 1 Divine Orb 1
+1 Rune of Vitality 1 Divine Orb 1
+4000 Scroll of Wisdom 1 Divine Orb 1
+6 Uncut Support Gem (Level 2) 1 Divine Orb 1
+4 Greater Essence of Battle 1 Divine Orb 1
+1 Rune of the Hunt 1 Divine Orb 1
+2 Vruun's Inevitability 1 Divine Orb 1
+40 Vorana's Crest of the Scythe 1 Divine Orb 1
+20 Uncut Skill Gem (Level 3) 1 Divine Orb 1
+1 Yaomac's Orb of Sacrifice 1 Divine Orb 1
+10 Greater Storm Rune 1 Divine Orb 1
+1 Einhar's Beastrite 1 Divine Orb 1
+1 Betrayal of Aldur 1 Divine Orb 1
+5 Essence of Insanity 1 Divine Orb 1
+10 Greater Essence of Haste 1 Divine Orb 1
+2 Perfect Essence of Sorcery 1 Divine Orb 1
+1 Soul Core of Puhuarte 1 Divine Orb 1
+1 Greater Charging Rune 1 Divine Orb 1
+Runeshape Combinations /4
+Divine Orb x10 Lv70+
+75.9
+Divine Orb x3 Lv70+
+22.8
+Divine Orb x2 Lv70+
+15.2
+Divine Orb Lv65-74
+7.59
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

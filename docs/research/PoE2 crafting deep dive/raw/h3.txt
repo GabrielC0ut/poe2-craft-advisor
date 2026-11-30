@@ -1,0 +1,16 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+server: openresty
+content-type: application/json
+request-id: 55613fa0f78b8a5599bb99e0637ba90c
+x-frame-options: SAMEORIGIN
+strict-transport-security: max-age=63115200; includeSubDomains; preload
+cache-control: max-age=31529976
+expires: Tue, 30 Nov 2027 12:00:04 GMT
+date: Mon, 30 Nov 2026 13:40:28 GMT
+content-length: 1423334
+x-robots-tag: noindex
+akamai-cache-status: Hit from child
+akamai-grn: 0.1f51c317.1796046028.87fce2fe
+

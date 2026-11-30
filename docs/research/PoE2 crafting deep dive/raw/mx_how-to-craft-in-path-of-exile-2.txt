@@ -1,0 +1,399 @@
+ How to Craft in Path of Exile 2 - Path of Exile 2 
+ Browse Games NEWS 
+ All News News 
+ ARPG 
+ Diablo IV ARPG 
+ Diablo III ARPG 
+ Diablo II: Resurrected ARPG 
+ Hell Clock ARPG 
+ Path of Exile ARPG 
+ Path of Exile 2 ARPG 
+ Last Epoch ARPG 
+ MMORPG 
+ Lost Ark MMORPG 
+ World of Warcraft MMORPG 
+ World of Warcraft: Forever MMORPG 
+ Blue Protocol: Star Resonance MMORPG 
+ LOOTER SHOOTER 
+ Borderlands 4 Looter Shooter 
+ RPG 
+ Clair Obscur: Expedition 33 RPG 
+ Home Home 
+ Getting Started Getting Started 
+ Build Guides Build Guides 
+ Tier Lists Tier Lists 
+ Meta Meta 
+ Currency Currency 
+ Resources Resources 
+ Tools Tools 
+ PoE2Planner PoE2Planner 
+ Community Builds Community Builds 
+ Path of Exile 2 
+ Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+ Path of Exile 2 
+ Resources 
+ How to Craft in Path of Exile 2 
+ Path of Exile 2 
+ The Basics of Gear 
+ Table of Contents
+ 1 . The Basics of Gear 
+ 2 . Where to See Mods to Craft 
+ 3 . Crafted Modifiers 
+ 4 . Get a Crafting Base Item 
+ 5 . How to Use Greater and Perfect Currencies 
+ 6 . Omens: Change the Rules of Crafting 
+ 7 . Greater Essences: Guarantee a Great 3rd Mod! 
+ 8 . Abyss: Desecration Crafting 
+ 9 . Abyss Omens: Controlled Desecration 
+ 10 . Perfect Essences: Remove and Replace Mods 
+ 11 . Flux: Swap Resistances 
+ 12 . Crafting Jewels 
+ 13 . How to Approach Profit Crafting 
+ 14 . Summary 
+ 15 . Credits 
+ 16 . Changelog 
+ How to Craft in Path of Exile 2
+ Updated June 18, 2026 Changelog Get Link 
+ Settings 
+ Follow 
+ Written by ZiggyD Content Creator 
+ About
+ ZiggyD's obsession is seeing other people "get it". To that end, he's shared his obsession for complex games like Path of Exile through videos, livestreams, and written guides his entire adult life. It began with competitive StarCraft 2, and then on to the mental playgrounds of Diablo 3, Path of Exile 1 & 2, and countless incredible indie games. The more complicated and rewarding, but harder to learn the game: the better. During his career ZiggyD has Shoutcasted countless Race events, such as the Exilecon Grand Finals. He's dug for insights from developers in dozens of hours of interviews and podcasts. And he's made some of the most meticulously detailed guides to some of the most complex games available. All of this in pursuit of that moment when other people become as obsessed as he is.
+ Path of Exile 2's crafting system is powerful and a bit overwhelming due to the sheer number of systems and Currencies at your disposal. The Currencies and mechanics to make powerful gear for personal use (or even to trade) can actually be very cheap and accessible — even if you have never crafted before! This beginner's crafting guide shows how crafting can be easy and accessible in Path of Exile 2.
+ Learn how to use crafting systems like Desecration in Path of Exile 2. 
+ Learn the basics of how items work in Path of Exile 2.
+ Learn about the core Currencies, and how tiered Currency works, such as the Greater Orb of Augmentation and Greater Exalted Orb .
+ Learn the power and simplicity of Essences such as Greater Essence of Ruin and Perfect Essence of Battle .
+ Discover the power to make crafting go your way with Omens such as Omen of Sinistral Exaltation .
+ Understand how to use Abyss crafting and items like the Preserved Collarbone properly.
+ Above all else: learn how to learn crafting. Understand the process experienced crafters go through to decide what gear to craft, and how.
+ This guide covers entry level and mid-tier crafting, and is aimed at getting first time crafters creating items that are good enough to use (or even trade for more Currency). Reading about extremely specific and complex crafting used to make Mirror-worthy gear isn't how you learn to craft. As such, this guide doesn't cover every method and Currency in the game — just what you need to get started. This is the guide for those of you who are tired of sitting on the sidelines of the economy, seeing people craft great gear, all the while wondering "…HOW?". This is how to craft your own gear in Path of Exile 2.
+ The Basics of Gear
+ Path of Exile 2 Crafting Guide 
+ How Gear Works and What the Words Mean 
+ Here's a primer for new players on gearing terminology and how gear works in Path of Exile 2: 
+ Affixes / Modifiers 
+ Prefixes / Suffixes 
+ Item Level 
+ Item Bases 
+ Implicits 
+ Corruption / Enchantments 
+ "Rolls" 
+ Affixes / Modifiers: These are the "stats" that can appear on gear that is Magic or Rare. The two terms are often used interchangeably. "Mod" or "Mods" is often used as shorthand for item Modifiers.
+ Each gear type has a preset pool of possible modifiers that it can roll when dropped or crafted. 
+ Magic items can have up to 2 modifiers. 
+ Rares typically have up to 6. 
+ Prefix / Suffix: Modifiers are categorized into "Prefixes" or Suffixes", which is a further breakdown of the modifier pool items can have. 
+ A Magic item can have: 1 Prefix (the name of which appears before the item's name). 
+ 1 Suffix (which appears after the item's name). 
+ For example, Frosted Crude Bow of Skill — "Frosted" is the Prefix, which gives the Cold Damage, and "of Skill" is the Suffix, which gives the Attack Speed. Each item type has predefined lists of what is available for Prefixes and Suffixes. Cold damage can only ever be a Prefix on bows, and Attack Speed can only be a Suffix. 
+ Rare items can (normally) have: Up to 3 Prefixes. 
+ Up to 3 Suffixes. 
+ This is important because if a Rare item already has 3 Prefixes, then you know it cannot get another one when you use an Exalted Orb on it. 
+ Item Level (iLvl): Items are given a level based on the level of the area and the monster that dropped it (with some exceptions like Vendors which may follow other rules). Item Levels determine what power level of modifiers a piece of gear can have as well as what item base types can drop. 
+ An iLvl 1 Amulet can only get the "Hale" Life modifier, which gives 10-19 Maximum Life. The biggest life modifier on amulets is available at iLvl 56; "Athletes", which gives 120-149!
+ "Item Level" is separate from the Level Requirements, which is what character level is required to equip that piece of gear. You can have a high-item-level piece of gear with a low-level requirement, for example Plate Belt , which has a level requirement of 25 but an iLvl of 80.
+ Base Types (Bases): Each piece of gear is a specific "Base Type", which determines its features as well as its Attribute requirements. Base Types are often divided into Attribute categories, such as gear with Energy Shield having an Intelligence requirement. Base Types and Attribute categories can affect the available modifier an item can have. For example, any piece of Evasion gear can roll the "Dexterity" Attribute as an mod.
+ The Spired Greathelm is: A piece of gear from the "Helmet" category.
+ Armour-based, which is linked to the "Strength" Attribute. 
+ The "Base Type" is "Spired Greathelm" — which has a distinct Armour value, Level Requirement, and Strength Requirement than other Armour Helmet bases, for example, the Guardian Greathelm .
+ Implicits: Some bases have "Implicits", special modifiers that are always present on the item (even when they are "Normal" and not Magic or Rare. Jewellery, such as a Bloodstone Amulet , is a common example of this. Every Jewellery piece has an Implicit — the Bloodstone's Implicit being the +30-40 Maximum Life. The term "Implicit" is opposite to "Explicit", which refers to the Prefixes and Suffixes on an item.
+ Some gear categories that don't typically have Implicits contain Bases that do have an implicit. For example, the Bombard Crossbow ; which causes Grenade skills to fire an additional projectile. 
+ Implicits can be an important consideration, even potentially item-defining. The Bombard Crossbow, for example, is highly prized for Grenade builds and would often be used over otherwise better-rolled Crossbows on other Bases. 
+ Corruption / Enchantments: Gear can be Corrupted , most commonly with a Vaal Orb . Some corruptions can add a lot of value to Gear, but the Corruption also locks an item from being further modified — so ensure the item is finished first (has all its modifiers, 20% Quality etc). Vaal Orbs modify items unpredictably, and can do one of the following:
+ Add an extra socket.
+ On non-Unique items: Reroll up to half of the modifiers (typically the bad outcome as it usually ruins an item).
+ Add a Corrupted Enchantment from a specific pool of extra modifiers. 
+ Randomize the numeric values of the modifiers on an item, possibly beyond the normal ranges. For example, Ryslatha's Coil could have its maximum physical damage roll above its "40% More" limit, and the minimum penalty roll below its "30% Less" limit!
+ Do nothing. 
+ Rolled / Rolls: A term based on the concept of "rolling dice" to produce a random number result. Modifiers are "rolled" when an item drops or is crafted. The "rolls" on an item are the mods and their numerical values. 
+ "Dang yo! Those Frosted Ringmail Gauntlets of Skill sure do have some amazing rolls!" 
+ A breakdown of the tooltip of a piece of gear in Path of Exile 2. Holding Alt allows you to display the advanced tooltip information. Note the golden lines that separate Enchantments (Corruptions and Runes), Implicits, and the Explicit Modifiers. 
+ Where to See Mods to Craft
+ Path of Exile 2 Crafting Guide 
+ Crucial Crafting Tools 
+ One of the main hurdles to crafting in Path of Exile 2 is finding out what modifiers are actually possible on each item you want to craft. Currently, this information is not available in a complete form in game. As such, the community typically refers to external sources that document item information or act as crafting tools. The two most popular options for Path of Exile 2 crafting are:
+ PoE2DB : A database of just about every form of technical Path of Exile information. PoE2DB is the best option if you just want to reference modifier lists and find the most up-to-date technical information. The list of item modifiers on PoE2DB is available here . Just select the item type you wish to view the modifiers from the list. Prefixes are sorted on the left, with Suffixes on the right. Unusual categories of modifiers such as Abyssal mods or Essence mods are below the main tables. Click a modifier to see all available levels.
+ Craft of Exile : A site aimed specifically at crafting in PoE 2, with options for simulating crafts and finding odds of success. Craft of Exile is often the best tool if you want to plan an entire crafting recipe from scratch, or if you want to see the chances of success of a specific crafting step. Craft of Exile's main modifier page is here . Select an item type from the list and input the iLvl. Click any modifier from the list to see all the levels of that mod.
+ The list of Belt modifiers on PoE2DB, sorted in Pefix (Left) and Suffix (Right). The list includes extra information like Mod Tags, which are a category that modifier belongs to. 
+ Crafted Modifiers
+ Path of Exile 2 Crafting Guide 
+ Limitations on Guaranteed Modifiers 
+ Any crafting currency item or method that guarantees a specific modifier on an item creates a "crafted modifier" . For example, the Perfect Essence of the Body's Increased Maximum Life modifier would be a "crafted modifier". 
+ Items may only have one crafted modifier. If you use a Greater Essence of the Body on a Body Armour, you cannot later also use a Perfect Essence of the Body to have both Life modifiers.
+ There are several ways to remove crafted modifiers, such as Orb of Annulment or Chaos Orb .
+ An exception is Desecrated Modifiers , gained from the Abyss crafting items such as the Preserved Rib . An item can have both a Crafted Modifier and a Desecrated Modifier.
+ Items are (normally) limited to one Desecrated Modifier. A Desecrated item cannot have another Desecrated modifier added to it. The exception to this rule is the Omen of Putrefaction .
+ Be sure to plan any crafting strategies around only having a maximum one Crafted and one Desecrated modifier!
+ Get a Crafting Base Item
+ Path of Exile 2 Crafting Guide 
+ The Starting Point for Every Craft 
+ The first step to any crafting project is obtaining an item base to craft. In some cases this may be a Normal (White) item of a specific desired base. A Grenadier build, for example, may specifically seek out Siege Crossbows as their ideal weapon base. 
+ A very common strategy that is perfect for entry-level beginner's crafting is to instead start with a Magic item. The reason for this is that it is easier to craft if the starting item already has modifiers that you desire!
+ Using trade to search for Magic Rarity Spears with high Accuracy and a decent Suffix to craft for an Amazon build. 
+ Here's strategies for getting base items for crafting:
+ Pick up desired Normal and Magic item bases. Ensure your loot filter shows them. Even better is to make sure you loot filter highlights them!
+ Search trade for Normal item bases you want. Open trade in game with the "/" hotkey, or go to the official trade site and select your League.
+ Ensure you include your required Item Level! 
+ If a high iLvl of a specific base is expensive, consider if a lower item level is viable. You only need an iLvl that matches the required level of your best desired modifier. If, for example, you'd be satisfied with Tier 2 Resists then you can get a significantly lower iLvl. An iLvl 71 is all that is needed for Tier 2 Resists, while Tier 1 needs the much more expensive iLvl 81 to 82!
+ Search trade for desired item bases in Magic Rarity with one or two modifiers you want. Include a range of possible modifiers that would be acceptable to ensure you have many options to choose from. Being very specific can make your choices limited and more expensive.
+ Consider if a slightly less optimal base type is much cheaper to buy. iLvl 82 Vaal Greaves are only slightly worse than iLvl 82 Tasalian Greaves , but they may be a much cheaper option! You can identify these bases easily by their lower Attribute Requirements.
+ The better your starting item base and modifiers are, the more potential your crafting project has. But if the base costs most of your crafting budget then it may be better to settle for a cheaper option that could let you spend more on the crafting steps.
+ Why Normal or Magic, and Not Rare Items? 
+ A good Rare item that is almost what you want can be a great opportunistic crafting project! Most crafting projects are done with Normal or Magic items simply because they act as more of a blank canvas to give you greater control over the possible end results. A Rare item may have 1 or 2 modifiers that you may not want, which can be difficult to correct in some cases. As you learn the crafting methods and Currencies throughout this guide you gain more tools to see potential crafting opportunities when you spot decent Rare items!
+ Example: Buying Boots to Craft
+ If you were planning on crafting Boots then it makes sense to begin with the most difficult and valuable modifier: Movement Speed! 
+ Setting a stat filter to "And" (the default search mode) and inputting 30% Movement speed means the boots must have that amount.
+ The category is set to Boots (somewhat redundant as few other items have Movement speed, but it is a good habit to have).
+ The Item Rarity is set to Magic. Forgetting this step results in many bad Rares appearing.
+ A specific base is not set, as it is not very relevant to the crafter. However, they do not want Energy Shield or pure Evasion boots. They would be happy with Armour (including Armour / Evasion hybrid types). Inputting a max of 1 Energy Shield into the Equipment Filters section ensures no ES boots can appear.
+ Inputting a minimum of 1 Armour ensures only boots that have some amount of Armour can appear.
+ Item Level 82 is set to ensure the highest possible Resistance modifiers can be crafted.
+ A "Count" search type is set to 1 to find the Suffix (Movement Speed is a Prefix and is mandatory, so there is no need to search for Prefixes). This finds any one of the listed options. Pseudo Total Resistance is used to search for any resist over 35.
+ Chaos Resistance is specified separately as it has lower values.
+ Pseudo # Empty Suffix Modifiers is set to find boots that only have Movement speed. However, upon seeing prices this option can be disabled as many good options exist with a Resistance. Buying boots with Movement Speed and a good Resist makes the crafting project more likely to succeed.
+ In this instance, seeing that all of the options are only 1 Exalted Orb in price, the crafter could:
+ Happily buy and start a low budget craft.
+ Increase the desired amount of Armour to filter out low-end Bases.
+ Increase the Movement Speed to the coveted 35%.
+ Increase the Resistance Min searches to look for closer to Tier 1 (the best possible) Resistance modifiers.
+ If the crafters budget was something like 30 Exalts, then they would look for bases closer to the 5 Exalt mark to try and get the best possible starting point. Alternatively, they would buy multiple cheaper Boots to have many possible attempts. Check the price of the other crafting materials you need to get a good idea when deciding on a base item budget! 
+ How to Use Greater and Perfect Currencies
+ Path of Exile 2 Crafting Guide 
+ Only Craft High Level Modifiers 
+ Several of the primary crafting Currencies now have Greater and Perfect versions. These more powerful versions of each Currency function the same way as the base version — with one key difference. They increase the minimum power level of modifiers that can be added with that craft. For example:
+ The Orb of Augmentation simply adds any valid second modifier to a Magic item. On an iLvl 82 pair of Boots this would mean that if Lightning Resistance rolled, it could be anywhere from Level 1's "of the Cloud" (6% to 10% Fire Res), all the way up to Level 82's "of Ephij" (41% to 45% Res)!
+ The Greater Orb of Augmentation does the same thing, but restricts modifiers to those above level 44. On that same iLvl 82 pair of Boots this would mean that if Lightning Resistance rolled, it would only be able to roll from Level 49's "of the Tempest" (26% to 30% Res)! That's a substantially more powerful minimum possible modifier.
+ The Perfect Orb of Augmentation is even more powerful, pushing the minimum item level up to level 70. That means it can only roll the two best possible Resistance modifier tiers!
+ This functionality has no impact on which modifier is chosen, such as which Resistance, Attribute or other valid modifiers. But the effect it has on the power of the modifiers is significant!
+ Here's the Currencies that have more powerful versions like this:
+ Orb of Transmutation / Greater Orb of Transmutation / Perfect Orb of Transmutation 
+ Orb of Augmentation / Greater Orb of Augmentation / Perfect Orb of Augmentation 
+ Regal Orb / Greater Regal Orb / Perfect Regal Orb 
+ Exalted Orb / Greater Exalted Orb / Perfect Exalted Orb 
+ Chaos Orb / Greater Chaos Orb / Perfect Chaos Orb 
+ The Greater Orb of Transmutation and Greater Orb of Augmentation are both quite common even at early endgame. They are staple crafting Currencies you should be using frequently. 
+ Use Greater and Perfect Currencies on Rings and Amulets! 
+ Rings and Amulets are particularly good options to frequently craft with Greater Orbs of Transmutation and Greater Orbs of Augmentation (and their Perfect variants). The modifier options for these items can be quite powerful even at lower Item Level brackets — which makes these Currencies very effective. Ensure your loot filter shows Normal and Magic Rarity Rings and Amulets to craft and sell. 
+ Omens: Change the Rules of Crafting
+ Path of Exile 2 Crafting Guide 
+ Making Regular Currency More Deterministic 
+ Omens are a special type of Currency that you can toggle on to improve your next crafting attempt in some way. There are many types of Omens that modify everything from using an Exalted Orb to advanced meta crafting. Many Omens are explained contextually with each crafting option covered in this guide — which is the best way to understand them. Omens give you the power to change how crafting works, making your efforts more predictable. For now, let us take a look at how Omens can power up your regular crafting Currencies!
+ How to Use Omens 
+ Omens are toggled on or off — with a red highlighting box showing a currently active Omen. Active Omens apply their effects and be consumed at the next possible opportunity. An Omen of Greater Exaltation is consumed and gives its bonus the next time an Exalted Orb is used! 
+ Omens for Exalting
+ There are a range of Omens to modify how the humble Exalted Orb function (along with the Greater and Perfect versions). Use the tabs below to familiarize yourself with each option.
+ Omen of Greater Exaltation 
+ Omen of Sinistral Exaltation 
+ Omen of Dextral Exaltation 
+ Omen of Catalysing Exaltation 
+ Omen of Greater Exaltation 
+ This Omen makes your next Exalted Orb apply two modifiers to the item. The item must have two empty modifiers for this effect to work.
+ The primary use of this is to get twice as much value from the more rare and valuable Greater Exalted Orb or Perfect Exalted Orb .
+ Usually Trade prices settle around the Omen of Greater Exaltation being cheaper than buying a second Perfect Exalted Orb .
+ Omen of Sinistral Exaltation 
+ This Omen ensures you next Exalted Orb (Normal, Greater, or Perfect) adds a Prefix , if possible. 
+ If a four-modifier item has an empty Prefix and Suffix slot, this ensures you Exalt the Prefix. There's no reason to use this if you only have an empty Prefix — and it cannot help you Exalt a Prefix if you already have three Prefixes.
+ The main use case is to use this in combination with other Omens to further control the outcome. For example, the Omen of Catalysing Exaltation .
+ Omen of Dextral Exaltation 
+ Identical to the Omen of Sinistral Exaltation — but this time for Suffixes. It follows all the same rules allowing you to force an Exalted Suffix (when an empty Suffix is available).
+ Few regular crafting strategies use Sinistral or Dextral Exaltation Omens. Once again, the primary use case is Catalysing Exaltations.
+ Omen of Catalysing Exaltation 
+ This Omen allows you to consume quality from a Ring or Amulet to increase the chance of Exalting a modifier of the type matching the Quality.
+ Quality is given to Rings and Amulets with Breach Catalysts, such as the Flesh Catalyst . Quality increases the amount of any modifiers on the Jewellery of the same type. In this case, both "+80 to Maximum Life" as well as "Leech 7.2% of Physical Attack Damage as Life". On PC you can examine the modifier Tags that correspond with Quality by holding ALT and mousing over the modifier tier — or you can use sites like CraftofExile and PoE2DB.
+ Using a Greater Exalted Orb on a Ring with 20% Life Quality Flesh Catalysts makes it more likely that you get a Life modifier with that Exalt attempt. 
+ This Omen can be combined with Omen of Sinistral Exaltation or Omen of Dextral Exaltation to target specific modifiers. +X to Maximum Life , for example, is the only Life Prefix on Rings, making it much more likely to be Exalted with this strategy. 
+ There are several Life Suffixes on Rings. While this strategy would improve your chances of getting any Life modifier, you may be less likely to get the Suffix you want.
+ The Omen of Greater Exaltation does not work well with the Omen of Catalysing Exaltation . You still Exalt twice, but the Quality only affects the first Exalt . You may still wish to combine these Omens to save Currency if you're using a Perfect Exalted Orb !
+ Summary for Exalted Orbs: 
+ Double your Perfect Exalted Orb with Omen of Greater Exaltation .
+ Choose Prefix vs Suffix with Omen of Sinistral Exaltation and Omen of Dextral Exaltation .
+ Consume Catalyst Quality to make it more likely to get specific modifiers on Rings and Amulets with Omen of Catalysing Exaltation .
+ Omens for Chaos Orbs
+ Chaos Orb Omens for gear crafting are powerful, rare and valuable. There's also a set of Omens for Chaos Orb crafting Waystones for high-end farming strategies.
+ Omen of Sinistral Erasure 
+ Omen of Dextral Erasure 
+ Omen of Whittling 
+ Waystone Chaos Crafting Omens 
+ Omen of Sinistral Erasure 
+ The next Chaos Orb (or Greater / Perfect variant) can only remove a Prefix. 
+ Target the removal of specific, unwanted, modifiers. 
+ Avoid removing specific, wanted, modifiers. For example, avoiding removing the three perfect Suffixes on an item (while aiming to improve the bad Prefixes).
+ A subtlety of this is that when used on a six-modifier item, this also ensures that the same modifier is the one the Chaos replaces. A Prefix is removed from the six modifiers, meaning that there is only space for a Prefix to be added by the Chaos Orb.
+ Omen of Dextral Erasure 
+ Functions identically to the Omen of Sinistral Erasure, but for Suffixes .
+ Forces the removal of a Suffix with any type of Chaos Orb.
+ Gain some ability to target remove unwanted modifiers, or avoid removing wanted ones.
+ Using an Omen of Dextral Erasure on an item with 3 Prefixes and only 1 Suffix ensures that you know exactly which Suffix will be removed!
+ Omen of Whittling 
+ Removes the lowest level modifier when a Chaos of any kind is used. 
+ "Level" refers to the level requirement that Tier of modifier has. For example, "15% increased Movement Speed" on boots has a Level Requirement of 16. 
+ Gives a guaranteed way to remove a specific Modifier that is known to have the lowest Level.
+ The modifier that will be removed is highlighted in orange/dark yellow . If multiple modifiers are highlighted with light yellow , it means they are the same Level and any one of them could be removed! Be sure to pay close attention to what will be removed.
+ Modifier Level doesn't always correspond with what is the best or worst modifier. "+2 to Level of all Minion Skills" might be the most valuable modifier on a Helmet, but it only has a Level Requirement of 41! This could easily be much lower than the Resistances and Energy Shield modifiers.
+ Waystones (also known as "Maps") can have a variety of difficulty-increasing modifiers. Every one of these modifiers also provides a positive benefit — increased Rarity of items found, increased Pack Size, increased Monster Rarity (more Rare and Magic monsters), or increased Monster Effectiveness (Quantity and Experience). 
+ Omens let you Chaos Orb a Waystone, rerolling all of its modifiers to new ones that do not grant a specific type of reward. You can use up to 3 of these Omens at once, allowing you to block large pools of modifiers.
+ Here is a list of the Omens for crafting Waystones:
+ Omen of Chaotic Rarity 
+ Omen of Chaotic Quantity 
+ Omen of Chaotic Monsters 
+ Omen of Chaotic Effectiveness 
+ The main use cases of these Omens are to avoid or target specific modifiers on Waystones. This can be beneficial for specific farming strategies (for example, maximizing Rare monsters and their Rarity bonus).
+ Summary for Chaos Orbs :
+ Omen of Sinistral Erasure and Omen of Dextral Erasure allow powerful targeted replacement of specific modifiers by controlling whether a Prefix or a Suffix is removed. These can be very rare and expensive. 
+ Omen of Whittling gives a very powerful way of removing a specific modifier when there is one that has a lower level requirement than the others. These can also be very rare and expensive. 
+ Omen of Chaotic Rarity , Omen of Chaotic Quantity , and Omen of Chaotic Monsters give complete rerolls of Waystone modifiers while blocking specific themes of modifiers.
+ Overall, Chaos Omens for gear crafting are very powerful but rare and expensive enough that they are only recommend for very high-end crafting. A single one of these Omens might cost many Divines, and be used in crafting items that get copied with Mirror of Kalandra .
+ Omens for Annulment
+ There are three Omens that allow for targeted Annulment when using an Orb of Annulment : 
+ The Omen of Sinistral Annulment , which targets a Prefix modifier.
+ The Omen of Dextral Annulment , which targets a Suffix modifier.
+ The Omen of Light , which targets Desecrated (Abyss crafted) modifiers.
+ These Omens are all quite rare and valuable — typically only used in very high end crafting projects.
+ Greater Essences: Guarantee a Great 3rd Mod! 
+ Path of Exile 2 Crafting Guide 
+ Regaling with Greater Essences 
+ Regal Orbs allow you to turn your great two-good-Modifier Magic item into a three-Modifier Rare — but this Modifier is fully random. Greater Essences, act the same way as regals (upgrading Magic to Rare ) , but with a specific and guaranteed third Modifier! A Greater Essence of Ruin , for example, allows you to turn your Magic Ring that has Life and and Fire Resistance into a Rare one that also has Chaos Resistance. 
+ It's easy to craft and purchase Magic items with two good Modifiers. This means Greater Essences let you very consistently craft Rare gear with three of the exact modifiers you want. With only a little bit of luck you can then make a very solid and usable item with the final three Modifiers. 
+ Essences Guarantee Specific Modifiers on Specific Item Types
+ Each Greater Essence has a specific Modifier it can add to a small handful item types. There are over a dozen Greater Essence options with a variety of Modifiers covering most item types — but it's still a limited range of options. There might only be two or three Essences for your specific item. 
+ When planning your crafting project you want to familiarize yourself with the Greater Essence options as early as you can. For example, here's a look at the Essence options for crafting a Ring:
+ Greater Essence of Insulation / Greater Essence of Thawing / Greater Essence of Grounding / Greater Essence of Ruin Knowing that Resistances can all be Essenced on Rings is powerful information for planning. If you need Fire and Lightning Resistance on your Ring, this means you can get a Magic Ring with Fire Resistance and use the Greater Essence of Grounding to add the Lightning Res! 
+ Mana is available with Greater Essence of the Mind , as it says " Jewellery ". This is great for your third modifier on Mind Over Matter builds!
+ Greater Essence of the Infinite says " Equipment " — it works on basically everything. It's a random choice of Strength, Dexterity, or Intelligence, which is good if you just need as much Attributes as possible. 
+ Quite often have any Attributes on your gear allows you to respec passive points to meet your Attribute requirements.
+ Greater Essence of the Body specifies only Amulets, and does not work on Rings. This might lead you to believe Life isn't available on Rings via Essence Crafting — but Essence of the Body does work! Take some time to familiarize yourself with the options available to you. Searching "Ring" and "Jewellery" on the Currency Exchange helps you find these options.
+ Just being familiar with those above options gives you a huge advantage in crafting Rings. It's always possible to add an extra Resistance (even Chaos Res) and Mana, but Life is not possible. So Rings with a high Life Mod and Intelligence or a Resistance can easily become great Mind Over Matter Rings with a Greater Essence of the Mind .
+ Example: Essence Crafting Movement Speed Boots
+ If, like earlier in this guide, you were crafting Movement Speed boots you'd start with boots with 30%+ Movement Speed (Prefix) and a good Resistance (Suffix). Greater Essences are a fantastic choice for your next step!
+ If your goal is to make Movement Speed Boots with Life , then you could use a Greater Essence of the Body .
+ If you're making Energy Shield Boots , then you could use a Greater Essence of Enhancement guarantees you can scale the local Energy Shield.
+ For Mind Over Matter builds there is Greater Essence of the Mind .
+ For prioritizing Resistances, all of the options are available through Greater Essence of Ruin , Greater Essence of Insulation , Greater Essence of Grounding , and Greater Essence of Thawing .
+ The Greater Essence of the Infinite can help Attribute stacking builds.
+ There's even the option of Magic Find, with a Greater Essence of Opulence .
+ Most notably, however, is the lack of a Greater Essence to guarantee Movement Speed. That's why it's best to start with that already on the Magic item. 
+ In this example, a Magic pair of 35% Movement Speed boots with a great Resistance Suffix have been crafted with Perfect Orb of Transmutation and Perfect Orb of Augmentation after filtering and high-end Boot bases for several Endgame Maps. As these have very high potential, it's a good idea to guarantee a third valuable modifier (rather than to gamble on getting anything with a Perfect Regal Orb ).
+ Hellion's Tasalian Greaves of Haast 
+ The Greater Essence of Ruin is chosen as it guarantees the most valuable and difficult to obtain Resistance for Endgame: Chaos Resistance. The tradeoff for this guarantee is that the amounts provided by Essences like this are typically lower than what could be obtained normally. Natural Chaos Resistance ranges from 4% to 27%. 
+ 18% is certainly less than 27% Chaos Resistance — but it's a lot higher than 4% you could get with a Regal Orb. And a lot better than getting something else entirely, like "2 Life Regeneration per second"! Interesting to note is that a Perfect Regal Orb ( if it landed Chaos Resistance), would only guarantee a minimum of 16% to 19% — the same amount that the Greater Essence of Ruin gives (without the risk). 
+ Essence Tread 
+ Essence Tread 
+ Essences trade potential for certainty . 
+ Note that the special Corrupted Essence of Hysteria can add Movement Speed to Boots — but only 30%, and only in a random (potentially risky) way. Perfect and Corrupted Essences like this are covered later in this guide.
+ Abyss: Desecration Crafting
+ Path of Exile 2 Crafting Guide 
+ Abyss content brings to Path of Exile 2 another very powerful form of crafting in the form of Desecration. Currency items dropped by Abyss encounters and bosses, such as Preserved Ribs , allow you to add a special hidden Desecrated Modifier to an item. Taking that item to the Well of Souls allows you to reveal three options for what that modifier can become. These options can be normal item modifiers, but also special Desecrated modifiers. A large part of the power of Abyss crafting is being able to choose the best option from three modifiers. On an item that already has three ideal modifiers that represents a great chance of a solid 4-mod item!
+ Revealing the Desecrated modifier on a Spear, showing three options to choose from. In this example an Amazon Accuracy spear is being crafted — getting the option to add even more Accuracy was a great outcome! 
+ How Desecration Adds (And Can Remove) Modifiers
+ A unique power of Desecration crafting with Abyss currencies is that they work in two distinct ways depending on the item they are applied to.
+ A Rare item with Empty modifier slots has a Desecrated modifier added to it. For example, a freshly Greater Essence-crafted item with three Modifiers total gains a Desecrated fourth modifier when a Preserved Rib is used on it.
+ A Rare item with the maximum-allowed six modifiers instead has one modifier randomly removed and replaced with the Desecrated modifier. Make sure to properly inspect the item using advanced tooltip display (hold ALT on PC) to count the number of modifiers before using an Abyss currency on it. Remember that some modifiers can have multiple lines of text! 
+ Both of these outcomes can be powerful and useful in their own ways — particularly in combination with Omens . Desecrating empty modifier slots allows you to bring an item closer to completion with three chances at a modifier you want. Desecrating a full six-modifier item gives you a chance to improve or "save" an item by replacing one of its modifiers for a triple chance at something better.
+ Items Can Only Have One Desecrated Modifier 
+ Items can have a maximum of one Desecrated modifier. An existing Desecrated modifier must be removed before another can be added. They can be removed through random chance with an Chaos Orb or an Orb of Annulment . Guaranteed removal can be done through the rare and valuable Omen of Light combined with an Orb of Annulment .
+ Example: Saving Dropped Boots With No Movement Speed
+ In this example a pair of Rare Boots with six modifiers dropped in an endgame Map. At first glance they look amazing and could be very valuable... Unfortunately you quickly realize that they are lacking the vitally important Movement Speed, making them far less useful and valuable. 
+ While Essence of Hysteria can guarantee movement speed to fix these boots, they are very rare and expensive! Far more readily available are Preserved Ribs ! 
+ Scuffed Step 
+ Scuffed Step 
+ Using a Preserved Ribs on these boots replaces one of the six modifiers randomly. The Movement Speed modifier is a Prefix — meaning the Desecration needs to replace one of the Armour or Life mods. With three Prefixes and three Suffixes there is a 50/50 chance of giving us the chance of Movement Speed. If Desecration successfully removes and replaces a Prefix, one of the three options revealed needs to be Movement Speed (and ideally a roll better than 20%). 
+ As you can see this is a gamble, but one with much better odds than just using a Chaos Orb . It's worth the attempt thanks to the low value of the boots without Movement Speed, the low cost of Preserved Ribs, and the potential of a big win if it does succeed. 
+ Success! The Desecration replaced a Prefix — the Life. While Life is a desirable modifier, the amount was quite middling, and these are exceptionally high Armour boots. Unfortunately the Movement Speed only rolled 25%, but that is still a big win on a low-stakes gamble craft.
+ Unscuffed Step 
+ Note that Path of Exile 2 has a wide variety of builds, many of which want different things. Examples like these are widely applicable, but some specific builds may not need Movement Speed. When assessing a crafting project aim to craft for your own needs, or aim for what is most valuable on average.
+ Reforging Failed Crafts 
+ Good base items can be Reforged to give new bases to attempt crafts on. Learn how the Reforging Bench works in our guide here. 
+ Abyss Omens: Controlled Desecration
+ Path of Exile 2 Crafting Guide 
+ Abyss Omens allow you to double your chances at a desired Abyssal modifier, remove only Abyss mods with an Orb of Annulment , target Prefixes or Suffixes with Desecration attempts, and even create items with six Desecrated modifiers! Note that some of these Omens can be very rare and valuable, and primarily used in high-end crafting. It is worth being aware of the options even as a beginner to PoE 2 crafting.
+ Doubling Your Chances with Abyssal Echoes
+ The Omen of Abyssal Echoes can often be a cost-effective way to tilt the odds in your favor. When used, it gives you one chance to reroll the three Desecrated modifiers you reveal when Abyss crafting, effectively giving you 6 options instead of three. These are best used when your Desecrated modifier is particularly crucial to the item's value — and when the cost of each crafting attempt is high enough. If your base item is valuable (rare base types with 1 or 2 very good modifiers, for example), then check the price of the Omen of Abyssal Echoes.
+ Used When Revealing 
+ The Omen of Abyssal Echoes is triggered when you reveal a Desecrated modifier in the Well of Souls. Make sure it's toggled active before you reveal! 
+ Fully Desecrated Gamble Crafts
+ The Omen of Putrefaction allows you to completely reroll an item with 6 Desecrated modifiers to reveal — one-by-one.
+ Perfect Essences: Remove and Replace Mods
+ Path of Exile 2 Crafting Guide 
+ Remove and Add a Modifier to a Rare 
+ Instead of upgrading a Magic item, a Perfect Essence works like a more controlled Chaos Orb : it removes one existing Modifier and replaces it with a specific, guaranteed Crafted Modifier of your choosing.
+ Corrupted Essences like the Essence of Hysteria and other unusual Essences like Essence of the Breach work the same way — they remove a modifier and add a specific one.
+ Essence modifiers are either Prefixes or Suffixes. This is important because the item still has to obey the rules of a max of 3 Prefixes, and 3 Suffixes. You can use this to your advantage. If a pair of Boots has all 6 modifiers, and you use an Essence of Hysteria , you know it must remove a Prefix to add the Movement Speed. This is great for items that have a set of excellent Suffixes but not very good Prefixes (or the other way around).
+ Flux: Swap Resistances
+ Path of Exile 2 Crafting Guide 
+ Flux Crafting to Fix Resists 
+ Fluxes are an extremely useful crafting Currency that allows you to simply swap the Resistances on an item. Use Fluxes when you have the perfect item for your build, but the Resistance is the wrong type (possibly rendering it unusable). You can even keep this option in mind when trading for gear — a good item with a different Resistance than what you need (that you can Flux craft) may be significantly cheaper.
+ The Blazing Flux swaps Cold and Lightning Resistances into Fire Resistances.
+ The Chilling Flux swaps Fire and Lightning Resistances into Cold Resistances.
+ The Crackling Flux swaps Fire and Cold Resistances into Lightning Resistances.
+ The Void Flux swaps Fire, Cold, and Lightning Resistances into Chaos Resistances.
+ Fluxes are very safely used on items with a singular Resistance to simple swap it to your desired type. Items with hybrid Desecrated Resistances can also be swapped — such as the "+(13—17)% to Fire and Chaos Resistances" modifier. This keeps the Chaos Resistance and just swaps the Element!
+ The Orb of Chance 
+ The valuable and enticing Orb of Chance allows you to potentially turn a Normal rarity item into a Unique . Learn how the Orb of Chance works, and what items to use it on in our guide here. 
+ Crafting Jewels
+ Path of Exile 2 Crafting Guide 
+ Fixing Jewels with Liquid Emotions 
+ Jewels in Path of Exile 2 can be crafted like any other piece of gear, providing you with important bonuses to solve problems or scale the damage of your build. Jewels have a limit of four modifiers — two prefixes and two suffixes. It's a good idea to Transmute, Augment, Regal and then Exalt Jewels to the four modifier limit.
+ Regular Jewels don't have modifier tiers like normal gear. As such, do not waste Greater or Perfect Currencies on them.
+ Jewels come in three main variants, which affects their modifier pools: Sapphire , Emerald , and, Ruby . Be sure to review the modifier pool on POE2DB, for example the Ruby Modifier pool here . Diamond Jewels can created through Reforging one of each type of regular Jewel. These have the combined modifier pool of all regular Jewels. This makes them more flexible, but also more difficult to craft.
+ Time-Lost Jewels, such as the Time-Lost Ruby function differently to regular Jewels. Instead of simply granting their bonuses, they modify the Passive Skill tree around them. See the POE2DB modifier list to learn more. 
+ Jewels can be Corrupted with Vaal Orbs with their own set of potential outcomes. This includes adding an enchanted modifier, or breaking the Prefix and Suffix rules while reforging the modifiers!
+ Liquid Emotions function like Essences on Jewels — allowing you to remove a random modifier to add a guaranteed specific modifier. This is very powerful for saving Jewels that were almost great, and also for guaranteeing a specific modifier you need for your build.
+ For example, Liquid Disgust grants Mana Gained on Kill on Sapphire Jewels, which is a very powerful modifier for solving mana issues on most builds. As this is a Suffix modifier, you know it will remove a Suffix on the Jewel if it has 2 Prefixes and 2 Suffixes. This lets you aim to remove a bad modifier and rescue a Sapphire that has good Prefixes but bad Suffixes.
+ How to Approach Profit Crafting
+ Path of Exile 2 Crafting Guide 
+ Crafting to Make Currency Profits 
+ Treat learning about gearing as developing one of your core skills for playing Path of Exile 2. Once you build familiarity with what's possible on gear and what sort of builds desire which modifiers, you can glance at an item and immediately tell whether it's potentially useful or valuable. This is immensely useful as it helps you only price-check items that are likely to be valuable — and that saves you a lot of time. Use the in-game price-check tool by holding Alt+Shift and left-clicking an item. 
+ You don't need to learn every mod and every piece of gear in the game, just aim to learn:
+ The most valuable and chased mods.
+ What's required for an item to be valuable.
+ What is "special" in each gear slot.
+ How to learn more specific information as you need it.
+ Build a foundation of the above through this guide, then add to your knowledge as you play and tinker with new builds, find new items, and buy and sell via trade. You can also specifically browse player profiles on sites like PoE2Ninja . Look at the most played builds and check multiple profiles — commonly used items across multiple characters with the same build can be good profit crafting ideas!
+ Summary
+ Beginner's Gearing Guide 
+ Learn to craft your own gear in Path of Exile 2 as a beginner to power up your own character, or to sell for profit! To make the most of crafting in PoE 2 make sure you understand the following:
+ Learn the Language of Gear: Know your Prefixes, Suffixes, Item Level, and Base Types. This is the crucial first step.
+ Use the Right Tools: Reference PoE2DB and Craft of Exile to see every Modifier an item can roll, what Item Level each Tier needs, and the mod weights that tell you how likely each one is to hit.
+ Start With the Right Base : Begin most crafts with a Normal or Magic item of the correct Base Type and Item Level. Ideally with one or two desired Modifiers already on it. 
+ Craft High With Greater and Perfect Currencies: Use Greater and Perfect Orbs to raise the minimum power of your rolls.
+ Guarantee a Mod With Greater Essences: Turn a strong Magic item into a Rare one with a guaranteed third Modifier.
+ Bend the Rules With Omens: Toggle on Omens to make standard Currencies more deterministic. Omens let you choose Prefix vs Suffix, double your Exalts, or even control what a Chaos Orb removes.
+ Remove and Replace With Perfect Essences: On a Rare item, swap a bad Modifier for a guaranteed one.
+ Desecrate With Abyss Crafting: Use Abyss currencies like Preserved Ribs to add a Desecrated Modifier with a choice of one out of three options. This is perfect for finishing an item or saving a near-miss item.
+ Control Your Desecration With Abyss Omens: Double your chances, target Prefixes or Suffixes, or protect the Modifiers you want to keep.
+ Use Liquid Emotions to Craft Jewels: Liquid Emotions act as Essences on Jewels, removing and adding a specific modifier.
+ One Crafted Modifier Only: Remember that Essences and other crafting methods that add specific modifiers do so as "Crafted Modifiers". An item can only ever hold one Crafted Modifier at a time, so plan around this limitation.
+ Credits
+ Beginner's Gearing Guide 
+ Written by: ZIGGYD 
+Content Reviewed by: CrouchingTuna 
+Language Reviewed by: Tenkiei 
+ Changelog
+ June 17, 2026 
+ The Beginner's Crafting Guide written for Path of Exile 2's Return of the Ancients 0.5.2.
+ Advertisement
+ This website is supported by ads. 
+ Related Posts
+ The Comprehensive League Start Leveling Guide Getting Started 
+ Path of Exile 2 Campaign Walkthrough Getting Started 
+ 0.5.0 Patch Notes - Return of the Ancients News 
+ 0.3.0 Patch Notes - The Third Edict News 
+ The Best Leveling Uniques Meta 
+ Trials of Ascendancy Guide Getting Started 
+ Hot Topics
+ Minion Disciple of Varashta 
+ Minion Army Shaman 
+ Minion Army Spirit Walker 
+ Poisonburst Arrow Acolyte of Chayula Build Guides 
+ Hollow Focus Storm Wave Martial Artist 
+ Join the Community
+ Terms of Service 
+ Privacy Policy 
+ Accessibility 
+ Refund Policy 
+ Contact Us 
+ Cookie Policy 
+ © 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. 
+No part of this website or its content may be reproduced without the copyright owner's permission.
+ Maxroll is a registered trademark of IGN Entertainment, Inc.

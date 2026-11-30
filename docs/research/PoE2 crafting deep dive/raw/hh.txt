@@ -1,0 +1,14 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+date: Mon, 30 Nov 2026 13:40:17 GMT
+content-type: application/json; charset=utf-8
+alt-svc: h3=":443"; ma=86400
+server: cloudflare
+via: 1.1 Caddy
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+last-modified: Mon, 30 Nov 2026 13:40:17 GMT
+cf-cache-status: HIT
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Y25ZbHkz5MjdXYdVSRWNEm3l2cJgCNGFHmhxO0vLv509Hqy3YRTs280%2B6iyEmJK%2FSUDpP4kQiOoIqMiPOhT%2FxCk33vPDYw%2BWu8qNutr8Yj9DY7w9KgKuMqE7Aswd9eHd93kMRg%3D%3D"}]}
+cf-ray: a62a43591a1b616a-ORD
+

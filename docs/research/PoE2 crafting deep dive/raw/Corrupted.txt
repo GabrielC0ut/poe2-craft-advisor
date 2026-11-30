@@ -1,0 +1,471 @@
+
+Corrupted - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Corrupted Acronym
+Corrupted Mods /125
+Corrupted
+Acronym ">
+Skill Gem /1
+[DNT] Internecine Draw
+[DNT] Gem effect description.[DNT] Gain stack of cleansed and corrupted forms when attacking with a bow.
+Monsters mods /2
+Name Level Pre/Suf Description Weight
+1 Unique monster is corrupted display [1]
+1 Unique monster items drop corrupted % [5]
+Map mods /38
+Name Level Pre/Suf Description Weight
+Fecund 69 Unique (30 — 39) % more Monster Life / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] Life secret_area 1 / default 0 /
+of Smothering 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 2 additional packs of Corrupted Vaal Monsters / Players have 40 % less Recovery Rate of Life and Energy Shield / map item drop quantity +% [15] Life Energy Shield secret_area 1 / default 0 /
+Splitting 69 Unique Monsters fire 2 additional Projectiles / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] secret_area 1 / default 0 /
+Giant 69 Unique Monsters have 70 % increased Area of Effect / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [12] secret_area 1 / default 0 /
+Deadly 69 Unique Monsters have (260 — 300) % increased Critical Hit Chance / Monsters have +(36 — 40) % Critical Damage Bonus / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 2 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [18] Damage Critical secret_area 1 / default 0 /
+Armoured 69 Unique + 30 % Monster Physical Damage Reduction / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] Physical secret_area 1 / default 0 /
+Savage 69 Unique (20 — 24) % increased Monster Damage / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] Damage secret_area 1 / default 0 /
+Burning 69 Unique Monsters deal (70 — 89) % of Physical Damage as Extra Fire / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [12] Damage Physical Elemental Fire secret_area 1 / default 0 /
+Freezing 69 Unique Monsters deal (70 — 89) % of Physical Damage as Extra Cold / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [12] Damage Physical Elemental Cold secret_area 1 / default 0 /
+Shocking 69 Unique Monsters deal (70 — 89) % of Physical Damage as Extra Lightning / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [12] Damage Physical Elemental Lightning secret_area 1 / default 0 /
+Fleet 69 Unique (20 — 25) % increased Monster Movement Speed / (25 — 35) % increased Monster Attack Speed / (25 — 35) % increased Monster Cast Speed / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 2 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] Attack Caster Speed secret_area 1 / default 0 /
+Overlord's 69 Unique Unique Boss deals 30 % increased Damage / Unique Boss has 20 % increased Attack and Cast Speed / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [12] Attack Caster Speed secret_area 1 / default 0 /
+of Venom 69 Unique Monsters Poison on Hit / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] Chaos Ailment secret_area 1 / default 0 /
+Unwavering 69 Unique Monsters cannot be Stunned / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] secret_area 1 / default 0 /
+Hexproof 69 Unique Monsters are Hexproof / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] Caster Curse secret_area 1 / default 0 /
+Ceremonial 69 Unique Area contains many Totems / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] secret_area 1 / default 0 /
+of Exposure 69 Unique (-12 — -8) % maximum Player Resistances / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 2 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [18] Elemental Resistance secret_area 1 / default 0 /
+Resistant 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / + 20 % Monster Chaos Resistance / + 30 % Monster Elemental Resistances / map item drop quantity +% [12] Elemental Chaos Resistance secret_area 1 / default 0 /
+Twinned 69 Unique Area contains two Unique Bosses / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] secret_area 1 / default 0 /
+of Balance 69 Unique Players cannot inflict Exposure / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] Damage Elemental secret_area 1 / default 0 /
+of Bloodlines 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / (20 — 30) % increased Magic Monsters / map item drop quantity +% [10] / map magic pack mod rules [1] secret_area 1 / default 0 /
+Antagonist's 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / (20 — 30) % increased Rare Monsters / map item drop quantity +% [10] / map rare monsters have nemesis mod [1] secret_area 1 / default 0 /
+Conflagrating 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 2 additional packs of Corrupted Vaal Monsters / All Monster Damage from Hits always Ignites / map item drop quantity +% [15] Elemental Fire Ailment secret_area 1 / default 0 /
+of Elemental Weakness 69 Unique Players are Cursed with Elemental Weakness / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] Caster Curse secret_area 1 / default 0 /
+of Vulnerability 69 Unique Players are Cursed with Vulnerability / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] Caster Curse secret_area 1 / default 0 /
+of Enfeeblement 69 Unique Players are Cursed with Enfeeble / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] Caster Curse secret_area 1 / default 0 /
+of Temporal Chains 69 Unique Players are Cursed with Temporal Chains / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [15] Caster Curse secret_area 1 / default 0 /
+of Corruption 69 Unique Found Items have (25 — 40) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] secret_area 1 / default 0 /
+Packed 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains (4 — 7) additional packs of Corrupted Vaal Monsters / map item drop quantity +% [10] secret_area 1 / default 0 /
+of Desecration 69 Unique Area has patches of desecrated ground / Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / map ground effect patches per 100 tiles [24] / map ground effect radius [16] / map item drop quantity +% [15] Damage Chaos secret_area 1 / default 0 /
+of Sacrifice 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains (1 — 3) additional Sacrifice Fragments / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of Thaumaturgy 74 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains 1 additional Vaal Gems with Experience / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of the Locus 74 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains 1 additional Corrupted Unique Items with two Implicit Modifiers / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of Dark Blessings 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains (1 — 3) additional Corrupted Unique Items / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of Excavation 74 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains (1 — 3) additional Fossils / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of Divination 74 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains (1 — 3) additional Divination Cards that give Corrupted Items / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of Atzoatl 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains (1 — 3) additional Rare Items with an Incursion Modifier / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+of Experimentation 69 Unique Found Items have (1 — 3) % chance to drop Corrupted in Area / Area contains 1 additional packs of Corrupted Vaal Monsters / Vaal Vessel contains (1 — 3) additional Vaal Orbs / map item drop quantity +% [10] map_device 0 / secret_area 1 / default 0 /
+Trinket mods /3
+Name Level Pre/Suf Description Weight
+Lucky 1 Prefix 2 % chance in Heists for Items to drop Corrupted default 1 /
+Lucky 50 Prefix 3 % chance in Heists for Items to drop Corrupted default 1 /
+Lucky 70 Prefix 4 % chance in Heists for Items to drop Corrupted default 1 /
+Misc mods /23
+Name Level Domain Pre/Suf Description Weight
+1 Chest Unique dropped items are corrupted [1]
+1 Chest Unique Contains 1 additional Unique Items, Corrupted with an Enchantment
+1 Chest Unique Contains 1 additional Unique Items, Corrupted with unpredictable mod ranges
+1 Chest Unique Contains 1 additional Unique Items, Corrupted with an additional Socket
+1 Chest Unique chest drops corrupted uniques with quality outside normal range caster [1]
+1 Jewel Unique 10 % increased Experience Gain for Corrupted Gems Gem
+1 Jewel Unique With 5 Corrupted Items Equipped : Gain Soul Eater for 10 seconds on Vaal Skill use
+1 Atlas Prefix Unique Monsters drop Corrupted Items / 3 uses remaining vaults_of_atziri 0 / hall_of_grandmasters 0 / default 1 /
+1 Atlas Prefix Unique Monsters drop Corrupted Items / 15 uses remaining vaults_of_atziri 0 / hall_of_grandmasters 0 / default 1 /
+1 Atlas Prefix Your Maps contain 2 additional Strongboxes / Strongboxes in your Maps are at least Rare / Strongboxes in your Maps are Corrupted / 3 uses remaining / map extra content weighting [1] no_strongboxes 0 / default 1 /
+1 Atlas Prefix Your Maps contain 3 additional Strongboxes / Strongboxes in your Maps are at least Rare / Strongboxes in your Maps are Corrupted / 15 uses remaining / map extra content weighting [1] no_strongboxes 0 / default 1 /
+1 Atlas Prefix Map Bosses of your Corrupted Maps drop 2 additional Vaal Items / Items found in your Maps have 5 % chance to be Corrupted / 3 uses remaining default 1 /
+1 Atlas Prefix Map Bosses of your Corrupted Maps drop 3 additional Vaal Items / Items found in your Maps have 5 % chance to be Corrupted / 15 uses remaining default 1 /
+1 Atlas Prefix Maps found in your Maps are Corrupted with 8 Modifiers / 3 uses remaining default 1 /
+1 Atlas Prefix Maps found in your Maps are Corrupted with 8 Modifiers / 15 uses remaining default 1 /
+1 Atlas Prefix Players gain an additional Vaal Soul on Kill / Your Maps contain 6 additional packs of Corrupted Vaal Monsters / 3 uses remaining no_monster_packs 0 / default 1 /
+1 Atlas Prefix Players gain an additional Vaal Soul on Kill / Your Maps contain 8 additional packs of Corrupted Vaal Monsters / 15 uses remaining no_monster_packs 0 / default 1 /
+1 Atlas Prefix Your Maps contain 6 additional packs of Corrupted Vaal Monsters / Items dropped by Corrupted Vaal Monsters in your Maps have 25 % chance to be Corrupted / 3 uses remaining no_monster_packs 0 / default 1 /
+1 Atlas Prefix Your Maps contain 8 additional packs of Corrupted Vaal Monsters / Items dropped by Corrupted Vaal Monsters in your Maps have 30 % chance to be Corrupted / 15 uses remaining no_monster_packs 0 / default 1 /
+1 Atlas Prefix Your Maps contain 6 additional packs of Corrupted Vaal Monsters / Your Maps have a 50 % chance to contain Gifts of the Red Queen per Mortal Fragment used / Your Maps have a 50 % chance to contain Gifts of the Sacrificed per Sacrifice Fragment used / 3 uses remaining / map extra content weighting [1] no_monster_packs 0 / default 1 /
+1 Atlas Prefix Your Maps contain 8 additional packs of Corrupted Vaal Monsters / Your Maps have a 50 % chance to contain Gifts of the Red Queen per Mortal Fragment used / Your Maps have a 50 % chance to contain Gifts of the Sacrificed per Sacrifice Fragment used / 15 uses remaining / map extra content weighting [1] no_monster_packs 0 / default 1 /
+1 Atlas Prefix Players' Vaal Skills do not apply Soul Gain Prevention / Your Maps contain 6 additional packs of Corrupted Vaal Monsters / 3 uses remaining no_monster_packs 0 / default 1 /
+1 Atlas Prefix Players' Vaal Skills do not apply Soul Gain Prevention / Your Maps contain 8 additional packs of Corrupted Vaal Monsters / 15 uses remaining no_monster_packs 0 / default 1 /
+Item /29
+Vaal Orb Stack Size: 1 / 20
+Modifies an item unpredictably and Corrupts it
+Architect's Orb Stack Size: 1 / 10
+Modifies a Corrupted Equipment or Jewel item unpredictably or destroys it
+Crystallised Corruption Stack Size: 1 / 10
+Modifies a Corrupted Skill Gem unpredictably or destroys it
+Ancient Infuser Stack Size: 1 / 10
+Modifies a Tablet unpredictably and Corrupts it
+Vaal Cultivation Orb Stack Size: 1 / 10
+Replaces up to 2 modifiers on a Corrupted Vaal Unique /
+Replaces other Uniques with a Corrupted Unique of the same Item Class
+Yaomac's Orb of Sacrifice Stack Size: 1 / 10
+Upgrades a Corruption Enchantment on a Rare Weapon or Quiver /
+and removes a random Modifier
+Kopec's Orb of Sacrifice Stack Size: 1 / 10
+Upgrades a Corruption Enchantment on a Rare Armour /
+and removes a random Modifier
+Kamasa's Orb of Sacrifice Stack Size: 1 / 10
+Upgrades a Corruption Enchantment on a Rare Amulet, Ring or Belt /
+and removes a random Modifier
+Yugul's Orb of Sacrifice Stack Size: 1 / 10
+Upgrades a Corruption Enchantment on a Rare Jewel /
+and removes a random Modifier
+Vaal Armourer's Infuser Stack Size: 1 / 10
+Improves the quality of an Armour , /
+exceeding maximum quality by up to 10% with a chance of Corrupting it
+Vaal Blacksmith's Infuser Stack Size: 1 / 10
+Improves the quality of a Martial Weapon , /
+exceeding maximum quality by up to 10% with a chance of Corrupting it
+Vaal Arcanist's Infuser Stack Size: 1 / 10
+Improves the quality of a wand, staff or sceptre, /
+exceeding maximum quality by up to 10% with a chance of Corrupting it
+Vaal Catalysing Infuser Stack Size: 1 / 10
+Improves the quality of a ring or amulet, /
+exceeding maximum quality by up to 10% with a chance of Corrupting it
+Vaal Siphoner Stack Size: 1 / 10
+Adds a kill threshold to a Corrupted Rare Jewellery item, when threshold is met /
+Siphons a random modifier and improves the numeric values of other modifiers
+Omen of Dextral Crystallisation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Perfect or Corrupted Essence will remove only Suffix modifiers
+Omen of Sinistral Crystallisation Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Perfect or Corrupted Essence will remove only Prefix modifiers
+Omen of Putrefaction Stack Size: 1 / 10
+While this item is active in your inventory your next /
+Desecration attempt will replace all modifiers on the item /
+creating an item with up to 6 Unrevealed modifiers and Corrupting the item
+Aldur's Legacy Stack Size: 1 / 10
+All Equipment: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+Runemastered Sacrificial Regalia Armour : 136
+Evasion Rating : 124
+Energy Shield : 38
+Base Movement Speed: -0.03
+Runic Ward : 215
+Requires: Level 65 , 72 Str , 72 Dex , 72 Int
++1 to Level of all Corrupted Skill Gems
+Runeforged Sacrificial Regalia Armour : 273
+Energy Shield : 76
+Base Movement Speed: -0.03
+Runic Ward : 129
+Requires: Level 65 , 80 Str , 80 Int
++1 to Level of all Corrupted Skill Gems
+(2 — 4) % increased Chaos Damage for each Corrupted Item Equipped
+Runeforged Sacrificial Regalia Evasion Rating : 248
+Energy Shield : 76
+Base Movement Speed: -0.03
+Runic Ward : 129
+Requires: Level 65 , 80 Dex , 80 Int
++1 to Level of all Corrupted Skill Gems
++1 % to all Resistances for each Corrupted Item Equipped
+Runeforged Sacrificial Regalia Armour : 273
+Evasion Rating : 248
+Base Movement Speed: -0.03
+Runic Ward : 129
+Requires: Level 65 , 80 Str , 80 Dex
++1 to Level of all Corrupted Skill Gems
+1 % increased Maximum Life for each Corrupted Item Equipped
+Runeforged Sacrificial Regalia Armour : 200
+Evasion Rating : 182
+Energy Shield : 56
+Base Movement Speed: -0.03
+Runic Ward : 301
+Requires: Level 65 , 72 Str , 72 Dex , 72 Int
++1 to Level of all Corrupted Skill Gems
+Sacrificial Regalia Armour : 273
+Evasion Rating : 248
+Energy Shield : 76
+Base Movement Speed: -0.03
+Requires: Level 65 , 72 Str , 72 Dex , 72 Int
++1 to Level of all Corrupted Skill Gems
+Inscribed Ultimatum Corrupted
+Atziri's Soul Core of Devotion Stack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Socket-bound
+Helmets : 1 % increased Spirit for each Corrupted Item Equipped , Corrupting will always result in change
+Atziri's Soul Core of Vitality Stack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Socket-bound
+Body Armours : 1 % increased Maximum Life for each Corrupted Item Equipped , Corrupting will always result in change
+Atziri's Soul Core of Alacrity Stack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Socket-bound
+Gloves : 1 % increased Skill Speed for each Corrupted Item Equipped , Corrupting will always result in change
+Atziri's Soul Core of Inoculation Stack Size: 1 / 10
+Limited to: 1
+Requires: Level 50
+Socket-bound
+Boots : +2 % to Chaos Resistance for each Corrupted Item Equipped , Corrupting will always result in change
+Unique /5
+Amulets Body Armours Helmets Jewels Staves
+Glimpse of Chaos Tribal Mask
+Helmets
+Requires: Level 52 , 27 Dex , 27 Int
+Can be modified while Corrupted
++(50 — 150) to maximum Life
++(50 — 150) to maximum Mana
+(-30 — 30) % to Fire Resistance
+(-30 — 30) % to Cold Resistance
+(-30 — 30) % to Lightning Resistance
+Chaos Resistance is zero
+The Adorned Diamond
+Jewels
+(0 — 150) % increased Effect of Jewel Socket Passive Skills / containing Corrupted Magic Jewels
+Corrupted
+Atziri's Rule Reflecting Staff
+Staves
+Requires: Level 70 , 114 Int
+Grants Skill: Mirror of Refraction
+(10 — 20) % increased maximum Life
++(3 — 5) to Level of all Corrupted Spell Skill Gems
+(10 — 20) % increased Cast Speed
++(20 — 30) to Intelligence
+Spells which cost Life Gain (80 — 120) % of Damage as Extra Physical Damage
+Atziri's Splendour Sacrificial Regalia
+Body Armours
+Requires: Level 65
++1 to Level of all Corrupted Skill Gems
+Only Soul Cores can be Socketed in this item
+Has no Attribute Requirements
+(80 — 120) % increased Armour , Evasion and Energy Shield
++(10 — 20) % to all Elemental Resistances
+Skills from Corrupted Gems have 50 % of Mana Costs Converted to Life Costs
+This item gains bonuses from Socketed Soul Cores as though it was also a [Random socketable equipment type]
+Has 6 Augment Sockets (Hidden)
+Immaculate Adherence Solar Amulet
+Amulets
+Requires: Level 30
++(10 — 15) to Spirit
+100 % of Damage is taken from Mana before Life
+Cannot have Energy Shield
+Convert 100% of maximum Energy Shield to maximum Divinity
+(0 — 100) % increased maximum Divinity
+20 % reduced maximum Divinity per Corrupted Item Equipped
+Skills Cost Divinity instead of Mana or Life
+Passive /3
+Essence Transference
+SubTree: Breach
+Essences near Breaches or in areas with Hives have 20 % chance to gain an Essence of the Breach
+Offerings to the Queen
+SubTree: Incursion
+A Rare or Unique Monster in the Area is Corrupted when Vaal Beacons are activated
+Heart of Corruption
+Applies to Level 75 + Areas
+Requires completing the Burning Monolith
+Rare Monsters in Corrupted Nexuses have a 35 % increased chance of Monster Modifiers
+Corrupted Mods /125
+Corrupted Items
+Certain items can be found Corrupted or made Corrupted using a Vaal Orb, changing their properties unpredictably. /
+Most methods of item crafting and modification cannot be used on Corrupted items. There is no penalty for using Corrupted items.
+Level Domain Description
+1 Item (15 — 25) % increased Armour Armour
+1 Item (15 — 25) % increased Evasion Rating Evasion
+1 Item (15 — 25) % increased Energy Shield Energy Shield
+1 Item (15 — 25) % increased Armour and Evasion Armour Evasion
+1 Item (15 — 25) % increased Armour and Energy Shield Armour Energy Shield
+1 Item (15 — 25) % increased Evasion and Energy Shield Evasion Energy Shield
+1 Item (10 — 20) % reduced Attribute Requirements
+1 Item (3 — 5) % additional Physical Damage Reduction Physical
+1 Item (10 — 20) % of Damage taken Recouped as Life Life
+1 Item (10 — 20) % of Damage taken Recouped as Mana Life Mana
+1 Item Leech 3 % of Physical Attack Damage as Life Life Physical Attack
+1 Item Leech 2 % of Physical Attack Damage as Mana Mana Physical Attack
+1 Item +1 % to all Maximum Elemental Resistances Elemental Fire Cold Lightning Resistance
+1 Item +(30 — 40) to maximum Life Life
+1 Item +(20 — 25) to maximum Mana Mana
+1 Item (15 — 25) % increased Armour Armour
+1 Item (15 — 25) % increased Evasion Rating Evasion
+1 Item (15 — 25) % increased maximum Energy Shield Energy Shield
+1 Item (40 — 50) % increased Thorns damage Damage
+1 Item +(13 — 19) % to Chaos Resistance Chaos Resistance
+1 Item +(20 — 25) % to Fire Resistance Elemental Fire Resistance
+1 Item +(20 — 25) % to Cold Resistance Elemental Cold Resistance
+1 Item +(20 — 25) % to Lightning Resistance Elemental Lightning Resistance
+1 Item +(1 — 3) % to Maximum Fire Resistance Elemental Fire Resistance
+1 Item +(1 — 3) % to Maximum Cold Resistance Elemental Cold Resistance
+1 Item +(1 — 3) % to Maximum Lightning Resistance Elemental Lightning Resistance
+1 Item +(20 — 30) to Spirit
+1 Item Damage Penetrates (10 — 15) % Fire Resistance Damage Elemental Fire
+1 Item Damage Penetrates (10 — 15) % Cold Resistance Damage Elemental Cold
+1 Item Damage Penetrates (10 — 15) % Lightning Resistance Damage Elemental Lightning
+1 Item Break (10 — 15) % increased Armour
+1 Item (5 — 10) % increased Quantity of Gold Dropped by Slain Enemies
+1 Item +1 to Maximum Endurance Charges
+1 Item +1 to Maximum Frenzy Charges
+1 Item +1 to Maximum Power Charges
+1 Item +(50 — 100) to Accuracy Rating Attack
+1 Item (3 — 5) % increased Movement Speed Speed
+1 Item (20 — 30) % increased Stun Threshold
+1 Item (20 — 30) % increased Freeze Threshold Elemental Cold Ailment
+1 Item (20 — 30) % reduced Slowing Potency of Debuffs on You
+1 Item Regenerate (1 — 2) % of maximum Life per second Life
+1 Item (15 — 25) % increased Life Regeneration rate Life
+1 Item (20 — 30) % increased Mana Regeneration Rate Mana
+1 Item (10 — 15) % increased Block chance
+1 Item +3 % to maximum Block chance
+1 Item (20 — 25) Life gained when you Block Life
+1 Item (10 — 15) Mana gained when you Block Mana
+1 Item +(5 — 10) % to all Elemental Resistances Elemental Fire Cold Lightning Resistance
+1 Item +1 to Level of all Fire Spell Skills Elemental Fire Caster Gem
+1 Item +1 to Level of all Cold Spell Skills Elemental Cold Caster Gem
+1 Item +1 to Level of all Lightning Spell Skills Elemental Lightning Caster Gem
+1 Item +1 to Level of all Chaos Spell Skills Chaos Caster Gem
+1 Item +1 to Level of all Physical Spell Skills Physical Caster Gem
+1 Item +1 to Level of all Minion Skills Minion Gem
+1 Item +1 to Level of all Melee Skills Attack
+1 Item +1 to Level of all Trap Skill Gems
+1 Item (10 — 15) % increased Rarity of Items found
+1 Item (20 — 30) % increased Damage Damage
+1 Item (4 — 6) % increased Skill Speed Speed
+1 Item (15 — 20) % increased Critical Damage Bonus Damage Critical
+1 Item +1 to Level of all Skills Gem
+1 Item +(10 — 15) to Strength Attribute
+1 Item +(10 — 15) to Dexterity Attribute
+1 Item +(10 — 15) to Intelligence Attribute
+1 Item Debuffs you inflict have (20 — 30) % increased Slow Magnitude
+1 Item (20 — 30) % increased Weapon Swap Speed Attack Speed
+1 Item Life Flasks gain (0.08 — 0.17) charges per Second
+1 Item Mana Flasks gain (0.08 — 0.17) charges per Second
+1 Item Charms gain (0.08 — 0.17) charges per Second Charm
+1 Item (15 — 25) % increased Physical Damage Damage Physical Attack
+1 Item (20 — 30) % increased Spell Damage Damage Caster
+1 Item (40 — 60) % increased Spell Damage Damage Caster
+1 Item (15 — 25) % increased Spirit
+1 Item Adds (9 — 14) to (15 — 22) Fire Damage Damage Elemental Fire Attack
+1 Item Adds (13 — 20) to (21 — 31) Fire Damage Damage Elemental Fire Attack
+1 Item Adds (8 — 12) to (13 — 19) Cold Damage Damage Elemental Cold Attack
+1 Item Adds (11 — 17) to (18 — 26) Cold Damage Damage Elemental Cold Attack
+1 Item Adds (1 — 2) to (29 — 43) Lightning Damage Damage Elemental Lightning Attack
+1 Item Adds (1 — 3) to (41 — 61) Lightning Damage Damage Elemental Lightning Attack
+1 Item Adds (7 — 11) to (12 — 18) Chaos damage Damage Chaos Attack
+1 Item Adds (10 — 16) to (17 — 25) Chaos damage Damage Chaos Attack
+1 Item (6 — 8) % increased Attack Speed Attack Speed
+1 Item +(5 — 10) % to Critical Damage Bonus Damage Attack Critical
+1 Item Causes (20 — 30) % increased Stun Buildup
+1 Item (10 — 20) % increased Melee Strike Range with this weapon Attack
+1 Item (10 — 15) % chance to cause Bleeding on Hit Physical Attack Ailment
+1 Item (10 — 15) % chance to Poison on Hit with this weapon Chaos Attack Ailment
+1 Item Grants 1 Rage on Hit
+1 Item (10 — 15) % chance to Maim on Hit Attack
+1 Item (5 — 10) % chance to Blind Enemies on hit
+1 Item (20 — 30) % increased Elemental Damage with Attacks Damage Elemental Fire Cold Lightning
+1 Item (40 — 50) % increased Elemental Damage with Attacks Damage Elemental Fire Cold Lightning
+1 Item Bow Attacks fire 1 additional Arrows Attack
+1 Item Loads an additional bolt Attack
+1 Item (20 — 30) % increased Flammability Magnitude Elemental Fire Ailment
+1 Item (20 — 30) % increased Freeze Buildup Elemental Cold Ailment
+1 Item (20 — 30) % increased chance to Shock Elemental Lightning Ailment
+1 Item (20 — 30) % increased Critical Hit Chance for Spells Caster Critical
+1 Item Gain (20 — 25) Life per enemy killed Life
+1 Item Gain (10 — 15) Mana per enemy killed Mana
+1 Item (10 — 15) % increased Cast Speed Caster Speed
+1 Item (20 — 30) % faster start of Energy Shield Recharge Energy Shield
+1 Item Allies in your Presence deal (20 — 30) % increased Damage Damage
+1 Item Allies in your Presence have (5 — 10) % increased Attack Speed Attack Speed
+1 Item Allies in your Presence have (5 — 10) % increased Cast Speed Caster Speed
+1 Item Allies in your Presence have (10 — 15) % increased Critical Damage Bonus Damage Critical
+1 Item (20 — 30) % chance to Pierce an Enemy
+1 Item Projectiles have (10 — 20) % chance to Chain an additional time from terrain
+1 Jewel +(4 — 6) to Strength Attribute
+1 Jewel +(4 — 6) to Dexterity Attribute
+1 Jewel +(4 — 6) to Intelligence Attribute
+1 Jewel +(5 — 10) % to Fire Resistance Elemental Fire Resistance
+1 Jewel +(5 — 10) % to Cold Resistance Elemental Cold Resistance
+1 Jewel +(5 — 10) % to Lightning Resistance Elemental Lightning Resistance
+1 Jewel +(3 — 7) % to Chaos Resistance Chaos Resistance
+1 Jewel Immune to Maim
+1 Jewel You cannot be Hindered
+1 Jewel Corrupted Blood cannot be inflicted on you Physical Ailment
+1 Jewel Cannot be Blinded
+1 Monster
+1 Monster hits against you have decimating strike [1]
+1 Monster hits against you have culling strike [1]
+1 Monster cannot be dominated [1] / corpse cannot be destroyed [1] / monster raises after death [1]
+1 Monster is gigantic [1]
+1 SanctumRelic (8 — 10) % increased Honour restored
+Community Wiki
+Edit
+Corrupted
+Corrupted is a special modifier and item tag. Items and craftable objects with the Corrupted tag cannot be altered further through regular crafting methods, and cannot be reversed. The process of making something corrupted is referred to as corruption.
+Sources of corrupted items
+Using a Vaal Orb on items, strongboxes, or other eligible objects will cause them to become corrupted and may also result in one of several unpredictable outcomes, dependent on base type or item class and item level.
+In Jiquani's Sanctum in Act 3, there's a Corruption Altar ("Paquate's Mechanism") that gives you a one-time use of corrupting an item.
+Corrupted strongboxes may contain corrupted items.
+Item rewards offered in the Trial of Chaos are typically corrupted.
+Corruption enchantment modifiers
+Corruption enchantments or Vaal enchantments are special enchantment modifiers from a pool dependent on the item's item class and item level. They are displayed in red, visually distinct from other enchantments. They do not replace existing enchantments. Similarly, adding enchantments such as by socketing runes or soul cores will not replace existing corruption enchantments.
+Corruption outcomes
+When an item is corrupted, or drops corrupted, one of the following outcomes will apply at random. The specific effect within each outcome may use a weight system dependent on item level and item class/base type.
+Non-unique equipment
+No change.
+Reroll up to half of the item's explicit modifiers.
+Adds a special Vaal enchantment to the item, highlighted in red.
+Adds an item socket to martial weapons and armour, ignoring socket limits.
+Unique equipment
+No change.
+Applies a modifier magnitude multiplier of 0.78x to 1.22x.
+Adds a special Vaal enchantment to the item, highlighted in red.
+Adds a item socket to martial weapons and armour, ignoring socket limits.
+Gems
+No effect (other than adding the corrupted property).
+Add or subtract one level. Max level gems can exceed their normal maximum this way.
+Add or remove a socket.
+Add or subtract ?% quality.[confirmation needed]
+Corrupted gems can still be leveled using Uncut Gems of a higher base level.
+Trinkets
+?
+Jewels
+?
+Waystones
+No change.
+Increase the Waystone's Tier by 1, randomizing its modifiers.
+Note: this is the only way to obtain a Waystone (Tier 16) , by corrupting a Waystone (Tier 15) .
+Special outcomes
+It is currently unknown if certain unique items can be obtained as a result of corrupting certain item types.
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

@@ -1,0 +1,78 @@
+﻿Guia Completo de Crafting PoE2: Método Future Faction
+Fonte: Vídeo I Made 100s of Divines With PoE2's Stupidest Crafting Method! — Canal XTheFarmerX
+1. Visão Geral e Mecânica do Método
+* O que é: Uso do Omen of Future Faction combinado com um Preserved Rib em um item raro preparado. Isso transforma o item em um equipamento corrompido com 6 modificadores profanados (desecrated mods) (3 prefixos e 3 sufixos).
+* Por que funciona: Cada revelação apresenta 3 opções de modificadores e bloqueia as opções anteriores, permitindo usar o Omen of Echo para rerrolar escolhas ruins e direcionar os melhores tiers.
+* Bases aplicáveis: Embora demonstrado em capacetes de Energy Shield (Ancestral Tiara), a lucratividade é comprovada em capacetes de Armadura, peitorais (Body Armours) e botas.
+* Nota de mercado: Evite saturar exatamente a mesma base do vídeo se o mercado estiver sobrecarregado; aplique a mesma lógica em outras bases Tier 1 equivalentes.
+2. Compra e Filtro das Bases (Trade)
+* Tier da Base: Escolha sempre bases de Tier 1 (requisito de nível 80), pois possuem a maior defesa base nativa (ex.: Ancestral Tiara com 131 ES base; Imperial Great Helm para armadura).
+* Item Level (ilvl): Exija ilvl 82 ou superior. O ilvl 82 libera o Tier 1 de todas as resistências elementais (Fogo, Gelo, Raio). (Chaos Res Tier 1 exige menos, mas o ilvl 82 é o padrão ideal e acessível).
+* Restrições obrigatórias no filtro de Trade:
+   * Não pode estar Corrompido (Corrupted: No).
+   * Não pode estar Santificado (Sanctified: No).
+   * Não pode estar Não-Revelado (Unrevealed: No).
+   * Não pode já ter modificador Profanado (Desecrated: No — se já tiver um Rib aplicado, o Omen of Future Faction não funciona).
+* Dica de Economia de Ouro (Gold Fee): Itens raros custam cerca de 35.000 de ouro de taxa no mercado. Filtre por taxa máxima de ouro (~13.000) ou compre bases Normais/Mágicas e transforme-as em raras manualmente.
+3. Checklist Obrigatório Pré-Craft (Antes de Corromper)
+Como o Omen of Future Faction corrompe o item imediatamente ao aplicar o Preserved Rib, você não poderá alterar sockets, qualidade ou raridade posteriormente. Execute este checklist em lote no seu inventário antes de começar:
+
+
+1. Identificar: Use Scroll of Wisdom em todas as bases mágicas/raras não identificadas.
+2. Tornar Raro: Use Orb of Alchemy (ou Orb of Transmutation + Regal Orb) para garantir que todos os itens sejam Raros. (O número de mods existentes no raro não importa, pois serão substituídos pelos 6 mods profanados).
+3. Qualidade 20%: Aplique Armourer's Scrap em todos até atingir 20% de qualidade.
+4. Engastes (Sockets): Garanta os sockets abertos antes de corromper (1 socket para capacetes/botas; 2 sockets para peitorais).
+4. Execução do Craft e Regras de Modificadores
+Ative o Omen of Future Faction no inventário e clique com o Preserved Rib no item preparado. Em seguida, revele os modificadores seguindo estas regras de decisão:
+A. Prefixos (Foco: Defesa Máxima)
+Para capacetes de Energy Shield (e lógica equivalente para Armadura):
+
+
+* Núcleo Obrigatório: É essencial combinar Flat ES + % ES (pelo menos Tier 3 de cada). Sem estes dois juntos, a defesa final não atinge o valor necessário para o mercado de alto nível.
+* 3º Prefixo (Flexível):
+   * Hybrid ES (% ES + Life/Mana): Excelente para empurrar o ES total acima de 400–450+. (Nota: Tier 1 % ES chega a 100%, enquanto Tier 1 Hybrid chega a 42%, portanto nunca substitua % ES puro por Hybrid se precisar escolher).
+   * Item Rarity (Prefixo): Recomendado apenas se já possuir ou conseguir fechar Flat ES + % ES altos, E se conseguir obter Item Rarity também nos sufixos (o combo de "Double Rarity" aumenta significativamente o valor do item).
+* Capacetes de Armadura (Diferença de prioridade): Valorizam Vida máxima (Life) e alta armadura nos prefixos, em vez de ES/Mana.
+B. Sufixos (Hierarquia de Valor em Capacetes de ES)
+1. Critical Strike Chance (Tier 1 ou Tier 2): O sufixo mais valioso do mercado para ES. Prioridade máxima.
+2. Item Rarity (Tier 1 ou Tier 2): Segundo atributo mais valioso (não compromete a defesa nos sufixos, apenas resistências secundárias).
+3. +2 to Level of all Minion Skills: Alto valor comercial, com atenção à sinergia:
+   * +1 Minions é considerado sem valor comercial expressivo.
+   * Proibição de combo: Evite escolher Crit Chance junto com +2 Minions (builds de lacaios geralmente não escalam dano crítico, tornando um dos atributos inútil).
+4. Resistências Elementais (Tier 1 a Tier 3): Úteis para complementar itens de alto ES. Atributos baixos (ex.: Tier 7) não agregam valor expressivo.
+5. Chaos Resistance (Tier 1 ou Tier 2): Atributo premium para builds que não utilizam Chaos Inoculation. Pode valorizar consideravelmente capacetes de 450+ ES.
+5. Gerenciamento de Omen of Echo (Controle de Custo)
+O Omen of Echo representa o principal custo operacional (~3 Chaos / ~1/3 de Divine cada). Aplique o recurso com critério:
+
+
+* Estratégia Econômica ("Raw Dog"): Revele o primeiro prefixo sem Echo. Só ative o Echo se acertar um atributo favorável (ex.: Tier 1 ou Tier 2 de Flat ES, % ES ou Hybrid) para buscar o segundo atributo complementar.
+* Estratégia Agressiva ("Echo off rip"): Utilize um Echo logo na primeira revelação para maximizar a chance de obter Tier 1/Tier 2 de defesa. Se a seleção falhar com atributos baixos, interrompa o uso de Echoes nesse item específico.
+* Investimento em Sufixos: Se os prefixos principais forem consolidados (ex.: capacete direcionado a 400+ ES), utilize Echo nos sufixos para buscar Crit Chance, Rarity, +2 Minions ou Resistências Tier 1/2.
+* Critério de Descarte: Se os prefixos falharem (ES baixo sem Rarity), desative o Echo e revele os sufixos restantes sem custos adicionais. Excepcionalmente, combinações raras nos sufixos (+2 Minions + Tier 1 Rarity + Resistência alta) ainda podem recuperar o valor do item.
+6. Precificação (Price Checking) e Venda Rápida
+* Breakpoints de Defesa: Filtros de busca no mercado utilizam valores arredondados como 400 ES, 425 ES e 450 ES. Capacetes que atingem a faixa de 450 ES possuem precificação desproporcionalmente maior do que itens na faixa de 446 ES.
+* Cálculo com Runas (Iron Rune): Ferramentas de verificação de preço por vezes não somam o bônus da runa automaticamente. A aplicação de uma Iron Rune no socket adiciona aproximadamente 20 a 40 de ES ao valor final exibido, permitindo alcançar o breakpoint superior.
+* Análise de Liquidez:
+   * Ao verificar itens equivalentes no mercado, analise o tempo de listagem.
+   * Se itens similares estão anunciados há 8 a 12 horas sem conversão, evite listar pelo mesmo valor.
+   * Aplique uma margem competitiva (undercut) de 10% a 20% para acelerar o retorno de capital. Se não houver venda em poucas horas, reajuste o valor gradualmente.
+* Gestão de Refugos: Itens intermediários servem para amortização de custos operacionais; a maior parcela do lucro provém dos acertos de alto valor (itens de 10 a 50 Divines).
+7. Resumo Financeiro e Expectativa de Variância
+Métrica
+	Amostra de Teste (12 Capacetes)
+	Amostra Ampliada (72 Capacetes)
+	Investimento Total
+	~147 Chaos (~15 Divines)
+	~50–60 Divines
+	Composição de Custos
+	Bases (~12c), Scraps (~20c), Ribs (~10c), Future Faction (<1c), 35 Echoes (~105c)
+	Proporcional à amostra base
+	Faturamento Estimado
+	~60 Divines
+	~250–300 Divines
+	Lucro Líquido
+	~45 Divines (~3.75 Div/item)
+	~200–250 Divines (~3 Div/item)
+	
+
+* Variância do Método: O processo apresenta alta expectativa matemática positiva com oscilações pontuais. É comum registrar sequências de 5 a 8 itens com retorno reduzido, seguidas por acertos expressivos de 20+ Divines que cobrem o custo do lote e consolidam a margem de lucro.

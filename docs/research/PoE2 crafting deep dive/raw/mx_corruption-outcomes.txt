@@ -1,0 +1,200 @@
+ Corruption Outcomes - Path of Exile 2 
+ Browse Games NEWS 
+ All News News 
+ ARPG 
+ Diablo IV ARPG 
+ Diablo III ARPG 
+ Diablo II: Resurrected ARPG 
+ Hell Clock ARPG 
+ Path of Exile ARPG 
+ Path of Exile 2 ARPG 
+ Last Epoch ARPG 
+ MMORPG 
+ Lost Ark MMORPG 
+ World of Warcraft MMORPG 
+ World of Warcraft: Forever MMORPG 
+ Blue Protocol: Star Resonance MMORPG 
+ LOOTER SHOOTER 
+ Borderlands 4 Looter Shooter 
+ RPG 
+ Clair Obscur: Expedition 33 RPG 
+ Home Home 
+ Getting Started Getting Started 
+ Build Guides Build Guides 
+ Tier Lists Tier Lists 
+ Meta Meta 
+ Currency Currency 
+ Resources Resources 
+ Tools Tools 
+ PoE2Planner PoE2Planner 
+ Community Builds Community Builds 
+ Path of Exile 2 
+ Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+ Path of Exile 2 
+ Resources 
+ Corruption Outcomes 
+ Path of Exile 2 
+ Corruption 
+ Table of Contents
+ 1 . Corruption 
+ 2 . Rare Gear Corruption 
+ 3 . Unique Item Corruption 
+ 4 . Jewel Corruption 
+ 5 . Waystone Corruption 
+ 6 . Atziri's Corruption 
+ 7 . Misc Corruption 
+ 8 . Summary 
+ 9 . Changelog 
+ Corruption Outcomes
+ Early Access
+ Updated May 24, 2026 Changelog Get Link 
+ Settings 
+ Follow 
+ Written by aer0 Content Creator 
+ About
+ My name is aer0, and I make builds in Path of Exile. I am often known for my love of cold skills, as I believe freezing enemies is one of the strongest defensive layers in the game. I tend to shy away from the meta in order to find powerful, and often cheaper, alternatives. I have been making build guides since 3.17 and have been playing since 2.4 in 2016.
+ The Vaal worshiped corruption, harnessing the Beast's power to create an item known as the Vaal Orb . These powerful Vaal Orbs modify items in unpredictable ways, leaving them irrevocably Corrupted in the process. Corruption can make your item better by adding special modifiers or enhancing affixes. It can also make an item worse by removing, weakening, or rerolling existing modifiers. Corrupting an item is always a gamble, sometimes you win, sometimes you lose.
+ Almost everything in Path of Exile 2 can be corrupted, this includes the equipment your character wears, the Jewels you socket into your Passive Skill Tree , and even the Gems you wield to gain access to powerful skills. In each case, Corruption modifies things in a different way.
+ Corruption is also final, as the items cannot be modified by currency items afterward. So make sure you finish crafting your items, increasing the quality, and adding sockets before you use a Vaal Orb . You can socket new Runes or Soul cores or level up a Corrupted Skill Gem.
+ The ancient Vaal taught the value of corruption, and now many Exiles harness it to enhance their gear, empower their Waystones and destroy a good few items in the process.
+ The Corruption Altar found in Act 3 of the campaign, Corrupts one of your items. 
+ Early Access 
+ Path of Exile 2 is going to change frequently over the Early Access period. Pin this post to be notified when we know more and something new is added during early access.
+Corruption
+ Using a Vaal Orb is always a gamble as the results can be both positive and negative. Unlike an Orb of Chance , the Vaal Orb cannot delete an item out of existence. However, it can do a variety of things that greatly reduce an item's value such as;
+ Randomizing up to 3 affixes on a Rare item.
+ Rerolling a Unique affix to below the minimum value.
+ Permanently lowering a Gem's level by 1.
+ Vaal Orbs can also add powerful upsides like:
+ Adding a Corrupted Enchantment.
+ Rerolling a Unique affix to above the maximum value.
+ Transforming all of 6 affixes on a Waystone into Prefixes or Suffixes.
+ But above all, Vaal Orbs are unpredictable, so they can also do nothing. If you want your Corruption outcomes to be more interesting, use an Omen of Corruption to eliminate this outcome for most items. While the "Nothing Happens" outcome is eliminated, there are cases where an Omen of Corruption results in no visible change to an item. This can include;
+ Divining a Unique affix, and hitting or rounding to the same value as before.
+ A Corruption result that would be impossible like adding a Socket to a Gem with 5 Sockets.
+ Randomizing an affix and by chance, adding the same one back. This is extremely rare but possible.
+ Learn More 
+ Vaal Orbs can drop anywhere, but they are a common reward from the Trial of Chaos . On the other hand, you obtain Omens of Corruption by completing the Ritual endgame mechanic.
+Rare Gear Corruption
+ There are several outcomes when corrupting Magic / Rare gear.
+ Nothing happens
+ 1-3 Affixes are randomized
+ Add a Corrupted enchantment
+ Special outcome: Helmet , Gloves , Boots , Chestpiece , Shield , Focus , Martial Weapons : +1 Socket (ignoring limit)
+ Wand , Staff : Quality increases (up to 23%)
+ Pandemonium Dash 
+ It's a bit hard to name a single best outcome, the real answer is; it depends on the item and your build. However, here are a few general guidelines. Adding another socket is a great outcome. This can be used to fix problems like Resistances , add damage and defenses , or increase your item rarity to get better loot as you kill monsters. Enchantments can also be a great Corruption outcome. Some enchantments are very powerful, such as rolling +20-30 Spirit on your Helmet. But others are less useful (or at least more niche) such as 10-20% reduced attribute requirements .
+ Because you can't get a socket on caster weapons, amulets, belts, or rings, these items are less desirable corruption targets. There's a lot more risk and less reward as you want a good Corrupted enchantment. Randomizing affixes is likely to make your item worse, but from time to time it can be beneficial, removing a low tier or undesirable affix in favor of something more useful.
+Unique Item Corruption
+ There are several outcomes when corrupting Unique items.
+ Nothing happens
+ Affixes divined (up to 0.78-1.22 current roll)
+ Add a Corrupted enchantment
+ Special outcome: Helmet , Gloves , Boots , Chestpiece , Shield , Focus , Martial Weapons : +1 Socket (ignoring limit)
+ Wand , Staff : Quality increases (up to 23%)
+ Mahuxotl's Machination 
+ Some items, like Mahuxotl's Machination greatly benefit from both an additional socket or an increase to the magnitude of a unique affix. You can get 3 sockets, allowing for even more Soul Cores to be amplified, or you can amplify the power of the 2 existing Soul Cores by up to 800%.
+ For most Uniques , a Socket is nice, but the best case scenario is increasing the magnitude of a unique affix. After all, you're probably using that item for its unique affixes so making them better improves the item. This also means reducing the magnitude of these unique affixes greatly reduces an item's value. An Ingenuity that gives +32% increased bonuses gained from Equipped Rings is far less powerful than the default minimum of 40%.
+ On the other hand, the Gain 20-30% of Maximum Mana as Extra Maximum Energy Shield affix on The Everlasting Gaze is unscalable. This means it cannot be increased or reduced by corruption, so the most desirable outcome is an enchantment like +1 to All Skills ! On Unique Jewels and Uniques with powerful unscalable values look for enchantments (and Sockets when they can get them).
+Jewel Corruption
+ There are several outcomes when corrupting Magic / Rare Jewels.
+ Nothing happens
+ 1-3 Affixes are randomized
+ Add a Corrupted enchantment
+ Add or Remove an affix, ignoring normal limits
+ This can result in a Jewel with 3 Prefixes and 2 Suffixes or 2 Prefixes and 3 Suffixes. It can also delete the best modifier from your build defining jewel.
+ Unique Jewels have a slightly different set of outcomes.
+ No change (50%)
+ Add a Corrupted enchantment
+ Apply a modifier magnitude multiplier of 0.78x to 1.22x to explicit modifiers. Applies before quality effects.
+ Hypnotic Breath 
+ Enchantments add valuable Attributes to your build or fix missing Resistances. This makes them a great Corruption outcome on Jewels , regardless of your build.
+ On the other hand, having an additional affix can be a great outcome for Rare jewels, when you roll a useful modifier. If you're corrupting Magic jewels to use in an Adorned setup they become Rare when gaining affixes.
+Waystone Corruption
+ There are several outcomes when corrupting Magic / Rare Waystones.
+ Nothing happens
+ +1 Tier/-1 Tier (Min 1, max 16)
+ Convert all affixes into Prefixes or Suffixes
+ Add random affixes to a Rare Waystone
+ This can result in a Waystone with 5 Prefixes and 5 Suffixes greatly increasing the rewards and the danger.
+ Arcane Panorama 
+ Waystones are among the most commonly corrupted items. When you have 6 Prefixes, you get all of the rewards with none of the difficulty increases! On the other hand, 6 Suffixes maximizes your Waystone drop chance making for an extremely lethal map while maximizing your chance at getting Fragments from Citadel bosses.
+ Adding random Affixes further enhances the rewards and the danger found in your Maps. With this Corruption outcome your Waystone can have 5 Prefixes and 5 Suffixes. These Waystones can be extremely rewarding, but you need to be able to deal with the superpowered monsters that just got buffed by 5 Suffixes.
+ Alternatively, when you Corrupt a Waystone (Tier 15) , it can increase the Tier by 1, creating a Waystone (Tier 16) . Higher tier Waystones are more rewarding, because you can farm only the most valuable item bases in the game by fighting level 82 enemies. The easiest way to do this is to raise the zone level to 82 through a combination of a Waystone (Tier 16) , Irradiation and the Beast's Corrupted influence.
+ Learn More 
+ Check out our Waystone Rolling guide (coming soon) to learn more about how to maximize the value from your Waystones.
+Atziri's Corruption
+ There are several other sources of Corruption that can be found in the Temple of Atziri. 
+ Quality
+ The Vaal Infuser can modify a Martial weapon, Caster weapon or Armour with additional quality beyond 20%, up to 30%. Each use of this infuser has a chance to add 1-2% quality or Corrupt the item. This Corruption cannot modify the item unpredictably like a Vaal Orb , so you don't need to worry about bricking it. However, once it chooses Corruption, the item can no longer be modified. 
+ Double Corruption
+ The Architect's Orb has a 50/50 chance to add a second Enchantment to an item, allowing an item to reach new powerful heights. However, a failure results in the item being destroyed. Only do this if you can afford to replace the item. This orb can only add an enchantment, not any of the other typical Corruption outcomes.
+ Uniques
+ The Vaal Cultivation Orb is an orb designed to modify many different Unique items. The orb can replace up to two modifiers on a Vaal Unique, selecting from a list of special hidden modifiers. For non-Vaal Uniques, this orb changes the Unique into a new Corrupted Unique of the same class (i.e. a Ring to a Ring).
+ Tablets
+ The Ancient Infuser can modify tablets to make them more difficult and rewarding. The outcomes of this orb are as follows:
+ Add a random tablet modifier, bypassing its default modifier limit.
+ Add up to 10 additional uses.
+ Transform the tablet into a random type of tablet, rerolling all of its modifiers.
+ Destroy the tablet.
+Misc Corruption
+ What else can you Corrupt and what are the outcomes?
+ Skill Gems
+ Nothing Happens
+ +1 Level/-1 Level (updates with gem level)
+ +1 Socket/-1 Socket (cannot be modified further)
+ -7% to +3% quality (cannot be modified further)
+ There are 2 valuable uses for Skill Gem Corruption. First up, early in a League or in SSF you can Corrupt your skills in hopes of adding a socket. This saves you from needing to use more expensive Socket Currencies like Greater Jeweller's Orb or Perfect Jeweller's Orb . However, you can't modify the quality or sockets after Corruption.
+ Alternatively, you can min-max your skills by raising their level from 20 to 21. This can help you hit skill breakpoints, or get a bit more damage on your main ability. You can use any level of Skill Gem for this as you're able to level a gem up to 20 after Corrupting it. The +1 Level Corrupted property stays with the gem as you level it! Remember to add quality/sockets before you begin Corrupting gems.
+ Skill gems also get access to an orb found in Atziri's Temple: the Crystallised Corruption . This provides a chance at a second corruption outcome, but cannot choose the same one twice. This has a 50/50 chance to destroy the gem, so choose wisely!
+ Charms & Flasks
+ You can Corrupt Charms and Flasks to modify the quality up to 23%, but this is usually not very impactful.
+ Glimpse of Chaos
+ Glimpse of Chaos is a unique case. You can modify this item even after Corrupting it. In addition, it has some extra unpredictable Corruption outcomes, such as being able to gain multiple enchantments or transforming itself into a different item entirely. Feeling lucky, Exile?
+ Glimpse of Chaos 
+ Essences
+ Use a Vaal Orb on an imprisoned monster to unpredictably modify the Essences it possesses.
+ Change the number of Essences.
+ Reroll all the Essences to the same type.
+ Upgrade Essences to Greater Essences. Greater Essences are upgraded to Corrupted Essences; Hysteria, Delirium, Horror and Insanity
+ This increases the difficulty of the fight, be careful you don't corrupt an Essence into a monster your build can't handle. The Corrupted Essences have unique combat mechanics and provide potent effects when used to craft items.
+Summary
+ Use a Vaal Orb to Corrupt your gear, modifying it unpredictably.
+ The item might gain a special Corruption-only enchantment, or an additional socket, ignoring the normal limit.
+ Alternatively, the affixes could be randomized or have their magnitudes modified.
+ It can also do nothing, though you can use an Omen of Corruption to prevent this for most items.
+ Corrupted items cannot by modified further.
+ You can Corrupt your Waystones to make them more rewarding, more dangerous, or both.
+ Essences can be changed by Corruption, improved into Greater Essences or transformed into powerful Corrupted Essences.
+ Credits
+ Written by: aer0 
+Content Reviewed by: Crouching_Tuna 
+ Changelog
+ May 22, 2026 
+ Updated for new corruption outcomes from the 0.4 Fate of the Vaal League
+ March 27, 2025 
+ Added Essence Corruption Outcomes based on Dawn of the Hunt reveal.
+ March 8, 2025 
+ Guide written for Early Access
+ Advertisement
+ This website is supported by ads. 
+ Related Posts
+ Minion Army Infernalist 
+ The Comprehensive League Start Leveling Guide Getting Started 
+ The Best Leveling Uniques Meta 
+ Hot Topics
+ Minion Disciple of Varashta 
+ Minion Army Shaman 
+ Minion Army Spirit Walker 
+ Poisonburst Arrow Acolyte of Chayula Build Guides 
+ Hollow Focus Storm Wave Martial Artist 
+ Join the Community
+ Terms of Service 
+ Privacy Policy 
+ Accessibility 
+ Refund Policy 
+ Contact Us 
+ Cookie Policy 
+ © 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. 
+No part of this website or its content may be reproduced without the copyright owner's permission.
+ Maxroll is a registered trademark of IGN Entertainment, Inc.

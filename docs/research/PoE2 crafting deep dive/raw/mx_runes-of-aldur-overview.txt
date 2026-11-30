@@ -1,0 +1,133 @@
+ Runes Of Aldur Overview for Path of Exile 2 Return of the Ancients 0.5.4 | Maxroll.gg 
+ Browse Games NEWS 
+ All News News 
+ ARPG 
+ Diablo IV ARPG 
+ Diablo III ARPG 
+ Diablo II: Resurrected ARPG 
+ Hell Clock ARPG 
+ Path of Exile ARPG 
+ Path of Exile 2 ARPG 
+ Last Epoch ARPG 
+ MMORPG 
+ Lost Ark MMORPG 
+ World of Warcraft MMORPG 
+ World of Warcraft: Forever MMORPG 
+ Blue Protocol: Star Resonance MMORPG 
+ LOOTER SHOOTER 
+ Borderlands 4 Looter Shooter 
+ RPG 
+ Clair Obscur: Expedition 33 RPG 
+ Home Home 
+ Getting Started Getting Started 
+ Build Guides Build Guides 
+ Tier Lists Tier Lists 
+ Meta Meta 
+ Currency Currency 
+ Resources Resources 
+ Tools Tools 
+ PoE2Planner PoE2Planner 
+ Community Builds Community Builds 
+ Path of Exile 2 
+ Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+ Path of Exile 2 
+ Resources 
+ Runes Of Aldur Overview 
+ Path of Exile 2 
+ How to Run 
+ Table of Contents
+ 1 . How to Run 
+ 2 . Runes of Aldur Crafting 
+ 3 . Expedition 
+ 4 . Summary 
+ 5 . Credits 
+ 6 . Changelog 
+ Runes Of Aldur Overview for Path of Exile 2 Return of the Ancients 0.5.4
+ Return of the Ancients 0.5.4
+ Updated June 8, 2026 Changelog Get Link 
+ Settings 
+ Follow 
+ Written by Zizaran Content Creator 
+ About
+ I'm Zizaran, co-director of Path of Exile on Maxroll. I have played over 30k hours of PoE and I'm known for creating events like the gauntlet and focusing on tutorial content for new players. I focus on playing the game at a high level while having very high chat interaction while playing on hardcore. Come drop by and say hi!
+ In patch 0.5 Return of the Ancients each area contains new League mechanic called Runes of Aldur. Learn the ancient art of Runesmithing from Farrow. As you explore, you encounter a runic Remnant. Carve runes onto the Remnant to complete a Runesmithing recipe and determine your reward. Once you carve the runes, the Remnant revives nearby monsters. Slay them to collect your reward.
+ How to Run
+ Path of Exile 2 Early Access 
+ Runes Of Aldur 
+ Choose Runesmithing recipe to create powerful items. 
+ Starting from Act 1 every area contains an ancient Remnant partially covered in symbols. Finish the Runesmithing recipe by placing runes in the empty spots. In simpler terms click on the Remnant, choose one of the offered rewards, and start the encounter.
+ Once you choose a reward, Runic enemies spawn around the Remnant empowered by the Runes you selected. For example, a Fire Rune grants monsters extra Fire Damage, and the Moon Rune Makes them conjure Moon Beams. Longer Runesmithing recipes require more Runes, meaning that the summoned monsters become more powerful but also offer better rewards.
+ Runes of Aldur Crafting
+ Path of Exile 2 Early Access 
+ Runes Of Aldur 
+ Runes of Aldur introduces many new crafting methods and mechanics. Some of these crafting methods allow you to modify Unique items.
+ Runeforging
+ In Runes of Aldur monsters summoned by the Remnant sometimes drop Verisium . This mineral can be used in Runeforging to empower your items with Ward. A unique defensive modifier protecting you from death after your Life pool is depleted. Another use for Verisium is to reforge Unique weapons. With this technique low level Unique items can be upgraded to deal significantly more damage. All of the Kalguuran Unique items can also be reforged changing their modifiers.
+ Meta Crafting
+ Many of the Runsmithing recipes create Augment Runes. These can be socketed into an item to grant it additional modifiers. Many of these Runes modify the items drastically. For example Cadigan's Epiphany destroys all augment sockets in the item and creates a jewel socket.
+ Aldur's Legacy is a special rune that allows you to destroy any Kalguuran or Ezomyte Unique items to create a Rune which empowers an item of the same type with a power of that Unique Item
+ Create Legacy Runes by destroying Unique items with Aldur's Legacy. 
+ There are also Runes that enable meta crafting. For example Uhtred's Sidereus socketed into Boots adds special Chronomancy modifiers to the pool of possible outcomes when crafting that item.
+ Uhtred's Sidereus allows the item to roll the Chronomancy modifiers. 
+ Alloys
+ Another currency items obtained from the Remnants are called Alloys. These allow you to add a guaranteed modifier to an item replacing one of the other ones at random. For example Expansive Alloy adds increased mana cost efficiency modifier to the Helmet or increased presence area of effect to a Body Armour.
+ Alloys allow you to replace a random modifier on an item with a guaranteed one 
+ Ward
+ Ward is a new type of resource that protects you from dying. Unlike Energy Shield which protects your Life pool, Ward takes damage after all of your Life is lost and you die when your Ward reaches 0. Ward regenerates slowly over time.
+ Ward protects you from dying. 
+ Kalguuran Skills
+ Some of the other Runsmithing recipes create Kalguuran Skills. These are special types of Skill Gems that are powered by Ward instead of Mana. For example Repulsion knocks back enemies around the target when you damage it. There are over 40 Kalguuran Skills for you to play around with. These Skills can be used with any damage types and do not require attributes.
+ Kalguuran Skills cost Ward to be used. 
+ Expedition
+ Endgame 
+ Runes Of Aldur 
+ Place the explosives to start the Expedition encounter. 
+ Remnants detonated during the Expedition encounter are the same ones used for the purpose of Runesmithing during the Runes of Aldur encounters. This means that Expedition provides the same rewards as Runes of Aldur such as Runes, Verisium , and Kalguurans Skills.
+ Expedition Farming Guide 
+ Resources 
+ Early Access
+ Expedition
+ Embark onto the Oceans to discover Expeditions, Boss encounters and lucrative Grand Expeditions which are littered with potentially extremely valuable Remnants. Progress the questline which may eventually lead you to a giant spider that's nesting inside a meteor that crashed into the ocean....
+ by cptngarbage Sep 18, 2026 
+ Summary
+ Path of Exile 2 Early Access 
+ Trial of Chaos 
+ Finish the Runesmithing recipe by placing the Runes in the Remnants empty spot.
+ Use Verisium to empower your items with Ward, and to upgrade low level Unique items.
+ Ward is a resource that protects you from dying and is used to power Kalguuran Skills.
+ Socket Runes to add powerful modifiers to the items.
+ Use Alloys to replace a modifier on an item with a guaranteed one.
+ Complete Expedition encounters to obtain more Runes of Aldur rewards.
+ Credits
+ Path of Exile 2 Early Access 
+ Runes Of Aldur 
+ Written by: Zen M 
+ Reviewed by: Tenkiei 
+ Changelog
+ May 29, 2026 
+ Added for Path of Exile 2 Early Access
+ Advertisement
+ This website is supported by ads. 
+ Related Posts
+ 0.3.0 Patch Notes - The Third Edict News 
+ 0.5.0 Patch Notes - Return of the Ancients News 
+ Endgame Activities Resources 
+ Path of Exile 2 Reveal Megapost News 
+ Path of Exile 2 Campaign Walkthrough Getting Started 
+ The Comprehensive League Start Leveling Guide Getting Started 
+ Hot Topics
+ Minion Disciple of Varashta 
+ Minion Army Shaman 
+ Minion Army Spirit Walker 
+ Poisonburst Arrow Acolyte of Chayula Build Guides 
+ Hollow Focus Storm Wave Martial Artist 
+ Join the Community
+ Terms of Service 
+ Privacy Policy 
+ Accessibility 
+ Refund Policy 
+ Contact Us 
+ Cookie Policy 
+ © 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. 
+No part of this website or its content may be reproduced without the copyright owner's permission.
+ Maxroll is a registered trademark of IGN Entertainment, Inc.

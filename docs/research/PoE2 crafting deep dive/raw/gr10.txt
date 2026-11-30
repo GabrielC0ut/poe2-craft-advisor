@@ -1,0 +1,519 @@
+
+Path of Exile 2 is getting its 1.0 update after 2 years in early access, and swords are coming | GamesRadar+
+Skip to main content
+GET Community ACCESS QUICK
+Join the GamesRadar community for quick access. Enter your email below and we'll send confirmation, and sign you up to our newsletter.
+Contact me with news and offers from
+gamesradar
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Welcome
+to
+GamesRADAR+ Community
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest Games News
+Breaking gaming news and updates
+Read Now
+Latest Games Reviews
+Expert verdicts on the newest releases
+Read Now
+See what you’ve unlocked.
+Explore your membership benefits.
+Explore
+Member Exclusives
+Stay Ahead with GamesRadar+
+Get the biggest gaming news, reviews, and releases straight to your inbox.
+Explore
+Sign Out
+0" :style="{ top: offsetTop + 'px' }" x-transition:enter="bf-anim" x-transition:enter-start="bf-hidden" x-transition:enter-end="bf-shown" x-transition:leave="bf-anim" x-transition:leave-start="bf-shown" x-transition:leave-end="bf-hidden" role="region" aria-label="Black Friday deals" data-hawkify-widget-type="bf-banner-sticky" data-hawkify-category="black-friday">
+Black Friday
+The most sought-after deals right now
+See top deals
+Hide top deals
+Most popular
+The Black Friday deals everyone wants
+Our readers' most-wanted products, with the price and the saving at a glance.
+Previous
+Next
+Sponsored : this deal is a paid placement
+Prices were correct when checked but can change. We may earn a commission when you buy through these links.
+See all Black Friday deals
+GamesRadar+
+US Edition
+US
+Canada
+UK
+Australia
+Sign in
+View Profile
+Sign out
+Search
+Search GamesRadar+
+Black Friday
+Best Black Friday PS5 deals live
+Best Black Friday Nintendo Switch 2 deals live
+Best Black Friday board game deals live
+Best Black Friday retro deals live
+Black Friday GTA 6 deals live
+Black Friday deals for Zelda fans
+Games
+Game Insights
+Games News
+Games Features
+Games Reviews
+Games Guides
+Big in 2026
+Big Preview
+Future Games Show
+Golden Joystick Awards
+Genres
+Action Games
+RPGs
+Action RPGs
+Adventure Games
+Third Person Shooters
+FPS Games
+Platforms
+PS5
+Xbox Series X
+PC
+Nintendo Switch
+Nintendo Switch 2
+Tabletop Gaming
+Franchises
+Grand Theft Auto
+Pokemon
+Assassin's Creed
+Monster Hunter
+Fortnite
+Cyberpunk
+Red Dead
+The Elder Scrolls
+The Sims
+Entertainment
+TV Shows
+TV News
+TV Reviews
+Anime Shows
+Sci-Fi Shows
+Superhero Shows
+Animated Shows
+Marvel TV Shows
+Star Wars TV Shows
+DC TV Shows
+Movies
+Movie News
+Movie Reviews
+Big Screen Spotlight
+Superhero Movies
+Action Movies
+Anime Movies
+Sci-Fi Movies
+Horror Movies
+Marvel Movies
+DC Movies
+Streaming
+Apple TV Plus
+Disney Plus
+Netflix
+HBO
+Amazon Prime Video
+Hulu
+Comics
+Marvel Comics
+DC Comics
+Hardware
+Insights
+Hardware News
+Hardware Reviews
+Hardware Features
+Buying Guides
+Computing
+Desktop PCs
+Laptops
+Handhelds
+Peripherals
+Headsets & Headphones
+TVs & Monitors
+Gaming Mice
+Gaming Keyboards
+Gaming Chairs
+Speakers & Audio
+Accessories & Tech
+Gaming Controllers
+Tech
+SSDs & Hard Drives
+VR
+Accessories
+Retro
+Toys & Merch
+Toys & Collectibles
+Lego
+Dungeons and Dragons
+Merch
+Video
+Videos
+GR+ Replay - Submit Your Clips
+G+RLS Podcast
+Edge
+Newsletters
+Explore
+Quizzes
+About Us
+How to pitch to us
+How we score
+Newsarama
+Retro Gamer
+More
+Home
+Black Friday
+View Black Friday
+Best Black Friday PS5 deals live
+Best Black Friday Nintendo Switch 2 deals live
+Best Black Friday board game deals live
+Best Black Friday retro deals live
+Black Friday GTA 6 deals live
+Black Friday deals for Zelda fans
+Games
+View Games
+Game Insights
+Games News
+Games Features
+Games Reviews
+Games Guides
+Big in 2026
+Big Preview
+Future Games Show
+Golden Joystick Awards
+Genres
+Action Games
+RPGs
+Action RPGs
+Adventure Games
+Third Person Shooters
+FPS Games
+Platforms
+View Platforms
+PS5
+Xbox Series X
+PC
+Nintendo Switch
+Nintendo Switch 2
+Tabletop Gaming
+Franchises
+Grand Theft Auto
+Pokemon
+Assassin's Creed
+Monster Hunter
+Fortnite
+Cyberpunk
+Red Dead
+The Elder Scrolls
+The Sims
+Entertainment
+View Entertainment
+TV Shows
+View TV Shows
+TV News
+TV Reviews
+Anime Shows
+Sci-Fi Shows
+Superhero Shows
+Animated Shows
+Marvel TV Shows
+Star Wars TV Shows
+DC TV Shows
+Movies
+View Movies
+Movie News
+Movie Reviews
+Big Screen Spotlight
+Superhero Movies
+Action Movies
+Anime Movies
+Sci-Fi Movies
+Horror Movies
+Marvel Movies
+DC Movies
+Streaming
+View Streaming
+Apple TV Plus
+Disney Plus
+Netflix
+HBO
+Amazon Prime Video
+Hulu
+Comics
+View Comics
+Marvel Comics
+DC Comics
+Hardware
+View Hardware
+Insights
+Hardware News
+Hardware Reviews
+Hardware Features
+Buying Guides
+Computing
+Desktop PCs
+Laptops
+Handhelds
+Peripherals
+View Peripherals
+Headsets & Headphones
+TVs & Monitors
+Gaming Mice
+Gaming Keyboards
+Gaming Chairs
+Speakers & Audio
+Accessories & Tech
+Gaming Controllers
+Tech
+SSDs & Hard Drives
+VR
+Accessories
+Retro
+Toys & Merch
+Toys & Collectibles
+Lego
+Dungeons and Dragons
+Merch
+Video
+View Video
+Videos
+GR+ Replay - Submit Your Clips
+G+RLS Podcast
+Edge
+Newsletters
+Explore
+Quizzes
+About Us
+How to pitch to us
+How we score
+Newsarama
+Retro Gamer
+Trending GTA 6 News
+Black Friday PS5 deals
+GTA 6 guides
+G+RLS Podcast
+RPG News
+Win a GTA 6 collector's box
+Deal of the Day
+Weekly digests, tales from the communities you love, and more
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+svg]:max-h-[var(--modal-logo-height,40px)] h-[var(--modal-logo-height,40px)] [&>svg]:w-auto [&>svg]:h-full my-4">
+Sign up to the GamesRadar+ Newsletter
+Weekly digests, tales from the communities you love, and more
+Become a Member in Seconds
+Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+a]:underline font-article-copy">
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Want to add more newsletters?
+Every Friday
+GamesRadar+
+Your weekly update on everything you could ever want to know about the games you already love, games we know you're going to love in the near future, and tales from the communities that surround them.
+Signup +
+Every Thursday
+GTA 6 O'clock
+Our special GTA 6 newsletter, with breaking news, insider info, and rumor analysis from the award-winning GTA 6 O'clock experts.
+Signup +
+Every Friday
+Knowledge
+From the creators of Edge: A weekly videogame industry newsletter with analysis from expert writers, guidance from professionals, and insight into what's on the horizon.
+Signup +
+Every Thursday
+The Setup
+Hardware nerds unite, sign up to our free tech newsletter for a weekly digest of the hottest new tech, the latest gadgets on the test bench, and much more.
+Signup +
+Every Wednesday
+Switch 2 Spotlight
+Sign up to our new Switch 2 newsletter, where we bring you the latest talking points on Nintendo's new console each week, bring you up to date on the news, and recommend what games to play.
+Signup +
+Every Saturday
+The Watchlist
+Subscribe for a weekly digest of the movie and TV news that matters, direct to your inbox. From first-look trailers, interviews, reviews and explainers, we've got you covered.
+Signup +
+Once a month
+SFX
+Get sneak previews, exclusive competitions and details of special events each month!
+Signup +
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+Games
+Action RPGs
+Path of Exile 2
+Path of Exile 2 is getting its 1.0 update after 2 years in early access, and swords are coming
+News
+By
+Jordan Gerblick
+Published
+25 August 2026
+Here, have some Duelist gameplay
+a]:text-inherit [&>a]:underline">
+When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works .
+(Image credit: Grinding Gear Games)
+{alert('Link copied')}).catch(err => {console.error('Failed to copy: ', err)})" data-platform="copy_link" data-action="" class="font-ui-heading py-2 text-sm text-neutral-700 hover:bg-neutral-100 transition-colors no-underline block cursor-pointer border-0 bg-transparent w-full text-left normal-case" aria-label="Copy link" role="menuitem" data-analytics-id="article-social" analytics-label="utility-bar-social-share-copy-link" analytics-name="utility-bar-secondary" data-mrf-recirculation="article-social">
+Copy link
+Facebook
+X
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+0
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Grinding Gear Games has officially set a release date for Path of Exile 2's 1.0 update, with the ARPG finally leaving early access on December 11, right about two years after its initial launch. As expected, the game will be completely free-to-play on all platforms when 1.0 comes out, ditching its current $30 price tag.
+GGG took the stage during this year's Gamescom Opening Night Live to reveal a new release date trailer for Path of Exile 1.0, and it shows off brand-new sword-based gameplay that the studio confirmed is from the new Duelist class coming in 1.0. Gamescom attendees in Cologne will be able to try out the new class ahead of its release at the end of the year.
+Check it out:
+Latest Videos From GamesRadar+
+Watch full video here:
+Path of Exile 2 Full Release | Play 1.0 for Free on December 11 - YouTube
+Watch On
+The Duelist will be Path of Exile 2's first sword-wielding class, which makes it a pretty big deal in terms of the game's overall meta and your party's crowd control. The trailer above shows the Duelist wielding both sword and shield to deadly effect using all sorts of melee, ranged, and AoE attacks including what appears to be the Cyclone move from the first Path of Exile, which a lot of players base their whole builds around.
+Alongside the new Duelist class, Path of Exile 1's 1.0 drop will add the game's final two story chapters as well as some additional content and tweaks that have yet to be revealed.
+You may like
+Path of Exile 2 is "f***ing genius," Baldur's Gate 3 publishing lead says
+"Blizzard, I'm looking at you" - Path of Exile 2 boss calls out lackluster game announcements
+Ex-Marathon lead says Path of Exile is "the most freeform" ARPG when it comes to buildcrafting
+Path of Exile is just one of many games like Diablo we recommend trying out in 2026.
+Sign up to the GamesRadar+ Newsletter
+Weekly digests, tales from the communities you love, and more
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the Terms & Conditions and Privacy Policy and are aged 16 or over.
+TOPICS
+Gamescom
+CATEGORIES
+PC Gaming
+PS5
+Xbox Series X
+Platforms
+PlayStation
+Xbox
+Jordan Gerblick
+Social Links Navigation
+Staff Writer
+After earning an English degree from ASU, I worked as a corporate copy editor while freelancing for places like SFX Magazine, Screen Rant, Game Revolution, and MMORPG on the side. I got my big break here in 2019 with a freelance news gig, and I was hired on as GamesRadar's west coast Staff Writer in 2021. That means I'm responsible for managing the site's western regional executive branch, AKA my home office, and writing about whatever horror game I'm too afraid to finish.
+Please follow our community guidelines .
+" data-join-the-conversation-text="Join the Conversation">
+View More
+You must confirm your public display name before commenting
+Please logout and then login again, you will then be prompted to enter your display name.
+Logout
+Read more
+Action RPGs
+Path of Exile 2 is "f***ing genius," Baldur's Gate 3 publishing lead says
+/
+Action RPGs
+"Blizzard, I'm looking at you" - Path of Exile 2 boss calls out lackluster game announcements
+/
+Action RPGs
+Ex-Marathon lead says Path of Exile is "the most freeform" ARPG when it comes to buildcrafting
+/
+Third Person Shooters
+Frozen Trail is a "2.0" moment for Arc Raiders: "Almost feels like we're shipping the game again"
+/
+Survival Games
+Subnautica 2 EA 2.0 update release date window
+/
+Diablo
+Diablo 5 "won't be ready for spring 2029," Path of Exile co-creator says, despite "Blizzard money"
+/
+Latest in Action RPGs
+Action RPGs
+Lords of the Fallen 2 delayed to April 2027, release date coming next month
+/
+Diablo
+Diablo 4's nostalgia-heavy season 15 was so good that Blizzard is making a lot of it permanent
+/
+Dark Souls
+Hidetaki Miyazaki said he felt "deeply unworthy" when Dark Souls was compared to The Legend of Zelda
+/
+Action RPGs
+"Blizzard, I'm looking at you" - Path of Exile 2 boss calls out lackluster game announcements
+/
+Action RPGs
+With Mass Effect 5 gone, actors stepping into RPG from BioWare devs "feel the legacy" more than ever
+/
+Action RPGs
+Stand Out codes (November 2026) and how to redeem them for free Arrows and Dalas
+/
+Latest in News
+Grand Theft Auto
+GTA 6 took so long partly because devs "took months" to animate characters with their hands full
+/
+Mass Effect
+BioWare veteran says Mass Effect Andromeda chased procedural planet generation for way too long
+/
+Third Person Shooters
+Marvel Rivals takes another page from Overwatch with a K-pop collab promoting Avengers: Doomsday
+/
+Grand Theft Auto
+Even GTA 6 devs "felt like the day would never come" that it launches, Rockstar's Rob Nelson says
+/
+RPGs
+Star Wars: Knights of the Old Republic put BioWare through "sympathy crunch," says studio veteran
+/
+Dragon Age
+BioWare told EA Dragon Age Inquisition would be an Xbox launch title, but "we lied," says ex-lead
+/
+LATEST ARTICLES
+1
+Fortnite Out of Time event will give everyone a Gold skin that's even rarer than the Pirate Token
+2
+GTA 6 took so long partly because devs "took months" to animate characters with their hands full
+3
+I rescued a hogtied old man from BDSM hell in GTA 6 and all I got was $3,000
+4
+BioWare veteran says Mass Effect Andromeda chased procedural planet generation for way too long
+5
+Marvel Rivals takes another page from Overwatch with a K-pop collab promoting Avengers: Doomsday
+GamesRadar+ is part of Future US Inc, an international media group and leading digital publisher. Visit our corporate site .
+Add as a preferred source on Google
+About us
+Contact Future's experts
+Terms and conditions
+Privacy policy
+Cookies policy
+Advertise with us
+Review guidelines
+Write for us
+Accessibility statement
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.
+US edition for content related to your region.","homepageLink":"https:\/\/www.gamesradar.com\/"},{"locale":"GB","translatedText":"Looks like you're in the UK! Visit GamesRadar+'s UK edition for content related to your region.","homepageLink":"https:\/\/www.gamesradar.com\/uk\/"},{"locale":"AU","translatedText":"Looks like you're in Australia! Visit GamesRadar+'s Australian edition for content related to your region.","homepageLink":"https:\/\/www.gamesradar.com\/au\/"}]">
+Close
+Please login or signup to comment
+Please wait...
+Login
+Sign Up

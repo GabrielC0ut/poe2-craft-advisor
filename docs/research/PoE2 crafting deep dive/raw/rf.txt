@@ -1,0 +1,284 @@
+ Reforging Bench Guide for Path of Exile 2 Return of the Ancients 0.5.4 | Maxroll.gg 
+ Browse Games NEWS 
+ All News News 
+ ARPG 
+ Diablo IV ARPG 
+ Diablo III ARPG 
+ Diablo II: Resurrected ARPG 
+ Hell Clock ARPG 
+ Path of Exile ARPG 
+ Path of Exile 2 ARPG 
+ Last Epoch ARPG 
+ MMORPG 
+ Lost Ark MMORPG 
+ World of Warcraft MMORPG 
+ World of Warcraft: Forever MMORPG 
+ Blue Protocol: Star Resonance MMORPG 
+ LOOTER SHOOTER 
+ Borderlands 4 Looter Shooter 
+ RPG 
+ Clair Obscur: Expedition 33 RPG 
+ Home Home 
+ Getting Started Getting Started 
+ Build Guides Build Guides 
+ Tier Lists Tier Lists 
+ Meta Meta 
+ Currency Currency 
+ Resources Resources 
+ Tools Tools 
+ PoE2Planner PoE2Planner 
+ Community Builds Community Builds 
+ Path of Exile 2 
+ Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+ Path of Exile 2 
+ Resources 
+ Reforging Bench Guide 
+ Path of Exile 2 
+ How to Unlock the Reforging Bench 
+ Table of Contents
+ 1 . How to Unlock the Reforging Bench 
+ 2 . Quick List of Reforgable Items 
+ 3 . Reforging Equippable Gear 
+ 4 . Reforging Jewels 
+ 5 . Reforging Unique Items 
+ 6 . Reforging Waystones 
+ 7 . Reforging Relics 
+ 8 . Reforging Essences 
+ 9 . Reforging Catalysts 
+ 10 . Reforging Soul Cores 
+ 11 . Reforging Distilled Emotions 
+ 12 . Reforging Runes 
+ 13 . Summary 
+ 14 . Credits 
+ 15 . Changelog 
+ 16 . Changelog 
+ Reforging Bench Guide for Path of Exile 2 Return of the Ancients 0.5.4
+ Return of the Ancients 0.5.4
+ Updated June 15, 2026 Changelog Get Link 
+ Settings 
+ Follow 
+ Written by ZiggyD Content Creator 
+ About
+ ZiggyD's obsession is seeing other people "get it". To that end, he's shared his obsession for complex games like Path of Exile through videos, livestreams, and written guides his entire adult life. It began with competitive StarCraft 2, and then on to the mental playgrounds of Diablo 3, Path of Exile 1 & 2, and countless incredible indie games. The more complicated and rewarding, but harder to learn the game: the better. During his career ZiggyD has Shoutcasted countless Race events, such as the Exilecon Grand Finals. He's dug for insights from developers in dozens of hours of interviews and podcasts. And he's made some of the most meticulously detailed guides to some of the most complex games available. All of this in pursuit of that moment when other people become as obsessed as he is.
+ The Reforging Bench in Path of Exile 2 allows you to combine various items together to create a new item. You can recycle unwanted gear for a chance at something better and, in some cases, it allows you to upgrade items. 
+ With this guide you learn: 
+ How to unlock the Reforging Bench.
+ How it works and what you can Reforge.
+ When you should Reforge unwanted items and when to Sell or Disenchant them instead. 
+ The Reforging Bench, unlocked in Act 3 of the Campaign is a powerful additional tool to enhance your crafting and item collectin. 
+ Early Access 
+ Path of Exile 2 is in Early Access and mechanics such as how the Reforging Bench works can change rapidly. Pin this article to be notified of any updates!
+ How to Unlock the Reforging Bench
+ Path of Exile 2 Early Access 
+ Act 3 Sidequest 
+ When you discover The Drowned City zone in Act 3 of the Campaign search the area for the entrance to The Molten Vault . This area contains the Unique Boss Mektul, the Forgemaster , who is the target of the Treasures of Utzaal sidequest. Proceed through The Molten Vault until you hear a metallic pounding sound. Nearby is an elevator to descend to the Mektul fight. This is a tough boss with a guaranteed death mechanic if you cannot kill them fast enough. They are resistant to Fire Damage and have high Armour. It's a good idea for you to overlevel the Molten Vault and prepare for this fight, especially in Hardcore mode. For more information on the campaign consult the campaign guide and for extra tips on the Mektul boss fight check out our boss guide .
+ Mektul, the Forgemaster in Act 3 is a challenging fight but defeating him unlocks the Reforging Bench. 
+ Once you have defeated Mektul, the Forgemaster you can claim the The Hammer of Kamasa Quest item and return it to Oswald in town for a reward, including unlocking the Reforging Bench. The Reforging Bench is then be available in any campaign Town Zone and in your hideout (place it via the decorations menu).
+ Quick List of Reforgable Items
+ Reforging Bench Guide 
+ Reforging at a Glance 
+ Check this quick reference guide to see what can be Reforged (and what the result is). Later in this guide is much more detail on each option and what strategies you can use to take advantage of them.
+ Item Type 
+ Item Returned 
+ Notes 
+ 3x Equippable Gear in Magic or Rare . 
+(Armour, Weapons, Jewellery, Flasks, Charms and Jewels)
+ Unidentified items of same Rarity and Base Type.
+ All three items must be same base type and rarity.
+No items can be Corrupted .
+ 3x of the Same Unique Item .
+ A new. unidentified version of the same Unique item.
+ Effectively a way to save a Divine Orb to roll for better affixes.
+Uniques cannot be Corrupted .
+ 3x Waystones of the same Tier.
+ A new Randomized Waystone, one Tier Higher. Rarity returned is based on lowest Rarity Input.
+ Can be mixed Rarity. 
+Must not be Corrupted . 
+ 3x Precursor Tablets 
+ A new randomized Precursor Tablet.
+ Must all be Magic Rarity.
+ 3x Catalyst 
+ A random Catalyst.
+ Must be same Catalyst (ie. all Esh's Catalyst ).
+Do not have to unstack the Catalysts.
+ 3x Essence 
+ A random Essence with a very small chance of being Greater Essence.
+ Must be same Essence.
+ 3x Soul Core 
+ A random Soul Core.
+ Must be same Soul Core.
+ 3x Distilled Emotion 
+ A Distilled Emotion of the Next Tier .
+ Must be same Distilled Emotion.
+3x Ire > 1x Guilt and so on.
+ 3x Relics 
+ An unidentified Relic of the same type.
+ Must be same Relic.
+3 and 4-slot wide Relics are currently bugged and cannot be Reforged.
+ 3x Runes 
+ 3x Lesser to Normal. 3x Normal to Greater.
+ Have to be the same type of Rune. Lets you trade up runes to the stronger versions.
+ Item Levels 
+ The item returned when reforging has the Item Level of the lowest Item Level you placed in the Reforging Bench. This can severely damage your potential outcomes if you place a level 25 Ring with two endgame level 75+ Rings! 
+ Reforging Equippable Gear
+ Reforging Bench Guide 
+ Recycling Unwanted Gear 
+ The primary function of the Reforging Bench is to take three similar pieces of gear and destroy them to create a new version of that same gear. In order to Reforge pieces of equippable gear they must be: 
+ The same item base-type : For example, three Gold Rings can be reforged into a new Gold Ring . You cannot mix base types, even if they are the same item class (such as "Rings"). For example, a Gold Ring + an Amethyst Ring + an Iron Ring would not work.
+ This includes "Advanced" or "Expert" items, which are considered different base item types.
+ The same Rarity: For example, Magic or Rare . You cannot reforge two Rare Gold Rings and one Magic Gold Ring . In this instance you would have to use a Regal Orb to turn the Magic one into a Rare (or find another).
+ Uncorrupted: None of the items can be Corrupted , whether by Vaal Orb or any other means.
+ Unique items are also reforgeable but follow their own rules, see the Unique Items section below for more information.
+ Should You Reforge Gear?
+ It is worth Reforging gear pieces under the following conditions: 
+ You need a specific item type, especially rare ones. For example, you desperately want Chaos Resistance and are searching for a decent Amethyst Ring . You would collect them, identify, and craft them where relevant. If your attempts are crafting fail, you would then collect the failures in your stash until you had three Amethyst Rings of a Rarity to reforge for a chance at something better. 
+ You can't easily just trade for the item you need. If the item base type is limited in availability then you can collect and reforge them to progress towards you goals a bit faster.
+ If you are playing Solo Self Found or similarly restricted modes then you would collect as many items of desired types as you can, craft them and Reforge the failures. You should customise a Loot Filter to highlight the item base types that you want. 
+ The time and effort is worth it. Collecting items and reforging them takes time. Consider only doing it for the rarest and most desired gear pieces and saving time to farm or trade more efficiently for everything else.
+ Think of Reforging Gear pieces as recycling — you can reclaim every failed regal at a ratio of 3:1. This gear Reforging method works for: Flasks, Charms, Jewels, Weapons, Amulets, Armour, Rings, and Belts.
+ Note: You can reforge three Rare items with only three affixes each into an unidentified Rare with 4 affixes (saving you 1 Exalted Orb)! 
+ Gear Reforging Pros 
+ Get a 1/3rd refund on Crafting Currency. 
+ Recycle rare and good item bases. 
+ 3-Property Rares Convert Into a 4-Property. 
+ Deterministic Option for Solo Self Found. 
+ Gear Reforging Cons 
+ Time consuming to stash, sort and reforge. 
+ Requires a large amount of stash space. 
+ Fiddly Interface. 
+ Lose out on Gold or Regal Shards from Vendoring. 
+ Suggested Gear Reforging Strategy
+ Collect and craft desired rare bases like Rings, Amulets, Jewels and high end Body Armour like Expert Shaman Mantles .
+ Stash the failures in Public Trade Stash Tabs (see the Trading Guide for more information). Put complete failures in a tab marked for the lowest price you are willing to sell for (your 2 Exalted Orb "dump tab"). They may occasionally surprise you with bonus sales.
+ Put anything that rolled decent affixes (but that aren't what you want) in appropriate bulk priced tabs (5 Exalted Orb Tab etc). If they sell — that's great! 
+ An Inventory full of items pulled from full 1 Exalt Trade Tabs, ready to be Reforged. 
+ When your Sale Stash Tabs get full reforge items in bulk by taking them out three at a time and filling up your inventory. 
+ Craft and stash any failures in trade tabs once again to repeat the process.
+ The benefit of this strategy is you're also casually crafting items for sale with low effort on your part, which helps offset crafting costs while you work towards your goals. You don't even have to price check these lower-end crafts, rough guesses for anything under 5 Exalted Orbs is reasonable. You use reforging to keep getting more chances to craft and clear things that aren't selling.
+ Reforging Jewels
+ Reforging Bench Guide 
+ Recycle and Make Diamond Jewels 
+ Jewels work the same as other equippable gear and are a perfect candidate for reforging. They are somewhat rare drops, needed for every build, and they don't take up much stash space and and are rewarding to craft. Reforge your failed Jewels!
+ Reforging one Sapphire, one Ruby, and one Emerald Jewel creates a Diamond Jewel. These have the modifier pools of all three Jewels combined! The same thing works for Time-Lost Jewels to create a Time-Lost Diamond !
+ Reforging Unique Items
+ Reforging Bench Guide 
+ A "Free" Divine Orb 
+ You can Reforge Unique Items , but they must be the exact same Unique item (not just the same base item type). They also must not be Corrupted . The result is a new version of the same Unique item back, unidentified and randomised.
+ This lets you take three poorly rolled Unique items and "Divine Orb" them . 
+ You can do this if there is a large difference in prices of poorly-rolled versions of a unique compared to the well rolled version. Uniques with important affixes that have wide ranges often end up being very cheap for low end rolls but very expensive for near perfect ones.
+ Economically, this stops being worth it the poorly-rolled unique costs more than half a Divine Orb via trade! In that case you are better off simply buying one and using Divine Orbs on it (or just buying an already-good one!).
+ Reforging Waystones
+ Reforging Bench Guide 
+ Move Up Tiers 
+ Reforging Waystones is likely the most common way to use Reforging Bench.
+ 3x Waytones of the same Tier become 1x Waystone of the next Tier! 3x Waystone (Tier 5) become 1x Waystone (Tier 6) .
+ You do not have to use the same Rarity Watchstones, but they cannot be Corrupted . The Rarity of the Waystone you receive is based on the lowest Rarity Waystone you consumed, so don't waste Rare Waystones by accidenlty Reforging them with a Magic one!
+ Reforging Waystones is time consuming and you should only upgrade Waystones a couple of tiers at a time. It would take you 9841 reforges to go from tier 1 Waystones to a single tier 10 Waystone. You have better things to be spending your time on.
+ Reforging Waystones is a good practice when they have modifiers that are dangerous for your build. Set badly rolled maps aside and reforge them up to the next tier to also have a chance at better modifiers!
+ You can also reforge Precursor Tablets. They must be 3x of the same Tablet and all must be Magic Rarity. You should only do this if you have many more Tablets than you have Towers to place them in.
+ Waystone Reforging Protip! 
+ Any set of 3 Rare Waystone returns a random Rare of the next Tier — even 3x Rare Waystones with only 2 or 3 modifiers each ! 
+ You can Orb of Transmutation + Regal Orb 3x Tier 10 Waystones and get a 4+ mod Rare Tier 11 Waystone back!
+ Reforging Relics
+ Reforging Bench Guide 
+ Trial of the Sekhemas Gear 
+ Relics are an incredibly powerful tool for conquering the Trial of Sekhemas to claim your Ascendancy powers, or even to farm for endgame wealth. Well-rolled Relics make a huge difference and Reforging plays a vital role in obtaining them.
+ Augment all Relics you find and evaluate the good and bad ones. See the Trials of Ascendancy guide section on the Trials of the Sekhema and Relics for what makes a good Relic!
+ Reforge any three of the same kind of Relic from your pile of bad ones.
+ Augment again if needed and repeat the process.
+ Sell via trade or use your good relics.
+ Examples of great Relics for the Trial of the Sekhemas. 
+ Reforging Essences
+ Reforging Bench Guide 
+ Recycle the Cheap Ones 
+ You can recycle three-of-a-kind Essences into one random Essence. The strategy here is very simple:
+ Reforge cheap, unwanted Essences for a chance of getting a more valuable one. What is cheap and what is valuable often depends on what builds are popular at the time — check the Currency Exchange to see current values.
+ Reforge Essences in Solo Self Found modes to try and luck into what you need.
+ Fun fact: You do not have to unstack the Essences!
+ There is a very small chance of the returned Essence being a Greater Essence. Cross your fingers for a Greater Essence of Torment Spoiler: it's an Essence of Electricity .
+ Reforging Catalysts
+ Reforging Bench Guide 
+ Recycle the Cheap Ones 
+ You can recycle three-of-a-kind Catalysts into one random Catalyst. The strategy here is, again, very simple:
+ Reforge low value Catalysts for a chance of getting a more desired one. Check the Currency Exchange to see current values. If the ones you don't want are valuable you may be better off selling them and buying what you need.
+ Reforge Catalysts in Solo Self Found modes to try and luck into what you need.
+ Fun fact: You do not have to unstack the Catalysts!
+ Reforging Soul Cores
+ Reforging Bench Guide 
+ Recycle for Desired Soul Cores 
+ You may take three of the same Soul Core , such as 3x Soul Core of Opiloti , and Reforge them into one random Soul Core. 
+ Recycle your low value or unwanted Soul Cores to attempt to get a better one. This can be profitable when Currency Exchange rates are favorable (cheap prices on some Soul Cores, higher prices on multiple chase Soul Cores).
+ Reforging Distilled Emotions
+ Reforging Bench Guide 
+ Upgrade to the Next Tier 
+ Distilled Emotions have tiers and Reforging three of the same Distilled Emotion returns 1x of the next tier.
+ The Tiers of Distilled Emotions Are: 
+ Distilled Ire (Lowest)
+ Distilled Guilt 
+ Distilled Greed 
+ Distilled Paranoia 
+ Distilled Envy 
+ Distilled Disgust 
+ Distilled Despair 
+ Distilled Fear 
+ Distilled Suffering 
+ Distilled Isolation (Highest)
+ Distilled Emotions are typically three times the price of the previous tier, with some variance due to market demands. This means its likely not worth you reforging to upgrade for more Currency returns — you're more likely to make a loss as anyone can upgrade but there is no way to downgrade! Upgrade only if you need the next tier of Emotion and cannot otherwise obtain it.
+ Reforging Runes
+ Reforging Bench Guide 
+ Swap Them Around 
+ If you reforge three Lesser Runes of the same type you get a normal Rune of the same type back. Reforging three normal Runes of the same type returns a Great Rune of the same kind also. Runes are relatively common and this is useful to know to "level up" your lower Runes as you get a surplus. 
+ Summary
+ Reforging Bench Guide 
+ The Reforging Bench is a time-consuming but powerful tool that you can use to supplement your crafting, advance your Waystone progression and recycle unwanted resources into more desirable ones. 
+ Recycle bad Gear on desired and rare bases to have more chances to get something good and to save yourself some crafting Currency.
+ Upgrade your Waystones from one Tier to the next.
+ Recycle your cheap and unwanted Essences, Catalysts and Soul Cores for a chance at better, more valuable ones.
+ Take advantage of the ability to Reforge upgrade Runes and reroll Essences to help with your crafting in Solo Self Found modes or in a fresh start. 
+ Credits
+ Reforging Bench Guide 
+ Written by: ZIGGYD 
+ Reviewed by: Tenkiei, XaiTV 
+ Changelog
+ Reforging Bench Guide 
+ Changelog
+ June 15, 2026 
+ Updated for 0.5.2.
+- Diamond Jewels can now be reforged!
+ April 3, 2025 
+ UPDATED FOR 0.2.0 Dawn of the Hunt
+- Runes now have Lesser, Normal and Greater variants. 
+- 3 to 1 reforging of runes now upgrades.
+ January 18, 2025 
+ Patch 0.1.1: Fixed a bug where Soul Cores of Atmohua, Zantipi, or Cholotl could not be used for the 3:1 recipe. 
+- Updated Soul Cores Reforging Information.
+ December 22, 2024 
+ Reforging Table Guide created and reviewed for Path of Exile 2's Early Access.
+- Small update to note that attribute soul cores cannot currently be reforged (possible bug).
+- Distilled fear was missing from the Distilled Emotions list, added.
+   Show more   
+ Advertisement
+ This website is supported by ads. 
+ Related Posts
+ The Comprehensive League Start Leveling Guide Getting Started 
+ Path of Exile 2 Campaign Walkthrough Getting Started 
+ The Best Leveling Uniques Meta 
+ Trials of Ascendancy Guide Getting Started 
+ 0.5.0 Patch Notes - Return of the Ancients News 
+ Path of Exile 2 Reveal Megapost News 
+ Hot Topics
+ Minion Disciple of Varashta 
+ Minion Army Shaman 
+ Minion Army Spirit Walker 
+ Poisonburst Arrow Acolyte of Chayula Build Guides 
+ Hollow Focus Storm Wave Martial Artist 
+ Join the Community
+ Terms of Service 
+ Privacy Policy 
+ Accessibility 
+ Refund Policy 
+ Contact Us 
+ Cookie Policy 
+ © 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. 
+No part of this website or its content may be reproduced without the copyright owner's permission.
+ Maxroll is a registered trademark of IGN Entertainment, Inc.

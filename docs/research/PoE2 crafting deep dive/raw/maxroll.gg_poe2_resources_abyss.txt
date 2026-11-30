@@ -1,0 +1,136 @@
+Abyss for Path of Exile 2 Return of the Ancients 0.5.4 | Maxroll.gg
+Browse Games NEWS
+All News News
+ARPG
+Diablo IV ARPG
+Diablo III ARPG
+Diablo II: Resurrected ARPG
+Hell Clock ARPG
+Path of Exile ARPG
+Path of Exile 2 ARPG
+Last Epoch ARPG
+MMORPG
+Lost Ark MMORPG
+World of Warcraft MMORPG
+World of Warcraft: Forever MMORPG
+Blue Protocol: Star Resonance MMORPG
+LOOTER SHOOTER
+Borderlands 4 Looter Shooter
+RPG
+Clair Obscur: Expedition 33 RPG
+Home Home
+Getting Started Getting Started
+Build Guides Build Guides
+Tier Lists Tier Lists
+Meta Meta
+Currency Currency
+Resources Resources
+Tools Tools
+PoE2Planner PoE2Planner
+Community Builds Community Builds
+Path of Exile 2
+Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+Path of Exile 2
+Resources
+Abyss
+Path of Exile 2
+How It works
+Table of Contents
+1 . How It works
+2 . The Well of Souls
+3 . Endgame Content
+4 . Changelog
+Abyss for Path of Exile 2 Return of the Ancients 0.5.4
+Early Access
+Return of the Ancients 0.5.4
+Updated September 24, 2026 Changelog Get Link
+Settings
+Follow
+Written by Milkybk_ Content Creator
+About
+I'm Milkybk_, I focus primarily on testing new League mechanics and many farming strategies, I have a history of being quick to find some of the most effective strats for a given league among PoE 1 and recently PoE 2. You're also likely to find me playing some variation of Blade Vortex.
+This Farming Guide covers the basics of farming Abyss in Path of Exile 2, its rewards, and the endgame bosses you can find as you explore the depths. Much like its predecessor in Path of Exile, this mechanic is about spawning and slaying huge amounts of monsters that attack from beneath Wraeclast. Defeating all the unearted enemies grants crafting materials that add an all new way of enhancing your items.
+How It works
+0.5 Return of the Ancients
+Abyss
+The Well of Souls shown on the infinite Atlas
+When you first encounter an Abyss in the endgame, you receive a quest that leads you to East on the Atlas. There, massive Abyssal cracks spread outward from the Well of Souls. All Maps along these cracks contain Abysses with special properties. Complete them to close the Abysses and earn Atlas Passive Points for the Abyss mechanic.
+At the end of each Atlas Abyss, is an Abyssal Depths area, where you can fight one of the Bosses from the Abyssal Factions. Defeating all three allows you to go deeper into the Well of Souls and fight the Vessel of Kulemak.
+Abyss encounters begin with fissures that lead toward larger Abyssal Pits. As you defeat monsters in the area, the fissures begin to close and spawn additional Abyssal creatures. When all fissures are closed, the main pit opens. The types of Abyssal monsters that spawn are based on the monsters you killed to seal the fissures:
+Rarity Effect on Abyssal Monsters
+Normal Summons a horde of normal Abyss Monsters.
+Magic Summons a horde of Magic Abyss Monsters.
+Rare Summons a Rare monster that inherit modifiers from the original Rare. These monsters can gain Abyssal Modifiers, which are deadlier but grant greater rewards
+Rogue Exile Rogue Exiles summoned from the Pit become Lichborn with multiple Abyssal Modifiers. The Lichborn are where you can drop the Heart of the Well Jewel.
+Boss Defeating a boss near an Abyss spawns a huge Abyssal creature.
+Essence Essence monsters drop an additional Essence when they spawn near the Abyss.
+Defeating all monsters that emerge from the Abyssal Pit causes it to seal shut. An Abyssal Trove rises from the closed pit, containing a large amount of loot, including Ancient Jawbone , a crafting currency that allows more control when adding modifiers to your gear.
+Cast Desecrated Gear into the Well of Souls to add new modifiers.
+The Well of Souls
+0.5 Return of the Ancients
+Abyss
+The Abyss mechanic and its rewards are integral to crafting the best gear. After using the appropriate Desecration currency, place your item into the Well of Souls and choose one of three available modifiers to add.
+Several Omens that drop exclusively from Abyss gameplay can help you target the modifiers you want:
+Omen of Abyssal Echoes ; Right-click this in your inventory before activating the Well of Souls to reroll the three presented modifiers.
+Omen of Light allows you to remove an unwanted Desecrated Modifier so you can attempt another Desecration.
+To guarantee that your next modifier is either a Prefix or a Suffix, activate one of the following Omens before using your Desecration currency: Omen of Sinistral Necromancy
+Omen of Dextral Necromancy
+Each item type has unique Abyss modifiers that are obtainable only through Desecration. These modifiers always have a chance to appear naturally, but can be forced with specific Omens: Omen of the Sovereign
+Omen of the Blackblooded
+Omen of the Liege
+There is currently no in-game modifier browser, so external resources such as poe2.db are required to view the full list of possible modifiers.
+Select from 3 options to add a new modifier to your item
+Endgame Content
+0.5 Return of the Ancients
+Abyss
+Occasionally, completing an Abyss and sealing the Pit reveals the Dark Domain. This leads to an Abyssal City, where you fight through hordes of Abyss monsters. Inside, all Rare enemies carry Abyssal Modifiers, and at the end awaits a Rare with a powerful Lichborn Modifier .
+These zones are especially rewarding thanks to the abundance of Rare monsters with Abyssal Modifiers, and they also drop exclusive loot:
+Lineage Support Gems. (e.g., Kurgal's Leash )
+Omen of Abyssal Echoes
+Socketables. (e.g., Ulaman's Gaze )
+Abyssal Cities aren’t the only hidden areas. You may also uncover domains ruled by one of the four Abyssal Commanders. These bosses serve as the pinnacle encounters of the league mechanic and reward some powerful Unique items.
+The Abyssal Commanders can also drop a ' Kulemak's Invitation '. This is an item that allows you to jump into the Well of Souls to face the pinnacle boss of the Abyss mechanic.
+Kurgal's Leash
+Omen of Abyssal Echoes
+Ulaman's Gaze
+Darkness Enthroned
+Undying Hate
+Kulemak's Invitation
+New Lineage Support Gem to enhance Minion Builds
+This Omen is a must use when attempting to complete expensive items
+Limited to 1 Socketable Items
+Socketable belt with a modular roll for each specific slot - This one counts as a helmet
+Undying Hate alters the effects of Passive Skills within range
+Jump into the Well of Souls
+Credits
+Written by: Milkybk_ / Content Review by: Crouching_Tuna / Language Review by: Tenkiei
+Changelog
+May 12, 2026
+Updated with Pre-League info for 0.5 Return of the Ancients.
+December 10, 2025
+Updated for Patch 0.4.0
+August 22, 2025
+Added for Patch 0.3.0
+Advertisement
+This website is supported by ads.
+Related Posts
+The Comprehensive League Start Leveling Guide Getting Started
+Path of Exile 2 Reveal Megapost News
+Trials of Ascendancy Guide Getting Started
+0.5.0 Patch Notes - Return of the Ancients News
+Path of Exile 2 Campaign Walkthrough Getting Started
+The Best Leveling Uniques Meta
+Hot Topics
+Minion Disciple of Varashta
+Minion Army Shaman
+Minion Army Spirit Walker
+Poisonburst Arrow Acolyte of Chayula Build Guides
+Hollow Focus Storm Wave Martial Artist
+Join the Community
+Terms of Service
+Privacy Policy
+Accessibility
+Refund Policy
+Contact Us
+Cookie Policy
+© 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. / No part of this website or its content may be reproduced without the copyright owner's permission. / Maxroll is a registered trademark of IGN Entertainment, Inc.

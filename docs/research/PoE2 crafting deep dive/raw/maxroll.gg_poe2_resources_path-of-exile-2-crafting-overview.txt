@@ -1,0 +1,168 @@
+Path of Exile 2 Crafting Overview - Path of Exile 2
+Browse Games NEWS
+All News News
+ARPG
+Diablo IV ARPG
+Diablo III ARPG
+Diablo II: Resurrected ARPG
+Hell Clock ARPG
+Path of Exile ARPG
+Path of Exile 2 ARPG
+Last Epoch ARPG
+MMORPG
+Lost Ark MMORPG
+World of Warcraft MMORPG
+World of Warcraft: Forever MMORPG
+Blue Protocol: Star Resonance MMORPG
+LOOTER SHOOTER
+Borderlands 4 Looter Shooter
+RPG
+Clair Obscur: Expedition 33 RPG
+Home Home
+Getting Started Getting Started
+Build Guides Build Guides
+Tier Lists Tier Lists
+Meta Meta
+Currency Currency
+Resources Resources
+Tools Tools
+PoE2Planner PoE2Planner
+Community Builds Community Builds
+Path of Exile 2
+Maxroll.gg has Path of Exile 2 News, Patch Notes, Guides, Currency & Mechanics Deep Dives along with the best Builds & Planners for all Classes & Ascendances, plus a detailed Campaign Walkthrough.
+Path of Exile 2
+Resources
+Path of Exile 2 Crafting Overview
+Path of Exile 2
+Crafting Currencies
+Table of Contents
+1 . Crafting Currencies
+2 . Basic Currencies
+3 . Basics of Crafting
+4 . Other Crafting Systems
+5 . Video Guide
+6 . Summary
+7 . Changelog
+Path of Exile 2 Crafting Overview
+Archived
+Early Access
+Updated June 17, 2026 Changelog Get Link
+Settings
+Follow
+Written by aer0 Content Creator
+About
+My name is aer0, and I make builds in Path of Exile. I am often known for my love of cold skills, as I believe freezing enemies is one of the strongest defensive layers in the game. I tend to shy away from the meta in order to find powerful, and often cheaper, alternatives. I have been making build guides since 3.17 and have been playing since 2.4 in 2016.
+You use crafting to progress your character in Path of Exile 2 by improving your gear to prepare for the game's challenges. PoE 2's crafting is designed to be approachable and provide complexity at the top end, without being overwhelmingly complicated. Based on what we know so far, improving items is the core of Path of Exile 2's crafting system. You start from a desirable base and then add or change affixes to achieve an end result.
+Early Access
+Path of Exile 2 is an Early Access title and as such a lot is subject to change. Pin this post to be notified when we learn more and update the guide accordingly.
+Crafting Currencies
+Path of Exile 2 has currency driven crafting systems. Different Orbs modify items in unique ways, typically by adding or removing affixes. But not all orbs from the original Path of Exile exist in PoE 2. The most notable change is that Orbs of Scouring do not exist in Path of Exile 2! This means you cannot "scour away" an undesirable affix, which increases the value of White (uncrafted) items because there's no way to revert a Rare or Magic item to a White uncrafted state. Members of the Maxroll team with hands on experience with Path of Exile 2 noticed that White items are exceptionally rare.
+Socket Modifying Currencies
+Your sockets are now present on Gems, rather than gear. Furthermore, sockets are automatically considered linked meaning you don't need to use Orbs of Fusing . This should make gearing in the early game much easier! Instead of worrying about sockets, links, and colors on gear you simply need to focus on Resistances, Life, and damage.
+Chromatic Orbs no longer exist in Path of Exile 2. However, Jeweler's Orbs of varying levels exist to add sockets directly into existing Gems. There are separate orbs for adding each socket.
+Lesser Jeweller's Orb adds a support gem socket to a gem with 2 sockets
+Greater Jeweller's Orb adds a support gem socket to a gem with 3 sockets
+Perfect Jeweller's Orb adds a support gem socket to a gem with 4 sockets
+Basic Currencies
+Here are some of the basic crafting currencies you can use in Path of Exile 2:
+Scroll of Wisdom - Identifies an item.
+Orb of Transmutation - Transforms a normal item to a Magic item with 1 Affix.
+Orb of Augmentation - Adds 1 Affix to a Magic item.
+Orb of Alchemy - Transforms a normal item into a Rare item with 4 Affixes.
+Orb of Chance - Randomly transforms a normal item into a Unique item.
+Regal Orb - Transforms a Magic item into a Rare item, adding 1 Affix.
+Exalted Orb - Adds 1 random Affix to a Rare item.
+Orb of Annulment - Removes 1 random modifier from a Magic or Rare item.
+Chaos Orb - Removes 1 random modifier and replaces it with another random modifier.
+Divine Orb - Randomizes the numerical values of an item.
+Vaal Orb - Unpredictably changes the item and prevents the item from being crafted further.
+Fracturing Orb - Locks a random modifier onto a Rare item with at least 4 modifiers. This locked affix can no longer be modified in any way.
+Tiered Currency
+There are a number of currencies that have multiple tiers, listed as "Greater" and "Perfect". These tiers will modify the item by adding modifiers with a minimum item level. For example, a Perfect Orb Transmutation will add a single modifier with a minimum item level of 70 to a Normal item, making it Magic . These higher tier currencies can be useful for guaranteeing higher tier mods when crafting. The list of known currencies that have tiers are:
+Orb of Transmutation
+Orb of Augmentation
+Regal Orb
+Exalted Orb
+Chaos Orb
+Vaal Orbs
+Vaal Orb are powerful crafting items that corrupt your gear with random, mysterious outcomes, and the chances of each are currently unknown. Since corruption prevents an item from being modifier further, it should be the final step of your crafting process. So far, the following corruptions can result from the use of a Vaal Orb :
+Add an Enchantment
+Reroll up to 3 modifiers
+Add a socket, ignoring the Socket Limit
+Nothing - Omen of Corruption eliminates this outcome.
+After this step, an additional corruption outcome is possible using an Architect's Orb . This orb will either destroy the item or give it an additional corruption implicit. This is high risk, high reward!
+Disenchanting
+Items you find on the ground can be sold for gold. Alternately, Magic items can be disenchanted at a Vendor for parts of a Orb of Transmutation . Rare items can be disenchanted at a Vendor for parts of a Regal Orb . Disenchanting allows you to craft items even when you're not finding the currencies you need on the ground.
+Salvage Bench and Quality
+Weapons and Armour pieces with quality can be salvaged at the Salvage Bench for Armourer's Scraps or Blacksmith's Whetstones . Adding quality to an item increases its base stats. While 20% is the cap for quality through normal means, a Vaal Infuser adds additional quality as high as 30%. Each use of this orb adds either a small amount of quality or the Corrupt tag, rendering the item unmodifiable. Use this currency only on finished items!
+Basics of Crafting
+Crafting in PoE 2 begins with a base. The affixes you can roll vary based on the item level and attribute requirement for the base. For example, Dexterity gear has modifiers related to Evasion, whereas Intelligence gear provides Energy Shield. Hybrid bases, roll modifiers from both pools, so a Jacket can roll modifiers from both the Dexterity and Intelligence pools. Normal items have no affixes, Magic items have up to 1 Prefix and 1 Suffix, whereas Rare items have up to 3 Prefixes and 3 Suffixes. During the crafting process, you apply currency orbs to add, remove, or modify the affixes on an item.
+Overall the changes to crafting mean you are more likely to pick an upgrade off the ground, and then enhance it through crafting, especially during the early game. You can start with either a White item, a Magic item, or a Rare item, but most players are likely to begin with a Magic or Rare item that already has some desirable Affixes.
+Starting from a White base means building an item up from nothing, though some currencies, like an Orb of Alchemy y , allow you to shortcut this process. With a Magic base, you can start with two desirable Affixes on the item. Then you could use a Regal Orb to upgrade it to Rare and add more Affixes, though this requires a significant investment. Finally starting from a Rare item gives you the largest number of initial Affixes, but a good Rare item is going to be considerably more expensive than a White base.
+Finishing an Item
+The next step is using currencies to finish the item. Basic crafting involves the use of Chaos Orbs , Exalted Orbs , and Orb of Annulments . If you start with 4 good Affixes you can add a 5th and 6th with an Exalted Orb . Alternatively, if your item has an undesirable modifier you can use an Orb of Annulment to attempt to remove it, or a Chaos Orb to try to replace it with something better. But there's an element of randomness with all of these Orbs, you might remove an Affix you want to keep or add something that makes the item worse. Other crafting systems (tied to League mechanics) may offer more focused ways to craft or finish items.
+Other Crafting Systems
+Path of Exile 1 also has a lot of other crafting systems like the crafting bench, Beastcrafting , Fossil crafting, Eldritch implicits, Harvest crafting, and Rog crafting. There's a good chance some of these crafting systems are coming to PoE 2. However, GGG is also working to simplify crafting while maintaining depth. Here are some of the systems that are currently in PoE 2.
+Essences
+Essences are returning in Path of Exile 2 with a twist. Essences no longer reforge normal or Rare items into new Rare items. Now, there are two types of Essences that modify Magic items. Regular Essences upgrade a Magic item into a Rare item with a single targetable modifier.. Perfect Essences add a single powerful modifier to a Rare but also remove a random modifier.
+Recombinators
+Recombinators allow you to merge two items together, hoping to keep the best modifiers from both onto a single new item. The Recombination Bench will be unlocked after completing your first Expedition. This bench is fueled by the artifacts found from completing Expeditions. This cost rises with the rarity of the modifiers on each item. A more in-depth guide will be linked here soon!
+Sockets & Runes
+In Path of Exile 1, your sockets hold Skill Gems and Supports. In Path of Exile 2 you can instead socket Ezomyte Runes into your items. Chestpieces and 2-handed weapons can have 2 sockets, all other items can have 1. Later on in the endgame you can use a Vaal Orb to add more sockets, or add powerful Soul Cores for better bonuses. Runes can be replaced with a new rune, but they cannot be removed after placing them in an item without using an Orb of Extraction . This item will destroy the equipment but return the augments inside. Don't use this on valuable equipment! Further, items with sockets can be salvaged at the Salvage Bench in order to generate the Artificer's Orb to add sockets to other items.
+Soul Cores
+Soul Cores are a stronger version of Runes that have modifiers that cannot be found on their lesser counterpart. These powerful items are socketed into weapons and armour. Similar to Runes, Soul Cores can only be removed using the Orb of Extraction , destroying the item.
+Omens
+Omens are found when doing Rituals throughout Path of Exile 2. Omens are a form of meta-modifier. These are designed to modify the way your crafting currency affects your item. Below, the Omen of Dextral Annulment causes your next Orb of Annulment to only remove a Suffix modifier. There are many more Omens that you can find each of which has a meta-crafting effect! Don't forget to right-click the item to "activate" it!
+Catalysts
+Catalysts are returning to Path of Exile 2 as a reward from Breaches. These currency items can add quality to Jewelry that increases modifiers, such as Life , by up to 20%. This can be even higher on the new and improved Breach Ring.
+Video Guide
+Summary
+Crafting in Path of Exile 2 involves using currency orbs to build an item up from trash into treasure. You use different Orbs to transform your base from White to Magic or Rare , add affixes, or remove and re-add them in an attempt to reach a desirable outcome. The goal here is an additive system with few ways to remove modifiers from an item, which encourages players to pick items up off the ground. There are additional crafting mechanics, tied to Leagues which give you a different set of tools to modify your items or create new crafting bases. The Affixes you can roll depends on the item's base, with different pools being assigned based on whether the item requires Dexterity , Strength , or Intelligence .
+Written by: aer0
+Reviewed by: Crouching_Tuna , Havoc616 , Palsteron
+Changelog
+May 14, 2026
+Updated for new core Fate of the Vaal currencies.
+August 28, 2025
+Updated for The Third Edict
+April 4, 2025
+Updated for 0.2.0
+December 28, 2024
+Updated with new images and item explanations
+November 27, 2024
+Added video guide.
+November 22, 2024
+Updated to include new information from the Path of Exile 2 reveal:
+- Jeweler's Orbs confirmed!
+- Vaal Orb Functionality
+- Disenchanting and vendoring for gold.
+- Sockets, Runes and Soul Cores
+- Essences
+- Omens
+- Catalysts
+August 27, 2024
+Post published.
+Show more
+Advertisement
+This website is supported by ads.
+Related Posts
+The Comprehensive League Start Leveling Guide Getting Started
+Path of Exile 2 Campaign Walkthrough Getting Started
+0.5.0 Patch Notes - Return of the Ancients News
+Trials of Ascendancy Guide Getting Started
+0.3.0 Patch Notes - The Third Edict News
+The Best Leveling Uniques Meta
+Hot Topics
+Minion Disciple of Varashta
+Minion Army Shaman
+Minion Army Spirit Walker
+Poisonburst Arrow Acolyte of Chayula Build Guides
+Hollow Focus Storm Wave Martial Artist
+Join the Community
+Terms of Service
+Privacy Policy
+Accessibility
+Refund Policy
+Contact Us
+Cookie Policy
+© 2026 Maxroll a brand of IGN Entertainment, Inc. All rights reserved. / No part of this website or its content may be reproduced without the copyright owner's permission. / Maxroll is a registered trademark of IGN Entertainment, Inc.

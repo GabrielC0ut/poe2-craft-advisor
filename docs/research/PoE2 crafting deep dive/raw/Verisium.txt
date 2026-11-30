@@ -1,0 +1,3550 @@
+
+Verisium - PoE2DB, Path of Exile Wiki us
+Update cookie preferences
+PoE2 DB
+Item
+Item
+Gem
+Skill Gems
+Support Gems
+Spirit Gems
+Lineage Supports
+Modifiers
+Modifiers
+Keywords
+Desecrated Modifiers
+Crafting
+Quest
+Quest
+Ascendancy Classes
+Passive Skill Tree
+Act
+Waystones
+Patreon
+PoE DB
+TW 繁體中文
+CN 简体中文
+US English
+KR 한국어
+RU Русский
+JP Japanese
+FR Français
+DE Deutsch
+TH ภาษาไทย
+PO Português
+ES Spanish
+Verisium CurrencyVerisiumMetal1
+Verisium MTX /6
+Verisium /3
+Runeforging /647
+CurrencyVerisiumMetal1 ">
+Verisium
+Stackable Currency
+Stack Size: 1 / 1000
+Can be used at the Verisium Anvil to transform Equipment.
+Shift click to unstack.
+Currency Exchange
+10 Gold
+NoteCode
+verisium
+DropLevel
+13
+BaseType
+Verisium
+Class
+Stackable Currency
+Flags
+AlwaysAllocate
+Type
+Metadata/Items/Currency/CurrencyVerisiumMetal1
+Tags
+currency
+Icon
+Art/2DItems/Currency/Expedition2/RefinedVerisium
+MTX Tab Stacks
+50000
+Base.base_level
+1
+Base.tag
+default, currency
+Base.x_size
+1
+Base.y_size
+1
+Verisium MTX /6
+Verisium Character Effect
+Character Effect , Verisium
+Cost: 90
+Attaches the Verisium Character Effect to your character.
+Verisium Level-up Extra Effect
+Extra Effect , Verisium
+Cost: 75
+Adds a verisium effect when you level up.
+Verisium Portal
+Portal Modification , Verisium
+Cost: 135
+This character's portals use the Verisium Portal.
+Verisium Weapon Effect
+Weapon Effect , Verisium
+Cost: 170
+Adds the Verisium Weapon Effect to any equipped weapon.
+Verisium Dodge Roll Effect
+Quicksilver Flask Effect , Verisium
+Cost: 90
+Adds a verisium effect when you use a Quicksilver Flask.
+Verisium Parasite Pet
+Verisium
+Twitch Drops: Return of the Ancients Launch
+Summons your pet
+Verisium /3
+US Realm Economy / Wiki
+24h Value 24h volume traded
+1 Divine Orb 10252 Verisium 738,120
+1 Chaos Orb 1411 Verisium 204,655
+1 Exalted Orb 71.6 Verisium 94,666
+Verisium /5
+US Realm Economy / Wiki
+24h Value 24h volume traded
+1 Divine Orb 10252 Verisium 738,120
+1 Chaos Orb 1411 Verisium 204,655
+1 Exalted Orb 71.6 Verisium 94,666
+1 Regal Orb 16.3 Verisium 2,286
+1 Greater Iron Rune 510 Verisium 510
+Runeforging /647
+Runeforged Rusted Cuirass Armour : 45
+Base Movement Speed: -0.05
+Runic Ward : 29
+Cost: Rusted Cuirass , Verisium x20
+Runeforged Fur Plate Armour : 66
+Base Movement Speed: -0.05
+Runic Ward : 33
+Requires: Level 4 , 10 Str
+Cost: Fur Plate , Verisium x25
+Runeforged Iron Cuirass Armour : 115
+Base Movement Speed: -0.05
+Runic Ward : 43
+Requires: Level 11 , 21 Str
+Cost: Iron Cuirass , Verisium x30
+Runeforged Raider Plate Armour : 150
+Base Movement Speed: -0.05
+Runic Ward : 53
+Requires: Level 16 , 28 Str
+Cost: Raider Plate , Verisium x45
+Runeforged Maraketh Cuirass Armour : 178
+Base Movement Speed: -0.05
+Runic Ward : 61
+Requires: Level 20 , 34 Str
+Cost: Maraketh Cuirass , Verisium x50
+Runeforged Steel Plate Armour : 228
+Base Movement Speed: -0.05
+Runic Ward : 64
+Requires: Level 27 , 45 Str
+Cost: Steel Plate , Verisium x75
+Runeforged Full Plate Armour : 270
+Base Movement Speed: -0.05
+Runic Ward : 69
+Requires: Level 33 , 54 Str
+Cost: Full Plate , Verisium x105
+Runeforged Vaal Cuirass Armour : 298
+Base Movement Speed: -0.05
+Runic Ward : 70
+Requires: Level 37 , 60 Str
+Cost: Vaal Cuirass , Verisium x130
+Runeforged Juggernaut Plate Armour : 355
+Base Movement Speed: -0.05
+Runic Ward : 76
+Requires: Level 45 , 72 Str
+Cost: Juggernaut Plate , Verisium x180
+Runeforged Chieftain Cuirass Armour : 390
+Base Movement Speed: -0.05
+Runic Ward : 69
+Requires: Level 50 , 80 Str
+Cost: Chieftain Cuirass , Verisium x220
+Runeforged Leather Vest Evasion Rating : 30
+Base Movement Speed: -0.03
+Runic Ward : 29
+Cost: Leather Vest , Verisium x20
+Runeforged Quilted Vest Evasion Rating : 49
+Base Movement Speed: -0.03
+Runic Ward : 33
+Requires: Level 4 , 10 Dex
+Cost: Quilted Vest , Verisium x25
+Runeforged Pathfinder Coat Evasion Rating : 96
+Base Movement Speed: -0.03
+Runic Ward : 43
+Requires: Level 11 , 21 Dex
+Cost: Pathfinder Coat , Verisium x30
+Runeforged Shrouded Vest Evasion Rating : 128
+Base Movement Speed: -0.03
+Runic Ward : 53
+Requires: Level 16 , 28 Dex
+Cost: Shrouded Vest , Verisium x45
+Runeforged Rhoahide Coat Evasion Rating : 168
+Base Movement Speed: -0.03
+Runic Ward : 65
+Requires: Level 22 , 37 Dex
+Cost: Rhoahide Coat , Verisium x50
+Runeforged Studded Vest Evasion Rating : 194
+Base Movement Speed: -0.03
+Runic Ward : 62
+Requires: Level 26 , 43 Dex
+Cost: Studded Vest , Verisium x70
+Runeforged Scout's Vest Evasion Rating : 240
+Base Movement Speed: -0.03
+Runic Ward : 69
+Requires: Level 33 , 54 Dex
+Cost: Scout's Vest , Verisium x105
+Runeforged Serpentscale Coat Evasion Rating : 260
+Base Movement Speed: -0.03
+Runic Ward : 69
+Requires: Level 36 , 59 Dex
+Cost: Serpentscale Coat , Verisium x120
+Runeforged Corsair Vest Evasion Rating : 320
+Base Movement Speed: -0.03
+Runic Ward : 76
+Requires: Level 45 , 72 Dex
+Cost: Corsair Vest , Verisium x180
+Runeforged Smuggler Coat Evasion Rating : 359
+Base Movement Speed: -0.03
+Runic Ward : 70
+Requires: Level 51 , 82 Dex
+Cost: Smuggler Coat , Verisium x230
+Runeforged Tattered Robe Energy Shield : 28
+Base Movement Speed: -0.03
+Runic Ward : 29
+Cost: Tattered Robe , Verisium x20
+Runeforged Feathered Robe Energy Shield : 35
+Base Movement Speed: -0.03
+Runic Ward : 35
+Requires: Level 5 , 11 Int
+Cost: Feathered Robe , Verisium x25
+Runeforged Hexer's Robe Energy Shield : 45
+Base Movement Speed: -0.03
+Runic Ward : 43
+Requires: Level 11 , 21 Int
+Cost: Hexer's Robe , Verisium x30
+Runeforged Bone Raiment Energy Shield : 54
+Base Movement Speed: -0.03
+Runic Ward : 53
+Requires: Level 16 , 28 Int
+Cost: Bone Raiment , Verisium x45
+Runeforged Silk Robe Energy Shield : 64
+Base Movement Speed: -0.03
+Runic Ward : 65
+Requires: Level 22 , 37 Int
+Cost: Silk Robe , Verisium x50
+Runeforged Keth Raiment Energy Shield : 74
+Base Movement Speed: -0.03
+Runic Ward : 66
+Requires: Level 28 , 47 Int
+Cost: Keth Raiment , Verisium x80
+Runeforged Votive Raiment Energy Shield : 83
+Base Movement Speed: -0.03
+Runic Ward : 69
+Requires: Level 33 , 54 Int
+Cost: Votive Raiment , Verisium x105
+Runeforged Altar Robe Energy Shield : 95
+Base Movement Speed: -0.03
+Runic Ward : 75
+Requires: Level 40 , 65 Int
+Cost: Altar Robe , Verisium x145
+Runeforged Elementalist Robe Energy Shield : 103
+Base Movement Speed: -0.03
+Runic Ward : 76
+Requires: Level 45 , 72 Int
+Cost: Elementalist Robe , Verisium x180
+Runeforged Mystic Raiment Energy Shield : 110
+Base Movement Speed: -0.03
+Runic Ward : 68
+Requires: Level 49 , 78 Int
+Cost: Mystic Raiment , Verisium x215
+Runeforged Chain Mail Armour : 25
+Evasion Rating : 16
+Base Movement Speed: -0.04
+Runic Ward : 29
+Cost: Chain Mail , Verisium x20
+Runeforged Rogue Armour Armour : 63
+Evasion Rating : 53
+Base Movement Speed: -0.04
+Runic Ward : 43
+Requires: Level 11 , 13 Str , 13 Dex
+Cost: Rogue Armour , Verisium x30
+Runeforged Vagabond Armour Armour : 83
+Evasion Rating : 71
+Base Movement Speed: -0.04
+Runic Ward : 53
+Requires: Level 16 , 17 Str , 17 Dex
+Cost: Vagabond Armour , Verisium x45
+Runeforged Cloaked Mail Armour : 121
+Evasion Rating : 107
+Base Movement Speed: -0.04
+Runic Ward : 73
+Requires: Level 26 , 25 Str , 25 Dex
+Cost: Cloaked Mail , Verisium x70
+Runeforged Explorer Armour Armour : 149
+Evasion Rating : 132
+Base Movement Speed: -0.04
+Runic Ward : 74
+Requires: Level 33 , 31 Str , 31 Dex
+Cost: Explorer Armour , Verisium x105
+Runeforged Scale Mail Armour : 164
+Evasion Rating : 147
+Base Movement Speed: -0.04
+Runic Ward : 78
+Requires: Level 37 , 34 Str , 34 Dex
+Cost: Scale Mail , Verisium x130
+Runeforged Knight Armour Armour : 195
+Evasion Rating : 176
+Base Movement Speed: -0.04
+Runic Ward : 85
+Requires: Level 45 , 41 Str , 41 Dex
+Cost: Knight Armour , Verisium x180
+Runeforged Ancestral Mail Armour : 214
+Evasion Rating : 194
+Base Movement Speed: -0.04
+Runic Ward : 86
+Requires: Level 50 , 44 Str , 44 Dex
+Cost: Ancestral Mail , Verisium x220
+Runeforged Pilgrim Vestments Armour : 25
+Energy Shield : 16
+Base Movement Speed: -0.04
+Runic Ward : 29
+Cost: Pilgrim Vestments , Verisium x20
+Runeforged Pelt Mantle Armour : 59
+Energy Shield : 24
+Base Movement Speed: -0.04
+Runic Ward : 41
+Requires: Level 10 , 12 Str , 12 Int
+Cost: Pelt Mantle , Verisium x30
+Runeforged Mail Vestments Armour : 83
+Energy Shield : 30
+Base Movement Speed: -0.04
+Runic Ward : 53
+Requires: Level 16 , 17 Str , 17 Int
+Cost: Mail Vestments , Verisium x45
+Runeforged Shaman Mantle Armour : 129
+Energy Shield : 41
+Base Movement Speed: -0.04
+Runic Ward : 77
+Requires: Level 28 , 26 Str , 26 Int
+Cost: Shaman Mantle , Verisium x80
+Runeforged Ironclad Vestments Armour : 149
+Energy Shield : 46
+Base Movement Speed: -0.04
+Runic Ward : 74
+Requires: Level 33 , 31 Str , 31 Int
+Cost: Ironclad Vestments , Verisium x105
+Runeforged Sacrificial Mantle Armour : 160
+Energy Shield : 48
+Base Movement Speed: -0.04
+Runic Ward : 77
+Requires: Level 36 , 33 Str , 33 Int
+Cost: Sacrificial Mantle , Verisium x120
+Runeforged Cleric Vestments Armour : 195
+Energy Shield : 57
+Base Movement Speed: -0.04
+Runic Ward : 85
+Requires: Level 45 , 41 Str , 41 Int
+Cost: Cleric Vestments , Verisium x180
+Runeforged Tideseer Mantle Armour : 218
+Energy Shield : 63
+Base Movement Speed: -0.04
+Runic Ward : 87
+Requires: Level 51 , 45 Str , 45 Int
+Cost: Tideseer Mantle , Verisium x230
+Runeforged Hermit Garb Evasion Rating : 16
+Energy Shield : 16
+Base Movement Speed: -0.03
+Runic Ward : 29
+Cost: Hermit Garb , Verisium x20
+Runeforged Waxed Jacket Evasion Rating : 53
+Energy Shield : 25
+Base Movement Speed: -0.03
+Runic Ward : 43
+Requires: Level 11 , 13 Dex , 13 Int
+Cost: Waxed Jacket , Verisium x30
+Runeforged Marabout Garb Evasion Rating : 71
+Energy Shield : 30
+Base Movement Speed: -0.03
+Runic Ward : 53
+Requires: Level 16 , 17 Dex , 17 Int
+Cost: Marabout Garb , Verisium x45
+Runeforged Wayfarer Jacket Evasion Rating : 114
+Energy Shield : 41
+Base Movement Speed: -0.03
+Runic Ward : 77
+Requires: Level 28 , 26 Dex , 26 Int
+Cost: Wayfarer Jacket , Verisium x80
+Runeforged Anchorite Garb Evasion Rating : 132
+Energy Shield : 46
+Base Movement Speed: -0.03
+Runic Ward : 74
+Requires: Level 33 , 31 Dex , 31 Int
+Cost: Anchorite Garb , Verisium x105
+Runeforged Scalper's Jacket Evasion Rating : 154
+Energy Shield : 51
+Base Movement Speed: -0.03
+Runic Ward : 82
+Requires: Level 39 , 35 Dex , 35 Int
+Cost: Scalper's Jacket , Verisium x140
+Runeforged Scoundrel Jacket Evasion Rating : 176
+Energy Shield : 57
+Base Movement Speed: -0.03
+Runic Ward : 85
+Requires: Level 45 , 41 Dex , 41 Int
+Cost: Scoundrel Jacket , Verisium x180
+Runeforged Ascetic Garb Evasion Rating : 197
+Energy Shield : 63
+Base Movement Speed: -0.03
+Runic Ward : 87
+Requires: Level 51 , 45 Dex , 45 Int
+Cost: Ascetic Garb , Verisium x230
+Runeforged Elegant Plate Armour : 401
+Base Movement Speed: -0.05
+Runic Ward : 73
+Requires: Level 54 , 86 Str
+Cost: Elegant Plate , Verisium x255
+Runeforged Heavy Plate Armour : 363
+Base Movement Speed: -0.05
+Runic Ward : 158
+Requires: Level 59 , 94 Str
+Cost: Heavy Plate , Verisium x300
+Runeforged Stone Cuirass Armour : 417
+Base Movement Speed: -0.05
+Runic Ward : 103
+Requires: Level 62 , 98 Str
+Cost: Stone Cuirass , Verisium x330
+Runeforged Layered Vest Evasion Rating : 364
+Base Movement Speed: -0.03
+Runic Ward : 73
+Requires: Level 54 , 86 Dex
+Cost: Layered Vest , Verisium x255
+Runeforged Runner Vest Evasion Rating : 362
+Base Movement Speed: -0.03
+Runic Ward : 119
+Requires: Level 59 , 94 Dex
+Cost: Runner Vest , Verisium x300
+Runeforged Lizardscale Coat Evasion Rating : 345
+Base Movement Speed: -0.03
+Runic Ward : 144
+Requires: Level 62 , 98 Dex
+Cost: Lizardscale Coat , Verisium x330
+Runeforged River Raiment Energy Shield : 114
+Base Movement Speed: -0.03
+Runic Ward : 73
+Requires: Level 54 , 86 Int
+Cost: River Raiment , Verisium x255
+Runeforged Adherent's Raiment Energy Shield : 107
+Base Movement Speed: -0.03
+Runic Ward : 138
+Requires: Level 59 , 94 Int
+Cost: Adherent's Raiment , Verisium x300
+Runeforged Ceremonial Robe Energy Shield : 117
+Base Movement Speed: -0.03
+Runic Ward : 103
+Requires: Level 62 , 98 Int
+Cost: Ceremonial Robe , Verisium x330
+Runeforged Mantled Mail Armour : 221
+Evasion Rating : 200
+Base Movement Speed: -0.04
+Runic Ward : 73
+Requires: Level 54 , 48 Str , 48 Dex
+Cost: Mantled Mail , Verisium x255
+Runeforged Trailblazer Armour Armour : 199
+Evasion Rating : 181
+Base Movement Speed: -0.04
+Runic Ward : 158
+Requires: Level 59 , 52 Str , 52 Dex
+Cost: Trailblazer Armour , Verisium x300
+Runeforged Golden Mail Armour : 235
+Evasion Rating : 214
+Base Movement Speed: -0.04
+Runic Ward : 124
+Requires: Level 62 , 54 Str , 54 Dex
+Cost: Golden Mail , Verisium x330
+Runeforged Occultist Mantle Armour : 193
+Energy Shield : 55
+Base Movement Speed: -0.04
+Runic Ward : 128
+Requires: Level 54 , 48 Str , 48 Int
+Cost: Occultist Mantle , Verisium x255
+Runeforged Plated Vestments Armour : 199
+Energy Shield : 56
+Base Movement Speed: -0.04
+Runic Ward : 158
+Requires: Level 59 , 52 Str , 52 Int
+Cost: Plated Vestments , Verisium x300
+Runeforged Heartcarver Mantle Armour : 230
+Energy Shield : 64
+Base Movement Speed: -0.04
+Runic Ward : 103
+Requires: Level 62 , 54 Str , 54 Int
+Cost: Heartcarver Mantle , Verisium x330
+Runeforged Itinerant Jacket Evasion Rating : 192
+Energy Shield : 60
+Base Movement Speed: -0.03
+Runic Ward : 92
+Requires: Level 54 , 48 Dex , 48 Int
+Cost: Itinerant Jacket , Verisium x255
+Runeforged Hatungo Garb Evasion Rating : 181
+Energy Shield : 56
+Base Movement Speed: -0.03
+Runic Ward : 158
+Requires: Level 59 , 52 Dex , 52 Int
+Cost: Hatungo Garb , Verisium x300
+Runeforged Hawker's Jacket Evasion Rating : 209
+Energy Shield : 64
+Base Movement Speed: -0.03
+Runic Ward : 103
+Requires: Level 62 , 54 Dex , 54 Int
+Cost: Hawker's Jacket , Verisium x330
+Runeforged Rusted Greathelm Armour : 29
+Runic Ward : 19
+Cost: Rusted Greathelm , Verisium x15
+Runeforged Soldier Greathelm Armour : 80
+Runic Ward : 29
+Requires: Level 12 , 19 Str
+Cost: Soldier Greathelm , Verisium x30
+Runeforged Wrapped Greathelm Armour : 99
+Runic Ward : 35
+Requires: Level 16 , 25 Str
+Cost: Wrapped Greathelm , Verisium x35
+Runeforged Spired Greathelm Armour : 149
+Runic Ward : 49
+Requires: Level 27 , 40 Str
+Cost: Spired Greathelm , Verisium x65
+Runeforged Elite Greathelm Armour : 177
+Runic Ward : 49
+Requires: Level 33 , 48 Str
+Cost: Elite Greathelm , Verisium x90
+Runeforged Warrior Greathelm Armour : 191
+Runic Ward : 50
+Requires: Level 36 , 52 Str
+Cost: Warrior Greathelm , Verisium x100
+Runeforged Commander Greathelm Armour : 233
+Runic Ward : 56
+Requires: Level 45 , 64 Str
+Cost: Commander Greathelm , Verisium x150
+Runeforged Fierce Greathelm Armour : 260
+Runic Ward : 57
+Requires: Level 51 , 73 Str
+Cost: Fierce Greathelm , Verisium x195
+Runeforged Shabby Hood Evasion Rating : 19
+Runic Ward : 19
+Cost: Shabby Hood , Verisium x15
+Runeforged Felt Cap Evasion Rating : 58
+Runic Ward : 27
+Requires: Level 10 , 17 Dex
+Cost: Felt Cap , Verisium x30
+Runeforged Lace Hood Evasion Rating : 84
+Runic Ward : 35
+Requires: Level 16 , 25 Dex
+Cost: Lace Hood , Verisium x35
+Runeforged Swathed Cap Evasion Rating : 127
+Runic Ward : 48
+Requires: Level 26 , 38 Dex
+Cost: Swathed Cap , Verisium x60
+Runeforged Hunter Hood Evasion Rating : 158
+Runic Ward : 49
+Requires: Level 33 , 48 Dex
+Cost: Hunter Hood , Verisium x90
+Runeforged Viper Cap Evasion Rating : 179
+Runic Ward : 52
+Requires: Level 38 , 54 Dex
+Cost: Viper Cap , Verisium x115
+Runeforged Corsair Cap Evasion Rating : 210
+Runic Ward : 56
+Requires: Level 45 , 64 Dex
+Cost: Corsair Cap , Verisium x150
+Runeforged Leatherbound Hood Evasion Rating : 231
+Runic Ward : 56
+Requires: Level 50 , 71 Dex
+Cost: Leatherbound Hood , Verisium x185
+Runeforged Twig Circlet Energy Shield : 19
+Runic Ward : 19
+Cost: Twig Circlet , Verisium x15
+Runeforged Wicker Tiara Energy Shield : 29
+Runic Ward : 27
+Requires: Level 10 , 17 Int
+Cost: Wicker Tiara , Verisium x30
+Runeforged Beaded Circlet Energy Shield : 35
+Runic Ward : 35
+Requires: Level 16 , 25 Int
+Cost: Beaded Circlet , Verisium x35
+Runeforged Chain Tiara Energy Shield : 47
+Runic Ward : 48
+Requires: Level 26 , 38 Int
+Cost: Chain Tiara , Verisium x55
+Runeforged Feathered Tiara Energy Shield : 54
+Runic Ward : 49
+Requires: Level 33 , 48 Int
+Cost: Feathered Tiara , Verisium x90
+Runeforged Gold Circlet Energy Shield : 62
+Runic Ward : 55
+Requires: Level 40 , 58 Int
+Cost: Gold Circlet , Verisium x125
+Runeforged Vermeil Circlet Energy Shield : 68
+Runic Ward : 56
+Requires: Level 45 , 64 Int
+Cost: Vermeil Circlet , Verisium x155
+Runeforged Jade Tiara Energy Shield : 73
+Runic Ward : 56
+Requires: Level 50 , 71 Int
+Cost: Jade Tiara , Verisium x190
+Runeforged Brimmed Helm Armour : 26
+Evasion Rating : 20
+Runic Ward : 26
+Requires: Level 5 , 7 Str , 7 Dex
+Cost: Brimmed Helm , Verisium x25
+Runeforged Guarded Helm Armour : 42
+Evasion Rating : 34
+Runic Ward : 32
+Requires: Level 11 , 11 Str , 11 Dex
+Cost: Guarded Helm , Verisium x30
+Runeforged Visored Helm Armour : 54
+Evasion Rating : 46
+Runic Ward : 35
+Requires: Level 16 , 15 Str , 15 Dex
+Cost: Visored Helm , Verisium x35
+Runeforged Cowled Helm Armour : 80
+Evasion Rating : 70
+Runic Ward : 41
+Requires: Level 26 , 22 Str , 22 Dex
+Cost: Cowled Helm , Verisium x60
+Runeforged Shielded Helm Armour : 97
+Evasion Rating : 87
+Runic Ward : 44
+Requires: Level 33 , 27 Str , 27 Dex
+Cost: Shielded Helm , Verisium x90
+Runeforged Closed Helm Armour : 128
+Evasion Rating : 115
+Runic Ward : 52
+Requires: Level 45 , 36 Str , 36 Dex
+Cost: Closed Helm , Verisium x155
+Runeforged Iron Crown Armour : 26
+Energy Shield : 13
+Runic Ward : 26
+Requires: Level 5 , 7 Str , 7 Int
+Cost: Iron Crown , Verisium x20
+Runeforged Horned Crown Armour : 39
+Energy Shield : 16
+Runic Ward : 30
+Requires: Level 10 , 10 Str , 10 Int
+Cost: Horned Crown , Verisium x30
+Runeforged Cultist Crown Armour : 54
+Energy Shield : 19
+Runic Ward : 35
+Requires: Level 16 , 15 Str , 15 Int
+Cost: Cultist Crown , Verisium x35
+Runeforged Martyr Crown Armour : 85
+Energy Shield : 27
+Runic Ward : 43
+Requires: Level 28 , 23 Str , 23 Int
+Cost: Martyr Crown , Verisium x65
+Runeforged Heavy Crown Armour : 97
+Energy Shield : 30
+Runic Ward : 44
+Requires: Level 33 , 27 Str , 27 Int
+Cost: Heavy Crown , Verisium x85
+Runeforged Spiritbone Crown Armour : 128
+Energy Shield : 37
+Runic Ward : 52
+Requires: Level 45 , 36 Str , 36 Int
+Cost: Spiritbone Crown , Verisium x160
+Runeforged Hewn Mask Evasion Rating : 20
+Energy Shield : 13
+Runic Ward : 26
+Requires: Level 5 , 7 Dex , 7 Int
+Cost: Hewn Mask , Verisium x20
+Runeforged Face Mask Evasion Rating : 32
+Energy Shield : 16
+Runic Ward : 30
+Requires: Level 10 , 10 Dex , 10 Int
+Cost: Face Mask , Verisium x30
+Runeforged Hooded Mask Evasion Rating : 46
+Energy Shield : 19
+Runic Ward : 35
+Requires: Level 16 , 15 Dex , 15 Int
+Cost: Hooded Mask , Verisium x35
+Runeforged Veiled Mask Evasion Rating : 75
+Energy Shield : 27
+Runic Ward : 43
+Requires: Level 28 , 23 Dex , 23 Int
+Cost: Veiled Mask , Verisium x65
+Runeforged Tribal Mask Evasion Rating : 87
+Energy Shield : 30
+Runic Ward : 44
+Requires: Level 33 , 27 Dex , 27 Int
+Cost: Tribal Mask , Verisium x90
+Runeforged Solid Mask Evasion Rating : 115
+Energy Shield : 37
+Runic Ward : 52
+Requires: Level 45 , 36 Dex , 36 Int
+Cost: Solid Mask , Verisium x160
+Runeforged Elegant Greathelm Armour : 252
+Runic Ward : 60
+Requires: Level 54 , 77 Str
+Cost: Elegant Greathelm , Verisium x220
+Runeforged Noble Greathelm Armour : 238
+Runic Ward : 104
+Requires: Level 59 , 83 Str
+Cost: Noble Greathelm , Verisium x245
+Runeforged Wrapped Cap Evasion Rating : 219
+Runic Ward : 72
+Requires: Level 54 , 77 Dex
+Cost: Wrapped Cap , Verisium x215
+Runeforged Deerstalker Hood Evasion Rating : 227
+Runic Ward : 91
+Requires: Level 59 , 83 Dex
+Cost: Deerstalker Hood , Verisium x260
+Runeforged Sandsworn Tiara Energy Shield : 75
+Runic Ward : 48
+Requires: Level 54 , 77 Int
+Cost: Sandsworn Tiara , Verisium x215
+Runeforged Jungle Tiara Energy Shield : 67
+Runic Ward : 104
+Requires: Level 59 , 83 Int
+Cost: Jungle Tiara , Verisium x250
+Runeforged Cabalist Helm Armour : 121
+Evasion Rating : 109
+Runic Ward : 96
+Requires: Level 54 , 42 Str , 42 Dex
+Cost: Cabalist Helm , Verisium x220
+Runeforged Gladiatorial Helm Armour : 150
+Evasion Rating : 137
+Runic Ward : 65
+Requires: Level 59 , 46 Str , 46 Dex
+Cost: Cassis Helm , Verisium x255
+Runeforged Hallowed Crown Armour : 127
+Energy Shield : 36
+Runic Ward : 84
+Requires: Level 54 , 42 Str , 42 Int
+Cost: Hallowed Crown , Verisium x205
+Runeforged Inquisitor Crown Armour : 157
+Energy Shield : 44
+Runic Ward : 52
+Requires: Level 59 , 46 Str , 46 Int
+Cost: Inquisitor Crown , Verisium x255
+Runeforged Pariah Mask Evasion Rating : 126
+Energy Shield : 39
+Runic Ward : 60
+Requires: Level 54 , 42 Dex , 42 Int
+Cost: Pariah Mask , Verisium x215
+Runeforged Avian Mask Evasion Rating : 125
+Energy Shield : 39
+Runic Ward : 91
+Requires: Level 59 , 46 Dex , 46 Int
+Cost: Avian Mask , Verisium x245
+Runeforged Stocky Mitts Armour : 15
+Runic Ward : 10
+Cost: Stocky Mitts , Verisium x10
+Runeforged Riveted Mitts Armour : 38
+Runic Ward : 16
+Requires: Level 11 , 16 Str
+Cost: Riveted Mitts , Verisium x20
+Runeforged Tempered Mitts Armour : 49
+Runic Ward : 17
+Requires: Level 16 , 22 Str
+Cost: Tempered Mitts , Verisium x20
+Runeforged Bolstered Mitts Armour : 75
+Runic Ward : 21
+Requires: Level 27 , 35 Str
+Cost: Bolstered Mitts , Verisium x40
+Runeforged Moulded Mitts Armour : 89
+Runic Ward : 22
+Requires: Level 33 , 42 Str
+Cost: Moulded Mitts , Verisium x55
+Runeforged Detailed Mitts Armour : 116
+Runic Ward : 26
+Requires: Level 45 , 56 Str
+Cost: Detailed Mitts , Verisium x105
+Runeforged Suede Bracers Evasion Rating : 10
+Runic Ward : 10
+Cost: Suede Bracers , Verisium x10
+Runeforged Firm Bracers Evasion Rating : 31
+Runic Ward : 16
+Requires: Level 11 , 16 Dex
+Cost: Firm Bracers , Verisium x20
+Runeforged Bound Bracers Evasion Rating : 42
+Runic Ward : 17
+Requires: Level 16 , 22 Dex
+Cost: Bound Bracers , Verisium x20
+Runeforged Sectioned Bracers Evasion Rating : 68
+Runic Ward : 22
+Requires: Level 28 , 36 Dex
+Cost: Sectioned Bracers , Verisium x40
+Runeforged Spined Bracers Evasion Rating : 79
+Runic Ward : 22
+Requires: Level 33 , 42 Dex
+Cost: Spined Bracers , Verisium x60
+Runeforged Fine Bracers Evasion Rating : 105
+Runic Ward : 26
+Requires: Level 45 , 56 Dex
+Cost: Fine Bracers , Verisium x95
+Runeforged Torn Gloves Energy Shield : 9
+Runic Ward : 10
+Cost: Torn Gloves , Verisium x10
+Runeforged Sombre Gloves Energy Shield : 15
+Runic Ward : 17
+Requires: Level 12 , 17 Int
+Cost: Sombre Gloves , Verisium x20
+Runeforged Stitched Gloves Energy Shield : 18
+Runic Ward : 17
+Requires: Level 16 , 22 Int
+Cost: Stitched Gloves , Verisium x25
+Runeforged Jewelled Gloves Energy Shield : 23
+Runic Ward : 20
+Requires: Level 26 , 34 Int
+Cost: Jewelled Gloves , Verisium x40
+Runeforged Intricate Gloves Energy Shield : 27
+Runic Ward : 22
+Requires: Level 33 , 42 Int
+Cost: Intricate Gloves , Verisium x60
+Runeforged Pauascale Gloves Energy Shield : 34
+Runic Ward : 26
+Requires: Level 45 , 56 Int
+Cost: Pauascale Gloves , Verisium x95
+Runeforged Ringmail Gauntlets Armour : 14
+Evasion Rating : 11
+Runic Ward : 12
+Requires: Level 6 , 6 Str , 6 Dex
+Cost: Ringmail Gauntlets , Verisium x15
+Runeforged Layered Gauntlets Armour : 27
+Evasion Rating : 23
+Runic Ward : 17
+Requires: Level 16 , 13 Str , 13 Dex
+Cost: Layered Gauntlets , Verisium x25
+Runeforged Doubled Gauntlets Armour : 49
+Evasion Rating : 43
+Runic Ward : 24
+Requires: Level 33 , 24 Str , 24 Dex
+Cost: Doubled Gauntlets , Verisium x55
+Runeforged Plate Gauntlets Armour : 64
+Evasion Rating : 58
+Runic Ward : 27
+Requires: Level 45 , 32 Str , 32 Dex
+Cost: Plate Gauntlets , Verisium x100
+Runeforged Rope Cuffs Armour : 13
+Energy Shield : 6
+Runic Ward : 11
+Requires: Level 5 , 6 Str , 6 Int
+Cost: Rope Cuffs , Verisium x15
+Runeforged Aged Cuffs Armour : 27
+Energy Shield : 10
+Runic Ward : 17
+Requires: Level 16 , 13 Str , 13 Int
+Cost: Aged Cuffs , Verisium x25
+Runeforged Goldcast Cuffs Armour : 49
+Energy Shield : 15
+Runic Ward : 24
+Requires: Level 33 , 24 Str , 24 Int
+Cost: Goldcast Cuffs , Verisium x55
+Runeforged Kalguuran Cuffs Armour : 64
+Energy Shield : 19
+Runic Ward : 27
+Requires: Level 45 , 32 Str , 32 Int
+Cost: Kalguuran Cuffs , Verisium x105
+Runeforged Gauze Wraps Evasion Rating : 9
+Energy Shield : 6
+Runic Ward : 11
+Requires: Level 4 , 6 Dex , 6 Int
+Cost: Gauze Wraps , Verisium x15
+Runeforged Linen Wraps Evasion Rating : 23
+Energy Shield : 10
+Runic Ward : 17
+Requires: Level 16 , 13 Dex , 13 Int
+Cost: Linen Wraps , Verisium x25
+Runeforged Spiral Wraps Evasion Rating : 43
+Energy Shield : 15
+Runic Ward : 24
+Requires: Level 33 , 24 Dex , 24 Int
+Cost: Spiral Wraps , Verisium x60
+Runeforged Buckled Wraps Evasion Rating : 58
+Energy Shield : 19
+Runic Ward : 27
+Requires: Level 45 , 32 Dex , 32 Int
+Cost: Buckled Wraps , Verisium x95
+Runeforged Ancient Mitts Armour : 110
+Runic Ward : 48
+Requires: Level 54 , 67 Str
+Cost: Ancient Mitts , Verisium x140
+Runeforged Feathered Mitts Armour : 137
+Runic Ward : 32
+Requires: Level 59 , 73 Str
+Cost: Feathered Mitts , Verisium x170
+Runeforged Refined Bracers Evasion Rating : 119
+Runic Ward : 24
+Requires: Level 54 , 67 Dex
+Cost: Refined Bracers , Verisium x145
+Runeforged Spiked Bracers Evasion Rating : 113
+Runic Ward : 45
+Requires: Level 59 , 73 Dex
+Cost: Spiked Bracers , Verisium x155
+Runeforged Baroque Gloves Energy Shield : 34
+Runic Ward : 36
+Requires: Level 54 , 67 Int
+Cost: Baroque Gloves , Verisium x135
+Runeforged Gold Gloves Energy Shield : 33
+Runic Ward : 52
+Requires: Level 59 , 73 Int
+Cost: Gold Gloves , Verisium x165
+Runeforged Zealot Gauntlets Armour : 78
+Evasion Rating : 71
+Runic Ward : 26
+Requires: Level 59 , 41 Str , 41 Dex
+Cost: Zealot Gauntlets , Verisium x160
+Runeforged Ornate Cuffs Armour : 69
+Energy Shield : 19
+Runic Ward : 45
+Requires: Level 59 , 41 Str , 41 Int
+Cost: Ornate Cuffs , Verisium x160
+Runeforged Adorned Wraps Evasion Rating : 65
+Energy Shield : 20
+Runic Ward : 39
+Requires: Level 59 , 41 Dex , 41 Int
+Cost: Adorned Wraps , Verisium x160
+Runeforged Rough Greaves Armour : 22
+Runic Ward : 14
+Cost: Rough Greaves , Verisium x15
+Runeforged Iron Greaves Armour : 57
+Runic Ward : 21
+Requires: Level 11 , 17 Str
+Cost: Iron Greaves , Verisium x25
+Runeforged Bronze Greaves Armour : 74
+Runic Ward : 26
+Requires: Level 16 , 23 Str
+Cost: Bronze Greaves , Verisium x30
+Runeforged Trimmed Greaves Armour : 112
+Runic Ward : 31
+Requires: Level 27 , 38 Str
+Cost: Trimmed Greaves , Verisium x50
+Runeforged Stone Greaves Armour : 133
+Runic Ward : 36
+Requires: Level 33 , 45 Str
+Cost: Stone Greaves , Verisium x70
+Runeforged Reefsteel Greaves Armour : 174
+Runic Ward : 39
+Requires: Level 45 , 60 Str
+Cost: Reefsteel Greaves , Verisium x135
+Runeforged Rawhide Boots Evasion Rating : 15
+Runic Ward : 14
+Cost: Rawhide Boots , Verisium x15
+Runeforged Laced Boots Evasion Rating : 47
+Runic Ward : 21
+Requires: Level 11 , 17 Dex
+Cost: Laced Boots , Verisium x25
+Runeforged Embossed Boots Evasion Rating : 63
+Runic Ward : 26
+Requires: Level 16 , 23 Dex
+Cost: Embossed Boots , Verisium x30
+Runeforged Steeltoe Boots Evasion Rating : 102
+Runic Ward : 32
+Requires: Level 28 , 39 Dex
+Cost: Steeltoe Boots , Verisium x55
+Runeforged Lizardscale Boots Evasion Rating : 118
+Runic Ward : 36
+Requires: Level 33 , 45 Dex
+Cost: Lizardscale Boots , Verisium x70
+Runeforged Flared Boots Evasion Rating : 157
+Runic Ward : 39
+Requires: Level 45 , 60 Dex
+Cost: Flared Boots , Verisium x125
+Runeforged Straw Sandals Energy Shield : 14
+Runic Ward : 14
+Cost: Straw Sandals , Verisium x15
+Runeforged Wrapped Sandals Energy Shield : 22
+Runic Ward : 21
+Requires: Level 11 , 17 Int
+Cost: Wrapped Sandals , Verisium x25
+Runeforged Lattice Sandals Energy Shield : 27
+Runic Ward : 26
+Requires: Level 16 , 23 Int
+Cost: Lattice Sandals , Verisium x30
+Runeforged Silk Slippers Energy Shield : 36
+Runic Ward : 31
+Requires: Level 27 , 38 Int
+Cost: Silk Slippers , Verisium x50
+Runeforged Feathered Sandals Energy Shield : 41
+Runic Ward : 36
+Requires: Level 33 , 45 Int
+Cost: Feathered Sandals , Verisium x75
+Runeforged Flax Sandals Energy Shield : 51
+Runic Ward : 39
+Requires: Level 45 , 60 Int
+Cost: Flax Sandals , Verisium x125
+Runeforged Mail Sabatons Armour : 22
+Evasion Rating : 17
+Runic Ward : 18
+Requires: Level 6 , 7 Str , 7 Dex
+Cost: Mail Sabatons , Verisium x20
+Runeforged Braced Sabatons Armour : 41
+Evasion Rating : 35
+Runic Ward : 26
+Requires: Level 16 , 14 Str , 14 Dex
+Cost: Braced Sabatons , Verisium x30
+Runeforged Stacked Sabatons Armour : 73
+Evasion Rating : 65
+Runic Ward : 34
+Requires: Level 33 , 26 Str , 26 Dex
+Cost: Stacked Sabatons , Verisium x70
+Runeforged Covered Sabatons Armour : 96
+Evasion Rating : 86
+Runic Ward : 39
+Requires: Level 45 , 34 Str , 34 Dex
+Cost: Covered Sabatons , Verisium x130
+Runeforged Padded Leggings Armour : 20
+Energy Shield : 10
+Runic Ward : 17
+Requires: Level 5 , 7 Str , 7 Int
+Cost: Padded Leggings , Verisium x20
+Runeforged Secured Leggings Armour : 41
+Energy Shield : 15
+Runic Ward : 26
+Requires: Level 16 , 14 Str , 14 Int
+Cost: Secured Leggings , Verisium x30
+Runeforged Pelt Leggings Armour : 73
+Energy Shield : 22
+Runic Ward : 34
+Requires: Level 33 , 26 Str , 26 Int
+Cost: Pelt Leggings , Verisium x75
+Runeforged Weaver Leggings Armour : 96
+Energy Shield : 28
+Runic Ward : 39
+Requires: Level 45 , 34 Str , 34 Int
+Cost: Weaver Leggings , Verisium x125
+Runeforged Frayed Shoes Evasion Rating : 15
+Energy Shield : 10
+Runic Ward : 17
+Requires: Level 5 , 7 Dex , 7 Int
+Cost: Frayed Shoes , Verisium x20
+Runeforged Threaded Shoes Evasion Rating : 35
+Energy Shield : 15
+Runic Ward : 26
+Requires: Level 16 , 14 Dex , 14 Int
+Cost: Threaded Shoes , Verisium x30
+Runeforged Hunting Shoes Evasion Rating : 65
+Energy Shield : 22
+Runic Ward : 34
+Requires: Level 33 , 26 Dex , 26 Int
+Cost: Hunting Shoes , Verisium x70
+Runeforged Steelpoint Shoes Evasion Rating : 86
+Energy Shield : 28
+Runic Ward : 39
+Requires: Level 45 , 34 Dex , 34 Int
+Cost: Steelpoint Shoes , Verisium x130
+Runeforged Elegant Greaves Armour : 189
+Runic Ward : 45
+Requires: Level 54 , 72 Str
+Cost: Elegant Greaves , Verisium x170
+Runeforged Carved Greaves Armour : 178
+Runic Ward : 78
+Requires: Level 59 , 78 Str
+Cost: Carved Greaves , Verisium x215
+Runeforged Studded Boots Evasion Rating : 179
+Runic Ward : 36
+Requires: Level 54 , 72 Dex
+Cost: Studded Boots , Verisium x175
+Runeforged Serpentscale Boots Evasion Rating : 170
+Runic Ward : 68
+Requires: Level 59 , 78 Dex
+Cost: Serpentscale Boots , Verisium x200
+Runeforged Elegant Slippers Energy Shield : 51
+Runic Ward : 54
+Requires: Level 54 , 72 Int
+Cost: Elegant Slippers , Verisium x180
+Runeforged Dunerunner Sandals Energy Shield : 58
+Runic Ward : 49
+Requires: Level 59 , 78 Int
+Cost: Dunerunner Sandals , Verisium x210
+Runeforged Bastion Sabatons Armour : 118
+Evasion Rating : 107
+Runic Ward : 39
+Requires: Level 59 , 44 Str , 44 Dex
+Cost: Bastion Sabatons , Verisium x215
+Runeforged Shamanistic Leggings Armour : 113
+Energy Shield : 32
+Runic Ward : 49
+Requires: Level 59 , 44 Str , 44 Int
+Cost: Shamanistic Leggings , Verisium x200
+Runeforged Treerunner Shoes Evasion Rating : 98
+Energy Shield : 30
+Runic Ward : 58
+Requires: Level 59 , 44 Dex , 44 Int
+Cost: Treerunner Shoes , Verisium x205
+Runeforged Splintered Tower Shield Block chance: 26%
+Armour : 18
+Base Movement Speed: -0.03
+Runic Ward : 12
+Grants Skill: Raise Shield
+Cost: Splintered Tower Shield , Verisium x15
+Runeforged Painted Tower Shield Block chance: 26%
+Armour : 33
+Base Movement Speed: -0.03
+Runic Ward : 15
+Requires: Level 6 , 11 Str
+Grants Skill: Raise Shield
+Cost: Painted Tower Shield , Verisium x25
+Runeforged Braced Tower Shield Block chance: 26%
+Armour : 50
+Base Movement Speed: -0.03
+Runic Ward : 18
+Requires: Level 12 , 19 Str
+Grants Skill: Raise Shield
+Cost: Braced Tower Shield , Verisium x30
+Runeforged Barricade Tower Shield Block chance: 26%
+Armour : 62
+Base Movement Speed: -0.03
+Runic Ward : 22
+Requires: Level 16 , 25 Str
+Grants Skill: Raise Shield
+Cost: Barricade Tower Shield , Verisium x40
+Runeforged Effigial Tower Shield Block chance: 26%
+Armour : 76
+Base Movement Speed: -0.03
+Runic Ward : 25
+Requires: Level 21 , 32 Str
+Grants Skill: Raise Shield
+Cost: Effigial Tower Shield , Verisium x45
+Runeforged Rampart Tower Shield Block chance: 26%
+Armour : 96
+Base Movement Speed: -0.03
+Runic Ward : 27
+Requires: Level 28 , 42 Str
+Grants Skill: Raise Shield
+Cost: Rampart Tower Shield , Verisium x70
+Runeforged Heraldric Tower Shield Block chance: 26%
+Armour : 111
+Base Movement Speed: -0.03
+Runic Ward : 30
+Requires: Level 33 , 48 Str
+Grants Skill: Raise Shield
+Cost: Heraldric Tower Shield , Verisium x95
+Runeforged Stone Tower Shield Block chance: 26%
+Armour : 119
+Base Movement Speed: -0.03
+Runic Ward : 33
+Requires: Level 36 , 52 Str
+Grants Skill: Raise Shield
+Cost: Stone Tower Shield , Verisium x110
+Runeforged Crucible Tower Shield Block chance: 26%
+Armour : 145
+Base Movement Speed: -0.03
+Runic Ward : 36
+Requires: Level 45 , 64 Str
+Grants Skill: Raise Shield
+Cost: Crucible Tower Shield , Verisium x155
+Runeforged Ancestor Tower Shield Block chance: 26%
+Base Movement Speed: -0.03
+Runic Ward : 148
+Requires: Level 50 , 71 Str
+Grants Skill: Raise Shield
+Cost: Ancestor Tower Shield , Verisium x195
+Runeforged Hardwood Targe Block chance: 25%
+Armour : 10
+Evasion Rating : 7
+Base Movement Speed: -0.015
+Runic Ward : 12
+Grants Skill: Raise Shield
+Cost: Hardwood Targe , Verisium x20
+Runeforged Pelage Targe Block chance: 25%
+Armour : 21
+Evasion Rating : 17
+Base Movement Speed: -0.015
+Runic Ward : 17
+Requires: Level 8 , 9 Str , 9 Dex
+Grants Skill: Raise Shield
+Cost: Pelage Targe , Verisium x30
+Runeforged Studded Targe Block chance: 25%
+Armour : 34
+Evasion Rating : 29
+Base Movement Speed: -0.015
+Runic Ward : 22
+Requires: Level 16 , 15 Str , 15 Dex
+Grants Skill: Raise Shield
+Cost: Studded Targe , Verisium x40
+Runeforged Crescent Targe Block chance: 25%
+Armour : 50
+Evasion Rating : 44
+Base Movement Speed: -0.015
+Runic Ward : 30
+Requires: Level 26 , 22 Str , 22 Dex
+Grants Skill: Raise Shield
+Cost: Crescent Targe , Verisium x60
+Runeforged Chiseled Targe Block chance: 25%
+Armour : 61
+Evasion Rating : 54
+Base Movement Speed: -0.015
+Runic Ward : 33
+Requires: Level 33 , 27 Str , 27 Dex
+Grants Skill: Raise Shield
+Cost: Chiseled Targe , Verisium x95
+Runeforged Feathered Targe Block chance: 25%
+Armour : 67
+Evasion Rating : 60
+Base Movement Speed: -0.015
+Runic Ward : 34
+Requires: Level 37 , 30 Str , 30 Dex
+Grants Skill: Raise Shield
+Cost: Feathered Targe , Verisium x120
+Runeforged Stratified Targe Block chance: 25%
+Armour : 82
+Evasion Rating : 74
+Base Movement Speed: -0.015
+Runic Ward : 38
+Requires: Level 46 , 37 Str , 37 Dex
+Grants Skill: Raise Shield
+Cost: Stratified Targe , Verisium x170
+Runeforged Carved Targe Block chance: 25%
+Armour : 89
+Evasion Rating : 81
+Base Movement Speed: -0.015
+Runic Ward : 40
+Requires: Level 51 , 40 Str , 40 Dex
+Grants Skill: Raise Shield
+Cost: Carved Targe , Verisium x200
+Runeforged Blazon Crest Shield Block chance: 25%
+Armour : 10
+Energy Shield : 6
+Base Movement Speed: -0.015
+Runic Ward : 12
+Grants Skill: Raise Shield
+Cost: Blazon Crest Shield , Verisium x20
+Runeforged Sigil Crest Shield Block chance: 25%
+Armour : 20
+Energy Shield : 9
+Base Movement Speed: -0.015
+Runic Ward : 16
+Requires: Level 7 , 8 Str , 8 Int
+Grants Skill: Raise Shield
+Cost: Sigil Crest Shield , Verisium x25
+Runeforged Emblem Crest Shield Block chance: 25%
+Armour : 34
+Energy Shield : 12
+Base Movement Speed: -0.015
+Runic Ward : 22
+Requires: Level 16 , 15 Str , 15 Int
+Grants Skill: Raise Shield
+Cost: Emblem Crest Shield , Verisium x40
+Runeforged Jingling Crest Shield Block chance: 25%
+Armour : 53
+Energy Shield : 17
+Base Movement Speed: -0.015
+Runic Ward : 31
+Requires: Level 28 , 23 Str , 23 Int
+Grants Skill: Raise Shield
+Cost: Jingling Crest Shield , Verisium x70
+Runeforged Sectarian Crest Shield Block chance: 25%
+Armour : 61
+Energy Shield : 19
+Base Movement Speed: -0.015
+Runic Ward : 33
+Requires: Level 33 , 27 Str , 27 Int
+Grants Skill: Raise Shield
+Cost: Sectarian Crest Shield , Verisium x95
+Runeforged Omen Crest Shield Block chance: 25%
+Armour : 66
+Energy Shield : 20
+Base Movement Speed: -0.015
+Runic Ward : 34
+Requires: Level 36 , 30 Str , 30 Int
+Grants Skill: Raise Shield
+Cost: Omen Crest Shield , Verisium x105
+Runeforged Wayward Crest Shield Block chance: 25%
+Armour : 80
+Energy Shield : 23
+Base Movement Speed: -0.015
+Runic Ward : 38
+Requires: Level 45 , 36 Str , 36 Int
+Grants Skill: Raise Shield
+Cost: Wayward Crest Shield , Verisium x155
+Runeforged Seer Crest Shield Block chance: 25%
+Armour : 88
+Energy Shield : 25
+Base Movement Speed: -0.015
+Runic Ward : 40
+Requires: Level 50 , 39 Str , 39 Int
+Grants Skill: Raise Shield
+Cost: Seer Crest Shield , Verisium x190
+Runeforged Leather Buckler Block chance: 20%
+Evasion Rating : 10
+Runic Ward : 10
+Grants Skill: Parry
+Cost: Leather Buckler , Verisium x20
+Runeforged Wooden Buckler Block chance: 20%
+Evasion Rating : 18
+Runic Ward : 11
+Requires: Level 5 , 10 Dex
+Grants Skill: Parry
+Cost: Wooden Buckler , Verisium x25
+Runeforged Plated Buckler Block chance: 20%
+Evasion Rating : 31
+Runic Ward : 14
+Requires: Level 11 , 18 Dex
+Grants Skill: Parry
+Cost: Plated Buckler , Verisium x30
+Runeforged Iron Buckler Block chance: 20%
+Evasion Rating : 42
+Runic Ward : 17
+Requires: Level 16 , 25 Dex
+Grants Skill: Parry
+Cost: Iron Buckler , Verisium x40
+Runeforged Ridged Buckler Block chance: 20%
+Evasion Rating : 55
+Runic Ward : 21
+Requires: Level 22 , 33 Dex
+Grants Skill: Parry
+Cost: Ridged Buckler , Verisium x45
+Runeforged Spiked Buckler Block chance: 20%
+Evasion Rating : 64
+Runic Ward : 20
+Requires: Level 26 , 38 Dex
+Grants Skill: Parry
+Cost: Spiked Buckler , Verisium x65
+Runeforged Ringed Buckler Block chance: 20%
+Evasion Rating : 79
+Runic Ward : 24
+Requires: Level 33 , 48 Dex
+Grants Skill: Parry
+Cost: Ringed Buckler , Verisium x95
+Runeforged Edged Buckler Block chance: 20%
+Evasion Rating : 92
+Runic Ward : 28
+Requires: Level 39 , 56 Dex
+Grants Skill: Parry
+Cost: Edged Buckler , Verisium x125
+Runeforged Laminate Buckler Block chance: 20%
+Evasion Rating : 105
+Runic Ward : 29
+Requires: Level 45 , 64 Dex
+Grants Skill: Parry
+Cost: Laminate Buckler , Verisium x160
+Runeforged Pearl Buckler Block chance: 20%
+Evasion Rating : 116
+Runic Ward : 29
+Requires: Level 50 , 71 Dex
+Grants Skill: Parry
+Cost: Pearl Buckler , Verisium x195
+Runeforged Bulwark Tower Shield Block chance: 26%
+Armour : 144
+Base Movement Speed: -0.03
+Runic Ward : 53
+Requires: Level 54 , 77 Str
+Grants Skill: Raise Shield
+Cost: Bulwark Tower Shield , Verisium x230
+Runeforged Noble Tower Shield Block chance: 26%
+Armour : 171
+Base Movement Speed: -0.03
+Runic Ward : 41
+Requires: Level 59 , 83 Str
+Grants Skill: Raise Shield
+Cost: Noble Tower Shield , Verisium x270
+Runeforged Goldworked Tower Shield Block chance: 26%
+Armour : 153
+Base Movement Speed: -0.03
+Runic Ward : 58
+Requires: Level 61 , 86 Str
+Grants Skill: Raise Shield
+Cost: Goldworked Tower Shield , Verisium x280
+Runeforged Polished Targe Block chance: 25%
+Armour : 79
+Evasion Rating : 72
+Base Movement Speed: -0.015
+Runic Ward : 53
+Requires: Level 54 , 42 Str , 42 Dex
+Grants Skill: Raise Shield
+Cost: Polished Targe , Verisium x225
+Runeforged Stone Targe Block chance: 25%
+Armour : 94
+Evasion Rating : 85
+Base Movement Speed: -0.015
+Runic Ward : 41
+Requires: Level 59 , 46 Str , 46 Dex
+Grants Skill: Raise Shield
+Cost: Stone Targe , Verisium x265
+Runeforged Avian Targe Block chance: 25%
+Armour : 86
+Evasion Rating : 78
+Base Movement Speed: -0.015
+Runic Ward : 59
+Requires: Level 62 , 48 Str , 48 Dex
+Grants Skill: Raise Shield
+Cost: Avian Targe , Verisium x305
+Runeforged Dekharan Crest Shield Block chance: 25%
+Armour : 79
+Energy Shield : 22
+Base Movement Speed: -0.015
+Runic Ward : 53
+Requires: Level 54 , 42 Str , 42 Int
+Grants Skill: Raise Shield
+Cost: Dekharan Crest Shield , Verisium x230
+Runeforged Quartered Crest Shield Block chance: 25%
+Armour : 94
+Energy Shield : 26
+Base Movement Speed: -0.015
+Runic Ward : 41
+Requires: Level 59 , 46 Str , 46 Int
+Grants Skill: Raise Shield
+Cost: Quartered Crest Shield , Verisium x275
+Runeforged Glowering Crest Shield Block chance: 25%
+Armour : 86
+Energy Shield : 24
+Base Movement Speed: -0.015
+Runic Ward : 59
+Requires: Level 62 , 48 Str , 48 Int
+Grants Skill: Raise Shield
+Cost: Glowering Crest Shield , Verisium x285
+Runeforged Spikeward Buckler Block chance: 20%
+Evasion Rating : 104
+Runic Ward : 42
+Requires: Level 54 , 77 Dex
+Grants Skill: Parry
+Cost: Spikeward Buckler , Verisium x230
+Runeforged Jingling Buckler Block chance: 20%
+Evasion Rating : 124
+Runic Ward : 32
+Requires: Level 59 , 83 Dex
+Grants Skill: Parry
+Cost: Jingling Buckler , Verisium x275
+Runeforged Bladeguard Buckler Block chance: 20%
+Evasion Rating : 111
+Runic Ward : 47
+Requires: Level 61 , 86 Dex
+Grants Skill: Parry
+Cost: Bladeguard Buckler , Verisium x285
+Runeforged Twig Focus Energy Shield : 12
+Runic Ward : 12
+Cost: Twig Focus , Verisium x20
+Runeforged Woven Focus Energy Shield : 15
+Runic Ward : 15
+Requires: Level 6 , 11 Int
+Cost: Woven Focus , Verisium x25
+Runeforged Antler Focus Energy Shield : 18
+Runic Ward : 17
+Requires: Level 10 , 17 Int
+Cost: Antler Focus , Verisium x30
+Runeforged Engraved Focus Energy Shield : 22
+Runic Ward : 22
+Requires: Level 16 , 25 Int
+Cost: Engraved Focus , Verisium x40
+Runeforged Tonal Focus Energy Shield : 26
+Runic Ward : 24
+Requires: Level 22 , 33 Int
+Cost: Tonal Focus , Verisium x45
+Runeforged Crystal Focus Energy Shield : 29
+Runic Ward : 25
+Requires: Level 26 , 38 Int
+Cost: Crystal Focus , Verisium x60
+Runeforged Voodoo Focus Energy Shield : 34
+Runic Ward : 28
+Requires: Level 33 , 48 Int
+Cost: Voodoo Focus , Verisium x95
+Runeforged Plumed Focus Energy Shield : 36
+Runic Ward : 30
+Requires: Level 36 , 52 Int
+Cost: Plumed Focus , Verisium x115
+Runeforged Runed Focus Energy Shield : 42
+Runic Ward : 32
+Requires: Level 45 , 64 Int
+Cost: Runed Focus , Verisium x160
+Runeforged Whorl Focus Energy Shield : 47
+Runic Ward : 34
+Requires: Level 51 , 73 Int
+Cost: Whorl Focus , Verisium x210
+Runeforged Arrayed Focus Energy Shield : 43
+Runic Ward : 45
+Requires: Level 54 , 77 Int
+Cost: Arrayed Focus , Verisium x235
+Runeforged Cultist Focus Energy Shield : 50
+Runic Ward : 32
+Requires: Level 59 , 83 Int
+Cost: Cultist Focus , Verisium x265
+Runeforged Hallowed Focus Energy Shield : 43
+Runic Ward : 58
+Requires: Level 61 , 86 Int
+Cost: Hallowed Focus , Verisium x290
+Runeforged Soldier Cuirass Armour : 258
+Base Movement Speed: -0.05
+Runic Ward : 365
+Requires: Level 65 , 121 Str
+Cost: Soldier Cuirass , Verisium x405
+Runeforged Ornate Plate Armour : 327
+Base Movement Speed: -0.05
+Runic Ward : 236
+Requires: Level 70 , 121 Str
+Regenerate (1.5 — 2.5) % of maximum Life per second
+Cost: Ornate Plate , Verisium x480
+Runeforged Utzaal Cuirass Armour : 446
+Base Movement Speed: -0.05
+Runic Ward : 107
+Requires: Level 75 , 121 Str
+(30 — 40) % increased Stun Threshold
+Cost: Utzaal Cuirass , Verisium x460
+Runeforged Warlord Cuirass Armour : 466
+Base Movement Speed: -0.05
+Runic Ward : 86
+Requires: Level 80 , 121 Str
++(15 — 25) % of Armour also applies to Elemental Damage
+Cost: Warlord Cuirass , Verisium x465
+Runeforged Swiftstalker Coat Evasion Rating : 442
+Base Movement Speed: -0.03
+Runic Ward : 64
+Requires: Level 65 , 121 Dex
+(20 — 30) % reduced Slowing Potency of Debuffs on You
+Cost: Swiftstalker Coat , Verisium x405
+Runeforged Slipstrike Vest Evasion Rating : 226
+Base Movement Speed: -0.03
+Runic Ward : 378
+Requires: Level 70 , 121 Dex
+Cost: Slipstrike Vest , Verisium x475
+Runeforged Wyrmscale Coat Evasion Rating : 298
+Base Movement Speed: -0.03
+Runic Ward : 236
+Requires: Level 75 , 121 Dex
+(30 — 40) % increased Elemental Ailment Threshold
+Cost: Wyrmscale Coat , Verisium x485
+Runeforged Corsair Coat Evasion Rating : 406
+Base Movement Speed: -0.03
+Runic Ward : 107
+Requires: Level 80 , 121 Dex
+5 % increased Movement Speed
+Cost: Corsair Coat , Verisium x470
+Runeforged Vile Robe Energy Shield : 66
+Base Movement Speed: -0.03
+Runic Ward : 387
+Requires: Level 65 , 121 Int
+Cost: Vile Robe , Verisium x390
+Runeforged Flowing Raiment Energy Shield : 91
+Base Movement Speed: -0.03
+Runic Ward : 236
+Requires: Level 70 , 121 Int
+(30 — 40) % increased Runic Ward Regeneration Rate
+Cost: Flowing Raiment , Verisium x490
+Runeforged Sacramental Robe Energy Shield : 142
+Base Movement Speed: -0.03
+Runic Ward : 64
+Requires: Level 75 , 121 Int
+(20 — 25) % increased Energy Shield Recharge Rate
+Cost: Sacramental Robe , Verisium x485
+Runeforged Feathered Raiment Energy Shield : 132
+Base Movement Speed: -0.03
+Runic Ward : 133
+Requires: Level 80 , 121 Int
+(5 — 10) % of Damage is taken from Mana before Life
+Cost: Feathered Raiment , Verisium x480
+Runeforged Dastard Armour Armour : 180
+Evasion Rating : 164
+Base Movement Speed: -0.04
+Runic Ward : 236
+Requires: Level 65 , 67 Str , 67 Dex
++(60 — 80) to maximum Life
+Cost: Dastard Armour , Verisium x390
+Runeforged Shrouded Mail Armour : 245
+Evasion Rating : 223
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 70 , 67 Str , 67 Dex
++(20 — 25) % to Fire Resistance
+Cost: Shrouded Mail , Verisium x465
+Runeforged Shrouded Mail Armour : 245
+Evasion Rating : 223
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 70 , 67 Str , 67 Dex
++(20 — 25) % to Cold Resistance
+Cost: Shrouded Mail , Verisium x480
+Runeforged Shrouded Mail Armour : 245
+Evasion Rating : 223
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 70 , 67 Str , 67 Dex
++(20 — 25) % to Lightning Resistance
+Cost: Shrouded Mail , Verisium x475
+Runeforged Death Mail Armour : 120
+Evasion Rating : 109
+Base Movement Speed: -0.04
+Runic Ward : 408
+Requires: Level 75 , 67 Str , 67 Dex
+Cost: Death Mail , Verisium x485
+Runeforged Thane Mail Armour : 267
+Evasion Rating : 243
+Base Movement Speed: -0.04
+Runic Ward : 64
+Requires: Level 80 , 67 Str , 67 Dex
+Hits against you have (15 — 25) % reduced Critical Damage Bonus
+Cost: Thane Mail , Verisium x475
+Runeforged Wolfskin Mantle Armour : 114
+Energy Shield : 32
+Base Movement Speed: -0.04
+Runic Ward : 417
+Requires: Level 65 , 67 Str , 67 Int
+Cost: Wolfskin Mantle , Verisium x390
+Runeforged Conjurer Mantle Armour : 245
+Energy Shield : 68
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 70 , 67 Str , 67 Int
++(20 — 30) to Spirit
+Cost: Conjurer Mantle , Verisium x475
+Runeforged Death Mantle Armour : 191
+Energy Shield : 53
+Base Movement Speed: -0.04
+Runic Ward : 215
+Requires: Level 75 , 67 Str , 67 Int
++1 % to all Maximum Elemental Resistances
+Cost: Death Mantle , Verisium x465
+Runeforged Seastorm Mantle Armour : 112
+Energy Shield : 31
+Base Movement Speed: -0.04
+Runic Ward : 344
+Requires: Level 80 , 67 Str , 67 Int
+(8 — 14) % of Damage taken Recouped as Life
+Cost: Seastorm Mantle , Verisium x470
+Runeforged Sleek Jacket Evasion Rating : 114
+Energy Shield : 35
+Base Movement Speed: -0.03
+Runic Ward : 395
+Requires: Level 65 , 67 Dex , 67 Int
+Cost: Sleek Jacket , Verisium x390
+Runeforged Rambler Jacket Evasion Rating : 223
+Energy Shield : 68
+Base Movement Speed: -0.03
+Runic Ward : 107
+Requires: Level 70 , 67 Dex , 67 Int
++(7 — 13) % to Chaos Resistance
+Cost: Rambler Jacket , Verisium x470
+Runeforged Falconer's Jacket Evasion Rating : 186
+Energy Shield : 57
+Base Movement Speed: -0.03
+Runic Ward : 189
+Requires: Level 75 , 67 Dex , 67 Int
+5 % increased Movement Speed
+Cost: Falconer's Jacket , Verisium x475
+Runeforged Austere Garb Evasion Rating : 246
+Energy Shield : 75
+Base Movement Speed: -0.03
+Runic Ward : 86
+Requires: Level 80 , 67 Dex , 67 Int
+(10 — 15) % reduced Elemental Ailment Duration on you
+Cost: Austere Garb , Verisium x470
+Runeforged Warmonger Greathelm Armour : 305
+Runic Ward : 56
+Requires: Level 65 , 91 Str
+Cost: Warmonger Greathelm , Verisium x315
+Runeforged Masked Greathelm Armour : 279
+Runic Ward : 85
+Requires: Level 70 , 99 Str
+Cost: Masked Greathelm , Verisium x380
+Runeforged Paragon Greathelm Armour : 351
+Runic Ward : 42
+Requires: Level 75 , 107 Str
+Cost: Paragon Greathelm , Verisium x420
+Runeforged Imperial Greathelm Armour : 169
+Runic Ward : 240
+Requires: Level 80 , 115 Str
+Cost: Imperial Greathelm , Verisium x460
+Runeforged Woven Cap Evasion Rating : 290
+Runic Ward : 42
+Requires: Level 65 , 91 Dex
+Cost: Woven Cap , Verisium x290
+Runeforged Desert Cap Evasion Rating : 243
+Runic Ward : 99
+Requires: Level 70 , 99 Dex
+Cost: Desert Cap , Verisium x375
+Runeforged Trapper Hood Evasion Rating : 320
+Runic Ward : 42
+Requires: Level 75 , 107 Dex
+Cost: Trapper Hood , Verisium x410
+Runeforged Freebooter Cap Evasion Rating : 154
+Runic Ward : 240
+Requires: Level 80 , 115 Dex
+Cost: Freebooter Cap , Verisium x470
+Runeforged Skycrown Tiara Energy Shield : 85
+Runic Ward : 56
+Requires: Level 65 , 91 Int
+Cost: Skycrown Tiara , Verisium x300
+Runeforged Sorcerous Tiara Energy Shield : 70
+Runic Ward : 113
+Requires: Level 70 , 99 Int
+Cost: Sorcerous Tiara , Verisium x375
+Runeforged Kamasan Tiara Energy Shield : 97
+Runic Ward : 42
+Requires: Level 75 , 107 Int
+Cost: Kamasan Tiara , Verisium x410
+Runeforged Ancestral Tiara Energy Shield : 47
+Runic Ward : 240
+Requires: Level 80 , 115 Int
+Cost: Ancestral Tiara , Verisium x495
+Runeforged Warded Helm Armour : 172
+Evasion Rating : 156
+Runic Ward : 48
+Requires: Level 65 , 50 Str , 50 Dex
+Cost: Warded Helm , Verisium x295
+Runeforged Cryptic Helm Armour : 154
+Evasion Rating : 140
+Runic Ward : 85
+Requires: Level 70 , 54 Str , 54 Dex
+Cost: Cryptic Helm , Verisium x365
+Runeforged Champion Helm Armour : 186
+Evasion Rating : 169
+Runic Ward : 56
+Requires: Level 75 , 59 Str , 59 Dex
+Cost: Champion Helm , Verisium x415
+Runeforged Gladiatorial Helm Armour : 86
+Evasion Rating : 78
+Runic Ward : 254
+Requires: Level 80 , 63 Str , 63 Dex
+Cost: Gladiatorial Helm , Verisium x470
+Runeforged Druidic Crown Armour : 168
+Energy Shield : 47
+Runic Ward : 56
+Requires: Level 65 , 50 Str , 50 Int
+Cost: Druidic Crown , Verisium x295
+Runeforged Saintly Crown Armour : 139
+Energy Shield : 39
+Runic Ward : 113
+Requires: Level 70 , 54 Str , 54 Int
+Cost: Saintly Crown , Verisium x380
+Runeforged Divine Crown Armour : 186
+Energy Shield : 52
+Runic Ward : 56
+Requires: Level 75 , 59 Str , 59 Int
+Cost: Divine Crown , Verisium x415
+Runeforged Cryptic Crown Armour : 86
+Energy Shield : 24
+Runic Ward : 254
+Requires: Level 80 , 63 Str , 63 Int
+Cost: Cryptic Crown , Verisium x465
+Runeforged Brigand Mask Evasion Rating : 160
+Energy Shield : 49
+Runic Ward : 42
+Requires: Level 65 , 50 Dex , 50 Int
+Cost: Brigand Mask , Verisium x305
+Runeforged Faridun Mask Evasion Rating : 133
+Energy Shield : 41
+Runic Ward : 99
+Requires: Level 70 , 54 Dex , 54 Int
+Cost: Faridun Mask , Verisium x380
+Runeforged Soaring Mask Evasion Rating : 169
+Energy Shield : 52
+Runic Ward : 56
+Requires: Level 75 , 59 Dex , 59 Int
+Cost: Soaring Mask , Verisium x425
+Runeforged Grinning Mask Evasion Rating : 78
+Energy Shield : 24
+Runic Ward : 254
+Requires: Level 80 , 63 Dex , 63 Int
+Cost: Grinning Mask , Verisium x480
+Runeforged Knightly Mitts Armour : 153
+Runic Ward : 28
+Requires: Level 65 , 80 Str
+Cost: Knightly Mitts , Verisium x215
+Runeforged Ornate Mitts Armour : 120
+Runic Ward : 63
+Requires: Level 70 , 87 Str
+Cost: Ornate Mitts , Verisium x250
+Runeforged Vaal Mitts Armour : 169
+Runic Ward : 28
+Requires: Level 75 , 94 Str
+Cost: Vaal Mitts , Verisium x290
+Runeforged Massive Mitts Armour : 78
+Runic Ward : 127
+Requires: Level 80 , 101 Str
+Cost: Massive Mitts , Verisium x330
+Runeforged Stalking Bracers Evasion Rating : 139
+Runic Ward : 28
+Requires: Level 65 , 80 Dex
+Cost: Stalking Bracers , Verisium x220
+Runeforged Grand Bracers Evasion Rating : 109
+Runic Ward : 63
+Requires: Level 70 , 87 Dex
+Cost: Grand Bracers , Verisium x275
+Runeforged Barbed Bracers Evasion Rating : 148
+Runic Ward : 35
+Requires: Level 75 , 94 Dex
+Cost: Barbed Bracers , Verisium x295
+Runeforged Polished Bracers Evasion Rating : 77
+Runic Ward : 120
+Requires: Level 80 , 101 Dex
+Cost: Polished Bracers , Verisium x335
+Runeforged Grim Gloves Energy Shield : 42
+Runic Ward : 28
+Requires: Level 65 , 80 Int
+Cost: Grim Gloves , Verisium x225
+Runeforged Opulent Gloves Energy Shield : 33
+Runic Ward : 63
+Requires: Level 70 , 87 Int
+Cost: Opulent Gloves , Verisium x265
+Runeforged Vaal Gloves Energy Shield : 49
+Runic Ward : 21
+Requires: Level 75 , 94 Int
+Cost: Vaal Gloves , Verisium x305
+Runeforged Sirenscale Gloves Energy Shield : 21
+Runic Ward : 128
+Requires: Level 80 , 101 Int
+Cost: Sirenscale Gloves , Verisium x335
+Runeforged Steelmail Gauntlets Armour : 84
+Evasion Rating : 76
+Runic Ward : 28
+Requires: Level 65 , 44 Str , 44 Dex
+Cost: Steelmail Gauntlets , Verisium x205
+Runeforged Commander Gauntlets Armour : 66
+Evasion Rating : 60
+Runic Ward : 63
+Requires: Level 70 , 48 Str , 48 Dex
+Cost: Commander Gauntlets , Verisium x280
+Runeforged Cultist Gauntlets Armour : 89
+Evasion Rating : 81
+Runic Ward : 35
+Requires: Level 75 , 52 Str , 52 Dex
+Cost: Cultist Gauntlets , Verisium x295
+Runeforged Blacksteel Gauntlets Armour : 36
+Evasion Rating : 33
+Runic Ward : 141
+Requires: Level 80 , 55 Str , 55 Dex
+Cost: Blacksteel Gauntlets , Verisium x355
+Runeforged Bound Cuffs Armour : 84
+Energy Shield : 23
+Runic Ward : 28
+Requires: Level 65 , 44 Str , 44 Int
+Cost: Bound Cuffs , Verisium x215
+Runeforged Ancient Cuffs Armour : 66
+Energy Shield : 18
+Runic Ward : 63
+Requires: Level 70 , 48 Str , 48 Int
+Cost: Ancient Cuffs , Verisium x255
+Runeforged Gleaming Cuffs Armour : 93
+Energy Shield : 26
+Runic Ward : 28
+Requires: Level 75 , 52 Str , 52 Int
+Cost: Gleaming Cuffs , Verisium x295
+Runeforged Adherent Cuffs Armour : 39
+Energy Shield : 11
+Runic Ward : 134
+Requires: Level 80 , 55 Str , 55 Int
+Cost: Adherent Cuffs , Verisium x350
+Runeforged War Wraps Evasion Rating : 76
+Energy Shield : 23
+Runic Ward : 28
+Requires: Level 65 , 44 Dex , 44 Int
+Cost: War Wraps , Verisium x210
+Runeforged Elegant Wraps Evasion Rating : 60
+Energy Shield : 18
+Runic Ward : 63
+Requires: Level 70 , 48 Dex , 48 Int
+Cost: Elegant Wraps , Verisium x275
+Runeforged Vaal Wraps Evasion Rating : 85
+Energy Shield : 26
+Runic Ward : 28
+Requires: Level 75 , 52 Dex , 52 Int
+Cost: Vaal Wraps , Verisium x310
+Runeforged Secured Wraps Evasion Rating : 34
+Energy Shield : 10
+Runic Ward : 138
+Requires: Level 80 , 55 Dex , 55 Int
+Cost: Secured Wraps , Verisium x330
+Runeforged Bulwark Greaves Armour : 229
+Runic Ward : 42
+Requires: Level 65 , 86 Str
+Cost: Bulwark Greaves , Verisium x255
+Runeforged Ornate Greaves Armour : 161
+Runic Ward : 116
+Requires: Level 70 , 93 Str
+Cost: Ornate Greaves , Verisium x325
+Runeforged Vaal Greaves Armour : 253
+Runic Ward : 42
+Requires: Level 75 , 101 Str
+Cost: Vaal Greaves , Verisium x365
+Runeforged Tasalian Greaves Armour : 127
+Runic Ward : 180
+Requires: Level 80 , 108 Str
+Cost: Tasalian Greaves , Verisium x430
+Runeforged Cinched Boots Evasion Rating : 209
+Runic Ward : 42
+Requires: Level 65 , 86 Dex
+Cost: Cinched Boots , Verisium x270
+Runeforged Cavalry Boots Evasion Rating : 146
+Runic Ward : 116
+Requires: Level 70 , 93 Dex
+Cost: Cavalry Boots , Verisium x335
+Runeforged Dragonscale Boots Evasion Rating : 222
+Runic Ward : 53
+Requires: Level 75 , 101 Dex
+Cost: Dragonscale Boots , Verisium x375
+Runeforged Drakeskin Boots Evasion Rating : 124
+Runic Ward : 169
+Requires: Level 80 , 108 Dex
+Cost: Drakeskin Boots , Verisium x415
+Runeforged Bound Sandals Energy Shield : 64
+Runic Ward : 42
+Requires: Level 65 , 86 Int
+Cost: Bound Sandals , Verisium x265
+Runeforged Luxurious Slippers Energy Shield : 45
+Runic Ward : 116
+Requires: Level 70 , 93 Int
+Cost: Luxurious Slippers , Verisium x325
+Runeforged Sandsworn Sandals Energy Shield : 69
+Runic Ward : 49
+Requires: Level 75 , 101 Int
+Cost: Sandsworn Sandals , Verisium x390
+Runeforged Sekhema Sandals Energy Shield : 34
+Runic Ward : 184
+Requires: Level 80 , 108 Int
+Cost: Sekhema Sandals , Verisium x430
+Runeforged Veteran Sabatons Armour : 133
+Evasion Rating : 121
+Runic Ward : 42
+Requires: Level 65 , 47 Str , 47 Dex
+Cost: Veteran Sabatons , Verisium x265
+Runeforged Noble Sabatons Armour : 95
+Evasion Rating : 87
+Runic Ward : 116
+Requires: Level 70 , 51 Str , 51 Dex
+Cost: Noble Sabatons , Verisium x330
+Runeforged Fortress Sabatons Armour : 129
+Evasion Rating : 117
+Runic Ward : 63
+Requires: Level 75 , 56 Str , 56 Dex
+Cost: Fortress Sabatons , Verisium x370
+Runeforged Blacksteel Sabatons Armour : 64
+Evasion Rating : 59
+Runic Ward : 190
+Requires: Level 80 , 59 Str , 59 Dex
+Cost: Blacksteel Sabatons , Verisium x405
+Runeforged Faithful Leggings Armour : 126
+Energy Shield : 35
+Runic Ward : 42
+Requires: Level 65 , 47 Str , 47 Int
+Cost: Faithful Leggings , Verisium x280
+Runeforged Apostle Leggings Armour : 88
+Energy Shield : 25
+Runic Ward : 116
+Requires: Level 70 , 51 Str , 51 Int
+Cost: Apostle Leggings , Verisium x315
+Runeforged Warlock Leggings Armour : 139
+Energy Shield : 39
+Runic Ward : 42
+Requires: Level 75 , 56 Str , 56 Int
+Cost: Warlock Leggings , Verisium x385
+Runeforged Cryptic Leggings Armour : 59
+Energy Shield : 16
+Runic Ward : 201
+Requires: Level 80 , 59 Str , 59 Int
+Cost: Cryptic Leggings , Verisium x405
+Runeforged Wanderer Shoes Evasion Rating : 115
+Energy Shield : 35
+Runic Ward : 42
+Requires: Level 65 , 47 Dex , 47 Int
+Cost: Wanderer Shoes , Verisium x255
+Runeforged Charmed Shoes Evasion Rating : 81
+Energy Shield : 25
+Runic Ward : 116
+Requires: Level 70 , 51 Dex , 51 Int
+Cost: Charmed Shoes , Verisium x325
+Runeforged Quickslip Shoes Evasion Rating : 132
+Energy Shield : 40
+Runic Ward : 32
+Requires: Level 75 , 56 Dex , 56 Int
+Cost: Quickslip Shoes , Verisium x365
+Runeforged Daggerfoot Shoes Evasion Rating : 56
+Energy Shield : 17
+Runic Ward : 194
+Requires: Level 80 , 59 Dex , 59 Int
+Cost: Daggerfoot Shoes , Verisium x435
+Runeforged Royal Tower Shield Block chance: 26%
+Armour : 193
+Base Movement Speed: -0.03
+Runic Ward : 44
+Requires: Level 65 , 91 Str
+Grants Skill: Raise Shield
+Cost: Royal Tower Shield , Verisium x330
+Runeforged Fortress Tower Shield Block chance: 26%
+Armour : 156
+Base Movement Speed: -0.03
+Runic Ward : 106
+Requires: Level 70 , 99 Str
+Grants Skill: Raise Shield
+Cost: Fortress Tower Shield , Verisium x365
+Runeforged Vaal Tower Shield Block chance: 26%
+Armour : 221
+Base Movement Speed: -0.03
+Runic Ward : 35
+Requires: Level 75 , 107 Str
+Grants Skill: Raise Shield
+Cost: Vaal Tower Shield , Verisium x435
+Runeforged Tawhoan Tower Shield Block chance: 26%
+Armour : 112
+Base Movement Speed: -0.03
+Runic Ward : 176
+Requires: Level 80 , 115 Str
+Grants Skill: Raise Shield
+Cost: Tawhoan Tower Shield , Verisium x465
+Runeforged Mammoth Targe Block chance: 25%
+Armour : 106
+Evasion Rating : 97
+Base Movement Speed: -0.015
+Runic Ward : 44
+Requires: Level 65 , 50 Str , 50 Dex
+Grants Skill: Raise Shield
+Cost: Mammoth Targe , Verisium x330
+Runeforged Baroque Targe Block chance: 25%
+Armour : 86
+Evasion Rating : 78
+Base Movement Speed: -0.015
+Runic Ward : 106
+Requires: Level 70 , 54 Str , 54 Dex
+Grants Skill: Raise Shield
+Cost: Baroque Targe , Verisium x360
+Runeforged Soaring Targe Block chance: 25%
+Armour : 113
+Evasion Rating : 103
+Base Movement Speed: -0.015
+Runic Ward : 53
+Requires: Level 75 , 59 Str , 59 Dex
+Grants Skill: Raise Shield
+Cost: Soaring Targe , Verisium x425
+Runeforged Golden Targe Block chance: 25%
+Armour : 57
+Evasion Rating : 52
+Base Movement Speed: -0.015
+Runic Ward : 185
+Requires: Level 80 , 63 Str , 63 Dex
+Grants Skill: Raise Shield
+Cost: Golden Targe , Verisium x480
+Runeforged Intricate Crest Shield Block chance: 25%
+Armour : 106
+Energy Shield : 29
+Base Movement Speed: -0.015
+Runic Ward : 44
+Requires: Level 65 , 50 Str , 50 Int
+Grants Skill: Raise Shield
+Cost: Intricate Crest Shield , Verisium x335
+Runeforged Sekheman Crest Shield Block chance: 25%
+Armour : 86
+Energy Shield : 24
+Base Movement Speed: -0.015
+Runic Ward : 106
+Requires: Level 70 , 54 Str , 54 Int
+Grants Skill: Raise Shield
+Cost: Sekheman Crest Shield , Verisium x355
+Runeforged Vaal Crest Shield Block chance: 25%
+Armour : 126
+Energy Shield : 35
+Base Movement Speed: -0.015
+Runic Ward : 26
+Requires: Level 75 , 59 Str , 59 Int
+Grants Skill: Raise Shield
+Cost: Vaal Crest Shield , Verisium x420
+Runeforged Blacksteel Crest Shield Block chance: 25%
+Armour : 52
+Energy Shield : 15
+Base Movement Speed: -0.015
+Runic Ward : 194
+Requires: Level 80 , 63 Str , 63 Int
+Grants Skill: Raise Shield
+Cost: Blacksteel Crest Shield , Verisium x475
+Runeforged Ornate Buckler Block chance: 20%
+Evasion Rating : 141
+Runic Ward : 35
+Requires: Level 65 , 91 Dex
+Grants Skill: Parry
+Cost: Ornate Buckler , Verisium x325
+Runeforged Gutspike Buckler Block chance: 20%
+Evasion Rating : 114
+Runic Ward : 85
+Requires: Level 70 , 99 Dex
+Grants Skill: Parry
+Cost: Gutspike Buckler , Verisium x380
+Runeforged Ancient Buckler Block chance: 20%
+Evasion Rating : 155
+Runic Ward : 35
+Requires: Level 75 , 107 Dex
+Grants Skill: Parry
+Cost: Ancient Buckler , Verisium x415
+Runeforged Desert Buckler Block chance: 20%
+Evasion Rating : 87
+Runic Ward : 134
+Requires: Level 80 , 115 Dex
+Grants Skill: Parry
+Cost: Desert Buckler , Verisium x490
+Runeforged Druidic Focus Energy Shield : 55
+Runic Ward : 62
+Requires: Level 65 , 91 Int
+Cost: Druidic Focus , Verisium x335
+Runeforged Leyline Focus Energy Shield : 47
+Runic Ward : 114
+Requires: Level 70 , 99 Int
+Cost: Leyline Focus , Verisium x360
+Runeforged Sacred Focus Energy Shield : 68
+Runic Ward : 53
+Requires: Level 75 , 107 Int
+Cost: Sacred Focus , Verisium x410
+Runeforged Tasalian Focus Energy Shield : 36
+Runic Ward : 181
+Requires: Level 80 , 115 Int
+Cost: Tasalian Focus , Verisium x475
+Runeforged Wooden Club Physical Damage: 83-138
+Critical Hit Chance: 5%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 38 , 68 Str
+(20 — 30) % increased Area of Effect for Attacks
+Cost: Brynhand's Mark Wooden Club , Verisium x205 , Medved's Crest of the Circle x1
+Runemastered Wooden Club Physical Damage: 132-220
+Critical Hit Chance: 5%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 55 , 97 Str
+(20 — 30) % increased Area of Effect for Attacks
+Cost: Brynhand's Mark Runeforged Wooden Club , Verisium x460 , Medved's Crest of the Circle x1
+Runeforged Slim Mace Physical Damage: 48-72.5
+Cold Damage: 48-72.5
+Critical Hit Chance: 5%
+Attacks per Second: 1.55
+Weapon Range: 1.3
+Requires: Level 38 , 68 Str
+local weapon implicit hidden % base damage is cold [50]
+Cost: Frostbreath Slim Mace , Verisium x430 , Vorana's Crest of the Scythe x1
+Runeforged Spiked Club Physical Damage: 56-93
+Critical Hit Chance: 5%
+Attacks per Second: 1.5
+Weapon Range: 1.3
+Requires: Level 40 , 72 Str
+Cost: Trenchtimbre Spiked Club , Verisium x550 , Vorana's Crest of the Scythe x1
+Runeforged Warpick Physical Damage: 75-102
+Critical Hit Chance: 7%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 38 , 68 Str
+(30 — 40) % increased effect of Fully Broken Armour
+Cost: Sculpted Suffering Warpick , Verisium x250 , Medved's Crest of the Circle x1
+Runeforged Kalguuran Forgehammer Physical Damage: 59-99
+Critical Hit Chance: 5%
+Attacks per Second: 1.75
+Weapon Range: 1.3
+Requires: Level 65
+Has 3 Sockets
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer Physical Damage: 98-163
+Critical Hit Chance: 5%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 65
+Has 3 Sockets
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer Physical Damage: 59-99
+Critical Hit Chance: 10%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 65
+Has 3 Sockets
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Kalguuran Forgehammer Physical Damage: 59-99
+Critical Hit Chance: 5%
+Attacks per Second: 1.45
+Weapon Range: 1.3
+Requires: Level 65
+Has 3 Sockets
++(100 — 150) to maximum Runic Ward
+Cost: Serle's Grit Kalguuran Forgehammer , Verisium x1500 , Uhtred's Crest of the Chalice x1
+Runeforged Felled Greatclub Physical Damage: 146-197
+Critical Hit Chance: 5%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 38 , 68 Str
+Cost: Hoghunt Felled Greatclub , Verisium x210 , Medved's Crest of the Circle x1
+Runemastered Felled Greatclub Physical Damage: 217-293
+Critical Hit Chance: 10%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 55 , 97 Str
+Cost: Hoghunt Runeforged Felled Greatclub , Verisium x805 , Vorana's Crest of the Scythe x1
+Runeforged Oak Greathammer Physical Damage: 73-135
+Critical Hit Chance: 5%
+Attacks per Second: 1
+Weapon Range: 1.5
+Requires: Level 38 , 68 Str
+Causes (20 — 40) % increased Stun Buildup
+Cost: Hrimnor's Hymn Oak Greathammer , Verisium x215 , Medved's Crest of the Circle x1
+Runemastered Oak Greathammer Physical Damage: 111-207
+Critical Hit Chance: 5%
+Attacks per Second: 1
+Weapon Range: 1.5
+Requires: Level 55 , 97 Str
+Causes (20 — 40) % increased Stun Buildup
+Cost: Hrimnor's Hymn Runeforged Oak Greathammer , Verisium x955 , Uhtred's Crest of the Chalice x1
+Runeforged Forge Maul Physical Damage: 147-199
+Critical Hit Chance: 10%
+Attacks per Second: 1.05
+Weapon Range: 1.5
+Requires: Level 40 , 72 Str
+Crushes Enemies on Hit
+Cost: Trephina Forge Maul , Verisium x475 , Medved's Crest of the Circle x1
+Runeforged Studded Greatclub Physical Damage: 23.5-62.25
+Lightning Damage: 70.5-186.75
+Critical Hit Chance: 5%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 38 , 68 Str
+local weapon implicit hidden % base damage is lightning [75]
+Cost: Brain Rattler Studded Greatclub , Verisium x245 , Medved's Crest of the Circle x1
+Runemastered Studded Greatclub Physical Damage: 15.5-140.25
+Lightning Damage: 46.5-420.75
+Critical Hit Chance: 5%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 55 , 97 Str
+local weapon implicit hidden % base damage is lightning [75]
+Cost: Brain Rattler Runeforged Studded Greatclub , Verisium x1835 , Vorana's Crest of the Scythe x1
+Runeforged Cultist Greathammer Physical Damage: 144-194
+Critical Hit Chance: 5%
+Attacks per Second: 1.05
+Weapon Range: 1.5
+Requires: Level 40 , 72 Str
+Strikes deal Splash Damage
+(20 — 30) % increased Bleeding Duration
+Cost: The Empty Roar Cultist Greathammer , Verisium x295 , Medved's Crest of the Circle x1
+Runeforged Temple Maul Physical Damage: 64-134
+Critical Hit Chance: 5%
+Attacks per Second: 1.3
+Weapon Range: 1.5
+Requires: Level 55 , 76 Str , 40 Dex
+Cost: Shyaba Temple Maul , Verisium x1600 , Vorana's Crest of the Scythe x1
+Runeforged Leaden Greathammer Physical Damage: 132-179
+Critical Hit Chance: 5%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 55 , 60 Str , 50 Int
+Cost: Chober Chaber Leaden Greathammer , Verisium x485 , Medved's Crest of the Circle x1
+Runeforged Crumbling Maul Physical Damage: 105-128
+Critical Hit Chance: 8%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 55 , 97 Str
+Causes Enemies to Explode on Critical kill, for 10 % of their Life as Physical Damage
+Cost: Quecholli Crumbling Maul , Verisium x435 , Medved's Crest of the Circle x1
+Runeforged Pointed Maul Physical Damage: 125-188
+Critical Hit Chance: 6.5%
+Attacks per Second: 1.1
+Weapon Range: 1.5
+Requires: Level 65 , 114 Str
+Strikes deal Splash Damage
+Cost: Tidebreaker Pointed Maul , Verisium x5000 , Uhtred's Crest of the Chalice x1
+Runeforged Ironhead Spear Physical Damage: 40-54
+Critical Hit Chance: 5%
+Attacks per Second: 1.6
+Weapon Range: 1.5
+Requires: Level 38 , 23 Str , 54 Dex
+Grants Skill: Spear Throw
+Cost: Tyranny's Grip Ironhead Spear , Verisium x225 , Medved's Crest of the Circle x1
+Runemastered Ironhead Spear Physical Damage: 94-127
+Critical Hit Chance: 5%
+Attacks per Second: 1.25
+Weapon Range: 1.5
+Requires: Level 55 , 31 Str , 76 Dex
+Grants Skill: Spear Throw
+Cost: Tyranny's Grip Runeforged Ironhead Spear , Verisium x860 , Vorana's Crest of the Scythe x1
+Runeforged Hunting Spear Physical Damage: 65-108
+Critical Hit Chance: 5%
+Attacks per Second: 1.55
+Weapon Range: 1.5
+Requires: Level 38 , 23 Str , 54 Dex
+Grants Skill: Spear Throw
+(15 — 25) % chance to Maim on Hit
+Cost: Chainsting Hunting Spear , Verisium x220 , Medved's Crest of the Circle x1
+Runeforged Winged Spear Lightning Damage: 0-125
+Critical Hit Chance: 5%
+Attacks per Second: 1.7
+Weapon Range: 1.5
+Requires: Level 40 , 23 Str , 56 Dex
+Grants Skill: Spear Throw
+local weapon implicit hidden % base damage is lightning [100]
+Cost: Skysliver Winged Spear , Verisium x395 , Vorana's Crest of the Scythe x1
+Runeforged War Spear Physical Damage: 59-98
+Critical Hit Chance: 5%
+Attacks per Second: 1.6
+Weapon Range: 1.5
+Requires: Level 40 , 23 Str , 56 Dex
+Grants Skill: Spear Throw
+(25 — 35) % increased Projectile Speed with this Weapon
+Cost: Daevata's Wind War Spear , Verisium x295 , Medved's Crest of the Circle x1
+Runeforged Barbed Spear Physical Damage: 26.52-49.3
+Fire Damage: 51.48-95.7
+Critical Hit Chance: 6%
+Attacks per Second: 1.5
+Weapon Range: 1.5
+Requires: Level 55 , 31 Str , 76 Dex
+Grants Skill: Spear Throw
+Bleeding you inflict deals Damage (10 — 20) % faster
+local weapon implicit hidden % base damage is fire [66]
+Cost: Saitha's Spear Barbed Spear , Verisium x1600 , Uhtred's Crest of the Chalice x1
+Runeforged Wrapped Quarterstaff Physical Damage: 93-155
+Critical Hit Chance: 10%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 38 , 54 Dex , 23 Int
+50 % increased Magnitude of Bleeding you inflict
+Cost: The Blood Thorn Wrapped Quarterstaff , Verisium x225 , Medved's Crest of the Circle x1
+Runeforged Long Quarterstaff Physical Damage: 21-43
+Critical Hit Chance: 10%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 38 , 54 Dex , 23 Int
+16 % increased Melee Strike Range with this weapon
+Cost: Pillar of the Caged God Long Quarterstaff , Verisium x425 , Vorana's Crest of the Scythe x1
+Runeforged Gothic Quarterstaff Fire Damage: 80-134
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 38 , 54 Dex , 23 Int
+local weapon implicit hidden % base damage is fire [100]
+Cost: The Sentry Gothic Quarterstaff , Verisium x200 , Medved's Crest of the Circle x1
+Runemastered Gothic Quarterstaff Fire Damage: 118-196
+Critical Hit Chance: 12%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 55 , 76 Dex , 31 Int
+local weapon implicit hidden % base damage is fire [100]
+Ignites you inflict deal Damage (30 — 40) % faster
+Cost: The Sentry Runeforged Gothic Quarterstaff , Verisium x3500 , Uhtred's Crest of the Chalice x1
+Runeforged Crescent Quarterstaff Cold Damage: 39-81
+Lightning Damage: 39-81
+Critical Hit Chance: 10%
+Attacks per Second: 1.5
+Weapon Range: 1.4
+Requires: Level 40 , 56 Dex , 23 Int
+local weapon implicit hidden % base damage is cold [50]
+local weapon implicit hidden % base damage is lightning [50]
+Cost: Matsya Crescent Quarterstaff , Verisium x920 , Uhtred's Crest of the Chalice x1
+Runeforged Steelpoint Quarterstaff Physical Damage: 90-167
+Critical Hit Chance: 10%
+Attacks per Second: 1.4
+Weapon Range: 1.4
+Requires: Level 40 , 56 Dex , 23 Int
+Cost: Nazir's Judgement Steelpoint Quarterstaff , Verisium x320 , Medved's Crest of the Circle x1
+Runeforged Shortbow Physical Damage: 30-56
+Critical Hit Chance: 5%
+Attacks per Second: 1.25
+Requires: Level 38 , 68 Dex
+Cost: Quill Rain Shortbow , Verisium x200 , Medved's Crest of the Circle x1
+Runeforged Warden Bow Physical Damage: 38-63
+Critical Hit Chance: 5%
+Attacks per Second: 1.15
+Requires: Level 40 , 72 Dex
+(25 — 35) % chance to Chain an additional time
+Cost: Ironbound Warden Bow , Verisium x245 , Vorana's Crest of the Scythe x1
+Runeforged Recurve Bow Physical Damage: 41-84
+Critical Hit Chance: 5%
+Attacks per Second: 1.1
+Requires: Level 40 , 72 Dex
+Cost: Splinterheart Recurve Bow , Verisium x205 , Medved's Crest of the Circle x1
+Runeforged Dualstring Bow Physical Damage: 45-83
+Critical Hit Chance: 6.5%
+Attacks per Second: 1.15
+Requires: Level 55 , 97 Dex
++50 % Surpassing chance to fire an additional Arrow
+Cost: Death's Harp Dualstring Bow , Verisium x570 , Vorana's Crest of the Scythe x1
+Runeforged Zealot Bow Physical Damage: 44-67
+Critical Hit Chance: 10%
+Attacks per Second: 1.2
+Requires: Level 55 , 97 Dex
+local weapon implicit hidden added maximum chaos damage [19] / local weapon implicit hidden added minimum chaos damage [7]
+Cost: Slivertongue Zealot Bow , Verisium x775 , Uhtred's Crest of the Chalice x1
+Runeforged Makeshift Crossbow Physical Damage: 41.25-77
+Cold Damage: 33.75-63
+Critical Hit Chance: 5%
+Attacks per Second: 1.6
+Reload Time: 0.8
+Requires: Level 38 , 39 Str , 39 Dex
+local weapon implicit hidden % base damage is cold [45]
+Cost: Mist Whisper Makeshift Crossbow , Verisium x210 , Medved's Crest of the Circle x1
+Runeforged Tense Crossbow Physical Damage: 44-83
+Critical Hit Chance: 5%
+Attacks per Second: 1.6
+Reload Time: 0.85
+Requires: Level 38 , 39 Str , 39 Dex
+Cost: Rampart Raptor Tense Crossbow , Verisium x285 , Medved's Crest of the Circle x1
+Runemastered Tense Crossbow Physical Damage: 62-115
+Critical Hit Chance: 5%
+Attacks per Second: 1.6
+Reload Time: 0.6
+Requires: Level 55 , 54 Str , 54 Dex
+Cost: Rampart Raptor Runeforged Tense Crossbow , Verisium x1845 , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runeforged Sturdy Crossbow Physical Damage: 4.65-41.4
+Lightning Damage: 26.35-234.6
+Critical Hit Chance: 7%
+Attacks per Second: 1.6
+Reload Time: 0.85
+Requires: Level 38 , 39 Str , 39 Dex
+local weapon implicit hidden added maximum lightning damage [67]
+local weapon implicit hidden % base damage is lightning [85]
+Cost: Gatecrasher Sturdy Crossbow , Verisium x360 , Vorana's Crest of the Scythe x1
+Runeforged Dyad Crossbow Physical Damage: 32-127
+Critical Hit Chance: 5%
+Attacks per Second: 1.6
+Reload Time: 1.1
+Requires: Level 40 , 40 Str , 40 Dex
+Cost: Double Vision Dyad Crossbow , Verisium x605 , Vorana's Crest of the Scythe x1
+Runemastered Dyad Crossbow Physical Damage: 43-171
+Critical Hit Chance: 7%
+Attacks per Second: 1.6
+Reload Time: 0.75
+Requires: Level 65 , 63 Str , 63 Dex
+Cost: Double Vision Runeforged Dyad Crossbow , Verisium x2000 , Uhtred's Crest of the Chalice x1
+Runeforged Bombard Crossbow Physical Damage: 21-85
+Critical Hit Chance: 5%
+Attacks per Second: 1.65
+Reload Time: 0.75
+Requires: Level 55 , 54 Str , 54 Dex
+Cost: [DNT] Sanson's Pillars Bombard Crossbow , Verisium x1835 , Exceptional Verisium x9 , Uhtred's Crest of the Chalice x1
+Runeforged Changeling Talisman Physical Damage: 91-151
+Critical Hit Chance: 8%
+Attacks per Second: 1.25
+Weapon Range: 1.2
+Requires: Level 38 , 45 Str , 32 Int
+Cost: Amor Mandragora Changeling Talisman , Verisium x240 , Medved's Crest of the Circle x1
+Runeforged Nettle Talisman Physical Damage: 51-86
+Critical Hit Chance: 11%
+Attacks per Second: 1.25
+Weapon Range: 1.2
+Requires: Level 38 , 45 Str , 32 Int
+Cost: Spiteful Floret Nettle Talisman , Verisium x210 , Medved's Crest of the Circle x1
+Runemastered Nettle Talisman Physical Damage: 68-114
+Critical Hit Chance: 11%
+Attacks per Second: 1.25
+Weapon Range: 1.2
+Requires: Level 55 , 63 Str , 45 Int
+Cost: Spiteful Floret Runeforged Nettle Talisman , Verisium x1960 , Exceptional Verisium x9 , Uhtred's Crest of the Chalice x1
+Runeforged Familial Talisman Physical Damage: 54-91
+Critical Hit Chance: 8%
+Attacks per Second: 1.25
+Weapon Range: 1.2
+Requires: Level 38 , 45 Str , 32 Int
+Minions deal (30 — 50) % increased Damage
+Cost: Hysseg's Claw Familial Talisman , Verisium x225 , Medved's Crest of the Circle x1
+Runemastered Familial Talisman Physical Damage: 73-122
+Critical Hit Chance: 8%
+Attacks per Second: 1.25
+Weapon Range: 1.2
+Requires: Level 55 , 63 Str , 45 Int
+Minions deal (51 — 100) % increased Damage
+Cost: Hysseg's Claw Runeforged Familial Talisman , Verisium x1550 , Vorana's Crest of the Scythe x1
+Runemastered Rusted Cuirass Armour : 244
+Base Movement Speed: -0.05
+Runic Ward : 110
+Requires: Level 38 , 61 Str
+Cost: Bramblejack Rusted Cuirass , Verisium x230 , Medved's Crest of the Circle x1
+Runeforged Fur Plate Armour : 275
+Base Movement Speed: -0.05
+Runic Ward : 69
+Requires: Level 38 , 61 Str
+Cost: Blackbraid Fur Plate , Verisium x400 , Vorana's Crest of the Scythe x1
+Runemastered Iron Cuirass Armour : 260
+Base Movement Speed: -0.05
+Runic Ward : 55
+Requires: Level 38 , 61 Str
+Cost: Edyrn's Tusks Iron Cuirass , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Raider Plate Armour : 61
+Base Movement Speed: -0.05
+Runic Ward : 221
+Requires: Level 38 , 61 Str
+Cost: The Road Warrior Raider Plate , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Maraketh Cuirass Armour : 275
+Base Movement Speed: -0.05
+Runic Ward : 28
+Requires: Level 38 , 61 Str
+Cost: Titanrot Cataphract Maraketh Cuirass , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Steel Plate Armour : 271
+Base Movement Speed: -0.05
+Runic Ward : 43
+Requires: Level 40 , 65 Str
+Cost: Wandering Reliquary Steel Plate , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Full Plate Armour : 231
+Base Movement Speed: -0.05
+Runic Ward : 126
+Requires: Level 45 , 72 Str
+Cost: Kingsguard Full Plate , Verisium x320 , Medved's Crest of the Circle x1
+Runemastered Vaal Cuirass Armour : 340
+Base Movement Speed: -0.05
+Runic Ward : 93
+Requires: Level 55 , 87 Str
+Cost: Greed's Embrace Vaal Cuirass , Verisium x820 , Vorana's Crest of the Scythe x1
+Runemastered Leather Vest Evasion Rating : 82
+Base Movement Speed: -0.03
+Runic Ward : 165
+Requires: Level 38 , 61 Dex
+Cost: Bristleboar Leather Vest , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Quilted Vest Evasion Rating : 178
+Base Movement Speed: -0.03
+Runic Ward : 152
+Requires: Level 38 , 61 Dex
+Cost: Foxshade Quilted Vest , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Pathfinder Coat Evasion Rating : 219
+Base Movement Speed: -0.03
+Runic Ward : 55
+Requires: Level 38 , 61 Dex
+Cost: Ashrend Pathfinder Coat , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Shrouded Vest Evasion Rating : 164
+Base Movement Speed: -0.03
+Runic Ward : 138
+Requires: Level 38 , 61 Dex
+Cost: Sands of Silk Shrouded Vest , Verisium x450 , Vorana's Crest of the Scythe x1
+Runemastered Rhoahide Coat Evasion Rating : 219
+Base Movement Speed: -0.03
+Runic Ward : 69
+Requires: Level 38 , 61 Dex
+Cost: Briskwrap Rhoahide Coat , Verisium x450 , Vorana's Crest of the Scythe x1
+Runemastered Studded Vest Evasion Rating : 301
+Base Movement Speed: -0.03
+Runic Ward : 29
+Requires: Level 40 , 65 Dex
+Cost: Dustbloom Studded Vest , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Scout's Vest Evasion Rating : 270
+Base Movement Speed: -0.03
+Runic Ward : 130
+Requires: Level 55 , 87 Dex
+Cost: The Rat Cage Scout's Vest , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Serpentscale Coat Evasion Rating : 385
+Base Movement Speed: -0.03
+Runic Ward : 19
+Requires: Level 55 , 87 Dex
+Cost: Quatl's Molt Serpentscale Coat , Verisium x3730 , Uhtred's Crest of the Chalice x1
+Runemastered Smuggler Coat Evasion Rating : 406
+Base Movement Speed: -0.03
+Runic Ward : 86
+Requires: Level 65 , 103 Dex
+Cost: Queen of the Forest Smuggler Coat , Verisium x5000 , Uhtred's Crest of the Chalice x1
+Runemastered Strider Vest Evasion Rating : 384
+Base Movement Speed: -0.03
+Runic Ward : 107
+Requires: Level 70 , 103 Dex
+Cost: Yriel's Fostering Strider Vest , Verisium x9200 , Exceptional Verisium x12 , Uhtred's Crest of the Chalice x1
+Runemastered Exquisite Vest Evasion Rating : 338
+Base Movement Speed: -0.03
+Runic Ward : 86
+Requires: Level 70 , 121 Dex
+Cost: The Auspex Exquisite Vest , Verisium x1300 , Vorana's Crest of the Scythe x1
+Runemastered Armoured Vest Evasion Rating : 361
+Base Movement Speed: -0.03
+Runic Ward : 129
+Requires: Level 80 , 121 Dex
+(30 — 40) % increased Elemental Ailment Threshold
+Cost: Hyrri's Ire Armoured Vest , Verisium x6760 , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runemastered Tattered Robe Energy Shield : 9
+Base Movement Speed: -0.03
+Runic Ward : 138
+Requires: Level 38 , 61 Int
+Cost: Ghostwrithe Tattered Robe , Verisium x1810 , Uhtred's Crest of the Chalice x1
+Runemastered Feathered Robe Energy Shield : 55
+Base Movement Speed: -0.03
+Runic Ward : 99
+Requires: Level 38 , 61 Int
+Cost: Bitterbloom Feathered Robe , Verisium x430 , Vorana's Crest of the Scythe x1
+Runemastered Hexer's Robe Energy Shield : 64
+Base Movement Speed: -0.03
+Runic Ward : 83
+Requires: Level 38 , 61 Int
+Cost: The Black Doubt Hexer's Robe , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Bone Raiment Energy Shield : 46
+Base Movement Speed: -0.03
+Runic Ward : 138
+Requires: Level 38 , 61 Int
+Cost: Necromantle Bone Raiment , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Silk Robe Energy Shield : 27
+Base Movement Speed: -0.03
+Runic Ward : 110
+Requires: Level 38 , 61 Int
+Cost: Cloak of Flame Silk Robe , Verisium x1820 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Silk Robe Energy Shield : 27
+Base Movement Speed: -0.03
+Runic Ward : 110
+Requires: Level 38 , 61 Int
+Cost: Temporalis Silk Robe , Verisium x2500 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Keth Raiment Energy Shield : 73
+Base Movement Speed: -0.03
+Runic Ward : 55
+Requires: Level 38 , 61 Int
+Cost: Prayers for Rain Keth Raiment , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Votive Raiment Energy Shield : 48
+Base Movement Speed: -0.03
+Runic Ward : 186
+Requires: Level 55 , 87 Int
+Cost: Tetzlapokal's Desire Votive Raiment , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Altar Robe Energy Shield : 72
+Base Movement Speed: -0.03
+Runic Ward : 149
+Requires: Level 55 , 87 Int
+Cost: The Covenant Altar Robe , Verisium x3830 , Uhtred's Crest of the Chalice x1
+Runemastered Elementalist Robe Energy Shield : 96
+Base Movement Speed: -0.03
+Runic Ward : 75
+Requires: Level 55 , 87 Int
+Cost: Gloamgown Elementalist Robe , Verisium x300 , Exceptional Verisium x1 , Medved's Crest of the Circle x1
+Runemastered Plated Raiment Energy Shield : 124
+Base Movement Speed: -0.03
+Runic Ward : 43
+Requires: Level 65 , 103 Int
+Cost: Vis Mortis Plated Raiment , Verisium x1150 , Vorana's Crest of the Scythe x1
+Runemastered Havoc Raiment Energy Shield : 96
+Base Movement Speed: -0.03
+Runic Ward : 129
+Requires: Level 70 , 121 Int
+Cost: Cloak of Defiance Havoc Raiment , Verisium x6140 , Uhtred's Crest of the Chalice x1
+Runemastered Chain Mail Armour : 151
+Evasion Rating : 135
+Base Movement Speed: -0.04
+Runic Ward : 55
+Requires: Level 38 , 35 Str , 35 Dex
+Cost: Coat of Red Chain Mail , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Rogue Armour Armour : 118
+Evasion Rating : 105
+Base Movement Speed: -0.04
+Runic Ward : 83
+Requires: Level 38 , 35 Str , 35 Dex
+Cost: The Barrow Dweller Rogue Armour , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Vagabond Armour Armour : 143
+Evasion Rating : 128
+Base Movement Speed: -0.04
+Runic Ward : 41
+Requires: Level 38 , 35 Str , 35 Dex
+Cost: Irongrasp Vagabond Armour , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Cloaked Mail Armour : 114
+Evasion Rating : 102
+Base Movement Speed: -0.04
+Runic Ward : 115
+Requires: Level 40 , 36 Str , 36 Dex
+Cost: Pariah's Embrace Cloaked Mail , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Explorer Armour Armour : 199
+Evasion Rating : 180
+Base Movement Speed: -0.04
+Runic Ward : 56
+Requires: Level 55 , 49 Str , 49 Dex
+Cost: Belly of the Beast Explorer Armour , Verisium x810 , Vorana's Crest of the Scythe x1
+Runemastered Explorer Armour Armour : 199
+Evasion Rating : 180
+Base Movement Speed: -0.04
+Runic Ward : 56
+Requires: Level 55 , 49 Str , 49 Dex
+Cost: Pragmatism Explorer Armour , Verisium x2500 , Uhtred's Crest of the Chalice x1
+Runemastered Scale Mail Armour : 187
+Evasion Rating : 170
+Base Movement Speed: -0.04
+Runic Ward : 75
+Requires: Level 55 , 49 Str , 49 Dex
+Cost: Doryani's Prototype Scale Mail , Verisium x830 , Vorana's Crest of the Scythe x1
+Runemastered Knight Armour Armour : 175
+Evasion Rating : 159
+Base Movement Speed: -0.04
+Runic Ward : 93
+Requires: Level 55 , 49 Str , 49 Dex
+Cost: Widow's Reign Knight Armour , Verisium x830 , Vorana's Crest of the Scythe x1
+Runemastered Knight Armour Armour : 175
+Evasion Rating : 159
+Base Movement Speed: -0.04
+Runic Ward : 93
+Requires: Level 55 , 49 Str , 49 Dex
+Cost: Perfidy Knight Armour , Verisium x750 , Vorana's Crest of the Scythe x1
+Runemastered Knight Armour Armour : 175
+Evasion Rating : 159
+Base Movement Speed: -0.04
+Runic Ward : 93
+Requires: Level 55 , 49 Str , 49 Dex
+Cost: The Sunken Vessel Knight Armour , Verisium x600 , Vorana's Crest of the Scythe x1
+Runemastered Ancestral Mail Armour : 191
+Evasion Rating : 174
+Base Movement Speed: -0.04
+Runic Ward : 107
+Requires: Level 65 , 57 Str , 57 Dex
+Cost: Lightning Coil Ancestral Mail , Verisium x1140 , Vorana's Crest of the Scythe x1
+Runemastered Heroic Armour Armour : 136
+Evasion Rating : 124
+Base Movement Speed: -0.04
+Runic Ward : 215
+Requires: Level 65 , 67 Str , 67 Dex
++(60 — 80) to maximum Life
+Cost: The Coming Calamity Heroic Armour , Verisium x4920 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Pilgrim Vestments Armour : 202
+Energy Shield : 60
+Base Movement Speed: -0.04
+Runic Ward : 55
+Requires: Level 38 , 35 Str , 35 Int
+Cost: Enfolding Dawn Pilgrim Vestments , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Mail Vestments Armour : 118
+Energy Shield : 35
+Base Movement Speed: -0.04
+Runic Ward : 83
+Requires: Level 38 , 35 Str , 35 Int
+Cost: Icetomb Mail Vestments , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Shaman Mantle Armour : 141
+Energy Shield : 42
+Base Movement Speed: -0.04
+Runic Ward : 44
+Requires: Level 38 , 35 Str , 35 Int
+Cost: Reverie Shaman Mantle , Verisium x440 , Vorana's Crest of the Scythe x1
+Runemastered Ironclad Vestments Armour : 210
+Energy Shield : 60
+Base Movement Speed: -0.04
+Runic Ward : 37
+Requires: Level 55 , 49 Str , 49 Int
+Cost: Voll's Protector Plated Vestments , Verisium x820 , Vorana's Crest of the Scythe x1
+Runemastered Sacrificial Mantle Armour : 210
+Energy Shield : 60
+Base Movement Speed: -0.04
+Runic Ward : 37
+Requires: Level 55 , 49 Str , 49 Int
+Cost: Soul Mantle Sacrificial Mantle , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Cleric Vestments Armour : 187
+Energy Shield : 53
+Base Movement Speed: -0.04
+Runic Ward : 75
+Requires: Level 55 , 49 Str , 49 Int
+Cost: The Mutable Star Cleric Vestments , Verisium x470 , Medved's Crest of the Circle x1
+Runemastered Tideseer Mantle Armour : 55
+Energy Shield : 15
+Base Movement Speed: -0.04
+Runic Ward : 129
+Requires: Level 65 , 57 Str , 57 Int
+Cost: Waveshaper Tideseer Mantle , Verisium x1160 , Vorana's Crest of the Scythe x1
+Runemastered Gilded Vestments Armour : 218
+Energy Shield : 61
+Base Movement Speed: -0.04
+Runic Ward : 86
+Requires: Level 65 , 57 Str , 57 Int
+Cost: Couture of Crimson Gilded Vestments , Verisium x5360 , Uhtred's Crest of the Chalice x1
+Runemastered Revered Vestments Armour : 199
+Energy Shield : 88
+Base Movement Speed: -0.04
+Runic Ward : 86
+Requires: Level 70 , 57 Str , 85 Int
++1 % to all Maximum Elemental Resistances
+(10 — 15) % increased Energy Shield Recharge Rate
+Cost: Geofri's Sanctuary Runemastered Revered Vestments , Verisium x7150 , Uhtred's Crest of the Chalice x1
+Runemastered Ornate Ringmail Armour : 725
+Energy Shield : 206
+Base Movement Speed: -0.04
+Runic Ward : 130
+Requires: Level 55 , 57 Str , 57 Int
+Cost: Loreweave Ornate Ringmail , Verisium x3740 , Uhtred's Crest of the Chalice x1
+Runemastered Ancient Mail Armour : 218
+Energy Shield : 61
+Base Movement Speed: -0.04
+Runic Ward : 86
+Requires: Level 70 , 67 Str , 67 Int
+Cost: Decree of Loyalty Ancient Mail , Verisium x1300 , Vorana's Crest of the Scythe x1
+Runemastered Hermit Garb Evasion Rating : 135
+Energy Shield : 45
+Base Movement Speed: -0.03
+Runic Ward : 28
+Requires: Level 38 , 35 Dex , 35 Int
+Cost: Apron of Emiran Hermit Garb , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Waxed Jacket Evasion Rating : 113
+Energy Shield : 38
+Base Movement Speed: -0.03
+Runic Ward : 69
+Requires: Level 38 , 35 Dex , 35 Int
+Cost: Gloomform Waxed Jacket , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Marabout Garb Evasion Rating : 90
+Energy Shield : 30
+Base Movement Speed: -0.03
+Runic Ward : 110
+Requires: Level 38 , 35 Dex , 35 Int
+Cost: Sierran Inheritance Marabout Garb , Verisium x450 , Vorana's Crest of the Scythe x1
+Runemastered Wayfarer Jacket Evasion Rating : 134
+Energy Shield : 44
+Base Movement Speed: -0.03
+Runic Ward : 43
+Requires: Level 40 , 36 Dex , 36 Int
+Cost: The Dancing Mirage Wayfarer Jacket , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Anchorite Garb Evasion Rating : 138
+Energy Shield : 43
+Base Movement Speed: -0.03
+Runic Ward : 130
+Requires: Level 55 , 49 Dex , 49 Int
+Cost: Redflare Conduit Anchorite Garb , Verisium x460 , Medved's Crest of the Circle x1
+Runemastered Scalper's Jacket Evasion Rating : 170
+Energy Shield : 53
+Base Movement Speed: -0.03
+Runic Ward : 75
+Requires: Level 55 , 49 Dex , 49 Int
+Cost: Zerphi's Serape Scalper's Jacket , Verisium x3770 , Uhtred's Crest of the Chalice x1
+Runemastered Primal Markings Evasion Rating : 223
+Energy Shield : 68
+Base Movement Speed: -0.03
+Runic Ward : 107
+Requires: Level 80 , 67 Dex , 67 Int
+Cost: Forgotten Warden Primal Markings , Verisium x7500 , Exceptional Verisium x3 , Uhtred's Crest of the Chalice x1
+Runeforged Garment Runic Ward : 100
+Cost: Tabula Rasa Garment , Verisium x50000 , Olroth's Crest of the Sun x1
+Runeforged Garment Runic Ward : 100
+Cost: Skin of the Loyal Garment , Verisium x25000 , Olroth's Crest of the Sun x1
+Runemastered Grand Regalia Armour : 145
+Evasion Rating : 132
+Energy Shield : 40
+Base Movement Speed: -0.04
+Runic Ward : 86
+Requires: Level 65 , 41 Str , 41 Dex , 41 Int
+Cost: Morior Invictus Grand Regalia , Verisium x580 , Exceptional Verisium x2 , Vorana's Crest of the Scythe x1
+Runemastered Sacrificial Regalia Armour : 136
+Evasion Rating : 124
+Energy Shield : 38
+Base Movement Speed: -0.03
+Runic Ward : 215
+Requires: Level 65 , 72 Str , 72 Dex , 72 Int
++1 to Level of all Corrupted Skill Gems
+Cost: Atziri's Splendour Sacrificial Regalia , Verisium x560 , Exceptional Verisium x2 , Vorana's Crest of the Scythe x1
+Runemastered Rusted Greathelm Armour : 360
+Runic Ward : 36
+Requires: Level 38 , 54 Str
+Cost: Horns of Bynden Rusted Greathelm , Verisium x160 , Medved's Crest of the Circle x1
+Runemastered Rusted Greathelm Armour : 360
+Runic Ward : 36
+Requires: Level 38 , 54 Str
+Cost: Wings of Caelyn Rusted Greathelm , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Soldier Greathelm Armour : 140
+Runic Ward : 54
+Requires: Level 38 , 54 Str
+Cost: Ezomyte Peak Soldier Greathelm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Wrapped Greathelm Armour : 170
+Runic Ward : 27
+Requires: Level 38 , 54 Str
+Cost: Black Sun Crest Wrapped Greathelm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Spired Greathelm Armour : 115
+Runic Ward : 85
+Requires: Level 40 , 58 Str
+Cost: Thrillsteel Spired Greathelm , Verisium x1110 , Vorana's Crest of the Scythe x1
+Runemastered Elite Greathelm Armour : 209
+Runic Ward : 61
+Requires: Level 55 , 78 Str
+Cost: Deidbell Elite Greathelm , Verisium x330 , Medved's Crest of the Circle x1
+Runemastered Warrior Greathelm Armour : 111
+Runic Ward : 147
+Requires: Level 55 , 78 Str
+Cost: Corona of the Red Sun Warrior Greathelm , Verisium x320 , Medved's Crest of the Circle x1
+Runemastered Fierce Greathelm Armour : 334
+Runic Ward : 24
+Requires: Level 55 , 78 Str
+Cost: Blood Price Fierce Greathelm , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Shabby Hood Runic Ward : 201
+Requires: Level 38 , 54 Dex
+Cost: Innsmouth Shabby Hood , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Felt Cap Evasion Rating : 134
+Runic Ward : 54
+Requires: Level 38 , 54 Dex
+Cost: Goldrim Felt Cap , Verisium x320 , Vorana's Crest of the Scythe x1
+Runeforged Lace Hood Evasion Rating : 90
+Runic Ward : 72
+Requires: Level 38 , 54 Dex
+(30 — 50) % increased Ignite Magnitude
+Cost: Radiant Grief Lace Hood , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Hunter Hood Evasion Rating : 73
+Runic Ward : 75
+Requires: Level 40 , 58 Dex
+Cost: Elevore Hunter Hood , Verisium x330 , Medved's Crest of the Circle x1
+Runemastered Viper Cap Evasion Rating : 139
+Runic Ward : 110
+Requires: Level 55 , 78 Dex
+Cost: Constricting Command Viper Cap , Verisium x3710 , Uhtred's Crest of the Chalice x1
+Runemastered Corsair Cap Evasion Rating : 202
+Runic Ward : 37
+Requires: Level 55 , 78 Dex
+Cost: The Black Insignia Corsair Cap , Verisium x3760 , Uhtred's Crest of the Chalice x1
+Runemastered Leatherbound Hood Evasion Rating : 266
+Runic Ward : 28
+Requires: Level 65 , 91 Dex
+Cost: Starkonja's Head Leatherbound Hood , Verisium x2760 , Uhtred's Crest of the Chalice x1
+Runemastered Velvet Cap Evasion Rating : 222
+Runic Ward : 70
+Requires: Level 65 , 91 Dex
+Cost: Heatshiver Velvet Cap , Verisium x3860 , Uhtred's Crest of the Chalice x1
+Runemastered Covert Hood Evasion Rating : 129
+Runic Ward : 124
+Requires: Level 56 , 79 Dex
+Cost: Myris Uxor Covert Hood , Verisium x600 , Vorana's Crest of the Scythe x1
+Runemastered Armoured Cap Evasion Rating : 178
+Runic Ward : 113
+Requires: Level 65 , 91 Dex
+Cost: Alpha's Howl Armoured Cap , Verisium x3710 , Uhtred's Crest of the Chalice x1
+Runemastered Twig Circlet Energy Shield : 48
+Runic Ward : 36
+Requires: Level 38 , 54 Int
+Cost: Crown of Thorns Twig Circlet , Verisium x190 , Medved's Crest of the Circle x1
+Runemastered Wicker Tiara Energy Shield : 45
+Runic Ward : 45
+Requires: Level 38 , 54 Int
+Cost: The Devouring Diadem Wicker Tiara , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Beaded Circlet Energy Shield : 24
+Runic Ward : 72
+Requires: Level 38 , 54 Int
+Cost: Visage of Ayah Beaded Circlet , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Chain Tiara Energy Shield : 62
+Requires: Level 40 , 58 Int
+Cost: Sandstorm Visage Chain Tiara , Verisium x1450 , Uhtred's Crest of the Chalice x1
+Runemastered Feathered Tiara Energy Shield : 32
+Runic Ward : 98
+Requires: Level 55 , 78 Int
+Cost: Mask of the Stitched Demon Feathered Tiara , Verisium x330 , Medved's Crest of the Circle x1
+Runemastered Gold Circlet Energy Shield : 16
+Runic Ward : 196
+Requires: Level 55 , 78 Int
+Cost: Atziri's Disdain Gold Circlet , Verisium x3860 , Uhtred's Crest of the Chalice x1
+Runemastered Vermeil Circlet Energy Shield : 67
+Runic Ward : 37
+Requires: Level 55 , 78 Int
+Cost: Crown of Eyes Vermeil Circlet , Verisium x840 , Vorana's Crest of the Scythe x1
+Runemastered Jade Tiara Energy Shield : 45
+Runic Ward : 141
+Requires: Level 65 , 91 Int
+Cost: Scold's Bridle Jade Tiara , Verisium x620 , Medved's Crest of the Circle x1
+Runemastered Twilight Tiara Energy Shield : 72
+Runic Ward : 56
+Requires: Level 65 , 91 Int
+Cost: Heretic's Veil Twilight Tiara , Verisium x1250 , Uhtred's Crest of the Chalice x1
+Runemastered Magus Tiara Energy Shield : 68
+Runic Ward : 70
+Requires: Level 65 , 91 Int
+Cost: Indigon Magus Tiara , Verisium x1180 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Brimmed Helm Armour : 44
+Evasion Rating : 39
+Runic Ward : 109
+Requires: Level 38 , 31 Str , 31 Dex
+Cost: Greymake Brimmed Helm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Guarded Helm Armour : 275
+Evasion Rating : 247
+Runic Ward : 36
+Requires: Level 38 , 31 Str , 31 Dex
+Cost: Erian's Cobble Guarded Helm , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Visored Helm Armour : 77
+Evasion Rating : 69
+Runic Ward : 54
+Requires: Level 38 , 31 Str , 31 Dex
+Cost: Ironride Visored Helm , Verisium x320 , Medved's Crest of the Circle x1
+Runemastered Cowled Helm Armour : 104
+Evasion Rating : 93
+Runic Ward : 19
+Requires: Level 40 , 32 Str , 32 Dex
+Cost: The Smiling Knight Cowled Helm , Verisium x530 , Vorana's Crest of the Scythe x1
+Runemastered Shielded Helm Armour : 107
+Evasion Rating : 97
+Runic Ward : 122
+Requires: Level 55 , 43 Str , 43 Dex
+Cost: The Vile Knight Shielded Helm , Verisium x450 , Medved's Crest of the Circle x1
+Runemastered Decorated Helm Armour : 161
+Evasion Rating : 146
+Runic Ward : 70
+Requires: Level 65 , 50 Str , 50 Dex
+Cost: The Bringer of Rain Decorated Helm , Verisium x4890 , Exceptional Verisium x10 , Uhtred's Crest of the Chalice x1
+Runemastered Ancient Visor Armour : 168
+Evasion Rating : 153
+Runic Ward : 59
+Requires: Level 65 , 59 Str , 59 Dex
+Cost: Decree of Acuity Ancient Visor , Verisium x300 , Vorana's Crest of the Scythe x1
+Runemastered Grand Visage Armour : 77
+Evasion Rating : 71
+Energy Shield : 22
+Runic Ward : 99
+Requires: Level 65 , 36 Str , 36 Dex , 36 Int
+Cost: Solus Ipse Grand Visage , Verisium x310 , Vorana's Crest of the Scythe x1
+Runemastered Iron Crown Armour : 72
+Energy Shield : 21
+Runic Ward : 72
+Requires: Level 38 , 31 Str , 31 Int
+Cost: Crown of the Victor Iron Crown , Verisium x330 , Vorana's Crest of the Scythe x1
+Runemastered Horned Crown Armour : 83
+Energy Shield : 25
+Runic Ward : 54
+Requires: Level 38 , 31 Str , 31 Int
+Cost: Bronzebeard Horned Crown , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Cultist Crown Armour : 165
+Energy Shield : 50
+Runic Ward : 49
+Requires: Level 38 , 31 Str , 31 Int
+Cost: Crown of the Pale King Cultist Crown , Verisium x310 , Vorana's Crest of the Scythe x1
+Runemastered Martyr Crown Armour : 66
+Energy Shield : 20
+Runic Ward : 81
+Requires: Level 40 , 32 Str , 32 Int
+Cost: Veil of the Night Martyr Crown , Verisium x830 , Vorana's Crest of the Scythe x1
+Runemastered Heavy Crown Armour : 77
+Energy Shield : 22
+Runic Ward : 122
+Requires: Level 55 , 43 Str , 43 Int
+Cost: Cornathaum Heavy Crown , Verisium x440 , Medved's Crest of the Circle x1
+Runemastered Tenebrous Crown Armour : 143
+Energy Shield : 40
+Runic Ward : 56
+Requires: Level 65 , 59 Str , 59 Int
+Cost: Vestige of Darkness Tenebrous Crown , Verisium x300 , Medved's Crest of the Circle x1
+Runemastered Hewn Mask Evasion Rating : 30
+Energy Shield : 10
+Runic Ward : 54
+Requires: Level 38 , 31 Dex , 31 Int
+Cost: The Hollow Mask Hewn Mask , Verisium x330 , Vorana's Crest of the Scythe x1
+Runemastered Face Mask Evasion Rating : 118
+Energy Shield : 40
+Runic Ward : 18
+Requires: Level 38 , 31 Dex , 31 Int
+Cost: Mask of the Sanguimancer Face Mask , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Hooded Mask Evasion Rating : 69
+Energy Shield : 23
+Runic Ward : 54
+Requires: Level 38 , 31 Dex , 31 Int
+Cost: Leer Cast Hooded Mask , Verisium x170 , Medved's Crest of the Circle x1
+Runemastered Veiled Mask Evasion Rating : 78
+Energy Shield : 26
+Runic Ward : 57
+Requires: Level 40 , 32 Dex , 32 Int
+Cost: Atsak's Sight Veiled Mask , Verisium x180 , Medved's Crest of the Circle x1
+Runemastered Tribal Mask Evasion Rating : 105
+Energy Shield : 33
+Runic Ward : 47
+Requires: Level 52 , 41 Dex , 41 Int
+Cost: The Vertex Tribal Mask , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Tribal Mask Evasion Rating : 105
+Energy Shield : 33
+Runic Ward : 47
+Requires: Level 52 , 41 Dex , 41 Int
+Cost: Glimpse of Chaos Tribal Mask , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Solid Mask Evasion Rating : 125
+Energy Shield : 39
+Runic Ward : 37
+Requires: Level 55 , 43 Dex , 43 Int
+Cost: The Three Dragons Solid Mask , Verisium x590 , Vorana's Crest of the Scythe x1
+Runemastered Death Mask Evasion Rating : 130
+Energy Shield : 40
+Runic Ward : 70
+Requires: Level 65 , 50 Dex , 50 Int
+Cost: Mind of the Council Death Mask , Verisium x3370 , Exceptional Verisium x3 , Uhtred's Crest of the Chalice x1
+Runemastered Stocky Mitts Armour : 50
+Runic Ward : 45
+Requires: Level 38 , 48 Str
+Cost: Facebreaker Stocky Mitts , Verisium x240 , Vorana's Crest of the Scythe x1
+Runemastered Riveted Mitts Armour : 80
+Runic Ward : 23
+Requires: Level 38 , 48 Str
+Cost: Treefingers Riveted Mitts , Verisium x250 , Vorana's Crest of the Scythe x1
+Runemastered Tempered Mitts Armour : 95
+Runic Ward : 23
+Requires: Level 38 , 48 Str
+Cost: Lochtonial Caress Tempered Mitts , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Bolstered Mitts Armour : 80
+Runic Ward : 27
+Requires: Level 38 , 48 Str
+Cost: Dreadfist Bolstered Mitts , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Moulded Mitts Armour : 70
+Runic Ward : 61
+Requires: Level 55 , 68 Str
+Cost: Atziri's Acuity Moulded Mitts , Verisium x400 , Medved's Crest of the Circle x1
+Runemastered Moulded Mitts Armour : 70
+Runic Ward : 61
+Requires: Level 55 , 68 Str
+Cost: Hateforge Moulded Mitts , Verisium x400 , Medved's Crest of the Circle x1
+Runemastered Titan Mitts Armour : 114
+Runic Ward : 49
+Requires: Level 65 , 80 Str
+Cost: Empire's Grasp Titan Mitts , Verisium x400 , Vorana's Crest of the Scythe x1
+Runemastered Suede Bracers Evasion Rating : 63
+Runic Ward : 20
+Requires: Level 38 , 48 Dex
+Cost: Northpaw Suede Bracers , Verisium x420 , Vorana's Crest of the Scythe x1
+Runemastered Firm Bracers Evasion Rating : 63
+Runic Ward : 27
+Requires: Level 38 , 48 Dex
+Cost: Grip of Winter Firm Bracers , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Sectioned Bracers Evasion Rating : 76
+Runic Ward : 18
+Requires: Level 38 , 48 Dex
+Cost: Idle Hands Sectioned Bracers , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Spined Bracers Evasion Rating : 72
+Runic Ward : 18
+Requires: Level 38 , 48 Dex
+Cost: Snakebite Spined Bracers , Verisium x490 , Vorana's Crest of the Scythe x1
+Runemastered Fine Bracers Evasion Rating : 52
+Runic Ward : 52
+Requires: Level 45 , 56 Dex
+Cost: Maligaro's Virtuosity Fine Bracers , Verisium x1740 , Exceptional Verisium x2 , Uhtred's Crest of the Chalice x1
+Runeforged Engraved Bracers Evasion Rating : 133
+Runic Ward : 35
+Requires: Level 65 , 80 Dex
+Cost: Horror's Flight Runeforged Engraved Bracers , Verisium x330 , Exceptional Verisium x1 , Vorana's Crest of the Scythe x1
+Runemastered Torn Gloves Energy Shield : 18
+Runic Ward : 36
+Requires: Level 38 , 48 Int
+Cost: Painter's Servant Torn Gloves , Verisium x240 , Vorana's Crest of the Scythe x1
+Runemastered Sombre Gloves Energy Shield : 24
+Runic Ward : 18
+Requires: Level 39 , 49 Int
+Cost: Candlemaker Sombre Gloves , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Stitched Gloves Energy Shield : 30
+Runic Ward : 23
+Requires: Level 38 , 48 Int
+Cost: Doedre's Tenure Stitched Gloves , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Jewelled Gloves Energy Shield : 21
+Runic Ward : 27
+Requires: Level 38 , 48 Int
+Cost: Kitoko's Current Jewelled Gloves , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Intricate Gloves Energy Shield : 47
+Runic Ward : 24
+Requires: Level 55 , 68 Int
+Cost: Demon Stitcher Intricate Gloves , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Pauascale Gloves Energy Shield : 30
+Runic Ward : 31
+Requires: Level 55 , 68 Int
+Cost: Nightscale Pauascale Gloves , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Embroidered Gloves Energy Shield : 26
+Runic Ward : 35
+Requires: Level 52 , 64 Int
+Cost: Leopold's Applause Embroidered Gloves , Verisium x1900 , Uhtred's Crest of the Chalice x1
+Runemastered Ringmail Gauntlets Armour : 44
+Evasion Rating : 39
+Runic Ward : 18
+Requires: Level 38 , 27 Str , 27 Dex
+Cost: Jarngreipr Ringmail Gauntlets , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Layered Gauntlets Armour : 52
+Evasion Rating : 47
+Runic Ward : 14
+Requires: Level 38 , 27 Str , 27 Dex
+Cost: Aurseize Layered Gauntlets , Verisium x140 , Medved's Crest of the Circle x1
+Runemastered Doubled Gauntlets Armour : 61
+Evasion Rating : 56
+Runic Ward : 24
+Requires: Level 55 , 38 Str , 38 Dex
+Cost: Deathblow Doubled Gauntlets , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Plate Gauntlets Armour : 69
+Evasion Rating : 63
+Runic Ward : 12
+Requires: Level 55 , 38 Str , 38 Dex
+Cost: Valako's Vice Plate Gauntlets , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Burnished Gauntlets Armour : 36
+Evasion Rating : 33
+Runic Ward : 58
+Requires: Level 52 , 36 Str , 36 Dex
+Cost: Aerisvane's Wings Burnished Gauntlets , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Rope Cuffs Armour : 33
+Energy Shield : 10
+Runic Ward : 36
+Requires: Level 38 , 27 Str , 27 Int
+Cost: Gravebind Rope Cuffs , Verisium x130 , Medved's Crest of the Circle x1
+Runemastered Aged Cuffs Armour : 44
+Energy Shield : 13
+Runic Ward : 18
+Requires: Level 38 , 27 Str , 27 Int
+Cost: Shackles of the Wretched Aged Cuffs , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Goldcast Cuffs Armour : 77
+Energy Shield : 22
+Runic Ward : 37
+Requires: Level 55 , 38 Str , 38 Int
+Cost: Blueflame Bracers Goldcast Cuffs , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Verisium Cuffs Armour : 73
+Energy Shield : 21
+Runic Ward : 12
+Requires: Level 55 , 38 Str , 38 Int
+Cost: The Prisoner's Manacles Kalguuran Cuffs , Verisium x260 , Medved's Crest of the Circle x1
+Runemastered Gauze Wraps Runic Ward : 90
+Requires: Level 38 , 27 Dex , 27 Int
+Cost: Plaguefinger Gauze Wraps , Verisium x230 , Vorana's Crest of the Scythe x1
+Runemastered Linen Wraps Evasion Rating : 37
+Energy Shield : 12
+Runic Ward : 23
+Requires: Level 38 , 27 Dex , 27 Int
+Cost: Killjoy Linen Wraps , Verisium x150 , Medved's Crest of the Circle x1
+Runemastered Spiral Wraps Evasion Rating : 38
+Energy Shield : 12
+Runic Ward : 67
+Requires: Level 55 , 38 Dex , 38 Int
+Cost: Hand of Wisdom and Action Spiral Wraps , Verisium x500 , Vorana's Crest of the Scythe x1
+Runemastered Furtive Wraps Evasion Rating : 56
+Energy Shield : 17
+Runic Ward : 24
+Requires: Level 55 , 38 Dex , 38 Int
+Cost: Essentia Sanguis Furtive Wraps , Verisium x1960 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Utility Wraps Evasion Rating : 49
+Energy Shield : 15
+Runic Ward : 56
+Requires: Level 65 , 44 Dex , 44 Int
+Cost: Thunderfist Utility Wraps , Verisium x2750 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Grand Manchettes Armour : 30
+Evasion Rating : 27
+Energy Shield : 8
+Runic Ward : 70
+Requires: Level 65 , 32 Str , 32 Dex , 32 Int
+Cost: Sine Aequo Grand Manchettes , Verisium x640 , Vorana's Crest of the Scythe x1
+Runemastered Rough Greaves Armour : 150
+Runic Ward : 27
+Requires: Level 38 , 51 Str
+10 % increased Movement Speed
+Cost: Legionstride Rough Greaves , Verisium x360 , Medved's Crest of the Circle x1
+Runemastered Iron Greaves Armour : 120
+Runic Ward : 27
+Requires: Level 38 , 51 Str
+5 % increased Movement Speed
+Cost: Corpsewade Iron Greaves , Verisium x370 , Vorana's Crest of the Scythe x1
+Runemastered Bronze Greaves Armour : 135
+Runic Ward : 20
+Requires: Level 38 , 51 Str
+5 % increased Movement Speed
+Cost: The Infinite Pursuit Bronze Greaves , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Trimmed Greaves Armour : 79
+Runic Ward : 71
+Requires: Level 40 , 54 Str
+5 % increased Movement Speed
+Cost: Trampletoe Trimmed Greaves , Verisium x5600 , Exceptional Verisium x20 , Olroth's Crest of the Sun x1
+Runemastered Stone Greaves Armour : 157
+Runic Ward : 46
+Requires: Level 55 , 73 Str
+Cost: Birth of Fury Stone Greaves , Verisium x400 , Medved's Crest of the Circle x1
+Runemastered Laced Boots Evasion Rating : 54
+Runic Ward : 81
+Requires: Level 38 , 51 Dex
+5 % increased Movement Speed
+Cost: Briarpatch Laced Boots , Verisium x710 , Vorana's Crest of the Scythe x1
+Runemastered Embossed Boots Evasion Rating : 94
+Runic Ward : 41
+Requires: Level 38 , 51 Dex
+5 % increased Movement Speed
+Cost: Gamblesprint Embossed Boots , Verisium x720 , Vorana's Crest of the Scythe x1
+Runemastered Lizardscale Boots Evasion Rating : 99
+Runic Ward : 42
+Requires: Level 40 , 54 Dex
+Cost: Bushwhack Lizardscale Boots , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Cinched Boots Evasion Rating : 178
+Runic Ward : 74
+Requires: Level 65 , 86 Dex
+Cost: Atziri's Step Cinched Boots , Verisium x530 , Medved's Crest of the Circle x1
+Runemastered Straw Sandals Energy Shield : 45
+Runic Ward : 34
+Requires: Level 38 , 51 Int
+5 % increased Movement Speed
+Cost: Luminous Pace Straw Sandals , Verisium x200 , Medved's Crest of the Circle x1
+Runemastered Wrapped Sandals Energy Shield : 41
+Runic Ward : 41
+Requires: Level 38 , 51 Int
+5 % increased Movement Speed
+Cost: Wanderlust Wrapped Sandals , Verisium x370 , Vorana's Crest of the Scythe x1
+Runemastered Lattice Sandals Energy Shield : 34
+Runic Ward : 34
+Requires: Level 38 , 51 Int
+5 % increased Movement Speed
+Cost: Bones of Ullr Lattice Sandals , Verisium x1690 , Vorana's Crest of the Scythe x1
+Runemastered Silk Slippers Energy Shield : 36
+Runic Ward : 54
+Requires: Level 38 , 51 Int
+Cost: Wondertrap Silk Slippers , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Feathered Sandals Energy Shield : 33
+Runic Ward : 42
+Requires: Level 40 , 54 Int
+Cost: Windscream Feathered Sandals , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Mail Sabatons Armour : 50
+Evasion Rating : 44
+Runic Ward : 54
+Requires: Level 38 , 29 Str , 29 Dex
+5 % increased Movement Speed
+Cost: The Knight-errant Mail Sabatons , Verisium x200 , Medved's Crest of the Circle x1
+Runemastered Braced Sabatons Armour : 66
+Evasion Rating : 59
+Runic Ward : 34
+Requires: Level 38 , 29 Str , 29 Dex
+5 % increased Movement Speed
+Cost: Darkray Vectors Braced Sabatons , Verisium x370 , Medved's Crest of the Circle x1
+Runemastered Stacked Sabatons Armour : 173
+Evasion Rating : 155
+Runic Ward : 21
+Requires: Level 40 , 30 Str , 30 Dex
+10 % increased Movement Speed
+Cost: Obern's Bastion Stacked Sabatons , Verisium x390 , Vorana's Crest of the Scythe x1
+Runemastered Covered Sabatons Armour : 69
+Evasion Rating : 63
+Runic Ward : 73
+Requires: Level 55 , 41 Str , 41 Dex
+Cost: Shankgonne Covered Sabatons , Verisium x700 , Vorana's Crest of the Scythe x1
+Runemastered Secured Leggings Armour : 58
+Energy Shield : 17
+Runic Ward : 41
+Requires: Level 38 , 29 Str , 29 Int
+5 % increased Movement Speed
+Cost: Wake of Destruction Secured Leggings , Verisium x1680 , Vorana's Crest of the Scythe x1
+Runemastered Ancient Leggings Armour : 107
+Energy Shield : 30
+Runic Ward : 53
+Requires: Level 65 , 56 Str , 56 Int
+Cost: Decree of Flight Ancient Leggings , Verisium x960 , Vorana's Crest of the Scythe x1
+Runemastered Threaded Shoes Evasion Rating : 55
+Energy Shield : 19
+Runic Ward : 34
+Requires: Level 38 , 29 Dex , 29 Int
+5 % increased Movement Speed
+Cost: Ghostmarch Threaded Shoes , Verisium x220 , Vorana's Crest of the Scythe x1
+Runemastered Hunting Shoes Evasion Rating : 70
+Energy Shield : 23
+Runic Ward : 28
+Requires: Level 40 , 30 Dex , 30 Int
+Cost: Powertread Hunting Shoes , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Velour Shoes Evasion Rating : 85
+Energy Shield : 26
+Runic Ward : 63
+Requires: Level 65 , 47 Dex , 47 Int
+Cost: Beetlebite Velour Shoes , Verisium x520 , Medved's Crest of the Circle x1
+Runemastered Grand Cuisses Armour : 45
+Evasion Rating : 41
+Energy Shield : 12
+Runic Ward : 106
+Requires: Level 65 , 34 Str , 34 Dex , 34 Int
+Cost: Ab Aeterno Grand Cuisses , Verisium x540 , Medved's Crest of the Circle x1
+Runemastered Splintered Tower Shield Block chance: 26%
+Armour : 100
+Base Movement Speed: -0.03
+Runic Ward : 23
+Requires: Level 38 , 54 Str
+Grants Skill: Raise Shield
+Cost: Dionadair Splintered Tower Shield , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Painted Tower Shield Block chance: 26%
+Armour : 63
+Base Movement Speed: -0.03
+Runic Ward : 57
+Requires: Level 38 , 54 Str
+Grants Skill: Raise Shield
+Cost: Wulfsbane Painted Tower Shield , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Braced Tower Shield Block chance: 26%
+Armour : 88
+Base Movement Speed: -0.03
+Runic Ward : 34
+Requires: Level 38 , 54 Str
+Grants Skill: Raise Shield
+Cost: Doomgate Braced Tower Shield , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Barricade Tower Shield Block chance: 26%
+Armour : 94
+Base Movement Speed: -0.03
+Runic Ward : 28
+Requires: Level 38 , 54 Str
+Grants Skill: Raise Shield
+Cost: Window to Paradise Barricade Tower Shield , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Effigial Tower Shield Block chance: 26%
+Base Movement Speed: -0.03
+Runic Ward : 113
+Requires: Level 38 , 54 Str
+Grants Skill: Raise Shield
+Cost: The Wailing Wall Effigial Tower Shield , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Rampart Tower Shield Block chance: 26%
+Armour : 98
+Base Movement Speed: -0.03
+Runic Ward : 29
+Requires: Level 40 , 58 Str
+Grants Skill: Raise Shield
+Cost: Lycosidae Rampart Tower Shield , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Heraldric Tower Shield Block chance: 26%
+Armour : 96
+Base Movement Speed: -0.03
+Runic Ward : 42
+Requires: Level 50 , 71 Str
+Grants Skill: Raise Shield
+Cost: Redblade Banner Heraldric Tower Shield , Verisium x800 , Vorana's Crest of the Scythe x1
+Runemastered Glacial Fortress Block chance: 26%
+Armour : 203
+Base Movement Speed: -0.03
+Runic Ward : 53
+Requires: Level 70 , 99 Str
+Grants Skill: Raise Shield
+Cost: Nightfall Glacial Fortress , Verisium x5500 , Exceptional Verisium x2 , Uhtred's Crest of the Chalice x1
+Runemastered Vaal Tower Shield Block chance: 26%
+Armour : 203
+Base Movement Speed: -0.03
+Runic Ward : 70
+Requires: Level 75 , 107 Str
+Grants Skill: Raise Shield
+Cost: The Surrender Vaal Tower Shield , Verisium x6500 , Uhtred's Crest of the Chalice x1
+Runemastered Blacksteel Tower Shield Block chance: 26%
+Armour : 102
+Base Movement Speed: -0.03
+Runic Ward : 88
+Requires: Level 65 , 91 Str
+Grants Skill: Raise Shield
+Cost: Chernobog's Pillar Blacksteel Tower Shield , Verisium x5000 , Uhtred's Crest of the Chalice x1
+Runemastered Hardwood Targe Block chance: 25%
+Armour : 55
+Evasion Rating : 49
+Base Movement Speed: -0.015
+Runic Ward : 23
+Requires: Level 38 , 31 Str , 31 Dex
+Grants Skill: Raise Shield
+Cost: Arvil's Wheel Hardwood Targe , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Crescent Targe Block chance: 25%
+Armour : 52
+Evasion Rating : 46
+Base Movement Speed: -0.015
+Runic Ward : 28
+Requires: Level 38 , 31 Str , 31 Dex
+Grants Skill: Raise Shield
+Cost: Feathered Fortress Crescent Targe , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Blazon Crest Shield Block chance: 25%
+Armour : 43
+Energy Shield : 13
+Base Movement Speed: -0.015
+Runic Ward : 47
+Requires: Level 40 , 32 Str , 32 Int
+Grants Skill: Raise Shield
+Cost: Alkem Eira Blazon Crest Shield , Verisium x380 , Vorana's Crest of the Scythe x1
+Runemastered Sigil Crest Shield Block chance: 25%
+Armour : 65
+Energy Shield : 19
+Base Movement Speed: -0.015
+Runic Ward : 12
+Requires: Level 40 , 32 Str , 32 Int
+Grants Skill: Raise Shield
+Cost: Oaksworn Sigil Crest Shield , Verisium x230 , Medved's Crest of the Circle x1
+Runemastered Emblem Crest Shield Block chance: 25%
+Armour : 48
+Energy Shield : 14
+Base Movement Speed: -0.015
+Runic Ward : 34
+Requires: Level 38 , 31 Str , 31 Int
+Grants Skill: Raise Shield
+Cost: Saffell's Frame Emblem Crest Shield , Verisium x420 , Vorana's Crest of the Scythe x1
+Runemastered Jingling Crest Shield Block chance: 25%
+Armour : 41
+Energy Shield : 12
+Base Movement Speed: -0.015
+Runic Ward : 45
+Requires: Level 38 , 31 Str , 31 Int
+Grants Skill: Raise Shield
+Cost: Crest of Ardura Jingling Crest Shield , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Intricate Crest Shield Block chance: 25%
+Armour : 78
+Energy Shield : 22
+Base Movement Speed: -0.015
+Runic Ward : 62
+Requires: Level 65 , 50 Str , 50 Int
+Grants Skill: Raise Shield
+Cost: Prism Guardian Intricate Crest Shield , Verisium x3500 , Uhtred's Crest of the Chalice x1
+Runemastered Omen Crest Shield Block chance: 25%
+Armour : 42
+Energy Shield : 12
+Base Movement Speed: -0.015
+Runic Ward : 82
+Requires: Level 48 , 38 Str , 38 Int
+Grants Skill: Raise Shield
+Cost: Rise of the Phoenix Omen Crest Shield , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Leather Buckler Block chance: 20%
+Evasion Rating : 108
+Runic Ward : 36
+Requires: Level 38 , 54 Dex
+Grants Skill: Parry
+Cost: Dunkelhalt Leather Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Wooden Buckler Block chance: 20%
+Evasion Rating : 90
+Runic Ward : 18
+Requires: Level 38 , 54 Dex
+Grants Skill: Parry
+Cost: Nocturne Wooden Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Plated Buckler Block chance: 20%
+Evasion Rating : 67
+Runic Ward : 23
+Requires: Level 38 , 54 Dex
+Grants Skill: Parry
+Cost: Rondel de Ezo Plated Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Iron Buckler Block chance: 20%
+Evasion Rating : 45
+Runic Ward : 45
+Requires: Level 38 , 54 Dex
+Grants Skill: Parry
+Cost: Bloodbarrier Iron Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Ridged Buckler Block chance: 20%
+Evasion Rating : 66
+Runic Ward : 28
+Requires: Level 40 , 58 Dex
+Grants Skill: Parry
+Cost: Kaltenhalt Ridged Buckler , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Spiked Buckler Block chance: 20%
+Evasion Rating : 61
+Runic Ward : 33
+Requires: Level 40 , 58 Dex
+Grants Skill: Parry
+Cost: Silverthorne Spiked Buckler , Verisium x430 , Medved's Crest of the Circle x1
+Runemastered Ornate Buckler Block chance: 20%
+Evasion Rating : 114
+Runic Ward : 12
+Requires: Level 55 , 78 Dex
+Grants Skill: Parry
+Cost: Calgyra's Arc Ornate Buckler , Verisium x1000 , Vorana's Crest of the Scythe x1
+Runemastered Array Buckler Block chance: 20%
+Evasion Rating : 103
+Runic Ward : 33
+Requires: Level 60 , 85 Dex
+Grants Skill: Parry
+Cost: Sunsplinter Array Buckler , Verisium x1500 , Vorana's Crest of the Scythe x1
+Runemastered Twig Focus Energy Shield : 38
+Runic Ward : 23
+Requires: Level 38 , 54 Int
+Cost: Deathrattle Twig Focus , Verisium x220 , Medved's Crest of the Circle x1
+Runemastered Woven Focus Energy Shield : 23
+Runic Ward : 45
+Requires: Level 38 , 54 Int
+Cost: Threaded Light Woven Focus , Verisium x400 , Vorana's Crest of the Scythe x1
+Runemastered Antler Focus Energy Shield : 23
+Runic Ward : 34
+Requires: Level 38 , 54 Int
+Cost: Effigy of Cruelty Antler Focus , Verisium x790 , Vorana's Crest of the Scythe x1
+Runemastered Engraved Focus Energy Shield : 38
+Runic Ward : 45
+Requires: Level 38 , 54 Int
+Cost: Carrion Call Engraved Focus , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Tonal Focus Energy Shield : 19
+Runic Ward : 57
+Requires: Level 38 , 54 Int
+Cost: Serpent's Lesson Tonal Focus , Verisium x250 , Medved's Crest of the Circle x1
+Runemastered Crystal Focus Energy Shield : 23
+Runic Ward : 47
+Requires: Level 40 , 58 Int
+Cost: The Eternal Spark Crystal Focus , Verisium x240 , Medved's Crest of the Circle x1
+Runemastered Voodoo Focus Energy Shield : 40
+Runic Ward : 31
+Requires: Level 55 , 78 Int
+Cost: Apep's Supremacy Voodoo Focus , Verisium x420 , Medved's Crest of the Circle x1
+Runemastered Plumed Focus Energy Shield : 23
+Runic Ward : 106
+Requires: Level 75 , 91 Int
+Cost: Rathpith Globe Sacred Focus , Verisium x2500 , Exceptional Verisium x10 , Uhtred's Crest of the Chalice x1
+Runeforged Conqueror Plate Armour : 595
+Base Movement Speed: -0.05
+Requires: Level 68 , 121 Str
+(30 — 40) % increased Stun Threshold
+Cost: Kaom's Heart Conqueror Plate , Verisium x759 , Vorana's Crest of the Scythe x1
+Runeforged Marching Mace Physical Damage: 46-96
+Critical Hit Chance: 7.5%
+Attacks per Second: 1.4
+Weapon Range: 1.3
+Requires: Level 65 , 114 Str
+Cost: Seeing Stars Marching Mace , Verisium x1140 , Exceptional Verisium x5 , Uhtred's Crest of the Chalice x1
+Runemastered Venerable Defender Block chance: 26%
+Armour : 203
+Base Movement Speed: -0.03
+Runic Ward : 53
+Requires: Level 65 , 107 Str
+Grants Skill: Raise Shield
+Cost: Eyes of the Runefather Venerable Defender , Verisium x1800 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Venerable Defender Block chance: 25%
+Energy Shield : 135
+Runic Ward : 53
+Requires: Level 65 , 107 Int
+Grants Skill: Raise Shield
+Cost: Eyes of the Runefather Venerable Defender , Verisium x1800 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Runemastered Venerable Defender Block chance: 20%
+Evasion Rating : 148
+Runic Ward : 42
+Requires: Level 65 , 107 Dex
+Grants Skill: Raise Shield
+Cost: Eyes of the Runefather Venerable Defender , Verisium x1800 , Exceptional Verisium x1 , Uhtred's Crest of the Chalice x1
+Edit
+Wikis Content is available under CC BY-NC-SA 3.0 unless otherwise noted.
+Sites
+poedb.tw
+tlidb.com
+poe2db.tw
+paldb.cc
+News
+GGG Tracker
+Concurrent Players
+About Site
+Privacy
+Disclaimers
+Patreon
+Community
+/u/chuanhsing
+Copyright © 2014-2026 PoE2DB.

@@ -105,6 +105,8 @@ General: an omen in your inventory modifies your next matching currency use and 
 - Ordinary catalysts target rings or amulets. Refined catalysts target jewels. Both replace a different quality type. The Genesis Tree supplies catalysts. [Catalyst tooltips](https://poe2db.tw/us/Catalysts), [GGG Breach changes](https://www.pathofexile.com/forum/view-thread/3932540). Value = base × (100 + quality) / 100, truncated (so +3 → +4 at 34%). [V] / [C] formula
 - Breach Ring: +20% max quality implicit, cap 40%. The [Refined Breach Ring](https://exiledb.com/bases/refined-breach-ring) has a +25% implicit, giving 45% before any essence. A 60% ordinary-ring stack with Essence of the Breach is a creator claim. [V] / [?]
 
+- Catalyst quality also multiplies the weight of matching mods with Catalysing Exaltation (≈ ×2 at 20%, ×3 at 40%). [C] XTheFarmerX
+
 - Fluxes: Blazing, Chilling and Crackling transform the other two elemental resistance types into fire, cold and lightning respectively. Void transforms elemental resistances to chaos. Evaluate all affected resistance modifiers before recommending a conversion. Perfect Flux upgrades item-granted skills to level 20. [V] [resistance tooltips](https://poe2db.tw/us/Resistance), [Perfect Flux, 0.5.5](https://proexile.com/economy/expedition/perfect-flux/)
 - Runeforging in Forbidden Rites: The Runeseeker in Act 4 unlocks the Verisium Anvil. Expedition Tablets are available in Forbidden Rites and Standard. Aldur’s Saga itself is exclusive to Runes of Aldur. [V] [GGG 0.5.5](https://www.pathofexile.com/forum/view-thread/4000864)
 
@@ -121,6 +123,7 @@ General: an omen in your inventory modifies your next matching currency use and 
 | At least one lord-exclusive option on item level 65+ when that class/side has lord mods | [C] |
 | Weights of the 3 options; duplicate families | [?] |
 | Armour (body, helmet, gloves, boots, shields, bucklers): lord mods are suffix-only. Sceptres: no lord mods. Wands and staves: no generic all-weapon lord mods | [V] game data |
+| Putrefaction reveals go prefixes first, then suffixes; a family taken on an earlier reveal is excluded later; a 5-mod item still gets 6 | [C] |
 | The 0.5.3 merge/buff/disable passage concerns Grip of Kulemak’s unique-ring mods. Apply other item-pool changes individually using their named base and modifier. | [V] [0.5.3 notes](https://poe2db.tw/us/Version_0.5.3) |
 
 ## 6. Corruption and gambling

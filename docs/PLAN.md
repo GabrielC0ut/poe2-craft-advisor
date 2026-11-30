@@ -1,0 +1,135 @@
+# PoE2 Craft Advisor — build plan
+
+Status: **plan only, nothing built yet.** Waiting for an outside review (ChatGPT) of the crafting knowledge before starting.
+Last updated: Nov 30, 2026. Game baseline: patch 0.5.5c. PoE2 1.0 launches Dec 11, 2026.
+
+Related: `docs/reports/App idea spec.md` (what the app does), `docs/CRAFTING_RULES.md` (rules the engine implements), `docs/reports/` (research and recipes).
+
+---
+
+## 1. Goals
+
+- A Windows overlay that a small group of friends can install and use while playing.
+- Tells the player the best route to the item they want, how much it costs, and when to stop, sell or gamble.
+- Honest about uncertainty: every probability, price and rule shows where it came from.
+- Survives game patches: rules and data are files, not code.
+
+Non-goals: automating clicks or currency use, reading game memory, selling the tool.
+
+## 2. Architecture
+
+```
+┌────────────────────── Electron app (each player's PC) ──────────────────────┐
+│ Overlay UI (React)                                                          │
+│  Planner · Live advisor · Affix browser · Profit calculator · Profit Finder │
+│  Recipe library · Settings                                                  │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Engine (TypeScript, pure, unit-tested)                                       │
+│  Item parser → Item state → Mod pool → Actions (currency + omens)           │
+│  → Simulator (Monte Carlo + exact where possible) → Planner / Advisor       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ Data layer                                                                   │
+│  Rule pack (versioned JSON) · RePoE game data · Weight estimates · Recipes  │
+│  Price service (poe.ninja, poe2scout, GGG Currency Exchange)                 │
+│  Trade service (official trade search, rate-limited, user's PC only)         │
+└──────────────────────────────────────────────────────────────────────────────┘
+Optional later: small shared store so friends share Profit Finder scans.
+```
+
+- **Stack:** Electron + TypeScript + React + Vite; Vitest for tests. Hotkey and key-sending via `uiohook-napi` (as in Exiled Exchange 2, MIT).
+- **Engine has no UI or network code**, so it can be tested on its own and reused.
+
+## 3. Data model
+
+| Record | Fields | Source |
+| --- | --- | --- |
+| DataVersion | game version, league, fetch times | RePoE `version`, price APIs |
+| BaseItem | id, class, tags, drop level, implicits | RePoE `base_items` |
+| Mod | id, side, domain, groups, required level, tags, stats, text, spawn tag list | RePoE `mods` |
+| WeightEstimate | mod × base group, weight, source, date, confidence (incl. "placeholder") | poe2db (Krakenbul), creator figures |
+| Currency | preconditions, operation, side/level limits, guaranteed-mod tables | `CRAFTING_RULES.md` → rule pack |
+| Omen | target currency, effect, availability | rule pack |
+| Recipe | id, base, target mods, steps, stop/sell points, source, confidence | recipe reports |
+| ItemState | base, ilvl, rarity, quality + catalyst, mods with flags (fractured, crafted, desecrated, unrevealed), corrupted, sanctified, sockets | parser / simulator |
+| Target | mods with side, tier tolerance (ideal / acceptable), must-have or nice-to-have | user |
+| Price | item, value, unit, source, time | price service |
+
+Every rule and weight carries a status: verified, community, assumed or unknown.
+
+## 4. Engine pieces
+
+1. **Parser:** Ctrl+Alt+C text → ItemState (mod headers, tiers, tags, fractured/desecrated/crafted flags, unrevealed lines, sockets, corruption).
+2. **Mod pool:** for an item and an action, list every mod that can roll: side, tags, item level, currency floor (per family), group blocking, crafted/desecrated limits, omen filters. Shows *why* a mod is excluded.
+3. **Actions:** each currency + omen combination as a function ItemState → distribution of ItemStates.
+4. **Simulator:** Monte Carlo over action sequences; exact probabilities for single steps; weight perturbation (e.g. ±30%) so results are ranges.
+5. **Planner:** search over recipe templates and generic routes; rank by expected cost, chance of success and risk; "exact vs close" ladder from tier tolerance.
+6. **Advisor:** one-step lookahead from the current item: E[value after step] − step cost vs sell now (no sunk cost); break-even odds where odds are unknown.
+7. **Recipe checker:** run checklist C1–C13 to reject rule-breaking routes.
+
+## 5. Features and screens
+
+| Screen | What the player does | Depends on |
+| --- | --- | --- |
+| Live advisor | Hotkey on an item → next step, odds, cost, continue / sell / stop | Parser, pool, simulator, prices |
+| Planner | Choose base and target (with tolerance) → ranked routes and cost ladder | Simulator, recipes, prices |
+| Affix browser | Pick base + ilvl → all mods, tiers, weights, blockers | Pool |
+| Profit calculator | Cost to craft vs market value, chance of loss | Simulator, prices, trade |
+| Recipe library | Browse recipes, start one on an item | Recipes, planner |
+| **Profit Finder** | See the most profitable crafts this league | All of the above |
+| Settings | Hotkey, league, price source, risk profile, language | — |
+
+## 6. Profit Finder (planned, not added yet)
+
+Finds profitable crafts in the current league.
+
+1. **Demand list:** wanted item types per league (e.g. "450+ ES helmet with crit", "+5 lightning wand with crit"). Built from poe.ninja build data where allowed, plus a hand-maintained meta list updated each league.
+2. **Market scan:** for each type, a trade search from the player's PC: listing count and asking prices. Gentle: a few dozen searches per hour, driven by the rate-limit headers.
+3. **Craft cost:** expected cost from the planner, using live currency prices.
+4. **Rank:** expected profit, chance of loss, competition (listing count), speed of sale.
+5. **Sell-through estimate:** repeat snapshots; listings that disappear are treated as likely sales.
+6. **Saturation warning:** listing count rising fast → margin shrinking.
+7. **Later:** share scans between friends through a small shared store.
+
+Limits: asking prices only; trade search is undocumented and rate-limited; poe.ninja build data is internal, so use it lightly or replace it with the manual list.
+
+## 7. Build phases
+
+| # | Phase | Output | Done when |
+| --- | --- | --- | --- |
+| 0 | Review | Fixes from ChatGPT review merged into rules and recipes | Review findings checked against poe2db and merged |
+| 1 | Data pipeline | Download RePoE on version change, diff mods, build rule pack, load weights | Runs on a new game version with no code change |
+| 2 | Item parser | ItemState from copied text | Passes real item samples (collect from players) |
+| 3 | Mod pool + affix browser | "What can roll and why not" | Matches poe2db for test bases |
+| 4 | Actions + simulator | All currencies and omens in `CRAFTING_RULES.md` | Unit tests per rule; known recipe odds reproduced |
+| 5 | Prices | Currency prices with source and age | Divine/Exalted rate shown with source |
+| 6 | Planner + advisor | Routes, cost ladder, stop/sell advice | Advice on test items matches hand calculations |
+| 7 | Overlay app | Hotkey, windows, settings, Windows installer | Friends install and use it in game |
+| 8 | Profit calculator + trade | Rare price lookups | Respects rate limits; prices labelled as asking |
+| 9 | Profit Finder | Ranked profitable crafts | Scans run without hitting limits |
+| 10 | 1.0 update | Data and rules refreshed after Dec 11 | Changed rules flagged, stale recipes marked |
+
+Phases 1–3 come first because they keep working after game patches.
+
+## 8. Testing
+
+- Unit tests for every rule in `CRAFTING_RULES.md`, named by rule.
+- Parser tests from real copied items (we need samples: unrevealed mod, sanctified, runes, corrupted enchant).
+- Simulator checked against hand-computed odds and creator-reported odds.
+- In-game checks for the open questions (section 9 of `CRAFTING_RULES.md`).
+
+## 9. Risks
+
+| Risk | Impact | Plan |
+| --- | --- | --- |
+| 1.0 changes crafting (Dec 11) | Rules and recipes wrong | Rule pack versioning; re-verify first week of 1.0 |
+| Weights are estimates | Odds off | Show ranges; let players report real outcomes |
+| Trade search blocked or changed | No rare pricing | Degrade to currency-only pricing |
+| Overlay policy changes | App not allowed | One read per key press; recheck GGG docs at 1.0 |
+| AI-sourced info is wrong | Bad advice | Check every rule against poe2db or patch notes before merging |
+
+## 10. Decisions still open
+
+1. UI language: English, Portuguese or both.
+2. Whether to share data between friends (needs a small shared store).
+3. Which build or slots to support first.
+4. Whether to keep the GitHub repo public.

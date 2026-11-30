@@ -21,6 +21,11 @@ Grounding research: `reports/PoE2 crafting deep dive.md` (also the claude.ai doc
 - The planner shows a **cost vs quality ladder**: exact item, close (T2), good enough (T3). Each rung shows chance per attempt and expected cost, so a player chasing a very hard item can settle for something close.
 - The live advisor respects the tolerance: once the item meets the chosen rung, it says stop.
 
+## Craft difficulty (requested 2026-11-30)
+- Every route and opportunity shows how luck-based it is (Deterministic, Low luck, Medium luck, Gamble, Lottery) and how hard it is to execute (Easy to Expert).
+- Shows median attempts, bad-luck attempts and cost, and capital at risk per attempt.
+- Players can filter for easy, low-luck crafts or sort by profit per unit of risk.
+
 ## Engine principles (from research)
 - Rules are data (versioned rule packs), not code. 1.0 lands Dec 11, 2026.
 - Structure comes from RePoE (exact). Weights come from community estimates (poe2db / Krakenbul) and are shown as ranges.

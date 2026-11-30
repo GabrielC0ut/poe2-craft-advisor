@@ -8,10 +8,11 @@ Answers one question for the current league: **"What can I craft right now that 
 
 It produces a ranked list of *opportunities*. Each row is a concrete item spec the player can craft with a known recipe:
 
-| Opportunity | Craft cost (expected) | Sells for (est.) | Profit | P(loss) | Competition | Sell speed | Confidence |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 450+ ES helmet, crit chance T1–T2 (Putrefaction) | 1.5 div (0.9–2.4) | 5 div | +3.5 div | 22% | 140 listed, rising | ~6 h | Medium |
-| +5 lightning wand, spell crit + cast speed | 30 div (22–41) | 320 div | +290 div | 35% | 18 listed | ~1 day | Low |
+| Opportunity | Craft cost (expected) | Sells for (est.) | Profit | P(loss) | Luck | Technique | Competition | Sell speed | Confidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 450+ ES helmet, crit chance T1–T2 (Putrefaction) | 1.5 div (0.9–2.4) | 5 div | +3.5 div | 22% | Gamble | Easy | 140 listed, rising | ~6 h | Medium |
+| Budget Ice Shot bow (essence → Jawbone → Greater Exalt) | 1.5 div (1.2–2.1) | 4.5 div | +3 div | 10% | Low luck | Easy | 60 listed | ~4 h | Medium |
+| +5 lightning wand, spell crit + cast speed | 30 div (22–41) | 320 div | +290 div | 35% | Medium luck | Advanced | 18 listed | ~1 day | Low |
 
 *(Example numbers.)* Clicking a row opens the planner with that target and recipe preloaded.
 
@@ -89,6 +90,47 @@ E[profit] = Σ over end states s of  P(s) × (sale value(s) − fees)  −  E[cr
 
 Combine: weight-estimate quality for the recipe's key mods, number of comparable listings, data age, and whether the recipe is creator-verified or inferred. Show as Low / Medium / High with the reason on hover.
 
+### 3.3 Craft difficulty and luck
+
+Most crafts are about luck, but some are nearly guaranteed with the right techniques. Every opportunity gets a **difficulty profile** so players can filter for crafts that suit their budget and nerves.
+
+**Luck class** (from the simulated distribution of attempts and cost):
+
+| Class | Meaning | Example |
+| --- | --- | --- |
+| **Deterministic** | Every step is guaranteed or nearly so (≥ 90% to finish within the expected cost) | Essence → side-forced desecration with a lord omen on an eligible base |
+| **Low luck** | A few cheap retries; bad luck costs at most ~1.5× the average | Budget bow: Greater Essence → Jawbone + Necromancy + Echoes → Greater Exaltation |
+| **Medium luck** | Many retries, but each miss is cheap or salvageable | Gold Ring catalyst slams; Putrefaction armour batches |
+| **Gamble** | Most attempts fail; profit comes from occasional big hits; streaks of 5–10 misses are normal | Putrefaction helmets for crit + 450 ES; Vaal on finished items |
+| **Lottery** | Hit rate well under 1%, or unknown odds; only worth it with spare currency | Chaos spam for a second T1 mod (~1/200); chancing chase uniques; mirror-tier finishes |
+
+**Numbers shown for every opportunity:**
+
+- **Median attempts** and **attempts for 90% success** ("bad-luck case").
+- **Cost spread:** average cost vs 90th-percentile cost. A big gap means a luck-heavy craft.
+- **Chance to finish within your budget** (player enters a budget).
+- **Capital at risk per attempt:** what one failed attempt loses after salvage.
+- **Longest likely losing streak** in a batch (helps with variance like XTheFarmerX's "5–8 low items, then a 20+ div hit").
+
+**Technique difficulty** (how hard it is to execute, separate from luck):
+
+| Factor | Scored by |
+| --- | --- |
+| Number of steps | Recipe length |
+| Techniques needed | Blocker mods, Whittling management, catalyst re-quality between slams, fracture setup, Astrid's ordering, Echoes decisions — each adds a point |
+| Rare or Standard-only inputs | Whittling, Hinekora's Lock, Fracturing Orbs, withdrawn omens (blocked in a fresh league) |
+| Decision points | Steps where the player must choose (reveal picks, stop/sell calls); the advisor helps, but more choices = harder |
+| Atlas or league requirements | e.g. tablet passives, Atlas specialisation for Fracturing Orbs |
+
+Shown as **Easy / Moderate / Advanced / Expert**, with the reasons listed.
+
+**How it is used:**
+
+- Filters: "only Deterministic and Low luck", "Easy techniques only", "max capital at risk per attempt".
+- Sort: profit per unit of risk (e.g. expected profit ÷ 90th-percentile cost), so a steady 3 div craft can outrank a 300 div lottery.
+- Risk profile setting (cautious / balanced / gambler) changes the default sort and hides classes the player does not want.
+- The planner shows the same difficulty profile for any target, including each rung of the "exact or close" ladder (e.g. exact = Lottery, T2 allowed = Medium luck).
+
 ## 4. Scanning strategy (rate limits)
 
 The trade site enforces limits through `X-Rate-Limit-*` headers, and Exiled Exchange 2 starts conservatively at about 1 search and 1 fetch per 5 seconds until it reads the headers.
@@ -110,8 +152,8 @@ Every player's scans are useful to the others. Optional shared store:
 
 ## 6. Screens
 
-1. **Opportunities table** (above): sortable by profit, profit/hour, P(loss), confidence; filters for budget (max craft cost), item class, risk profile.
-2. **Opportunity detail:** price distribution chart of current listings, listing count over time, craft cost distribution, end-state breakdown (hit / lesser / fail with salvage), the recipe steps, and "Open in planner".
+1. **Opportunities table** (above): sortable by profit, profit/hour, profit per unit of risk, P(loss), confidence; filters for budget (max craft cost), item class, luck class, technique difficulty, capital at risk per attempt, risk profile.
+2. **Opportunity detail:** difficulty profile (luck class, attempts histogram, average vs bad-luck cost, techniques needed), price distribution chart of current listings, listing count over time, craft cost distribution, end-state breakdown (hit / lesser / fail with salvage), the recipe steps, and "Open in planner".
 3. **Watch list:** opportunities the player follows; alerts when profit crosses a threshold or saturation is detected.
 4. **Batch tracker:** log what you actually spent and sold (like XTheFarmerX's 12 → 72 helmet batches) to compare real vs predicted profit. Feeds back into confidence.
 
@@ -124,6 +166,7 @@ Every player's scans are useful to the others. Optional shared store:
 | MarketSnapshot | query id, time, total, prices[] (Divine), indexed[], listing ids (hashed) |
 | CostEstimate | opportunity id, recipe id, mean, p10, p90, P(states), price snapshot id |
 | Evaluation | opportunity id, time, E[profit], P(loss), sell-speed estimate, saturation flag, confidence |
+| DifficultyProfile | opportunity id, recipe id, luck class, median attempts, attempts at 90%, avg cost, p90 cost, capital at risk per attempt, technique score + reasons |
 | BatchLog | opportunity id, items crafted, spent, sold, dates |
 
 ## 8. Build order inside phase 9
@@ -132,7 +175,7 @@ Every player's scans are useful to the others. Optional shared store:
 2. Trade query builder (target spec → trade2 query) with stat id mapping; unit-tested on saved queries.
 3. Rate-limited trade client (header-driven, priority queue, back-off).
 4. Market snapshot storage + price/liquidity metrics.
-5. Evaluation (needs engine cost distributions).
+5. Evaluation and difficulty profiles (need engine cost and attempt distributions).
 6. Opportunities table + detail screen.
 7. Repeat-scan sell-through and saturation.
 8. Batch tracker.

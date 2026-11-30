@@ -62,7 +62,7 @@ Every rule and weight carries a status: verified, community, assumed or unknown.
 2. **Mod pool:** for an item and an action, list every mod that can roll. Order of checks: (a) is the action legal at all (item level ≥ the currency's Minimum Modifier Level, rarity allowed for this base, corrupted/sanctified/mirrored state, Atlas passives for tablets); (b) prefix/suffix capacity from the base and active mods (e.g. Absent Amulet 2+2, Contempt or Astrid's over-cap); (c) side, tags, item level, per-family floor, group blocking, crafted/desecrated limits, omen filters. Shows *why* a mod or action is excluded.
 3. **Actions:** each currency + omen combination as a function ItemState → distribution of ItemStates.
 4. **Simulator:** Monte Carlo over action sequences; exact probabilities for single steps; weight perturbation (e.g. ±30%) so results are ranges.
-5. **Planner:** search over recipe templates and generic routes; rank by expected cost, chance of success and risk; "exact vs close" ladder from tier tolerance.
+5. **Planner:** search over recipe templates and generic routes; rank by expected cost, chance of success and risk; "exact vs close" ladder from tier tolerance. Every route gets a **difficulty profile**: luck class (Deterministic / Low luck / Medium luck / Gamble / Lottery), median and bad-luck (90%) attempts and cost, capital at risk per attempt, and technique difficulty (Easy → Expert). See `PROFIT_FINDER.md` §3.3.
 6. **Advisor:** one-step lookahead from the current item: E[value after step] − step cost vs sell now (no sunk cost); break-even odds where odds are unknown.
 7. **Recipe checker:** run checklist C1–C13 to reject rule-breaking routes.
 
@@ -82,7 +82,7 @@ Every rule and weight carries a status: verified, community, assumed or unknown.
 
 Finds profitable crafts in the current league. Full design: **`docs/PROFIT_FINDER.md`**.
 
-In short: an opportunity catalogue (recipes + a per-league meta list + player targets) → gentle, header-driven trade searches from the player's PC → craft cost distributions from the engine, including salvage value of failures → expected profit, chance of loss, competition, sell speed and confidence → a ranked table, watch list and batch tracker. Repeat scans turn asking prices into a rough sell-through estimate and warn when a craft is getting saturated. Friend sharing is optional and later.
+In short (now also ranked by craft difficulty and luck): an opportunity catalogue (recipes + a per-league meta list + player targets) → gentle, header-driven trade searches from the player's PC → craft cost distributions from the engine, including salvage value of failures → expected profit, chance of loss, competition, sell speed and confidence → a ranked table, watch list and batch tracker. Repeat scans turn asking prices into a rough sell-through estimate and warn when a craft is getting saturated. Friend sharing is optional and later.
 
 ## 7. Build phases
 

@@ -224,7 +224,7 @@ SaVeQ's focus profit loop ("2,000 div from a simple focus craft") is: poe.ninja 
 | Cost/return | Not stated; an older mobalytics data point puts a "+4 sceptre with +40% spirit" at 6 div |
 | Source | [YouTube UwzsARlgaFM](https://www.youtube.com/watch?v=UwzsARlgaFM); [mobalytics minion gear guide](https://mobalytics.gg/poe-2/profile/mattjestic-multigaming/guides/poe-2-minion-summoner-gear-and-invest-priority-guide) |
 | Basis/Conf. | C · MED |
-| Note | Perfect Transmute/Augment (min mod level 70) can only roll +4 minion or T1/T2 Spirit%, which makes them the efficient spam currency |
+| Note | Perfect Transmute/Augment require ilvl 70+. They improve the floor for eligible tiers but can still roll other families. Price the +minion or Spirit target against the full eligible pool. [Minimum Modifier Level](https://poe2db.tw/us/Minimum_Modifier_Level) |
 
 ## Attack weapons share one four-step budget recipe and diverge only at mirror tier
 
@@ -353,8 +353,8 @@ What changes between weapons is the lord-mod pool. Bows get an Amanamu "12–18%
 | Note | Celestial on top of a Greater essence needs Astrid's (R1). Spear-class lord mods are unconfirmed |
 
 Talismans and quivers have **no readable 0.5 creator recipe**. Encode them as I · LOW templates:
-- **Talisman:** magic %phys or +melee base → Greater Abrasion → Jawbone + Necromancy (+ lord) → `[Greater Exaltation]` Greater Exalt → optional Perfect Battle +3 as the single crafted mod.
-- **Quiver:** magic quiver (ilvl ≥ 80 for the T1 41–60% "Surpassing chance to fire an additional Arrow") → Regal or Greater Battle → fill → fracture the key mod → Essence of Hysteria (43–50% bow damage) with a Crystallisation side choice → `[Dextral Necromancy]` Jawbone.
+- **Talisman:** magic %phys or +melee base → Greater Abrasion → Jawbone + Necromancy (+ lord) → `[Greater Exaltation]` Greater Exalt → stop. For a +3 Perfect Battle suffix, start the rare with Regal instead of Greater Abrasion and reserve the crafted slot. [Battle class table](https://poe2db.tw/us/Perfect_Essence_of_Battle), [GGG crafted limit](https://www.pathofexile.com/forum/view-thread/3932540).
+- **Quiver:** magic quiver (ilvl ≥ 80 for the T1 41–60% "Surpassing chance to fire an additional Arrow") → Regal (reserve the crafted slot for Hysteria) → reach four explicit mods → fracture. Continue only if the desired mod was fractured → Essence of Hysteria (43–50% bow damage) with a Crystallisation side choice → `[Dextral Necromancy]` Jawbone.
 
 Sources: [poe2db Version 0.5.0](https://poe2db.tw/us/Version_0.5.0); [metabot quiver mods](https://metabot.gg/en/path-of-exile-2/mods/quivers). Maxroll says the quiver "is a huge source of damage", so it should carry flat damage and as many offensive stats as possible ([maxroll Ice Shot Deadeye](https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide)).
 
@@ -394,7 +394,7 @@ Sources: [repoe-fork/poe2](https://github.com/repoe-fork/poe2); [poe2db Essence 
 |---|---|
 | Base | Magic boots with 30%+ movement speed and a resist (pseudo total > 35); ilvl 82 for 35% |
 | Targets | P: movement speed, life or ES ⓒ · S: resists, ⓓ |
-| Steps | 1) Buy the base, or Perfect Transmute → Perfect Augment (min mod level 70 means top resist tiers only) · 2) Greater Essence of the Body (+85–99 life), Enhancement (68–79%) or Ruin instead of a Regal · 3) Exalts (Greater/Perfect, `[Greater Exaltation]`) · 4) Desecrate (lands on a suffix) → reveal, with Echoes for 1-of-6 |
+| Steps | 1) Buy the base, or Perfect Transmute → Perfect Augment (min mod level 70 means top resist tiers only) · 2) Greater Essence of the Body (+85–99 life), Enhancement (68–79%) or Ruin instead of a Regal · 3) Exalts (Greater/Perfect, `[Greater Exaltation]`) · 4) Desecrate (lands on a suffix) → reveal, with Echoes for one optional reroll of the three offers. Accept a first-set keeper before rerolling |
 | On miss | Not stated |
 | Stop/sell | After step 3 or 4 |
 | Cost/return | At about 30 Ex total, buy bases near 5 Ex |
@@ -477,7 +477,7 @@ Sources: [repoe-fork/poe2](https://github.com/repoe-fork/poe2); [poe2db Essence 
 |---|---|
 | Base | T1 armour base (drop level 80), ilvl ≥ 82 (T1 elemental resists), e.g. Ancestral Tiara (131 ES) or Imperial Great Helm. Avoid oversaturated exact bases. Trade filters: not corrupted, not sanctified, not unrevealed, **no desecrated mod** (it blocks Putrefaction). Cap the gold fee at ~13k, or buy normal/magic |
 | Targets | P (ES helm): flat ES + %ES (≥ T3 each); third prefix hybrid %ES+life/mana (to 400–450+ ES; never hybrid over pure %ES), or rarity only if defences are already high *and* rarity lands on a suffix ("double rarity"). Armour helms value life + armour · S, by value: crit chance T1/T2 > item rarity T1/T2 > +2 minion (+1 is worthless; never crit + minion together) > elemental res T1–T3 > chaos res T1/T2 (premium on 450+ ES non-CI) |
-| Steps | **Pre-corruption checklist, in bulk:** identify; make rare (Alchemy, or Transmute + Regal; existing mods are irrelevant); 20% quality with Armourer's Scrap; sockets first (1 for helmet/boots, 2 for chest) · 1) `[Omen of Putrefaction]` Preserved Rib → 6 unrevealed mods (3P/3S), item corrupted · 2) Reveal each at the Well of Souls (pick 1 of 3) |
+| Steps | **Pre-corruption checklist, in bulk:** identify; make rare (Alchemy, or Transmute + Regal; existing mods are irrelevant); 20% quality with Armourer's Scrap; sockets first (1 for helmet/boots, 2 for chest) · 1) `[Omen of Putrefaction]` Preserved Rib → up to 6 unrevealed mods, item corrupted · 2) Reveal each at the Well of Souls (pick 1 of 3) |
 | Echoes policy | ~1/3 div each. **"Raw dog":** reveal the first prefix without Echoes and spend Echoes only after a T1/T2 defence hit. **"Echo off rip":** Echoes on the first reveal; stop investing if it fails. Spend Echoes on suffixes only after prefixes reach about 400+ ES. If prefixes fail, reveal the rest without Echoes |
 | On miss | Dump low items; mid items amortise cost |
 | Stop/sell | ES breakpoints 400 / 425 / **450** (450 sells disproportionately above 446). An Iron Rune adds ~20–40 ES that price checkers may not count. If similar listings have sat 8–12 h, undercut 10–20% and step down gradually |
@@ -581,17 +581,25 @@ Shields and bucklers have **no current step list**. The verified pieces are:
 
 Encode a LOW-confidence template: magic %armour base → Greater Enhancement/Body → Exalt → suffix desecration → optional Vaal ([poe2db Hysteria](https://poe2db.tw/us/Essence_of_Hysteria); [LilBotQ 2000-armour shield](https://www.youtube.com/watch?v=4YOSSAa53UU)).
 
+### One-handed melee, flasks and charms (0.5.5)
+
+| ID | Base and target | Steps and stopping point | Source and confidence |
+|---|---|---|---|
+| AW-1H | Magic one-handed mace with a physical prefix worth keeping; aim for +2 to all Attack Skills | Regal to preserve the starting mods. Apply Perfect Battle only with a free crafted allowance and an acceptable removal risk. The +2 is a suffix. Check what survived before buying another craft. | [Perfect Battle class table](https://poe2db.tw/us/Perfect_Essence_of_Battle), [currency tooltips](https://poe2db.tw/us/Stackable_Currency) · I, verified effects; unpriced route |
+| FL-1 | Normal Ultimate Life Flask; aim for increased recovery | Transmute. Keep a matching recovery prefix. If the first mod is a useful suffix, Augment for a chance at the prefix. Stop with the desired pair or restart on another base. Glassblower’s Baubles improve flask quality. | [base rarities](https://poe2db.tw/us/Ultimate_Life_Flask), [life flask mods](https://www.poe2wiki.net/wiki/List_of_modifiers_for_life_flasks), [quality](https://poe2db.tw/us/Quality) · I, unpriced |
+| CH-1 | Normal Thawing Charm; keep its freeze trigger and aim for a useful explicit such as life recovery on use | Transmute. Keep a useful first affix; Augment if the other side is open. Finish at magic with one prefix and one suffix. Skip Regal and Alchemy on this base. | [base and rarities](https://poe2db.tw/us/Thawing_Charm), [charm affixes](https://www.revealpoe2.com/bases/utilityflask) · I, unpriced |
+
 ## Jewellery crafting treats catalyst quality as a consumable
 
 Rings and amulets add one tool the other classes lack: **catalyst quality plus Omen of Catalysing Exaltation**. Its rules:
-- The omen "consume[s] all Catalyst Quality" on each slam, so quality must be re-applied before every catalysing slam and every Whittle.
+- The omen "consume[s] all Catalyst Quality" on each slam, so a subsequent Catalysing slam needs fresh quality to receive that bias. A Whittling Chaos selects by modifier level. The omen has no quality cost. [Both tooltips](https://poe2db.tw/us/Omen).
 - With Greater Exaltation, quality helps only the first of the two mods.
 - Catalysts work on rings and amulets, **not belts**, and since 0.5.0 they come only from the Genesis Tree.
 - **Essence of the Breach** (a crafted prefix, "+20% to Maximum Quality", level 0, about 56 Ex) lifts the cap to 40%.
 
 Sources: [poe2db Catalysing Exaltation](https://poe2db.tw/us/Omen_of_Catalysing_Exaltation); [maxroll How to Craft](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2); [poe2db Essence of the Breach](https://poe2db.tw/us/Essence_of_the_Breach).
 
-The Breach essence is level 0, so **Whittling always hits it first**. Creators exploit this to delete it once its job is done. The exception is +skill amulets: if the ~34% quality breakpoint that turns +3 into +4 is real, the Breach mod must stay ([mmoso](https://www.mmoso.com/news/poe-2-absent-amulet-high-spirit-and-skill-level-crafting); [u4n](https://www.u4n.com/news/poe-2-absent-amulet-crafting-guide-spirit-and-4-skills.html)).
+The Breach essence is level 0, so **Whittling hits it if it is the only lowest-level removable mod**. Creators exploit this to delete it once its job is done. The exception is +skill amulets: if the ~34% quality breakpoint that turns +3 into +4 is real, the Breach mod must stay ([mmoso](https://www.mmoso.com/news/poe-2-absent-amulet-high-spirit-and-skill-level-crafting); [u4n](https://www.u4n.com/news/poe-2-absent-amulet-crafting-guide-spirit-and-4-skills.html)).
 
 ### Rings
 
@@ -615,7 +623,7 @@ The Breach essence is level 0, so **Whittling always hits it first**. Creators e
 | Base | Rare ring with an open prefix |
 | Targets | P: + max life (the only life prefix on rings) |
 | Steps | 1) 20% Flesh Catalyst · 2) `[Catalysing + Sinistral Exaltation]` Greater/Perfect Exalt |
-| On miss | Re-quality, then repeat |
+| On miss | Check for another open prefix before reapplying quality and slamming. Stop or price a removal if the prefix side is full. |
 | Stop/sell | Not stated |
 | Cost/return | ~10 Ex omen + Exalt + catalysts |
 | Source | [maxroll How to Craft](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2) |
@@ -653,13 +661,13 @@ The Breach essence is level 0, so **Whittling always hits it first**. Creators e
 |---|---|
 | Base | ilvl 82 Gold Ring with fractured T1 flat cold-to-attacks. Trade filters: not corrupted, not sanctified; check that "40% quality isn't making a tier 2 mod appear as tier 1" |
 | Targets | P: 2–3 T1 flat elemental (avoid phys: higher weight) · S: two T1 res + rarity / chaos res / leech |
-| Steps | 1) Chaos spam for a second T1 flat fire or lightning (~1/204; expect 400–500 Chaos, 2,000+ possible) · 2) `[Dextral Exaltation]` Exalt a throwaway suffix · 3) `[Dextral Crystallisation]` Essence of the Breach, then **Reaver quality to 40%** · 4) `[Catalysing]` Perfect Exalt prefix slams **one at a time**, re-qualifying between slams · 5) Whittle (~20–26 omens), first until the quality mod becomes a suffix (~50/50) · 6) **Preserved Collarbone prefix desecration as a blocker** (e.g. T1 flat or T1 mana) · 7) Whittle suffixes until two T1 res (third suffix ~1/30 per whittle) · 8) `[Light]` + Preserved Collarbone to finish the prefix (rarity ~1/60; "15–20 omens of light") |
+| Steps | 1) Chaos spam for a second T1 flat fire or lightning (~1/204; expect 400–500 Chaos, 2,000+ possible) · 2) `[Dextral Exaltation]` Exalt a throwaway suffix · 3) `[Dextral Crystallisation]` Essence of the Breach, then **Reaver quality to 40%** · 4) `[Catalysing]` Perfect Exalt prefix slams **one at a time**, re-qualifying between slams · 5) Whittle (~20–26 omens), to remove the Breach prefix when it is the unique lowest eligible mod. The replacement is random; inspect its side before continuing · 6) **Preserved Collarbone prefix desecration as a blocker** (e.g. T1 flat or T1 mana) · 7) Whittle suffixes until two T1 res (third suffix ~1/30 per whittle) · 8) `[Light]` + Preserved Collarbone to finish the prefix (rarity ~1/60; "15–20 omens of light") |
 | On miss | Built into the Whittle and Light loops |
 | Stop/sell | Settle for T2 phys/fire, rarity, any T1 flat |
 | Cost/return | 200 (lucky) to 600–700 div (unlucky) → sells ~400–500 div late league; "a poor profit craft right now" |
 | Source | [TWgmQuiLeHA](https://www.youtube.com/watch?v=TWgmQuiLeHA); [mmoexp summary](https://www.mmoexp.com/News/poe-2-ringcraft-guide-how-to-craft-attack-breach-rings-step-by-step-method.html) |
 | Basis/Conf. | S + C · MED |
-| Errata | Breach is a **prefix** on rings per poe2db, so the summary's "replaces a suffix" wording at steps 3/5 is unreliable |
+| Errata | The essence adds a **prefix**. Dextral Crystallisation describes the removal side only. At step 3 require room for the resulting prefix; at step 5 Whittling cannot turn the Breach modifier itself into a suffix. [Breach affix](https://poe2db.tw/us/Essence_of_the_Breach), [omen tooltips](https://poe2db.tw/us/Omen) |
 
 **JW-6 · Mana-stacking ring** (Hax, 0.5.5)
 
@@ -667,7 +675,7 @@ The Breach essence is level 0, so **Whittling always hits it first**. Creators e
 |---|---|
 | Base | Ring with 3 good prefixes |
 | Targets | P: mana stack · S: cast speed, mana regen · implicit +6 |
-| Steps (chapters) | 1) **Essence of the Abyss + Collarbone to lock the 3 prefixes**: the desecration replaces the Mark rather than a random mod · 2) Fracture (miss at 18 div, later a hit; "90 div spent so far") · 3) Chaos the suffix · 4) Exalt mana cost efficiency · 5) **Skittering catalyst to 40%** · 6) **Block the last prefix via desecration** · 7) `[Catalysing]` slam → T2 cast speed · 8) Hunt T1 max mana; re-quality after a rarity miss · 9) "Forgot to re-quality before whittling" near-disaster · 10) `[Omen of the Blessed]` Divine → implicit +6 |
+| Steps (chapters) | 1) **Essence of the Abyss + Collarbone to lock the 3 prefixes**: the desecration replaces the Mark rather than a random mod · 2) Fracture (miss at 18 div, later a hit; "90 div spent so far") · 3) Chaos the suffix · 4) Exalt mana cost efficiency · 5) **Skittering catalyst to 40%** · 6) **Block the last prefix via desecration** only after checking that the first desecrated mod is gone (C3) · 7) `[Catalysing]` slam → T2 cast speed · 8) Hunt T1 max mana; re-quality after a rarity miss · 9) "Forgot to re-quality before whittling" near-disaster · 10) `[Omen of the Blessed]` Divine → implicit +6 |
 | On miss | Not stated |
 | Stop/sell | Price check 185 div vs a 230-div listing |
 | Cost/return | Not stated |
@@ -689,7 +697,7 @@ The Breach essence is level 0, so **Whittling always hits it first**. Creators e
 
 The WesDesu mana ring ("2 mirrors in 0.5") follows a parallel path: annul to 4 → fracture → Breach + quality → Chaos for T1 mana → slams → "mana essence flip" → Divine ([yHxcpQiNihg](https://www.youtube.com/watch?v=yHxcpQiNihg); C · MED–LOW).
 
-The Turkish 60%-quality Breach Ring route (Swordorin2) gives the **60% stack**: 20% base + 20% Breach Ring implicit + 20% Breach essence. Its chapters run through "60x Reaver Catalyst", Whittling for T1 res and Omen of Light for T1 rarity ([IeiZIlxTPd8](https://www.youtube.com/watch?v=IeiZIlxTPd8); C · LOW–MED).
+Swordorin2’s chapters suggest a **60% stack**, still unverified on 0.5.5: 20% base + 20% Breach Ring implicit + 20% Breach essence. Its chapters run through "60x Reaver Catalyst", Whittling for T1 res and Omen of Light for T1 rarity ([IeiZIlxTPd8](https://www.youtube.com/watch?v=IeiZIlxTPd8); C · LOW–MED).
 
 ### Amulets and belts
 
@@ -699,13 +707,13 @@ The Turkish 60%-quality Breach Ring route (Swordorin2) gives the **60% stack**: 
 |---|---|
 | Base | ilvl 75+ Absent Amulet (one fewer prefix and suffix; grants a persistent buff skill) |
 | Targets | Spirit (fractured), +3 all spells (+4 via quality), cast speed (Catalysing), T1 max mana via ⓓ |
-| Steps | 1) **Divine Spirit to max before fracturing** ("fractured Spirit cannot normally be Divined") · 2) Add mods + Preserved Collarbone to reach 4 → Fracture (~1/3) · 3) Annul extras → Chaos for T1 +3 spells (~1/1,700–1,800 Chaos ≈ 210–220 div) · 4) `[Sinistral Exaltation]` throwaway prefix → `[Sinistral Crystallisation]` Essence of the Breach → Skittering (cast speed) or Sibilant (caster) quality to 40% → `[Catalysing]` Perfect Exalt. On miss, `[Dextral Erasure]` Chaos to cycle suffixes · 5) `[Sinistral Necromancy]` desecrate + Echoes for T1 % max mana. Never take % global defences · 6) Perfect Flux the granted skill to 20; optional Sanctify |
+| Steps | 1) **Divine Spirit to max before fracturing** ("fractured Spirit cannot normally be Divined") · 2) Add mods + Preserved Collarbone to reach 4 → Fracture (~1/3) · 3) Annul extras → Chaos for T1 +3 spells (~1/1,700–1,800 Chaos ≈ 210–220 div) · 4) `[Sinistral Exaltation]` throwaway prefix → `[Sinistral Crystallisation]` Essence of the Breach → Skittering (cast speed) or Sibilant (caster) quality to 40% → `[Catalysing]` Perfect Exalt. On miss, `[Dextral Erasure]` Chaos to cycle suffixes · 5) Inspect the two prefix slots and confirm the step-2 desecration is gone. If it remains, use `[Light]` with Annulment to remove it if legal. Proceed with `[Sinistral Necromancy]` and Echoes only from an eligible state. Price the risk to an existing prefix if full. Never take % global defences · 6) Perfect Flux the granted skill to 20; optional Sanctify |
 | On miss | As in steps 4–5 |
 | Stop/sell | "Once both Spirit and Skill Level are secured, the item already has its main value." A T2-mana amulet without cast speed still sells for 500–600 div |
 | Cost/return | ~350–600 div → **850–1,200 div**. MazBro's title reports one sold for 3,000 div |
 | Source | [mmoexp](https://www.mmoexp.com/News/poe-2-0-5-cast-on-critical-crafting-guide-how-to-craft-and-profit-from-perfect-endgame-amulets.html); [mmoso](https://www.mmoso.com/news/poe-2-absent-amulet-high-spirit-and-skill-level-crafting); [MazBro](https://www.youtube.com/watch?v=4PazhuHwdL8); [Zen_M](https://www.youtube.com/watch?v=Hpnt2whYn9I) |
 | Basis/Conf. | S + C · MED |
-| Rejected sub-step | mmoexp's "override prefixes with a Perfect Essence" cannot coexist with the Breach crafted mod (R1). Reject unless the Breach mod has already been removed, or Astrid's is socketed |
+| Rejected sub-step | mmoexp's "override prefixes with a Perfect Essence" cannot coexist with the Breach crafted mod (R1). Reject unless the Breach mod has already been removed, or the item demonstrably has an applicable extra crafted slot. Artificer’s Orbs cannot add a socket to this amulet. |
 
 **JW-9 · +4 minion amulet** (Skadutch, 0.5.5)
 
@@ -724,7 +732,7 @@ The Turkish 60%-quality Breach Ring route (Swordorin2) gives the **60% stack**: 
 **MazBro's +5 amulet** takes a finished +4 and gambles `[Sanctification]` Divine, with a "Pre-Sanctify Checklist" ([kULlZJBSec4](https://www.youtube.com/watch?v=kULlZJBSec4); C · LOW). Sanctify ends the craft. Non-fractured +spell amulets sell for 100–150 div more because buyers want to Sanctify them ([mmoexp](https://www.mmoexp.com/News/poe-2-0-5-cast-on-critical-crafting-guide-how-to-craft-and-profit-from-perfect-endgame-amulets.html)).
 
 **Belts** have no creator step text. There are two I · LOW templates:
-- **Res/life belt:** Transmute/Augment life + res → Greater Essence → Exalt → optional desecration → **Sovereign Alloy** (+20–30% explicit resistance magnitudes, ~4.3 div). Use the alloy only when no essence mod is present, because both are crafted ([poe2db Sovereign Alloy](https://poe2db.tw/us/Sovereign_Alloy)).
+- **Res/life belt:** Transmute/Augment life + res. Choose the Greater Essence finish, or Regal → Exalt → optional desecration → **Sovereign Alloy** (+20–30% explicit resistance magnitudes, ~4.3 div). Use the alloy only when no essence mod is present, because both are crafted ([poe2db Sovereign Alloy](https://poe2db.tw/us/Sovereign_Alloy)).
 - **Genesis Tree "+2 minion" belt:** birth ilvl 82 Wombgifts with the minion and caster nodes. Clickachu prices the result at "200 Divine" ([C6GkrzWDI3I](https://www.youtube.com/watch?v=C6GkrzWDI3I)).
 
 Altered Collarbone adds 16 otherworldly belt mods, mostly Archon, Infusion and minion mods ([poe2db Altered Collarbone](https://poe2db.tw/us/Altered_Collarbone)).
@@ -737,7 +745,7 @@ Altered Collarbone adds 16 otherworldly belt mods, mostly Archon, Infusion and m
 |---|---|
 | Base | Rare Sapphire (spell crit) or Emerald (attack crit); Time-Lost variants use **Ancient** liquids. Ilvl is irrelevant (jewels have no tiers). Buy fractured max-roll crit (regular crit damage 20 or crit chance 16) with **"crafted: no"**, because sellers list bricked jewels whose fractured mod is crafted |
 | Targets | S: crit chance, crit damage, ⓓ third suffix · P: damage prefix, Potent Liquid Ferocity ⓒ (+40–60% effect of suffixes) |
-| Steps | 1) Annul to fractured + 1 · 2) Chaos for the other crit suffix (uniform weights; Emerald ~1/73) · 3) **Exalt once** (setup prefix) · 4) **Potent Liquid Contempt** → "+1 Suffix Modifier allowed" prefix (a 50/50: it may delete the crit suffix instead) · 5) `[Dextral Necromancy]` Preserved Cranium → reveal (Echoes optional) · 6) **Remove the +1 allowed prefix** with `[Sinistral Erasure]` Chaos (~13 div) or `[Sinistral Annulment]` Annul (~16 div). The suffixes are now locked at 3 · 7) Chaos the prefixes; suffix rolls fail ("no space") · 8) Potent Liquid Ferocity, or Ancient Potent Melancholy (Very Large radius) on Time-Lost (another 50/50) · 9) Divine until crit damage ≥ 30% (regular) / 10 (Time-Lost) |
+| Steps | 1) Annul to fractured + 1 · 2) Chaos for the other crit suffix (creator estimate for Emerald ~1/73; weights unverified) · 3) **Exalt once** (setup prefix) · 4) **Potent Liquid Contempt** → "+1 Suffix Modifier allowed" prefix (a 50/50: it may delete the crit suffix instead) · 5) `[Dextral Necromancy]` Preserved Cranium → reveal (Echoes optional) · 6) **Remove the +1 allowed prefix** with `[Sinistral Erasure]` Chaos (~13 div) or `[Sinistral Annulment]` Annul (~16 div). The creator reports three suffixes survive · 7) Prefix-only Chaos is an unverified dependency. Stop here unless the player accepts the risk to the third suffix · 8) Potent Liquid Ferocity, or Ancient Potent Melancholy (Very Large radius) on Time-Lost (another 50/50) · 9) Divine until crit damage ≥ 30% (regular) / 10 (Time-Lost) |
 | On miss | Step 4 miss → Chaos the crit suffix again. Step 5 miss ~15–16 div per attempt with Omen of Light. Step 8 miss → Chaos the prefix again and reapply |
 | Stop/sell | Set a stop price before starting |
 | Cost/return | **~150 div** at baseline luck. "Buy and fix" route: strip a bad desecration with `[Light]`, Chaos the prefix, Divine; 240-div crafts often fixable for 160–180 div |
@@ -760,7 +768,7 @@ Maxroll's warning is the encodable rule: regular jewels have no tiers, so **neve
 | Steps | 1) Alchemy → rare · 2) Exalt to full (92 Exalts for 50) · 3) `[Chaotic Rarity + Chaotic Quantity + Chaotic Monsters]` Chaos. In 0.5 these omens **exclude** their stat, leaving Effectiveness and Drop Chance. Omens are consumed per Chaos, so do not double-click · 4) Vaal all · 5) Sort |
 | On miss | Not stated |
 | Stop/sell | T16 ~5.5 div; good T15 sold grouped |
-| Cost/return | 6/50 became T16 (12%). 97.9 div gross − ~81 div in = **~16.7 div (~17% ROI)**. Omens cost ~0.5 div then and ~0.1–0.18 div on the current snapshot, so margins may now be higher |
+| Cost/return | 6/50 became T16 (12%). 97.9 div gross − ~81 div in = **~16.9 div (~21% return on cost, ~17% margin on sales)**. Omens cost ~0.5 div then and ~0.1–0.18 div on the current snapshot, so margins may now be higher |
 | Source | [dstouria/U4GM](https://dstouria.com/blogs/21264/Turn-50-Waystones-into-Profit-U4GM-s-POE2-Crafting-Guide); [s7ty](https://s7ty.com/forums/topic/9/u4gm-guide-get-better-waystone-modifiers-with-three-omens); [poe2db 0.5.0](https://poe2db.tw/us/Version_0.5.0) |
 | Basis/Conf. | S · LOW–MED |
 | Note | Other target waystones use different omen sets: max Monster Rarity = Effectiveness + Rarity + Quantity; Item Rarity = Effectiveness + Quantity + Monsters |
@@ -782,13 +790,13 @@ Maxroll's warning is the encodable rule: regular jewels have no tiers, so **neve
 
 | Field | Value |
 |---|---|
-| Base | Any tablets. **Prerequisite:** the Jado passive Partial Translation (0–40% increased explicit effect) |
+| Base | A craftable tablet. The four-mod route requires **Partial Translation and Reverse Transcription**. Each enables rare upgrading and adds one to the two-mod limit. With one passive, use Regal on a magic keeper and stop at three. [Atlas passive text](https://poe2db.tw/us/Tablets) |
 | Targets | "Jackpot" mods. Ritual: favour rerolls +1–3. Breach: +1–2 rares on stabilisation (was 1–3 before 0.5.5). Abyss: 2–3 extra rares (was 1–2), "four additional Abysses". Temple: unique monster extra rare mod. Delirium: splinter stack size |
-| Steps | 1) Wisdom → Transmute + Augment; keep hits · 2) Alchemy the misses; keep hits · 3) Reforge 3 bad → rare → Exalt to 4; repeat · 4) Keepers: Regal → Exalt to 4 |
+| Steps | 1) Wisdom → Transmute + Augment; keep hits · 2) Alchemy the misses; keep hits · 3) Reforge three eligible rare misses of the same base → identify the result → Exalt only if slots are open, up to four; repeat · 4) Keepers: Regal → Exalt to 4 |
 | On miss | Reforge |
 | Stop/sell | Sell jackpot combos |
 | Cost/return | Cheap currency only. Creator claims: Zilax "53 div in 10 minutes", "300+" and "500+" div |
-| Source | [maxroll Tablet Farming](https://maxroll.gg/poe2/currency/tablet-farming-strategy); [poe2db 0.5.5](https://poe2db.tw/us/Version_0.5.5); [Zilax](https://www.youtube.com/watch?v=erXVRlgoWPY) |
+| Source | [maxroll Tablet Farming](https://maxroll.gg/poe2/currency/tablet-farming-strategy); [poe2db 0.5.5](https://poe2db.tw/us/Version_0.5.5); [bench recipe](https://poe.run/en/poe2/recipes); [Zilax](https://www.youtube.com/watch?v=erXVRlgoWPY) |
 | Basis/Conf. | W · HIGH (steps), LOW (profit) |
 
 The profit loops differ mainly in capital and variance. Every creator figure below is self-reported and survivorship-biased.
@@ -799,7 +807,7 @@ The profit loops differ mainly in capital and variance. Every creator figure bel
 | Desecration rings (JW-7) | ~5 Ex | "hundreds of div" over volume | High | C · MED |
 | Putrefaction armour (AR-7) | ~1.2 div | ~3–3.75 div profit per item | High (5–8 dud streaks) | T · MED |
 | Tablets (MP-3) | Exalts | 50–500 div per session (claims) | Medium | W · HIGH steps |
-| Waystones (MP-1) | ~1.6 div | ~17% ROI per batch | Low–medium | S · LOW–MED |
+| Waystones (MP-1) | ~1.6 div | ~21% return on cost for the reported batch | Low–medium | S · LOW–MED |
 | 5-mod jewel (JL-1) | ~150 div | Not stated; fix-and-flip saves 60–80 div | High | S/C · MED |
 | Caster ring (JW-4) | ~100 div | 300–800 div | High | C · MED–LOW |
 | Absent amulet (JW-8) | 350–600 div | 850–1,200 div | Very high | S · MED |
@@ -819,18 +827,18 @@ These came up while collecting the recipes and are not covered, or only partly c
 | M-1 | **Astrid's Creativity** | Socketed rune: crafted cap 1 → 2. Must be socketed *before* the 2nd crafted mod. Uses an augment socket. Irretrievable but replaceable. ~2.7 div | [poe2db](https://poe2db.tw/us/Astrids_Creativity) · HIGH |
 | M-2 | **Augment-socket modifiers** | Serle's Triumph "+1 Suffix Modifier allowed" (socket-bound, ~4.7 div). Sovereign Alloy on weapons "+20–30% effect of socketed augments". Rune of Wisdom +1 spells. Uhtred's Sidereus and Kolr's Hunt unlock Chronomancy (boots) and Marksman (gloves) pools permanently | [poe2db Serle's](https://poe2db.tw/us/Serles_Triumph); [Sovereign](https://poe2db.tw/us/Sovereign_Alloy); [Uhtred's](https://poe2db.tw/us/Uhtreds_Sidereus) · HIGH text; socket-effect stacking >100% LOW |
 | M-3 | **Same-family blocking** | Never allow two mods of one family: `IncreaseSocketedGemLevel` (+all, +element, Perfect Sorcery); `IncreasedMana` (Celestial vs flat mana); `IncreasedCastSpeed` (Transcendent vs cast speed). A deliberately placed family member removes that family from later Exalt and Chaos pools | [poe2db Wands](https://poe2db.tw/us/Wands) · HIGH |
-| M-4 | **Over-cap persistence** | When a cap-raising mod or rune is removed (Contempt "+1 allowed", Astrid's replaced by another augment), existing mods stay; new additions to the over-cap side fail. Verified in effect for jewels (creator-reported); **unverified for Astrid's swaps** | [mmoexp](https://www.mmoexp.com/News/poe-2-0-5-jewel-crafting-guide-how-to-craft-insane-5-mod-endgame-jewels-for-any-build.html); [Yuzo](https://www.youtube.com/watch?v=Du2yFPlgX7M) · MED / LOW |
-| M-5 | **Liquid Contempt** | Potent Contempt: prefix "+1 Suffix allowed" or suffix "+1 Prefix allowed"; crafted; jewels only. P(good) = 1 / non-fractured mods. Must be removed before Ferocity (R1) | [poe2db](https://poe2db.tw/us/Potent_Liquid_Contempt) · HIGH text, MED behaviour |
+| M-4 | **Over-cap persistence** | When a cap-raising mod or rune is removed (Contempt "+1 allowed", Astrid's replaced by another augment), existing mods stay; new additions to the over-cap side fail. Verified in effect for jewels (creator-reported); **one player reports persistence on an Astrid swap**, without a controlled 0.5.5 reproduction ([report](https://www.reddit.com/r/PoECrafting/comments/1uc0zu1/ssf_how_to_best_approach_this_what_would_you_do/)) | [mmoexp](https://www.mmoexp.com/News/poe-2-0-5-jewel-crafting-guide-how-to-craft-insane-5-mod-endgame-jewels-for-any-build.html); [Yuzo](https://www.youtube.com/watch?v=Du2yFPlgX7M) · MED / LOW |
+| M-5 | **Liquid Contempt** | Potent Contempt: prefix "+1 Suffix allowed" or suffix "+1 Prefix allowed"; crafted; jewels only. Price removal and the granted side separately. No measured probability for the combined outcome is supplied. Must be removed before Ferocity (R1) | [poe2db](https://poe2db.tw/us/Potent_Liquid_Contempt) · HIGH text, MED behaviour |
 | M-6 | **Blocker technique** | Occupy a slot, family or side with a cheap or desecrated mod so random adds and removes hit the wanted side. Remove it later with side omens or `[Light]`. Used in CW-5, CW-6, AR-8, AW-H1, JW-5, JW-6 | ≥6 creators · HIGH as a pattern |
 | M-7 | **Desecrate → Exalt → reveal** | An unrevealed mod occupies its slot: later Exalts go elsewhere, and the reveal is chosen with full knowledge. It also counts toward Fracturing's 4-mod minimum and reportedly cannot itself be fractured (1/3 odds instead of 1/4) | AW-5, AR-4, AR-9, CW-4, JW-8 · MED (fracture odds S-only) |
 | M-8 | **Mark of the Abyss** | Essence of the Abyss leaves a Mark that a later desecration *replaces*, so no random mod is lost. It doubles as a lock on full items | [poe2db](https://poe2db.tw/us/Desecrated_Modifiers); [Hax](https://www.youtube.com/watch?v=QrQUKDvSYUU) · HIGH |
-| M-9 | **Whittling pitfalls** | Removes the lowest *mod level*, with ties random. Unsafe with low-level key mods (+2 minion L41). The Breach prefix (L0) is always removed first. Re-apply catalyst quality before whittling. Counter: fracture the low-level key mod first. ~12.5 div per use | [maxroll](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2); [Randomfightfan](https://www.youtube.com/watch?v=vMe5O52SkYs) · HIGH |
-| M-10 | **Catalyst breakpoints** | Cap 20%; 40% with Breach essence or Breach Ring implicit; 60% with both. Catalysing consumes *all* quality. Greater Exaltation gets the bias on mod 1 only. Rings and amulets only. ~34% turns +3 into +4 (secondary). Quality can make T2 values look like T1 | [poe2db Breach Ring](https://poe2db.tw/us/Breach_Ring); [maxroll](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2); [mmoso](https://www.mmoso.com/news/poe-2-absent-amulet-high-spirit-and-skill-level-crafting) · HIGH / 34% LOW |
+| M-9 | **Whittling pitfalls** | Removes the lowest *mod level*, with ties random. Unsafe with low-level key mods (+2 minion L41). The Breach prefix (L0) is first only when it is the unique lowest eligible mod. Whittling has no tooltip quality cost. [Whittling and Catalysing tooltips](https://poe2db.tw/us/Omen). Counter: fracture the low-level key mod first. ~12.5 div per use | [maxroll](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2); [Randomfightfan](https://www.youtube.com/watch?v=vMe5O52SkYs) · HIGH |
+| M-10 | **Catalyst breakpoints** | Cap 20%; 40% with Breach essence or Breach Ring implicit; 60% with both is a creator claim for the ordinary Breach Ring. Catalysing consumes *all* quality. Greater Exaltation gets the bias on mod 1 only. Ordinary catalysts target rings/amulets; refined catalysts target jewels ([tooltips](https://poe2db.tw/us/Catalysts)). ~34% turns +3 into +4 (secondary). Quality can make T2 values look like T1 | [poe2db Breach Ring](https://poe2db.tw/us/Breach_Ring); [Refined Breach Ring, +25% implicit](https://exiledb.com/bases/refined-breach-ring); [maxroll](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2); [mmoso](https://www.mmoso.com/news/poe-2-absent-amulet-high-spirit-and-skill-level-crafting) · HIGH / 34% LOW |
 | M-11 | **Omen of Putrefaction** | Requires no existing desecrated mod. Replaces *all* mods with up to 6 unrevealed mods and corrupts. Quality, sockets and rarity must be done first. The only R2 exception | [poe2db](https://poe2db.tw/us/Omen_of_Putrefaction) · HIGH |
 | M-12 | **Crystallisation on Alloys** | Tooltip names only Perfect/Corrupted Essence, but 電気丸 and the DEADRABB1T/Raekwon summary both say it steers Alloys. Default: allowed, flagged | [note.com](https://note.com/poe2_sat/n/n72ba913bbcad) · MED |
-| M-13 | **Side forcing on full items** | "Remove random + add" currencies (Perfect essence, Hysteria, Alloy, Liquid) must remove from the side they add to when that side is full. P(lose a good mod) = good / side count | [maxroll](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2) · HIGH |
+| M-13 | **Side forcing on full items** | "Remove random + add" currencies (Perfect essence, Hysteria, Alloy, Liquid) must remove from the side they add to when that side is full. Count only eligible removable mods, excluding locked ones. A ratio of valuable to removable mods assumes equal removal weights | [maxroll](https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2) · HIGH |
 | M-14 | **Lord and bone gating** | Lord omens work on weapon and jewellery bones only. Lord mods are L65 (no Gnawed bones). Ancient bones floor at mod level 40. Armour desecrated prefixes come from the base pool only | [poe2db Omen](https://poe2db.tw/us/Omen) · HIGH/MED |
-| M-15 | **Terminal states** | Sanctify, Putrefaction and Vaal end modification. Corrupted items accept only corruption currency. Architect's Orb destroys 50% | [maxroll Corruption](https://maxroll.gg/poe2/resources/corruption-outcomes) · HIGH |
+| M-15 | **Corruption and Sanctification** | Ordinary affix crafting stops. Resolve pending Putrefaction reveals at the Well. Check each special currency’s target (e.g. Architect’s on corrupted equipment or jewels, Crystallised Corruption on corrupted skill gems). Apply the explicit socket restrictions for both flags. | [currency tooltips](https://poe2db.tw/us/Stackable_Currency), [Well](https://poe2db.tw/us/Desecrated_Modifiers), [0.5.4 augment restrictions](https://poe2db.tw/Version_0.5.4) · HIGH for eligibility; destruction odds estimated |
 
 ## The reject list and its detection checklist
 
@@ -863,16 +871,16 @@ The checklist below lets the app lint any imported recipe. Each row is a test on
 
 | Check | Fires when | Action |
 |---|---|---|
-| C1 crafted count | More than 1 crafted mod, or more than 2 with Astrid's socketed *before* the step | Reject |
-| C2 Astrid order | A 2nd crafted mod is applied before Astrid's is socketed (e.g. CW-6 as written) | Auto-reorder and warn |
-| C3 desecrated count | A 2nd desecration without `[Light]` removal, Mark of the Abyss, or Putrefaction | Reject |
-| C4 removed systems | Recombinator, Omen of Recombination, Omen of Corruption; Homogenising outside Standard | Reject (league) |
+| C1 crafted count | A step adds a crafted mod beyond the item’s allowance at application time | Reject the new craft. Track an already-over-cap item separately (M-4) |
+| C2 Astrid order | A 2nd crafted mod is applied before Astrid's is socketed (e.g. CW-6 as written) | Move socketing earlier only if a legal socket is available at that step; otherwise reject the route |
+| C3 desecrated count | A bone is applied while any revealed or pending desecrated mod remains. Putrefaction changes the result of an eligible attempt. A Mark determines the mod replaced on an eligible attempt | Reject |
+| C4 removed systems | Removed recombination; unobtainable Omen of Corruption, Greater Annulment, side-Alchemy or side-Coronation in a fresh league; Homogenising outside Standard ([GGG withdrawals](https://www.pathofexile.com/forum/view-thread/3826682)) | Reject (league) |
 | C5 level caps | +5 levels on 1H/bow; +6/+7 attack levels on 2H; Battle > +2/+3; quiver projectile > +1 | Reject |
 | C6 family clash | Two mods from one family (M-3) | Reject |
-| C7 side and slot legality | Abyss-exclusive prefix on body/helmet/gloves/boots; lord omen on an armour or jewel bone; Jawbone on non-weapon | Reject (prefix reveal of base mods allowed) |
+| C7 side and slot legality | Abyss-exclusive prefix on body/helmet/gloves/boots; lord omen on an armour or jewel bone; Jawbone on anything other than a rare weapon or rare quiver ([tooltip](https://poe2db.tw/us/Stackable_Currency)) | Reject (prefix reveal of base mods allowed) |
 | C8 omen roles | Sinistral ≠ prefix, or a lord ≠ (Liege Amanamu, Sovereign Ulaman, Blackblooded Kurgal) | Correct and warn |
-| C9 terminal state | Any modifying step after Sanctify, Putrefaction or Vaal | Reject |
-| C10 Whittle hazard | Whittle while the lowest-level mod is a target mod; catalyst quality below its intended value before a Whittle or Catalysing slam | Warn |
+| C9 item state | The proposed action cannot target this Corrupted, Twice Corrupted, Sanctified or Mirrored item | Reject that action. Allow the Well reveal in AR-7. For special currency, check class, enchantment and other requirements (M-15). |
+| C10 Whittle hazard | Whittle while a target mod is among the lowest-level eligible candidates; catalyst quality below its intended value before a Catalysing slam | Warn |
 | C11 patch provenance | Source older than 0.5.0 (~June 2026), or title claims (+N) exceeding the computed family levels | Flag "re-validate" |
 | C12 unverified dependency | Step relies on M-4 Astrid swap, M-7 1/3 fracture, M-12, Diztoh double-crafted tech, or socket effect > 100% | Mark confidence ≤ MED and show it as an assumption |
 | C13 price drift | Creator heuristics such as "the omen is half a Greater Exalt" contradicted by live prices | Recompute from the live feed |

@@ -1,0 +1,42 @@
+name: Hourly profit scanner
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scanner/**', '.github/workflows/profit-scanner.yml']
+permissions:
+  contents: write
+concurrency:
+  group: profit-snapshot-publisher
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Load private snapshot branch
+        run: |
+          if git ls-remote --exit-code --heads origin profit-snapshots; then
+            git fetch --depth=1 origin refs/heads/profit-snapshots
+            git worktree add --detach snapshots FETCH_HEAD
+          else
+            test "$?" = 2
+            git worktree add --detach snapshots
+            git -C snapshots checkout --orphan profit-snapshots
+            git -C snapshots rm -rq .
+          fi
+      - run: node scanner/scan.mjs snapshots
+      - name: Publish snapshot and history
+        working-directory: snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json history.json
+          git commit -m "Refresh Forbidden Rites prices"
+          git push origin HEAD:refs/heads/profit-snapshots

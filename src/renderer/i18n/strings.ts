@@ -8,6 +8,7 @@ const en = {
   "app.title": "PoE2 Craft Advisor",
   "tab.item": "Item",
   "tab.browser": "Affix browser",
+  "tab.profit": "Profit",
   "tab.settings": "Settings",
 
   "item.howto": "In game, hover an item and press Ctrl+Alt+C. Then press Ctrl+Shift+D here, or paste below.",
@@ -177,6 +178,7 @@ const ptBR: Record<StringKey, string> = {
   "app.title": "PoE2 Craft Advisor",
   "tab.item": "Item",
   "tab.browser": "Afixos",
+  "tab.profit": "Lucro",
   "tab.settings": "Configurações",
 
   "item.howto": "No jogo, passe o mouse sobre um item e aperte Ctrl+Alt+C. Depois aperte Ctrl+Shift+D aqui, ou cole abaixo.",

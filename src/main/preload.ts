@@ -7,3 +7,5 @@ contextBridge.exposeInMainWorld("advisor", {
     return () => ipcRenderer.removeListener("item-text", listener);
   },
 });
+
+contextBridge.exposeInMainWorld("profitFeed", { latest: () => ipcRenderer.invoke("profit-snapshot") });

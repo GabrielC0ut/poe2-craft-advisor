@@ -7,6 +7,8 @@
  * Phase 7 replaces this with a single hotkey that sends one Ctrl+Alt+C itself.
  */
 import { app, BrowserWindow, clipboard, globalShortcut, ipcMain } from "electron";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import path from "node:path";
 
 const HOTKEY = "CommandOrControl+Shift+D";
@@ -34,6 +36,13 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  ipcMain.handle("profit-snapshot", async () => {
+    const {stdout} = await promisify(execFile)("gh", [
+      "api", "--hostname", "github.com", "-H", "Accept: application/vnd.github.raw+json",
+      "repos/GabrielC0ut/poe2-craft-advisor/contents/latest.json?ref=profit-snapshots"
+    ], {timeout: 15000, windowsHide: true});
+    return JSON.parse(stdout);
+  });
   createWindow();
   globalShortcut.register(HOTKEY, () => {
     if (!win) return;

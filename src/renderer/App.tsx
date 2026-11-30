@@ -5,7 +5,9 @@ import { Settings } from "./components/Settings";
 import { TargetBuilder } from "./components/TargetBuilder";
 import { useI18n } from "./i18n/i18n";
 
-type Tab = "build" | "item" | "browser" | "settings";
+import { ProfitFeed } from "./components/ProfitFeed";
+
+type Tab = "profit" | "build" | "item" | "browser" | "settings";
 
 export function App() {
   const { t } = useI18n();
@@ -16,7 +18,7 @@ export function App() {
       <header className="topbar">
         <h1>{t("app.title")}</h1>
         <nav role="tablist">
-          {(["build", "item", "browser", "settings"] as const).map((k) => (
+          {(["build", "item", "browser", "profit", "settings"] as const).map((k) => (
             <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
               {t(`tab.${k}`)}
             </button>
@@ -29,6 +31,7 @@ export function App() {
         </div>
         {tab === "build" && <TargetBuilder />}
         {tab === "browser" && <AffixBrowser />}
+        {tab === "profit" && <ProfitFeed />}
         {tab === "settings" && <Settings />}
       </main>
     </div>

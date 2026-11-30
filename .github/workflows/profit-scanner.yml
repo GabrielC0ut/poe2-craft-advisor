@@ -29,7 +29,7 @@ jobs:
             test "$?" = 2
             git worktree add --detach snapshots
             git -C snapshots checkout --orphan profit-snapshots
-            git -C snapshots rm -rq .
+            git -C snapshots rm -rqf .
           fi
       - run: node scanner/scan.mjs snapshots
       - name: Publish snapshot and history

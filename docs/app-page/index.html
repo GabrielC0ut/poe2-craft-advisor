@@ -66,7 +66,7 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
   <span class="eyebrow">Path of Exile 2 · crafting overlay · for friends</span>
   <h1>PoE2 Craft Advisor</h1>
   <p class="lead">A desktop overlay that tells you how to craft the item you want: which currencies and omens to use, in what order, what each step costs, and when to stop, sell or gamble.</p>
-  <div class="meta"><span>Stage: plan reviewed, ready to build</span><span>Rules baseline: patch 0.5.5</span><span>Next game patch: 1.0 on Dec 11, 2026</span><span>Updated Nov 30, 2026</span></div>
+  <div class="meta"><span>Stage: building (v0.1)</span><span>Rules baseline: patch 0.5.5</span><span>Next game patch: 1.0 on Dec 11, 2026</span><span>Updated Nov 30, 2026</span></div>
 </header>
 
 <section aria-labelledby="h-look">
@@ -113,8 +113,8 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
       <tr><td>3. Open questions</td><td>Vaal and Chance odds, omen stacking, Well of Souls, item text</td><td><span class="pill ok">Done, gaps flagged</span></td></tr>
       <tr><td>4. GitHub project</td><td>Repo with notes, data, spec, plan and code (<a href="https://github.com/GabrielC0ut/poe2-craft-advisor" target="_blank" rel="noopener">GitHub</a>)</td><td><span class="pill ok">Done</span></td></tr>
       <tr><td>4b. Outside review</td><td>ChatGPT review of rules and recipes, checked against poe2db and merged</td><td><span class="pill ok">Done</span></td></tr>
-      <tr><td>5. Engine</td><td>Item parser, mod pool, currency rules, simulator</td><td><span class="pill todo">Not started</span></td></tr>
-      <tr><td>6. Overlay app</td><td>Hotkey, planner, advisor, affix browser, profit screens</td><td><span class="pill todo">Not started</span></td></tr>
+      <tr><td>5. Engine</td><td>Data pipeline, item parser, mod pool and affix browser done; currency rules and simulator next</td><td><span class="pill warn">In progress</span></td></tr>
+      <tr><td>6. Overlay app</td><td>Window, hotkey, item reader, affix browser, English and Portuguese, Windows build; planner and advisor next</td><td><span class="pill warn">In progress</span></td></tr>
       <tr><td>6b. Profit Finder</td><td>Ranks profitable crafts this league: craft cost vs market price, risk, competition, sell speed</td><td><span class="pill warn">Designed</span></td></tr>
       <tr><td>7. 1.0 update</td><td>Refresh data and rules after Dec 11 patch</td><td><span class="pill todo">Planned</span></td></tr>
     </tbody>
@@ -136,6 +136,8 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
 <section aria-labelledby="h-log">
   <h2 id="h-log">Changelog</h2>
   <div class="log">
+    <div class="entry"><time datetime="2026-12-01T01:00">Dec 1, 2026</time><div>Item builder and step-by-step guide. Design the item you want (base, item level, wanted mods with an acceptable tier range, must-have or nice-to-have), then copy your item in game: the guide card says what to do next (orb plus omens), the chance, and a progress checklist. It picks the best normal, Greater or Perfect orb, steers sides with omens, plans removals of unwanted or low-tier mods, uses desecration for desecrated targets, and stops on corrupted or bricked items.</div></div>
+    <div class="entry"><time datetime="2026-12-01T00:30">Dec 1, 2026</time><div>Building started (v0.1). Game data pipeline with automatic patch detection and poe2db weights for 62 item pages. Item reader understands copied items, including fractured, desecrated, crafted and unrevealed mods, runes and sockets. 'What can roll next' shows every possible mod with its tier and chance for each orb and side omen, and explains why other mods can't roll. Affix browser for any base and item level. English and Portuguese. 19 automated tests. Windows app built automatically on GitHub.</div></div>
     <div class="entry"><time datetime="2026-11-30T23:55">Nov 30, 2026</time><div>Decisions: the app will be in English and Portuguese, Profit Finder scans will be shared between friends, the repo stays public, real currency icons will be loaded from GGG's image server, and builds will be tested in game on Windows.</div></div>
     <div class="entry"><time datetime="2026-11-30T23:45">Nov 30, 2026</time><div>Readiness check done: knowledge, plan and design are complete and nothing blocks the first build phases. Still to do during the build: extract mod weights from poe2db, turn rules and recipes into data files, set up Windows builds. Needed from players: copied item samples, a few decisions, and Windows testing.</div></div>
     <div class="entry"><time datetime="2026-11-30T23:30">Nov 30, 2026</time><div>In-game design chosen: the answer card. One coloured verdict (Keep going, Sell it, Stop, Gamble?), the exact items to use, odds in plain words, and sell-now vs keep-going money. Details sit behind a "Why?" link.</div></div>

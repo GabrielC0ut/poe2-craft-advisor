@@ -4,7 +4,7 @@ A desktop overlay for Path of Exile 2 that tells you how to craft the item you w
 which currencies and omens to use, in what order, what each step costs, and when to
 stop, sell or gamble. Built for me and my friends (non-commercial).
 
-**Status:** idea and research phase. Rules baseline: patch 0.5.5. PoE2 1.0 lands Dec 11, 2026.
+**Status:** building. Phases 1–3 (data pipeline, item parser, mod pool and affix browser) are in progress. Rules baseline: patch 0.5.5. PoE2 1.0 lands Dec 11, 2026.
 
 ## Planned features
 - **Planner**: optimal route to a target item, with odds, expected cost and risk.
@@ -13,6 +13,34 @@ stop, sell or gamble. Built for me and my friends (non-commercial).
 - **Affix browser**: every mod a base can roll, tiers, estimated weights, and what blocks what.
 - **Profit calculator**: craft cost vs market value from live price feeds.
 - **Recipe library**: best methods from creators and guides, encoded as runnable steps.
+
+## Try it (Windows)
+Every push to `main` builds a portable Windows app: open the **Actions** tab on GitHub, pick the latest
+"Test and build" run, and download **PoE2-Craft-Advisor-windows** (a zip with the `.exe`).
+
+In game: hover an item, press **Ctrl+Alt+C** (copies it with tiers), then press **Ctrl+Shift+D** —
+the app reads the clipboard once and shows the item and what can roll next.
+
+## Develop
+```bash
+npm install
+npm test            # engine tests
+npm run dev         # UI in a browser (paste item text)
+npm start           # build and run the Electron app
+npm run data        # refresh game data + poe2db weights, then rebuild engine data
+```
+Behind a proxy, Node's fetch needs `NODE_USE_ENV_PROXY=1` for the data scripts.
+
+## Code layout
+| Path | Contents |
+| --- | --- |
+| `src/engine/` | Pure TypeScript engine: parser, game data index, tiers, mod pool |
+| `src/renderer/` | React UI (English and Portuguese) |
+| `src/main/` | Electron main process (window, hotkey, clipboard) |
+| `scripts/` | Data pipeline: RePoE download, poe2db weights, engine data build |
+| `data/generated/` | Engine data used by the app |
+| `data/weights/` | poe2db weight estimates (CC BY-NC-SA, credited) |
+| `tests/` | Vitest tests (real copied items from Exiled Exchange 2, MIT) |
 
 ## Repository layout
 | Path | Contents |

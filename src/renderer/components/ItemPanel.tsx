@@ -1,0 +1,134 @@
+import { useEffect, useMemo, useState } from "react";
+import { buildPool, parseItemText, type ItemMod, type ItemState } from "../../engine";
+import { gameData } from "../gameData";
+import { useI18n } from "../i18n/i18n";
+import type { StringKey } from "../i18n/strings";
+import { ActionPicker, toAction, type ActionChoice } from "./ActionPicker";
+import { PoolView } from "./PoolView";
+
+function ModLine({ m }: { m: ItemMod }) {
+  const { t } = useI18n();
+  if (m.unrevealed) return <li className="mod unrevealed">{t("item.unrevealed")}</li>;
+  const cls = ["mod", m.fractured && "fractured", m.desecrated && "desecrated", m.crafted && "crafted"].filter(Boolean).join(" ");
+  return (
+    <li className={cls}>
+      <span className="mod-lines">{m.lines.length ? m.lines.join(" · ") : t("item.unknownMod")}</span>
+      <span className="mod-meta">
+        {m.tier !== null && <span className="tier-badge">T{m.tier}</span>}
+        {m.fractured && <span className="tag fractured">{t("flag.fractured")}</span>}
+        {m.desecrated && <span className="tag desecrated">{t("flag.desecrated")}</span>}
+        {m.crafted && <span className="tag crafted">{t("flag.crafted")}</span>}
+      </span>
+    </li>
+  );
+}
+
+function Side({ title, mods, max }: { title: string; mods: ItemMod[]; max: number }) {
+  const { t } = useI18n();
+  const open = Math.max(0, max - mods.length);
+  return (
+    <div className="side">
+      <h4>
+        {title} <span className="muted">{mods.length}/{max}</span>
+      </h4>
+      <ul>
+        {mods.map((m, i) => (
+          <ModLine key={i} m={m} />
+        ))}
+        {Array.from({ length: open }, (_, i) => (
+          <li key={`o${i}`} className="mod open-slot">
+            {t("item.open")}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function ItemPanel() {
+  const { t } = useI18n();
+  const [text, setText] = useState("");
+  const [choice, setChoice] = useState<ActionChoice>({ presetId: "exalt", side: "" });
+
+  useEffect(() => window.advisor?.onItemText((txt) => setText(txt)), []);
+
+  const item: ItemState | null = useMemo(() => (text.trim() ? parseItemText(text, gameData) : null), [text]);
+  const base = item?.baseId ? gameData.basesById.get(item.baseId) : undefined;
+  const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
+
+  const isMagic = item?.rarity === "Magic";
+  const maxP = base ? (isMagic ? 1 : base.maxPrefixes) : 3;
+  const maxS = base ? (isMagic ? 1 : base.maxSuffixes) : 3;
+
+  return (
+    <div className="panel-stack">
+      <p className="muted small">{t("item.howto")}</p>
+      <textarea
+        id="item-text"
+        aria-label={t("item.paste")}
+        placeholder={t("item.paste")}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={4}
+      />
+      {!item && <p className="muted">{t("item.empty")}</p>}
+      {item && (
+        <article className="item-card">
+          <header>
+            <div className={`item-name rarity-${(item.rarity ?? "normal").toLowerCase()}`}>{item.name ?? item.baseName}</div>
+            {item.name && <div className="item-base">{item.baseName}</div>}
+            <div className="item-facts">
+              {item.itemLevel !== null && (
+                <span>
+                  {t("item.ilvl")} {item.itemLevel}
+                </span>
+              )}
+              {item.quality !== null && (
+                <span>
+                  {t("item.quality")} {item.quality}%
+                </span>
+              )}
+              {item.sockets > 0 && (
+                <span>
+                  {t("item.sockets")} {item.sockets}
+                </span>
+              )}
+              {item.corrupted && <span className="tag corrupted">{t("flag.corrupted")}</span>}
+              {item.sanctified && <span className="tag">{t("flag.sanctified")}</span>}
+              {item.mirrored && <span className="tag">{t("flag.mirrored")}</span>}
+            </div>
+          </header>
+          {item.warnings.length > 0 && (
+            <ul className="warnings">
+              {item.warnings.map((w) => {
+                const [k, extra] = w.split(":");
+                return (
+                  <li key={w}>
+                    {t(`warn.${k}` as StringKey)} {extra}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {item.implicits.length > 0 && <p className="implicit">{item.implicits.join(" · ")}</p>}
+          <div className="sides">
+            <Side title={t("item.prefixes")} mods={item.explicits.filter((m) => m.side === "prefix")} max={maxP} />
+            <Side title={t("item.suffixes")} mods={item.explicits.filter((m) => m.side === "suffix")} max={maxS} />
+          </div>
+          {item.runeLines.length > 0 && (
+            <p className="small muted">
+              {t("item.runes")}: {item.runeLines.join(" · ")}
+            </p>
+          )}
+        </article>
+      )}
+      {pool && (
+        <section className="card">
+          <h3>{t("pool.title")}</h3>
+          <ActionPicker value={choice} onChange={setChoice} />
+          <PoolView pool={pool} />
+        </section>
+      )}
+    </div>
+  );
+}

@@ -3,6 +3,7 @@
  * Format reference: docs/CRAFTING_RULES.md §7 and Exiled Exchange 2's parser (MIT).
  */
 import type { GameData } from "./data";
+import { displayModText } from "./text";
 import type { ItemMod, ItemState, Rarity, Side } from "./types";
 
 const SEP = /^-{8,}$/;
@@ -170,7 +171,12 @@ export function resolveAgainstData(item: ItemState, data: GameData): void {
   if (!base) return;
 
   for (const em of item.explicits) {
-    if (em.unrevealed || !em.name) continue;
+    if (em.unrevealed) continue;
+    if (!em.name) {
+      matchByText(em, base, data);
+      if (!em.modId && em.lines.length) item.warnings.push(`unmatched_mod:${em.lines[0]}`);
+      continue;
+    }
     const domainPref = em.desecrated ? "desecrated" : "item";
     let candidates = data.modsByAffixName(base, em.name, em.side);
     if (candidates.length === 0 && em.desecrated) candidates = data.modsByAffixName(base, em.name, em.side);
@@ -193,9 +199,50 @@ export function resolveAgainstData(item: ItemState, data: GameData): void {
       em.side = pick.side;
       if (em.tier === null) em.tier = data.tierOf(pick, base);
     } else {
-      item.warnings.push(`unmatched_mod:${em.name}`);
+      matchByText(em, base, data);
+      if (!em.modId) item.warnings.push(`unmatched_mod:${em.name}`);
     }
   }
+}
+
+/** Normalises stat text so "+65(61-73) to maximum Energy Shield" and "+(61-73) to maximum Energy Shield" compare equal. */
+export function statShape(line: string): string {
+  return line
+    .replace(/\((?:[-+]?\d+(?:\.\d+)?)\s*[-–—]\s*(?:[-+]?\d+(?:\.\d+)?)\)/g, "#")
+    .replace(/\d+(?:[.,]\d+)?/g, "#")
+    .replace(/#+/g, "#")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function matchByText(em: ItemMod, base: import("./types").BaseItem, data: GameData): void {
+  if (!em.lines.length) return;
+  const shapes = em.lines.map(statShape).join(" | ");
+  let candidates = data.modsForBase(base).filter(
+    (m) => (em.side === null || m.side === em.side) && displayModText(m.text).split("\n").map(statShape).join(" | ") === shapes,
+  );
+  if (candidates.length === 0) return;
+  const domain = em.desecrated ? "desecrated" : "item";
+  const sameDomain = candidates.filter((c) => c.domain === domain);
+  if (sameDomain.length) candidates = sameDomain;
+  if (em.values.length) {
+    const fits = candidates.filter((c) => valuesFit(c.stats, em.values));
+    if (fits.length) candidates = fits;
+  }
+  if (em.tier !== null) {
+    const byTier = candidates.filter((c) => data.tierOf(c, base) === em.tier);
+    if (byTier.length) candidates = byTier;
+  }
+  // Prefer the highest tier whose range contains the values (lowest ladder index).
+  candidates.sort((a, b) => (data.tierOf(a, base) ?? 99) - (data.tierOf(b, base) ?? 99));
+  const pick = candidates[candidates.length > 1 && em.values.length ? candidates.length - 1 : 0];
+  const exact = candidates.find((c) => valuesFit(c.stats, em.values) && c.stats.every((s, i) => em.values[i] === undefined || (em.values[i]! >= Math.min(s.min, s.max) && em.values[i]! <= Math.max(s.min, s.max))));
+  const chosen = exact ?? pick;
+  if (!chosen) return;
+  em.modId = chosen.id;
+  em.side = chosen.side;
+  if (em.tier === null) em.tier = data.tierOf(chosen, base);
 }
 
 function valuesFit(stats: { min: number; max: number }[], values: number[]): boolean {

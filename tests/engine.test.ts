@@ -192,3 +192,41 @@ describe("magic capacity", () => {
     expect(pool.entries.filter((e) => !e.excluded).every((e) => e.mod.side === "suffix")).toBe(true);
   });
 });
+
+describe("matching by stat text", () => {
+  it("matches a mod with an unknown affix name by its stat line", () => {
+    const text = `Item Class: Helmets
+Rarity: Rare
+Doom Spiral
+Ancestral Tiara
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Made Up Name" (Tier: 2) — Defences }
++65(61-73) to maximum Energy Shield
+`;
+    const item = parseItemText(text, data);
+    const m = item.explicits[0]!;
+    expect(m.modId).not.toBeNull();
+    expect(item.warnings.some((w) => w.startsWith("unmatched_mod"))).toBe(false);
+    const pool = buildPool(data, data.findBase("Ancestral Tiara")!, item, { domain: "item" });
+    const flatEs = pool.entries.filter((e) => e.mod.groups.some((g) => data.modsById.get(m.modId!)!.groups.includes(g)));
+    expect(flatEs.every((e) => e.excluded === "group_taken")).toBe(true);
+  });
+
+  it("matches plain Ctrl+C lines (no headers) and finds their side", () => {
+    const text = `Item Class: Rings
+Rarity: Rare
+Grim Coil
+Gold Ring
+--------
+Item Level: 80
+--------
++45 to maximum Life
++30% to Fire Resistance
+`;
+    const item = parseItemText(text, data);
+    expect(item.explicits.map((m) => m.side)).toEqual(["prefix", "suffix"]);
+    expect(item.explicits.every((m) => m.modId)).toBe(true);
+  });
+});

@@ -1,0 +1,33 @@
+import { useState } from "react";
+import { AffixBrowser } from "./components/AffixBrowser";
+import { ItemPanel } from "./components/ItemPanel";
+import { Settings } from "./components/Settings";
+import { useI18n } from "./i18n/i18n";
+
+type Tab = "item" | "browser" | "settings";
+
+export function App() {
+  const { t } = useI18n();
+  const [tab, setTab] = useState<Tab>("item");
+  return (
+    <div className="app">
+      <header className="topbar">
+        <h1>{t("app.title")}</h1>
+        <nav role="tablist">
+          {(["item", "browser", "settings"] as const).map((k) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
+              {t(`tab.${k}`)}
+            </button>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <div hidden={tab !== "item"}>
+          <ItemPanel />
+        </div>
+        {tab === "browser" && <AffixBrowser />}
+        {tab === "settings" && <Settings />}
+      </main>
+    </div>
+  );
+}

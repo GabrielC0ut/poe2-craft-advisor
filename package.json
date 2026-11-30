@@ -4,7 +4,7 @@
   "description": "Desktop overlay crafting planner and live advisor for Path of Exile 2",
   "private": true,
   "license": "MIT",
-  "main": "dist/main/main.js",
+  "main": "dist/main/main.cjs",
   "type": "module",
   "scripts": {
     "data:repoe": "tsx scripts/fetch-repoe.ts",
@@ -33,6 +33,12 @@
     ],
     "win": {
       "target": "portable"
+    },
+    "directories": {
+      "output": "dist-release"
+    },
+    "portable": {
+      "artifactName": "PoE2-Craft-Advisor-${version}-portable.exe"
     }
   },
   "devDependencies": {

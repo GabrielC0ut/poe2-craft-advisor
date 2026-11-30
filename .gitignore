@@ -5,3 +5,4 @@ release/
 .env
 .gemini_key
 data/cache/
+dist-release/

@@ -42,10 +42,21 @@ function createWindow() {
 
 app.whenReady().then(() => {
   ipcMain.handle("profit-snapshot", async () => {
-    const {stdout} = await promisify(execFile)("gh", [
-      "api", "--hostname", "github.com", "-H", "Accept: application/vnd.github.raw+json",
-      "repos/GabrielC0ut/poe2-craft-advisor/contents/latest.json?ref=profit-snapshots"
-    ], {timeout: 15000, windowsHide: true});
+    // Public repo: read the snapshot directly (works without the gh CLI); gh as fallback.
+    try {
+      const res = await fetch(
+        "https://raw.githubusercontent.com/GabrielC0ut/poe2-craft-advisor/profit-snapshots/latest.json",
+        { signal: AbortSignal.timeout(15000) },
+      );
+      if (res.ok) return await res.json();
+    } catch {
+      /* fall through to gh */
+    }
+    const { stdout } = await promisify(execFile)(
+      "gh",
+      ["api", "--hostname", "github.com", "-H", "Accept: application/vnd.github.raw+json", "repos/GabrielC0ut/poe2-craft-advisor/contents/latest.json?ref=profit-snapshots"],
+      { timeout: 15000, windowsHide: true },
+    );
     return JSON.parse(stdout);
   });
   createWindow();

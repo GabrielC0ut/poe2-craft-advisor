@@ -18,6 +18,7 @@ stop, sell or gamble. Built for me and my friends (non-commercial).
 | Path | Contents |
 | --- | --- |
 | `docs/PLAN.md` | Build plan: architecture, data model, screens, Profit Finder, phases, risks (nothing built yet) |
+| `docs/PROFIT_FINDER.md` | Design of the Profit Finder (profitable crafts this league) |
 | `docs/CRAFTING_RULES.md` | Consolidated crafting rules the engine will implement (with verified/unknown tags) |
 | `docs/REVIEW_GUIDE.md` | How to review this project's crafting knowledge |
 | `docs/reports/` | Research reports (crafting deep dive, app spec, recipes) |

@@ -1,6 +1,6 @@
 # PoE2 Craft Advisor — build plan
 
-Status: **plan only, nothing built yet.** Waiting for an outside review (ChatGPT) of the crafting knowledge before starting.
+Status: **plan only, nothing built yet.** Outside review (ChatGPT, PR #1) merged on Nov 30, 2026; phase 0 done.
 Last updated: Nov 30, 2026. Game baseline: patch 0.5.5c. PoE2 1.0 launches Dec 11, 2026.
 
 Related: `docs/reports/App idea spec.md` (what the app does), `docs/CRAFTING_RULES.md` (rules the engine implements), `docs/reports/` (research and recipes).
@@ -59,7 +59,7 @@ Every rule and weight carries a status: verified, community, assumed or unknown.
 ## 4. Engine pieces
 
 1. **Parser:** Ctrl+Alt+C text → ItemState (mod headers, tiers, tags, fractured/desecrated/crafted flags, unrevealed lines, sockets, corruption).
-2. **Mod pool:** for an item and an action, list every mod that can roll: side, tags, item level, currency floor (per family), group blocking, crafted/desecrated limits, omen filters. Shows *why* a mod is excluded.
+2. **Mod pool:** for an item and an action, list every mod that can roll. Order of checks: (a) is the action legal at all (item level ≥ the currency's Minimum Modifier Level, rarity allowed for this base, corrupted/sanctified/mirrored state, Atlas passives for tablets); (b) prefix/suffix capacity from the base and active mods (e.g. Absent Amulet 2+2, Contempt or Astrid's over-cap); (c) side, tags, item level, per-family floor, group blocking, crafted/desecrated limits, omen filters. Shows *why* a mod or action is excluded.
 3. **Actions:** each currency + omen combination as a function ItemState → distribution of ItemStates.
 4. **Simulator:** Monte Carlo over action sequences; exact probabilities for single steps; weight perturbation (e.g. ±30%) so results are ranges.
 5. **Planner:** search over recipe templates and generic routes; rank by expected cost, chance of success and risk; "exact vs close" ladder from tier tolerance.
@@ -78,25 +78,17 @@ Every rule and weight carries a status: verified, community, assumed or unknown.
 | **Profit Finder** | See the most profitable crafts this league | All of the above |
 | Settings | Hotkey, league, price source, risk profile, language | — |
 
-## 6. Profit Finder (planned, not added yet)
+## 6. Profit Finder
 
-Finds profitable crafts in the current league.
+Finds profitable crafts in the current league. Full design: **`docs/PROFIT_FINDER.md`**.
 
-1. **Demand list:** wanted item types per league (e.g. "450+ ES helmet with crit", "+5 lightning wand with crit"). Built from poe.ninja build data where allowed, plus a hand-maintained meta list updated each league.
-2. **Market scan:** for each type, a trade search from the player's PC: listing count and asking prices. Gentle: a few dozen searches per hour, driven by the rate-limit headers.
-3. **Craft cost:** expected cost from the planner, using live currency prices.
-4. **Rank:** expected profit, chance of loss, competition (listing count), speed of sale.
-5. **Sell-through estimate:** repeat snapshots; listings that disappear are treated as likely sales.
-6. **Saturation warning:** listing count rising fast → margin shrinking.
-7. **Later:** share scans between friends through a small shared store.
-
-Limits: asking prices only; trade search is undocumented and rate-limited; poe.ninja build data is internal, so use it lightly or replace it with the manual list.
+In short: an opportunity catalogue (recipes + a per-league meta list + player targets) → gentle, header-driven trade searches from the player's PC → craft cost distributions from the engine, including salvage value of failures → expected profit, chance of loss, competition, sell speed and confidence → a ranked table, watch list and batch tracker. Repeat scans turn asking prices into a rough sell-through estimate and warn when a craft is getting saturated. Friend sharing is optional and later.
 
 ## 7. Build phases
 
 | # | Phase | Output | Done when |
 | --- | --- | --- | --- |
-| 0 | Review | Fixes from ChatGPT review merged into rules and recipes | Review findings checked against poe2db and merged |
+| 0 | Review ✅ | Fixes from ChatGPT review merged into rules and recipes | Done: PR #1 checked against poe2db and merged |
 | 1 | Data pipeline | Download RePoE on version change, diff mods, build rule pack, load weights | Runs on a new game version with no code change |
 | 2 | Item parser | ItemState from copied text | Passes real item samples (collect from players) |
 | 3 | Mod pool + affix browser | "What can roll and why not" | Matches poe2db for test bases |

@@ -1,0 +1,341 @@
+/**
+ * Step-by-step guide: from the current item and a target, recommend the next action.
+ *
+ * Follows the 0.5 meta from docs/reports/*recipes*: hit target mods with side-steered
+ * additions, remove unwanted mods with side-targeted removal, use desecration for
+ * desecrated targets, and stop when the target is reached. Prices are not used yet,
+ * so the choice is by chance of success (cheaper variants preferred when close).
+ */
+import { GameData, ladderKey } from "./data";
+import { buildPool, type AddAction, type PoolResult } from "./pool";
+import { compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
+import type { BaseItem, ItemMod, ItemState, Side } from "./types";
+
+export type Verdict = "go" | "done" | "restart" | "check";
+
+export interface StepItem {
+  /** Currency or action key (i18n "act.*"). */
+  key: string;
+  /** Omens to activate first (English item names, as in game). */
+  omens: string[];
+}
+
+export interface Advice {
+  verdict: Verdict;
+  /** i18n key under "why.*" plus optional detail. */
+  why: string;
+  detail?: string;
+  steps: StepItem[];
+  /** Target mods this step aims for (labels). */
+  aim: string[];
+  chance: number | null;
+  /** Expected tries (1 / chance). */
+  tries: number | null;
+  /** True when the chance rests on assumed or placeholder weights. */
+  estimated: boolean;
+  alternatives: Array<{ steps: StepItem[]; chance: number | null }>;
+  comparison: ItemVsTarget;
+}
+
+const EXALT_VARIANTS = [
+  { key: "exalt", min: 0 },
+  { key: "exalt_greater", min: 35 },
+  { key: "exalt_perfect", min: 50 },
+];
+const REGAL_VARIANTS = [
+  { key: "regal", min: 0 },
+  { key: "regal_greater", min: 35 },
+  { key: "regal_perfect", min: 50 },
+];
+const AUG_VARIANTS = [
+  { key: "aug", min: 0 },
+  { key: "aug_greater", min: 44 },
+  { key: "aug_perfect", min: 70 },
+];
+const TRANSMUTE_VARIANTS = [
+  { key: "transmute", min: 0 },
+  { key: "transmute_greater", min: 44 },
+  { key: "transmute_perfect", min: 70 },
+];
+
+function sideOmen(kind: "exalt" | "regal" | "annul" | "erasure" | "necro" | "crystal", side: Side): string {
+  const s = side === "prefix" ? "Sinistral" : "Dextral";
+  const word = { exalt: "Exaltation", regal: "Coronation", annul: "Annulment", erasure: "Erasure", necro: "Necromancy", crystal: "Crystallisation" }[kind];
+  return `Omen of ${s} ${word}`;
+}
+
+/** Chance that one addition from `pool` lands an acceptable tier of any of `wanted`. */
+function hitChance(pool: PoolResult, wanted: TargetMod[]): number {
+  if (!pool.check.legal) return 0;
+  let p = 0;
+  for (const e of pool.entries) {
+    if (e.excluded || e.probability === null) continue;
+    const key = ladderKey(e.mod);
+    if (wanted.some((w) => (w.family === key || w.family.endsWith(`|${e.mod.side}|${e.mod.type}`)) && e.tier <= w.maxTier)) p += e.probability;
+  }
+  return p;
+}
+
+interface Candidate {
+  steps: StepItem[];
+  chance: number;
+  estimated: boolean;
+  aim: TargetMod[];
+}
+
+/** Best variant (normal/Greater/Perfect) of an additive currency. Prefers the cheaper one when within 10%. */
+function bestAddVariant(
+  data: GameData,
+  base: BaseItem,
+  item: ItemState,
+  variants: { key: string; min: number }[],
+  baseAction: AddAction,
+  wanted: TargetMod[],
+  omens: string[],
+): Candidate | null {
+  let best: Candidate | null = null;
+  for (const v of variants) {
+    if ((item.itemLevel ?? 0) < v.min) continue;
+    const pool = buildPool(data, base, item, { ...baseAction, ...(v.min ? { minModLevel: v.min } : {}) });
+    if (!pool.check.legal) continue;
+    const chance = hitChance(pool, wanted);
+    const cand: Candidate = { steps: [{ key: v.key, omens }], chance, estimated: !pool.weightsKnown, aim: wanted };
+    if (!best || chance > best.chance * 1.1) best = cand;
+  }
+  return best;
+}
+
+function missingBySide(cmp: ItemVsTarget): Record<Side, TargetMod[]> {
+  const out: Record<Side, TargetMod[]> = { prefix: [], suffix: [] };
+  for (const p of cmp.progress) {
+    if (p.status === "hit") continue;
+    if (p.status === "low_tier") continue; // handled by removal first
+    if (p.mod.family.startsWith("desecrated|")) continue;
+    out[p.mod.side].push(p.mod);
+  }
+  return out;
+}
+
+export function advise(data: GameData, item: ItemState, target: Target): Advice {
+  const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
+  const targetBase = data.basesById.get(target.baseId);
+  const empty = (verdict: Verdict, why: string, cmp: ItemVsTarget, detail?: string): Advice => ({
+    verdict, why, detail, steps: [], aim: [], chance: null, tries: null, estimated: false, alternatives: [], comparison: cmp,
+  });
+  const blankCmp: ItemVsTarget = {
+    progress: target.mods.map((mod) => ({ mod, status: "missing", itemMod: null })), unwanted: [], lowTier: [],
+    openPrefixes: 0, openSuffixes: 0, requiredDone: false, allDone: false, blockers: [],
+  };
+  if (!base || !targetBase) return empty("check", "unknown_base", blankCmp);
+  if (base.itemClass !== targetBase.itemClass) return empty("check", "wrong_class", blankCmp, targetBase.itemClass);
+
+  const cmp = compareToTarget(data, base, item, target);
+  if (cmp.allDone || (cmp.requiredDone && !hasOpenOptional(cmp))) return empty("done", "done", cmp);
+  if (cmp.blockers.length) return empty("restart", cmp.blockers[0]!, cmp);
+  if (item.explicits.some((m) => m.unrevealed)) {
+    return { ...empty("go", "reveal", cmp), steps: [{ key: "reveal", omens: [] }] };
+  }
+
+  const missing = missingBySide(cmp);
+  const wantedAll = [...missing.prefix, ...missing.suffix];
+  const desecratedMissing = cmp.progress.filter((p) => p.status !== "hit" && p.mod.family.startsWith("desecrated|")).map((p) => p.mod);
+  const bad = [...cmp.unwanted, ...cmp.lowTier];
+  const candidates: Candidate[] = [];
+
+  // ---- Normal: transmute
+  if (item.rarity === "Normal" || item.explicits.length === 0 && item.rarity !== "Rare") {
+    const c = bestAddVariant(data, base, item, TRANSMUTE_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantedAll, []);
+    if (c) return finish(c, cmp, "start_magic");
+    return empty("check", "no_action", cmp);
+  }
+
+  // ---- Magic
+  if (item.rarity === "Magic") {
+    if (bad.length > 0) {
+      // A magic item with a wrong mod: annul it away (or start a new base).
+      const pRemove = bad.filter((m) => !m.fractured).length / item.explicits.filter((m) => !m.fractured).length;
+      return finish({ steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [] }, cmp, "remove_bad");
+    }
+    const sidesOpen: Side[] = [];
+    if (!item.explicits.some((m) => m.side === "prefix")) sidesOpen.push("prefix");
+    if (!item.explicits.some((m) => m.side === "suffix")) sidesOpen.push("suffix");
+    const wantOnOpen = wantedAll.filter((w) => sidesOpen.includes(w.side));
+    if (item.explicits.length < 2 && wantOnOpen.length) {
+      const c = bestAddVariant(data, base, item, AUG_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantOnOpen, []);
+      if (c) candidates.push(c);
+    }
+    // Regal to rare once the magic part is good.
+    const regalWanted = wantedAll;
+    for (const side of [undefined, "prefix", "suffix"] as const) {
+      const omens = side ? [sideOmen("regal", side)] : [];
+      const want = side ? regalWanted.filter((w) => w.side === side) : regalWanted;
+      if (!want.length) continue;
+      const c = bestAddVariant(data, base, { ...item, rarity: "Rare" }, REGAL_VARIANTS, { domain: "item", ...(side ? { side } : {}) }, want, omens);
+      if (c) candidates.push(c);
+    }
+    return pick(candidates, cmp, "add_target");
+  }
+
+  // ---- Rare: remove first if a needed side is blocked by unwanted mods
+  const needsSide = (side: Side) =>
+    (missing[side].length > 0 && (side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes) === 0) ||
+    cmp.lowTier.some((m) => m.side === side);
+  for (const side of ["prefix", "suffix"] as Side[]) {
+    if (!needsSide(side)) continue;
+    const wantedHere = [...missing.prefix, ...missing.suffix, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)];
+    const removal = bestRemoval(data, base, item, bad, side, wantedHere);
+    if (removal) candidates.push(removal);
+  }
+  if (candidates.length) return pick(candidates, cmp, "remove_bad");
+
+  // ---- Rare: add a missing target on an open side
+  for (const side of ["prefix", "suffix"] as Side[]) {
+    const open = side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes;
+    if (!open || !missing[side].length) continue;
+    const omens = [sideOmen("exalt", side)];
+    const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], omens);
+    if (c) candidates.push(c);
+    if (open >= 2) {
+      const g = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], ["Omen of Greater Exaltation", ...omens]);
+      if (g) candidates.push({ ...g, chance: 1 - (1 - g.chance) ** 2 });
+    }
+  }
+  if (cmp.openPrefixes && cmp.openSuffixes && wantedAll.length) {
+    const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item" }, wantedAll, []);
+    if (c) candidates.push(c);
+  }
+
+  // ---- Desecrated targets: bone + Necromancy (+ Abyssal Echoes)
+  if (desecratedMissing.length && !item.explicits.some((m) => m.desecrated)) {
+    for (const side of ["prefix", "suffix"] as Side[]) {
+      const want = desecratedMissing.filter((w) => w.side === side);
+      if (!want.length) continue;
+      const pool = buildPool(data, base, item, { domain: "desecrated", side });
+      const p1 = hitChance(pool, want);
+      if (pool.check.legal && p1 > 0) {
+        const offers = 1 - (1 - p1) ** 6; // 3 options, rerolled once with Echoes (assumed equal draw)
+        candidates.push({ steps: [{ key: boneFor(base), omens: [sideOmen("necro", side), "Omen of Abyssal Echoes"] }, { key: "reveal", omens: [] }], chance: offers, estimated: true, aim: want });
+      }
+    }
+  }
+
+  if (!candidates.length) {
+    if (cmp.requiredDone) return empty("done", "done", cmp);
+    return empty("check", "no_action", cmp);
+  }
+  return pick(candidates, cmp, "add_target");
+}
+
+function hasOpenOptional(cmp: ItemVsTarget): boolean {
+  return cmp.progress.some((p) => !p.mod.required && p.status !== "hit") && (cmp.openPrefixes > 0 || cmp.openSuffixes > 0);
+}
+
+function boneFor(base: BaseItem): string {
+  const c = base.itemClass;
+  if (["Amulet", "Ring", "Belt"].includes(c)) return "bone_collarbone";
+  if (["Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Buckler", "Focus"].includes(c)) return "bone_rib";
+  if (c === "Jewel") return "bone_cranium";
+  return "bone_jawbone";
+}
+
+/**
+ * Fixing a blocked side. Every option is scored by its chance to put a wanted mod on the
+ * item, so one-step rerolls (Chaos) and two-step paths (Annul, then Exalt) compare fairly:
+ *  - Omen of Light + Annul removes only desecrated mods.
+ *  - Omen of Whittling + Chaos removes the lowest-level mod, then adds a random one.
+ *  - Sinistral/Dextral Erasure + Chaos removes a random mod on that side, then adds one.
+ *  - Sinistral/Dextral Annulment + Annul removes a random mod on that side; then Exalt with a side omen.
+ */
+function bestRemoval(
+  data: GameData,
+  base: BaseItem,
+  item: ItemState,
+  bad: ItemMod[],
+  side: Side,
+  wanted: TargetMod[],
+): Candidate | null {
+  const onSide = item.explicits.filter((m) => m.side === side && !m.fractured);
+  const badOnSide = bad.filter((m) => m.side === side && !m.fractured);
+  if (!badOnSide.length || !onSide.length) return null;
+
+  const without = (m: ItemMod): ItemState => ({ ...item, explicits: item.explicits.filter((x) => x !== m) });
+  /** Chance a plain random addition (Chaos re-add) lands a wanted mod after removing `m`. */
+  const reAdd = (m: ItemMod) => hitChance(buildPool(data, base, without(m), { domain: "item" }), wanted);
+  /** Best side-steered Exalt after removing `m` (second step of the Annul path). */
+  const exaltAfter = (m: ItemMod) =>
+    bestAddVariant(data, base, without(m), EXALT_VARIANTS, { domain: "item", side }, wanted.filter((w) => w.side === side), [sideOmen("exalt", side)]);
+  const removalTargets = (pool: ItemMod[]) => pool.map((m) => ({ m, isBad: bad.includes(m) }));
+
+  const options: Candidate[] = [];
+  const estimated = !buildPool(data, base, item, { domain: "item" }).weightsKnown;
+
+  // Omen of Light: deterministic removal of the desecrated mod.
+  const desecBad = badOnSide.find((m) => m.desecrated);
+  if (desecBad) {
+    const next = exaltAfter(desecBad);
+    options.push({
+      steps: [{ key: "annul", omens: ["Omen of Light"] }, ...(next?.steps ?? [])],
+      chance: next?.chance ?? 0,
+      estimated,
+      aim: wanted.filter((w) => w.side === side),
+    });
+  }
+
+  // Whittling + Chaos: removes the lowest-level mod (ties random), then adds a random mod.
+  const levels = item.explicits.filter((m) => !m.fractured && m.modId).map((m) => ({ m, level: data.modsById.get(m.modId!)!.level }));
+  if (levels.length) {
+    const min = Math.min(...levels.map((l) => l.level));
+    const lowest = levels.filter((l) => l.level === min).map((l) => l.m);
+    const chance = lowest.reduce((s, m) => s + (bad.includes(m) ? reAdd(m) : 0), 0) / lowest.length;
+    if (chance > 0) options.push({ steps: [{ key: "chaos", omens: ["Omen of Whittling"] }], chance, estimated, aim: wanted });
+  }
+
+  // Side Erasure + Chaos: removes a random mod on that side, then adds a random mod.
+  {
+    const chance = removalTargets(onSide).reduce((s, r) => s + (r.isBad ? reAdd(r.m) : 0), 0) / onSide.length;
+    if (chance > 0) options.push({ steps: [{ key: "chaos", omens: [sideOmen("erasure", side)] }], chance, estimated, aim: wanted });
+  }
+
+  // Side Annulment, then side Exaltation (two steps).
+  {
+    let chance = 0;
+    let steps: StepItem[] = [];
+    for (const r of removalTargets(onSide)) {
+      if (!r.isBad) continue;
+      const next = exaltAfter(r.m);
+      chance += (next?.chance ?? 0) / onSide.length;
+      if (next && !steps.length) steps = next.steps;
+    }
+    if (chance > 0) {
+      options.push({ steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, ...steps], chance, estimated, aim: wanted.filter((w) => w.side === side) });
+    }
+  }
+  return options.sort((a, b) => b.chance - a.chance)[0] ?? null;
+}
+
+function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
+  return {
+    verdict: "go",
+    why,
+    steps: c.steps,
+    aim: c.aim.map((a) => a.label),
+    chance: c.chance,
+    tries: c.chance > 0 ? 1 / c.chance : null,
+    estimated: c.estimated,
+    alternatives: [],
+    comparison: cmp,
+  };
+}
+
+function pick(cands: Candidate[], cmp: ItemVsTarget, why: string): Advice {
+  const sorted = cands.filter((c) => c.chance > 0).sort((a, b) => b.chance - a.chance);
+  const best = sorted[0];
+  if (!best) {
+    return { verdict: "check", why: "no_action", steps: [], aim: [], chance: null, tries: null, estimated: false, alternatives: [], comparison: cmp };
+  }
+  const adv = finish(best, cmp, why);
+  adv.alternatives = sorted.slice(1, 4).map((c) => ({ steps: c.steps, chance: c.chance }));
+  return adv;
+}
+
+export { tierOfItemMod };

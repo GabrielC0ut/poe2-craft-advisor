@@ -1,20 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AffixBrowser } from "./components/AffixBrowser";
 import { ItemPanel } from "./components/ItemPanel";
 import { Settings } from "./components/Settings";
+import { TargetBuilder } from "./components/TargetBuilder";
 import { useI18n } from "./i18n/i18n";
 
-type Tab = "item" | "browser" | "settings";
+type Tab = "build" | "item" | "browser" | "settings";
 
 export function App() {
   const { t } = useI18n();
-  const [tab, setTab] = useState<Tab>("item");
+  const [tab, setTab] = useState<Tab>("build");
+  useEffect(() => window.advisor?.onItemText(() => setTab("item")), []);
   return (
     <div className="app">
       <header className="topbar">
         <h1>{t("app.title")}</h1>
         <nav role="tablist">
-          {(["item", "browser", "settings"] as const).map((k) => (
+          {(["build", "item", "browser", "settings"] as const).map((k) => (
             <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
               {t(`tab.${k}`)}
             </button>
@@ -25,6 +27,7 @@ export function App() {
         <div hidden={tab !== "item"}>
           <ItemPanel />
         </div>
+        {tab === "build" && <TargetBuilder />}
         {tab === "browser" && <AffixBrowser />}
         {tab === "settings" && <Settings />}
       </main>

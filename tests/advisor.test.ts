@@ -1,0 +1,118 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { readFileSync } from "node:fs";
+import { GameData, ladderKey } from "../src/engine/data";
+import { advise } from "../src/engine/advisor";
+import { compareToTarget, familiesForBase, validateTarget, type Target } from "../src/engine/target";
+import type { EngineData, ItemMod, ItemState } from "../src/engine/types";
+
+let data: GameData;
+beforeAll(() => {
+  data = new GameData(JSON.parse(readFileSync("data/generated/engine-data.json", "utf8")) as EngineData);
+});
+
+const BASE = "Ancestral Tiara";
+
+function item(rarity: ItemState["rarity"], modIds: string[], extra: Partial<ItemMod> = {}): ItemState {
+  const base = data.findBase(BASE)!;
+  return {
+    itemClass: base.itemClass, rarity, name: null, baseName: BASE, baseId: base.id, itemLevel: 82, quality: 20,
+    sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false,
+    unidentified: false, implicits: [], enchants: [], runeLines: [], advanced: true, warnings: [],
+    explicits: modIds.map((id) => {
+      const d = data.modsById.get(id)!;
+      return { modId: id, side: d.side, name: d.name, tier: data.tierOf(d, base), tags: [], lines: [], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false, ...extra };
+    }),
+  };
+}
+
+/** Builds a target from mod ids: each wants that family at that mod's tier or better. */
+function target(modIds: string[]): Target {
+  const base = data.findBase(BASE)!;
+  return {
+    name: "test", baseId: base.id, itemLevel: 82,
+    mods: modIds.map((id) => {
+      const d = data.modsById.get(id)!;
+      return { family: ladderKey(d), side: d.side, maxTier: data.tierOf(d, base)!, required: true, label: d.text };
+    }),
+  };
+}
+
+// Pick real families for the helmet from the data instead of hard-coding ids.
+function topMod(side: "prefix" | "suffix", textIncludes: string): string {
+  const base = data.findBase(BASE)!;
+  const fam = familiesForBase(data, base, 82).find((f) => f.side === side && f.label.includes(textIncludes))!;
+  return fam.tiers[0]!.id;
+}
+
+describe("target", () => {
+  it("lists families for the builder and validates conflicts", () => {
+    const base = data.findBase(BASE)!;
+    const fams = familiesForBase(data, base, 82);
+    expect(fams.some((f) => f.side === "prefix")).toBe(true);
+    const life = topMod("prefix", "maximum Life");
+    const t = target([life, life]);
+    expect(validateTarget(data, base, t).some((p) => p.startsWith("group_conflict"))).toBe(true);
+  });
+
+  it("reports hit, low tier and missing", () => {
+    const base = data.findBase(BASE)!;
+    const life = topMod("prefix", "maximum Life");
+    const fire = topMod("suffix", "Fire Resistance");
+    const lowLife = data.ladders(base).get(ladderKey(data.modsById.get(life)!))!.at(-1)!.id;
+    const cmp = compareToTarget(data, base, item("Rare", [lowLife]), target([life, fire]));
+    expect(cmp.progress.map((p) => p.status)).toEqual(["low_tier", "missing"]);
+  });
+});
+
+describe("advisor", () => {
+  it("says done when every target mod is hit", () => {
+    const life = topMod("prefix", "maximum Life");
+    const a = advise(data, item("Rare", [life]), target([life]));
+    expect(a.verdict).toBe("done");
+  });
+
+  it("starts a normal item with a transmutation", () => {
+    const life = topMod("prefix", "maximum Life");
+    const a = advise(data, item("Normal", []), target([life]));
+    expect(a.verdict).toBe("go");
+    expect(a.steps[0]!.key).toMatch(/^transmute/);
+    expect(a.chance).toBeGreaterThan(0);
+  });
+
+  it("steers exalts to the missing side with an omen", () => {
+    const life = topMod("prefix", "maximum Life");
+    const fire = topMod("suffix", "Fire Resistance");
+    const a = advise(data, item("Rare", [life]), target([life, fire]));
+    expect(a.verdict).toBe("go");
+    expect(a.steps[0]!.key).toMatch(/^exalt/);
+    expect(a.steps[0]!.omens.join(" ")).toContain("Dextral");
+    expect(a.chance!).toBeGreaterThan(0.02);
+  });
+
+  it("removes an unwanted mod when the needed side is full", () => {
+    const base = data.findBase(BASE)!;
+    const wanted = ["maximum Life", "maximum Mana", "Rarity"].map((t) => topMod("prefix", t));
+    const junk = familiesForBase(data, base, 82).filter((f) => f.side === "prefix" && f.label.includes("Accuracy"))[0]!.tiers[0]!.id;
+    const a = advise(data, item("Rare", [wanted[0]!, wanted[1]!, junk]), target(wanted));
+    expect(a.why).toBe("remove_bad");
+    expect(["annul", "chaos"]).toContain(a.steps[0]!.key);
+  });
+
+  it("replaces a low-tier target mod with a path whose chance is the real chance to hit", () => {
+    const base = data.findBase(BASE)!;
+    const life = topMod("prefix", "maximum Life");
+    const light = topMod("suffix", "Lightning Resistance");
+    const lowLight = data.ladders(base).get(ladderKey(data.modsById.get(light)!))!.at(-1)!.id;
+    const a = advise(data, item("Rare", [life, lowLight]), target([life, light]));
+    expect(a.why).toBe("remove_bad");
+    expect(a.chance!).toBeGreaterThan(0);
+    expect(a.chance!).toBeLessThan(1);
+  });
+
+  it("refuses corrupted items", () => {
+    const life = topMod("prefix", "maximum Life");
+    const it2 = item("Rare", []);
+    it2.corrupted = true;
+    expect(advise(data, it2, target([life])).verdict).toBe("restart");
+  });
+});

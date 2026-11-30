@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { buildPool, parseItemText, type ItemMod, type ItemState } from "../../engine";
+import { advise, buildPool, parseItemText, type ItemMod, type ItemState } from "../../engine";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { ActionPicker, toAction, type ActionChoice } from "./ActionPicker";
 import { PoolView } from "./PoolView";
+import { GuideCard } from "./GuideCard";
+import { useTarget } from "../targetStore";
 
 function ModLine({ m }: { m: ItemMod }) {
   const { t } = useI18n();
@@ -55,6 +57,8 @@ export function ItemPanel() {
   const item: ItemState | null = useMemo(() => (text.trim() ? parseItemText(text, gameData) : null), [text]);
   const base = item?.baseId ? gameData.basesById.get(item.baseId) : undefined;
   const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
+  const target = useTarget();
+  const advice = useMemo(() => (item && target ? advise(gameData, item, target) : null), [item, target]);
 
   const isMagic = item?.rarity === "Magic";
   const maxP = base ? (isMagic ? 1 : base.maxPrefixes) : 3;
@@ -71,6 +75,8 @@ export function ItemPanel() {
         onChange={(e) => setText(e.target.value)}
         rows={4}
       />
+      {!target && <p className="notice small">{t("guide.noTarget")}</p>}
+      {advice && target && <GuideCard advice={advice} target={target} />}
       {!item && <p className="muted">{t("item.empty")}</p>}
       {item && (
         <article className="item-card">

@@ -70,7 +70,7 @@ Every rule and weight carries a status: verified, community, assumed or unknown.
 
 | Screen | What the player does | Depends on |
 | --- | --- | --- |
-| Live advisor | Hotkey on an item → next step, odds, cost, continue / sell / stop | Parser, pool, simulator, prices |
+| Live advisor | Hotkey on an item → **answer card** (chosen design, `docs/design/overlay-mockups.html` option A): coloured verdict (Keep going / Sell it / Stop / Gamble?), one-line reason, the exact items to use, target mod, odds in plain words with a bar, sell-now vs average-if-you-keep-going. Ranges, sources and alternatives behind "Why?" | Parser, pool, simulator, prices |
 | Planner | Choose base and target (with tolerance) → ranked routes and cost ladder | Simulator, recipes, prices |
 | Affix browser | Pick base + ilvl → all mods, tiers, weights, blockers | Pool |
 | Profit calculator | Cost to craft vs market value, chance of loss | Simulator, prices, trade |

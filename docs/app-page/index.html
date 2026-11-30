@@ -71,17 +71,23 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
 
 <section aria-labelledby="h-look">
   <span class="eyebrow">How it will feel in game</span>
-  <div class="tip" role="img" aria-label="Example item tooltip with the advisor's suggestion">
-    <div class="tip-head">Doom Spiral<small>Ancestral Tiara · Item Level 82</small></div>
-    <div class="tip-body">
-      <div class="mod p"><span>+68 to maximum Energy Shield</span><span class="t">P · T2</span></div>
-      <div class="mod p"><span>84% increased Energy Shield</span><span class="t">P · T2</span></div>
-      <div class="mod f"><span>+38% to Cold Resistance</span><span class="t">S · T2 · fractured</span></div>
-      <div class="mod d"><span>Unrevealed desecrated suffix</span><span class="t">S · ?</span></div>
+  <div class="tip" role="img" aria-label="Advisor answer card: keep going, use Omen of Abyssal Echoes then reveal, about 1 in 5 chance, sell now 4 div versus 6.5 div average">
+    <div class="tip-head" style="display:flex;justify-content:space-between;align-items:center;text-align:left">Doom Spiral<small style="display:inline">ES helmet · next step</small></div>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 14px 4px"><span style="width:14px;height:14px;border-radius:50%;background:#4fbf7a"></span><span style="font-size:21px;font-weight:700;color:#4fbf7a">Keep going</span></div>
+    <p style="padding:0 14px 10px;color:var(--tip-dim);font-size:13px">Worth one more step: a good reveal roughly triples the price.</p>
+    <div style="margin:0 12px 12px;background:#211b14;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:13.5px">
+      <span style="font-size:11px;color:var(--tip-dim);letter-spacing:.08em;text-transform:uppercase">Do this</span>
+      <span><b style="color:#c9b8ff">Omen of Abyssal Echoes</b> <span style="color:var(--tip-dim)">then</span> <b>Reveal at Well of Souls</b></span>
+      <span>Pick <b style="color:#8fb3ff">Critical Hit Chance</b> if offered. Reroll once if not.</span>
+      <span>Chance: <b>about 1 in 5</b></span>
+      <span style="height:8px;border-radius:99px;background:#33291d;overflow:hidden"><span style="display:block;width:20%;height:100%;background:#4fbf7a"></span></span>
     </div>
-    <div class="advice"><b>Next:</b> reveal with Omen of Abyssal Echoes. Target: crit chance T1–T2 (≈18% est.). Sell now ≈ 4 div · continue EV ≈ 6.5 div (range 3–11).</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tip-line)">
+      <div style="padding:10px 12px"><small style="color:var(--tip-dim);display:block">Sell now</small><strong style="font-size:17px">4 div</strong></div>
+      <div style="padding:10px 12px;border-left:1px solid var(--tip-line)"><small style="color:var(--tip-dim);display:block">Average if you keep going</small><strong style="font-size:17px;color:#4fbf7a">6.5 div</strong></div>
+    </div>
   </div>
-  <p class="cap">Mock-up with example numbers. Press the hotkey on an item, get the next step.</p>
+  <p class="cap">Chosen design: the answer card (example numbers). Press the hotkey on an item, get one clear answer. <a href="https://claude.ai/artifact/9sxEBAe3bpGRkTkiCLxM4D" target="_blank" rel="noopener">All mock-ups</a></p>
 </section>
 
 <section aria-labelledby="h-feat">
@@ -130,6 +136,7 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
 <section aria-labelledby="h-log">
   <h2 id="h-log">Changelog</h2>
   <div class="log">
+    <div class="entry"><time datetime="2026-11-30T23:30">Nov 30, 2026</time><div>In-game design chosen: the answer card. One coloured verdict (Keep going, Sell it, Stop, Gamble?), the exact items to use, odds in plain words, and sell-now vs keep-going money. Details sit behind a "Why?" link.</div></div>
     <div class="entry"><time datetime="2026-11-30T23:00">Nov 30, 2026</time><div>Craft difficulty added to the plan: every craft gets a luck class (Deterministic, Low luck, Medium luck, Gamble, Lottery) and a technique level (Easy to Expert), with median and bad-luck attempts, cost spread and capital at risk. Players can filter for easy, low-luck crafts or sort by profit per unit of risk.</div></div>
     <div class="entry"><time datetime="2026-11-30T22:30">Nov 30, 2026</time><div>ChatGPT's review merged after checking it against poe2db: item-level gate for Greater/Perfect orbs, base-specific affix limits (Absent Amulet 2+2), tablet Atlas passives, withdrawn omens, class-based Orb of Chance odds, and new flask, charm and mace routes. Profit Finder fully designed: opportunity catalogue, gentle trade scans, craft cost with salvage value, risk, competition and sell-speed ranking.</div></div>
     <div class="entry"><time datetime="2026-11-30T22:00">Nov 30, 2026</time><div>Full build plan written (architecture, data model, screens, phases, risks), including a planned Profit Finder for spotting profitable crafts each league. Building is paused until the outside review of the crafting knowledge comes back.</div></div>

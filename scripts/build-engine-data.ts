@@ -86,17 +86,30 @@ function main() {
     });
   }
 
+  const craftModIds = new Set<string>();
+  const craftSide = new Map<string, "prefix" | "suffix">();
+  for (const pw of Object.values<any>(weightsFile.pages)) {
+    for (const c of pw.crafts ?? []) {
+      craftModIds.add(c.modId);
+      if (!craftSide.has(c.modId)) craftSide.set(c.modId, c.side);
+    }
+  }
+
   const mods: ModDef[] = [];
   for (const [id, m] of Object.entries(rawMods)) {
-    if (!DOMAINS.includes(m.domain)) continue;
-    if (m.generation_type !== "prefix" && m.generation_type !== "suffix") continue;
+    const isCraft = craftModIds.has(id);
+    if (!isCraft && !DOMAINS.includes(m.domain)) continue;
+    if (!isCraft && m.generation_type !== "prefix" && m.generation_type !== "suffix") continue;
     const spawn: Array<[string, number]> = (m.spawn_weights ?? []).map((s: any) => [s.tag, s.weight]);
-    if (!spawn.some(([, w]) => w > 0)) continue; // can never spawn naturally
+    const spawns = spawn.some(([, w]) => w > 0);
+    if (!spawns && !isCraft) continue; // can never appear
+    const side =
+      m.generation_type === "suffix" || m.generation_type === "prefix" ? m.generation_type : (craftSide.get(id) ?? "prefix");
     mods.push({
       id,
       name: m.name ?? "",
-      side: m.generation_type,
-      domain: m.domain,
+      side,
+      domain: DOMAINS.includes(m.domain) ? m.domain : "item",
       type: m.type ?? id,
       groups: m.groups ?? [],
       level: m.required_level ?? 1,
@@ -105,11 +118,12 @@ function main() {
       text: m.text ?? "",
       stats: (m.stats ?? []).map((s: any) => ({ id: s.id, min: s.min, max: s.max })),
       essenceOnly: !!m.is_essence_only,
+      ...(spawns ? {} : { craftOnly: true }),
     });
   }
 
   const weightPages: EngineData["weightPages"] = {};
-  for (const [page, pw] of Object.entries<any>(weightsFile.pages)) weightPages[page] = { weights: pw.weights };
+  for (const [page, pw] of Object.entries<any>(weightsFile.pages)) weightPages[page] = { weights: pw.weights, crafts: pw.crafts ?? [] };
 
   const data: EngineData = {
     gameVersion: version,

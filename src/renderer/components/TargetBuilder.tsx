@@ -18,7 +18,11 @@ export function TargetBuilder() {
 
   const base = gameData.basesById.get(baseId)!;
   const families = useMemo(() => {
-    const all = [...familiesForBase(gameData, base, ilvl, "item"), ...familiesForBase(gameData, base, ilvl, "desecrated")];
+    const all = [
+      ...familiesForBase(gameData, base, ilvl, "item"),
+      ...familiesForBase(gameData, base, ilvl, "desecrated"),
+      ...familiesForBase(gameData, base, ilvl, "crafted").map((f) => ({ ...f, family: f.family, crafted: true as const })),
+    ];
     const q = filter.trim().toLowerCase();
     return all.filter((f) => !q || displayModText(f.label).toLowerCase().includes(q));
   }, [base, ilvl, filter]);
@@ -40,8 +44,9 @@ export function TargetBuilder() {
   }
 
   const sections: Array<{ title: string; list: typeof families }> = [
-    { title: t("build.prefixes"), list: families.filter((f) => f.side === "prefix" && f.family.startsWith("item|")) },
-    { title: t("build.suffixes"), list: families.filter((f) => f.side === "suffix" && f.family.startsWith("item|")) },
+    { title: t("build.prefixes"), list: families.filter((f) => f.side === "prefix" && f.family.startsWith("item|") && !("crafted" in f)) },
+    { title: t("build.suffixes"), list: families.filter((f) => f.side === "suffix" && f.family.startsWith("item|") && !("crafted" in f)) },
+    { title: t("build.crafted"), list: families.filter((f) => "crafted" in f) },
     { title: t("build.desecrated"), list: families.filter((f) => f.family.startsWith("desecrated|")) },
   ];
   const countP = mods.filter((m) => m.side === "prefix").length;
@@ -126,7 +131,7 @@ export function TargetBuilder() {
                       <input type="checkbox" checked={on} onChange={() => toggle(f.family, f.side, f.label, f.tiers.length)} />
                       <span className={`side-badge ${f.side}`}>{f.side === "prefix" ? "P" : "S"}</span>
                       <span className="family-text">{displayModText(f.label).replace(/\n/g, " · ")}</span>
-                      <span className="muted small">T1–T{f.tiers.length}</span>
+                      <span className="muted small">{"source" in f && f.source ? f.source : `T1–T${f.tiers.length}`}</span>
                     </label>
                   </li>
                 );

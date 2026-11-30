@@ -81,6 +81,63 @@ interface Candidate {
   chance: number;
   estimated: boolean;
   aim: TargetMod[];
+  /** Overrides the advice reason (e.g. "use_essence"). */
+  why?: string;
+}
+
+/** Crafted-mod allowance: 1, or 2 with Astrid's Creativity socketed (docs/CRAFTING_RULES.md §1). */
+export function craftedAllowance(item: ItemState): number {
+  return item.runeLines.some((l) => /additional Crafted Modifier/i.test(l)) ? 2 : 1;
+}
+
+/**
+ * Essences (magic -> rare + guaranteed mod) and removing crafts (Perfect/corrupted essences,
+ * alloys, liquid emotions: remove a random mod, then add a guaranteed one).
+ * Chance = chance the guaranteed mod arrives without destroying a mod you want.
+ */
+function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget, wanted: TargetMod[]): Candidate[] {
+  const crafted = item.explicits.filter((m) => m.crafted).length;
+  if (crafted >= craftedAllowance(item)) return [];
+  const ilvl = item.itemLevel ?? 0;
+  const bad = new Set([...cmp.unwanted, ...cmp.lowTier]);
+  const removable = (side?: Side) => item.explicits.filter((m) => !m.fractured && !m.unrevealed && (!side || m.side === side));
+  const best = new Map<string, Candidate & { level: number }>();
+
+  for (const c of data.craftsForBase(base)) {
+    if (c.mod.level > ilvl) continue;
+    const key = ladderKey({ ...c.mod, side: c.side });
+    const w = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
+    if (!w) continue;
+    const tier = data.tierOf(c.mod, base) ?? 1;
+    if (tier > w.maxTier) continue;
+
+    let cand: Candidate | null = null;
+    if (!c.removes) {
+      if (item.rarity !== "Magic") continue;
+      const onSide = item.explicits.filter((m) => m.side === c.side).length;
+      if (onSide >= (c.side === "prefix" ? base.maxPrefixes : base.maxSuffixes)) continue;
+      cand = { steps: [{ key: `item:${c.item}`, omens: [] }], chance: 1, estimated: false, aim: [w], why: "use_essence" };
+    } else {
+      if (item.rarity !== "Rare") continue;
+      const sideFull = item.explicits.filter((m) => m.side === c.side).length >= (c.side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+      // Crystallisation steers which side loses a mod (essences verified, alloys community-reported).
+      const canSteer = c.kind === "perfect_essence" || c.kind === "alloy";
+      const options: Array<{ p: number; omens: string[] }> = [];
+      const pOf = (list: ItemMod[]) => (list.length ? list.filter((m) => bad.has(m)).length / list.length : 0);
+      if (sideFull) options.push({ p: pOf(removable(c.side)), omens: canSteer ? [sideOmen("crystal", c.side)] : [] });
+      else {
+        options.push({ p: pOf(removable()), omens: [] });
+        if (canSteer) for (const s of ["prefix", "suffix"] as Side[]) options.push({ p: pOf(removable(s)), omens: [sideOmen("crystal", s)] });
+      }
+      const o = options.sort((a, b) => b.p - a.p)[0];
+      if (!o || o.p <= 0) continue;
+      cand = { steps: [{ key: `item:${c.item}`, omens: o.omens }], chance: o.p, estimated: c.kind === "alloy" && o.omens.length > 0, aim: [w], why: "use_essence" };
+    }
+    // Prefer the cheapest craft that does the job (lowest level), unless a better chance exists.
+    const prev = best.get(w.family);
+    if (!prev || cand.chance > prev.chance || (cand.chance === prev.chance && c.level < prev.level)) best.set(w.family, { ...cand, level: c.level });
+  }
+  return [...best.values()];
 }
 
 /** Best variant (normal/Greater/Perfect) of an additive currency. Prefers the cheaper one when within 10%. */
@@ -164,6 +221,7 @@ export function advise(data: GameData, item: ItemState, target: Target): Advice 
       const c = bestAddVariant(data, base, item, AUG_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantOnOpen, []);
       if (c) candidates.push(c);
     }
+    candidates.push(...craftCandidates(data, base, item, cmp, wantedAll));
     // Regal to rare once the magic part is good.
     const regalWanted = wantedAll;
     for (const side of [undefined, "prefix", "suffix"] as const) {
@@ -186,7 +244,9 @@ export function advise(data: GameData, item: ItemState, target: Target): Advice 
     const removal = bestRemoval(data, base, item, bad, side, wantedHere);
     if (removal) candidates.push(removal);
   }
-  if (candidates.length) return pick(candidates, cmp, "remove_bad");
+  const crafts = craftCandidates(data, base, item, cmp, [...wantedAll, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)]);
+  if (candidates.length) return pick([...candidates, ...crafts], cmp, "remove_bad");
+  candidates.push(...crafts);
 
   // ---- Rare: add a missing target on an open side
   for (const side of ["prefix", "suffix"] as Side[]) {
@@ -316,7 +376,7 @@ function bestRemoval(
 function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
   return {
     verdict: "go",
-    why,
+    why: c.why ?? why,
     steps: c.steps,
     aim: c.aim.map((a) => a.label),
     chance: c.chance,

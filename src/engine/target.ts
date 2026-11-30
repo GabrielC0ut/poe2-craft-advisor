@@ -44,9 +44,18 @@ export interface ItemVsTarget {
   blockers: string[];
 }
 
-/** Families a base can roll, for the target builder. */
-export function familiesForBase(data: GameData, base: BaseItem, itemLevel: number, domain: "item" | "desecrated" = "item") {
-  const out: Array<{ family: string; side: Side; tiers: ModDef[]; label: string; groups: string[] }> = [];
+/** Families a base can roll, for the target builder. "crafted" = only from essences/alloys/emotions. */
+export function familiesForBase(data: GameData, base: BaseItem, itemLevel: number, domain: "item" | "desecrated" | "crafted" = "item") {
+  const out: Array<{ family: string; side: Side; tiers: ModDef[]; label: string; groups: string[]; source?: string }> = [];
+  if (domain === "crafted") {
+    for (const c of data.craftsForBase(base)) {
+      if (!(c.mod.craftOnly || c.mod.essenceOnly) || c.mod.level > itemLevel) continue;
+      const family = ladderKey({ ...c.mod, side: c.side });
+      if (out.some((f) => f.family === family)) continue;
+      out.push({ family, side: c.side, tiers: [c.mod], label: c.mod.text, groups: c.mod.groups, source: c.item });
+    }
+    return out;
+  }
   for (const [key, ladder] of data.ladders(base)) {
     const first = ladder[0];
     if (!first || first.domain !== domain) continue;

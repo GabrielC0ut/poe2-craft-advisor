@@ -30,10 +30,21 @@ export const POE2DB_PAGES: string[] = [
 const SECTIONS = ["normal", "desecrated", "corrupted"] as const;
 const UA = "poe2-craft-advisor/0.1 (non-commercial fan tool; github.com/GabrielC0ut/poe2-craft-advisor)";
 
+interface GuaranteedCraft {
+  item: string; // e.g. "Greater Essence of Sorcery", "Celestial Alloy", "Potent Liquid Contempt"
+  modId: string; // RePoE mod id
+  side: "prefix" | "suffix";
+  level: number;
+  /** Perfect/corrupted essences, alloys and liquid emotions remove a random mod first. */
+  removes: boolean;
+  kind: "essence" | "perfect_essence" | "alloy" | "liquid";
+}
+
 interface PageWeights {
   itemClass: string | null;
   weights: Record<string, number>; // RePoE mod id -> weight
   sections: Record<string, number>; // section -> count
+  crafts: GuaranteedCraft[];
 }
 
 function extractModsView(html: string): any | null {
@@ -86,7 +97,23 @@ async function main() {
       await sleep(1000);
       continue;
     }
-    const pw: PageWeights = { itemClass: view.opt?.ItemClassesCode ?? null, weights: {}, sections: {} };
+    const pw: PageWeights = { itemClass: view.opt?.ItemClassesCode ?? null, weights: {}, sections: {}, crafts: [] };
+    for (const section of ["essence", "perfect_essence", "liquid"]) {
+      const rows: any[] = Array.isArray(view[section]) ? view[section] : [];
+      for (const row of rows) {
+        const item = String(row.Name ?? "").replace(/<[^>]+>/g, "").trim();
+        if (!item || !row.Code) continue;
+        const kind = row.IsAlloy ? "alloy" : section === "liquid" ? "liquid" : section === "perfect_essence" ? "perfect_essence" : "essence";
+        pw.crafts.push({
+          item,
+          modId: String(row.Code),
+          side: String(row.ModGenerationTypeID) === "1" ? "prefix" : "suffix",
+          level: Number(row.Level) || 1,
+          removes: !!row.Removes || kind !== "essence",
+          kind,
+        });
+      }
+    }
     for (const section of SECTIONS) {
       const rows: any[] = Array.isArray(view[section]) ? view[section] : [];
       pw.sections[section] = rows.length;
@@ -97,7 +124,7 @@ async function main() {
       }
     }
     out[page] = pw;
-    console.log(`${page}: ${Object.keys(pw.weights).length} weights`);
+    console.log(`${page}: ${Object.keys(pw.weights).length} weights, ${pw.crafts.length} guaranteed crafts`);
     await sleep(1000); // be polite
   }
   mkdirSync("data/weights", { recursive: true });

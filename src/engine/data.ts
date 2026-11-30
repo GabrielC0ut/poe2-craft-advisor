@@ -1,4 +1,4 @@
-import type { BaseItem, EngineData, ModDef, Side } from "./types";
+import type { BaseItem, EngineData, GuaranteedCraft, ModDef, Side } from "./types";
 
 /** Indexed view over EngineData with cached per-base lookups. */
 export class GameData {
@@ -59,6 +59,7 @@ export class GameData {
 
   /** In-game tier of a mod on a base (1 = best), or null if it cannot spawn there. */
   tierOf(mod: ModDef, base: BaseItem): number | null {
+    if (mod.craftOnly || mod.essenceOnly) return 1; // crafted-only mods have no ladder: treat as top
     const ladder = this.ladders(base).get(ladderKey(mod));
     if (!ladder) return null;
     const i = ladder.findIndex((m) => m.id === mod.id);
@@ -70,6 +71,27 @@ export class GameData {
     if (!base.weightPage) return null;
     const w = this.raw.weightPages[base.weightPage]?.weights[mod.id];
     return w === undefined ? null : w;
+  }
+
+  /** Essences, alloys and liquid emotions usable on this base, with their mod definitions. */
+  craftsForBase(base: BaseItem): Array<GuaranteedCraft & { mod: ModDef }> {
+    if (!base.weightPage) return [];
+    const crafts = this.raw.weightPages[base.weightPage]?.crafts ?? [];
+    const out: Array<GuaranteedCraft & { mod: ModDef }> = [];
+    for (const c of crafts) {
+      const mod = this.modsById.get(c.modId);
+      if (mod) out.push({ ...c, mod });
+    }
+    return out;
+  }
+
+  /** Mods that can only come from crafts on this base (not on the natural tier ladders). */
+  craftOnlyModsForBase(base: BaseItem): ModDef[] {
+    const natural = new Set(this.modsForBase(base).map((m) => m.id));
+    const seen = new Set<string>();
+    return this.craftsForBase(base)
+      .map((c) => c.mod)
+      .filter((m) => !natural.has(m.id) && !seen.has(m.id) && (seen.add(m.id), true));
   }
 
   findBase(name: string): BaseItem | undefined {

@@ -21,7 +21,7 @@ function Steps({ steps }: { steps: Advice["steps"] }) {
           {s.omens.length > 0 && <span className="muted">+</span>}
           <span className="chip currency">
             <i aria-hidden="true" />
-            {t(`act.${s.key}` as StringKey)}
+            {s.key.startsWith("item:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey)}
           </span>
         </span>
       ))}

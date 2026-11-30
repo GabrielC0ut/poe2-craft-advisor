@@ -116,3 +116,33 @@ describe("advisor", () => {
     expect(advise(data, it2, target([life])).verdict).toBe("restart");
   });
 });
+
+describe("essences and alloys", () => {
+  it("lists guaranteed crafts for a base", () => {
+    const crafts = data.craftsForBase(data.findBase("Gold Ring")!);
+    expect(crafts.some((c) => c.item === "Essence of the Breach" && c.side === "prefix")).toBe(true);
+    expect(crafts.some((c) => c.item === "Essence of the Body")).toBe(true);
+  });
+
+  it("recommends an essence to regal a good magic item when it guarantees a target mod", () => {
+    const base = data.findBase(BASE)!;
+    const essenceLife = data.craftsForBase(base).find((c) => c.item === "Greater Essence of the Body")!;
+    const res = topMod("suffix", "Fire Resistance");
+    const t = target([res]);
+    t.mods.push({ family: ladderKey(essenceLife.mod), side: "prefix", maxTier: data.tierOf(essenceLife.mod, base)!, required: true, label: essenceLife.mod.text });
+    const a = advise(data, item("Magic", [res]), t);
+    expect(a.steps[0]!.key).toBe("item:Greater Essence of the Body");
+    expect(a.chance).toBe(1);
+  });
+
+  it("does not suggest a second crafted mod without Astrid's Creativity", () => {
+    const base = data.findBase(BASE)!;
+    const essenceLife = data.craftsForBase(base).find((c) => c.item === "Greater Essence of the Body")!;
+    const res = topMod("suffix", "Fire Resistance");
+    const t = target([res]);
+    t.mods.push({ family: ladderKey(essenceLife.mod), side: "prefix", maxTier: 10, required: true, label: "life" });
+    const it2 = item("Magic", [res], { crafted: true });
+    const a = advise(data, it2, t);
+    expect(a.steps.every((s) => !s.key.startsWith("item:"))).toBe(true);
+  });
+});

@@ -179,6 +179,9 @@ export function resolveAgainstData(item: ItemState, data: GameData): void {
     }
     const domainPref = em.desecrated ? "desecrated" : "item";
     let candidates = data.modsByAffixName(base, em.name, em.side);
+    if (candidates.length === 0 && em.crafted) {
+      candidates = data.craftOnlyModsForBase(base).filter((m) => m.name === em.name);
+    }
     if (candidates.length === 0 && em.desecrated) candidates = data.modsByAffixName(base, em.name, em.side);
     if (candidates.length > 1) {
       const sameDomain = candidates.filter((c) => c.domain === domainPref);
@@ -219,7 +222,7 @@ export function statShape(line: string): string {
 function matchByText(em: ItemMod, base: import("./types").BaseItem, data: GameData): void {
   if (!em.lines.length) return;
   const shapes = em.lines.map(statShape).join(" | ");
-  let candidates = data.modsForBase(base).filter(
+  let candidates = [...data.modsForBase(base), ...(em.crafted ? data.craftOnlyModsForBase(base) : [])].filter(
     (m) => (em.side === null || m.side === em.side) && displayModText(m.text).split("\n").map(statShape).join(" | ") === shapes,
   );
   if (candidates.length === 0) return;

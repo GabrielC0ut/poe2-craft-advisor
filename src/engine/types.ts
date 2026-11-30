@@ -45,10 +45,24 @@ export interface ModDef {
   text: string;
   stats: ModStat[];
   essenceOnly: boolean;
+  /** Only obtainable from a guaranteed craft (never rolls naturally). */
+  craftOnly?: boolean;
+}
+
+/** A currency that guarantees a specific modifier (essence, alloy, liquid emotion). */
+export interface GuaranteedCraft {
+  item: string;
+  modId: string;
+  side: Side;
+  level: number;
+  /** Removes a random modifier first (Perfect/corrupted essences, alloys, liquid emotions). */
+  removes: boolean;
+  kind: "essence" | "perfect_essence" | "alloy" | "liquid";
 }
 
 export interface WeightPage {
   weights: Record<string, number>;
+  crafts: GuaranteedCraft[];
 }
 
 export interface EngineData {

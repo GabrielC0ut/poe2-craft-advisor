@@ -7,6 +7,23 @@ import { loadTarget, saveTarget } from "../targetStore";
 import { BasePicker } from "./BasePicker";
 import { RoutePlanner } from "./RoutePlanner";
 
+type Origin = "natural" | "essence" | "desecrated";
+const CATS = ["life", "defences", "resistance", "attack", "caster", "critical", "speed", "attribute", "minion", "other"] as const;
+type Cat = (typeof CATS)[number];
+/** Rough category of a mod family from its game tags, for the filter chips. */
+function categoryOf(tags: string[]): Cat {
+  if (tags.includes("minion")) return "minion";
+  if (tags.includes("resistance")) return "resistance";
+  if (tags.includes("life") || tags.includes("mana") || tags.includes("resource")) return "life";
+  if (tags.includes("defences") || tags.includes("armour") || tags.includes("evasion") || tags.includes("energy_shield")) return "defences";
+  if (tags.includes("critical") || tags.includes("caster_critical")) return "critical";
+  if (tags.includes("caster") || tags.includes("caster_damage")) return "caster";
+  if (tags.includes("speed") || tags.includes("caster_speed")) return "speed";
+  if (tags.includes("attack") || tags.includes("physical") || tags.includes("damage") || tags.includes("elemental_damage")) return "attack";
+  if (tags.includes("attribute")) return "attribute";
+  return "other";
+}
+
 export function TargetBuilder() {
   const { t } = useI18n();
   const initial = loadTarget();
@@ -15,6 +32,9 @@ export function TargetBuilder() {
   const [ilvl, setIlvl] = useState(initial?.itemLevel ?? 82);
   const [mods, setMods] = useState<TargetMod[]>(initial?.baseId === baseId ? initial.mods : []);
   const [filter, setFilter] = useState("");
+  const [sideF, setSideF] = useState<"prefix" | "suffix" | null>(null);
+  const [originF, setOriginF] = useState<Origin | null>(null);
+  const [catF, setCatF] = useState<Cat | null>(null);
   const [saved, setSaved] = useState(false);
   const [basePrice, setBasePrice] = useState<number | undefined>(initial?.basePrice);
 
@@ -45,12 +65,21 @@ export function TargetBuilder() {
     setMods((cur) => cur.map((m) => (m.family === family ? { ...m, ...patch } : m)));
   }
 
-  const sections: Array<{ title: string; list: typeof families }> = [
-    { title: t("build.prefixes"), list: families.filter((f) => f.side === "prefix" && !f.family.startsWith("desecrated|") && !("crafted" in f)) },
-    { title: t("build.suffixes"), list: families.filter((f) => f.side === "suffix" && !f.family.startsWith("desecrated|") && !("crafted" in f)) },
-    { title: t("build.crafted"), list: families.filter((f) => "crafted" in f) },
-    { title: t("build.desecrated"), list: families.filter((f) => f.family.startsWith("desecrated|")) },
-  ];
+  // One list for every mod, with tags for where it comes from and what it is.
+  const essenceFams = useMemo(() => {
+    const set = new Set<string>();
+    for (const c of gameData.craftsForBase(base)) set.add(`${c.side}|${c.mod.type}`);
+    return set;
+  }, [base]);
+  const rows = families
+    .map((f) => {
+      const origin: Origin = f.family.startsWith("desecrated|") ? "desecrated" : "crafted" in f ? "essence" : "natural";
+      const cat = categoryOf(f.tiers[0]?.tags ?? []);
+      const alsoEssence = origin === "natural" && essenceFams.has(`${f.side}|${f.family.split("|")[2]}`);
+      return { f, origin, cat, alsoEssence };
+    })
+    .filter((r) => (!sideF || r.f.side === sideF) && (!originF || r.origin === originF || (originF === "essence" && r.alsoEssence)) && (!catF || r.cat === catF))
+    .sort((x, y) => CATS.indexOf(x.cat) - CATS.indexOf(y.cat) || (x.f.side === y.f.side ? 0 : x.f.side === "prefix" ? -1 : 1));
   const countP = mods.filter((m) => m.side === "prefix").length;
   const countS = mods.filter((m) => m.side === "suffix").length;
 
@@ -142,28 +171,49 @@ export function TargetBuilder() {
       {mods.length > 0 && problems.length === 0 && <RoutePlanner target={target} />}
 
       <input id="mod-filter" type="search" placeholder={t("build.filter")} value={filter} onChange={(e) => setFilter(e.target.value)} />
-      {sections.map((s) =>
-        s.list.length ? (
-          <section key={s.title} className="card">
-            <h3>{s.title}</h3>
-            <ul className="families">
-              {s.list.map((f) => {
-                const on = mods.some((m) => m.family === f.family);
-                return (
-                  <li key={f.family} className="family">
-                    <label className="pick-row">
-                      <input type="checkbox" checked={on} onChange={() => toggle(f.family, f.side, f.label, f.tiers.length)} />
-                      <span className={`side-badge ${f.side}`}>{f.side === "prefix" ? "P" : "S"}</span>
-                      <span className="family-text">{displayModText(f.label).replace(/\n/g, " · ")}</span>
-                      <span className="muted small">{"source" in f && f.source ? f.source : `T1–T${f.tiers.length}`}</span>
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ) : null,
-      )}
+      <section className="card">
+        <h3>{t("build.allMods")} <span className="muted">({rows.length})</span></h3>
+        <div className="bp-groups">
+          {([null, "prefix", "suffix"] as const).map((v) => (
+            <button key={String(v)} type="button" className={`bp-chip${sideF === v ? " on" : ""}`} onClick={() => setSideF(v)}>
+              {v === null ? t("bp.all") : v === "prefix" ? t("build.prefixes") : t("build.suffixes")}
+            </button>
+          ))}
+          <span className="chip-sep" />
+          {(["natural", "essence", "desecrated"] as const).map((v) => (
+            <button key={v} type="button" className={`bp-chip origin-${v}${originF === v ? " on" : ""}`} onClick={() => setOriginF(originF === v ? null : v)}>
+              {t(`build.origin.${v}` as StringKey)}
+            </button>
+          ))}
+        </div>
+        <div className="bp-groups">
+          {CATS.filter((c) => families.some((f) => categoryOf(f.tiers[0]?.tags ?? []) === c)).map((c) => (
+            <button key={c} type="button" className={`bp-chip cat${catF === c ? " on" : ""}`} onClick={() => setCatF(catF === c ? null : c)}>
+              {t(`build.cat.${c}` as StringKey)}
+            </button>
+          ))}
+        </div>
+        <ul className="families">
+          {rows.map(({ f, origin, cat, alsoEssence }) => {
+            const on = mods.some((m) => m.family === f.family);
+            return (
+              <li key={f.family} className="family">
+                <label className="pick-row">
+                  <input type="checkbox" checked={on} onChange={() => toggle(f.family, f.side, f.label, f.tiers.length)} />
+                  <span className={`side-badge ${f.side}`}>{f.side === "prefix" ? "P" : "S"}</span>
+                  <span className="family-text">{displayModText(f.label).replace(/\n/g, " · ")}</span>
+                  <span className="mod-tags">
+                    <span className="tag">{t(`build.cat.${cat}` as StringKey)}</span>
+                    {origin !== "natural" && <span className={`tag origin-${origin}`} title={"source" in f && f.source ? f.source : undefined}>{t(`build.origin.${origin}` as StringKey)}</span>}
+                    {alsoEssence && <span className="tag origin-essence" title={t("build.alsoEssence")}>+{t("build.origin.essence")}</span>}
+                    <span className="muted small">{origin === "essence" && "source" in f && f.source ? f.source : `T1–T${f.tiers.length}`}</span>
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </div>
   );
 }

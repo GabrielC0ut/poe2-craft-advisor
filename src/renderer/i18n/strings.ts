@@ -504,6 +504,21 @@ const en = {
   "saved.delete": "Delete",
   "saved.hit": "Alert: at or below your price",
   "saved.save": "Save search",
+  "build.allMods": "Mods this base can have",
+  "build.alsoEssence": "Can also be added for sure with an essence",
+  "build.origin.natural": "Natural",
+  "build.origin.essence": "Essence",
+  "build.origin.desecrated": "Desecrated",
+  "build.cat.life": "Life/Mana",
+  "build.cat.defences": "Defence",
+  "build.cat.resistance": "Resistance",
+  "build.cat.attack": "Attack",
+  "build.cat.caster": "Caster",
+  "build.cat.critical": "Critical",
+  "build.cat.speed": "Speed",
+  "build.cat.attribute": "Attribute",
+  "build.cat.minion": "Minion",
+  "build.cat.other": "Other",
 };
 
 
@@ -1009,6 +1024,21 @@ const ptBR: Record<StringKey, string> = {
   "saved.delete": "Apagar",
   "saved.hit": "Alerta: no seu preço ou abaixo",
   "saved.save": "Salvar busca",
+  "build.allMods": "Mods que esta base pode ter",
+  "build.alsoEssence": "Também pode vir garantido por uma essência",
+  "build.origin.natural": "Natural",
+  "build.origin.essence": "Essência",
+  "build.origin.desecrated": "Profanado",
+  "build.cat.life": "Vida/Mana",
+  "build.cat.defences": "Defesa",
+  "build.cat.resistance": "Resistência",
+  "build.cat.attack": "Ataque",
+  "build.cat.caster": "Caster",
+  "build.cat.critical": "Crítico",
+  "build.cat.speed": "Velocidade",
+  "build.cat.attribute": "Atributo",
+  "build.cat.minion": "Lacaio",
+  "build.cat.other": "Outros",
 };
 
 

@@ -10,7 +10,7 @@
  * Ctrl+Shift+D: fallback that reads item text already in the clipboard.
  * Esc (while the overlay has focus) or clicking elsewhere hides the overlay.
  */
-import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, Tray } from "electron";
+import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, shell, Tray } from "electron";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
@@ -38,7 +38,22 @@ const webPreferences = () => ({
   sandbox: true,
 });
 
+/** Links (trade site, videos) open in the player's normal browser, never inside the app. */
+function externalLinks(w: BrowserWindow) {
+  w.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//.test(url)) void shell.openExternal(url);
+    return { action: "deny" };
+  });
+  w.webContents.on("will-navigate", (e, url) => {
+    if (/^https?:\/\//.test(url) && !url.startsWith(process.env.VITE_DEV_SERVER_URL ?? "\u0000")) {
+      e.preventDefault();
+      void shell.openExternal(url);
+    }
+  });
+}
+
 function load(w: BrowserWindow, hash = "") {
+  externalLinks(w);
   const devUrl = process.env.VITE_DEV_SERVER_URL;
   if (devUrl) void w.loadURL(devUrl + hash);
   else void w.loadFile(path.join(__dirname, "..", "renderer", "index.html"), hash ? { hash: hash.slice(1) } : undefined);

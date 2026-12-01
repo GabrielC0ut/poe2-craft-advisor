@@ -363,3 +363,10 @@ nav button { white-space: nowrap; flex: none; }
 .saved-list li.hit { border: 1px solid var(--go); }
 .saved-actions { display: flex; gap: 6px; align-items: center; }
 .saved-actions input { width: 70px; margin-left: 4px; background: var(--panel); border: 1px solid var(--edge); border-radius: 5px; padding: 2px 5px; }
+.mod-tags { display: inline-flex; gap: 4px; align-items: center; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.tag.origin-essence { background: rgba(159, 214, 232, 0.12); color: var(--crafted); }
+.tag.origin-desecrated { background: rgba(201, 160, 240, 0.12); color: var(--desecrated); }
+.bp-chip.origin-essence.on { border-color: var(--crafted); }
+.bp-chip.origin-desecrated.on { border-color: var(--desecrated); }
+.chip-sep { width: 1px; background: var(--edge); margin: 0 4px; }
+.pick-row { flex-wrap: wrap; }

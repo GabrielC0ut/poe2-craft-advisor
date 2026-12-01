@@ -351,3 +351,6 @@ nav button { white-space: nowrap; flex: none; }
 .bp-chip.attr.str.on, .bp-chip.attr.str_dex.on, .bp-chip.attr.str_int.on { border-color: #d0563f; }
 .bp-chip.attr.dex.on, .bp-chip.attr.dex_int.on { border-color: #5fbf5a; }
 .bp-chip.attr.int.on { border-color: #5b8fe0; }
+.pill.rel-high { color: var(--go); border-color: var(--go); }
+.pill.rel-medium { color: #f0b35a; border-color: #f0b35a; }
+.pill.rel-low { color: var(--bad); border-color: var(--bad); }

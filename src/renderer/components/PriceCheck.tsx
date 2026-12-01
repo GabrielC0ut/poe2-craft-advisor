@@ -24,7 +24,7 @@ type Answer =
   | { ok: true; total: number; listings: Listing[]; median: number | null; url: string; unmatched: string[]; cached: boolean }
   | { ok: false; error: string; cooldown?: number };
 
-const MODES = { exact: 1, close: 0.9, similar: 0.8 } as const;
+const MODES = { exact: 1, close: 0.9, similar: 0.8, base: 0 } as const;
 type Mode = keyof typeof MODES;
 
 function valueOf(line: string): number | null {
@@ -69,6 +69,7 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
   }, [initial]);
   const applyMode = (m: Mode) => {
     setMode(m);
+    if (m === "base") setIlvl(true); // a crafting base is priced by base type + item level
     setRows((rs) => rs.map((r) => ({ ...r, min: r.value === null ? null : Math.floor(r.value * MODES[m]) })));
   };
 
@@ -77,9 +78,9 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
     setBusy(true);
     const res = (await window.advisor.priceCheck(savedLeague(), {
       baseName: item.baseName,
-      stats: rows.map((r) => ({ line: r.line, min: r.min, max: null, enabled: r.enabled })),
+      stats: mode === "base" ? [] : rows.map((r) => ({ line: r.line, min: r.min, max: null, enabled: r.enabled })),
       listing,
-      itemLevelMin: ilvl ? item.itemLevel : null,
+      itemLevelMin: ilvl || mode === "base" ? item.itemLevel : null,
       corrupted: item.corrupted ? "any" : "false",
       missing: missing && rows.filter((r) => r.enabled).length >= 3 ? 1 : 0,
       pseudoRes: pseudo,
@@ -107,7 +108,7 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
           <option value="any">{t("pc.any")}</option>
         </select>
       </div>
-      <ul className="pc-rows">
+      {mode === "base" ? <p className="muted small">{t("pc.baseHint")}</p> : <ul className="pc-rows">
         {rows.map((r, i) => (
           <li key={i} className={r.enabled ? "" : "off"}>
             <label className="pc-check">
@@ -125,7 +126,7 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
             )}
           </li>
         ))}
-      </ul>
+      </ul>}
       <div className="pc-flags small">
         <label><input type="checkbox" checked={pseudo} onChange={(e) => setPseudo(e.target.checked)} /> {t("pc.pseudo")}</label>
         <label><input type="checkbox" checked={missing} onChange={(e) => setMissing(e.target.checked)} /> {t("pc.missing")}</label>
@@ -147,6 +148,19 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
           <div className="pc-summary">
             <span>{t("pc.cheapest")} <b>{fmt(ans.listings.find((l) => l.divine !== null)?.divine ?? null)}</b></span>
             <span>{t("pc.typical")} <b>{fmt(ans.median)}</b></span>
+            {(() => {
+              const p = ans.listings.map((l) => l.divine).filter((x): x is number => x !== null).sort((a, b) => a - b);
+              if (p.length < 2) return null;
+              const lo = p[Math.floor(p.length * 0.1)]!;
+              const hi = p[Math.min(p.length - 1, Math.floor(p.length * 0.6))]!;
+              const spread = hi / Math.max(lo, 1e-9);
+              const rel = p.length >= 8 && spread < 2 ? "high" : p.length >= 4 && spread < 4 ? "medium" : "low";
+              return (
+                <span>
+                  {t("pc.range")} <b>{fmt(lo)} – {fmt(hi)}</b> <span className={`pill rel-${rel}`}>{t(`pc.rel.${rel}` as StringKey)}</span>
+                </span>
+              );
+            })()}
             <span className="muted">{t("pc.forSale").replace("{n}", String(ans.total))}{ans.cached ? ` · ${t("pc.cached")}` : ""}</span>
             <a href={ans.url} target="_blank" rel="noreferrer">{t("pc.open")}</a>
           </div>

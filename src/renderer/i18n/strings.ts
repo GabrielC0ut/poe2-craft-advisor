@@ -483,6 +483,13 @@ const en = {
   "bp.a.str_int": "Str/Int",
   "bp.a.dex_int": "Dex/Int",
   "bp.a.str_dex_int": "Str/Dex/Int",
+  "pc.mode.base": "Crafting base",
+  "pc.mode.base.d": "Only the base type and item level, mods ignored: what the base is worth to a crafter",
+  "pc.baseHint": "Searching only the base type at this item level or higher (mods ignored).",
+  "pc.range": "Likely price",
+  "pc.rel.high": "reliable",
+  "pc.rel.medium": "fair",
+  "pc.rel.low": "rough: few or scattered listings",
 };
 
 
@@ -967,6 +974,13 @@ const ptBR: Record<StringKey, string> = {
   "bp.a.str_int": "Força/Int",
   "bp.a.dex_int": "Destreza/Int",
   "bp.a.str_dex_int": "Força/Destreza/Int",
+  "pc.mode.base": "Base de craft",
+  "pc.mode.base.d": "Só o tipo de base e o nível do item, sem mods: quanto a base vale para um crafter",
+  "pc.baseHint": "Buscando só o tipo de base com este nível de item ou maior (mods ignorados).",
+  "pc.range": "Preço provável",
+  "pc.rel.high": "confiável",
+  "pc.rel.medium": "razoável",
+  "pc.rel.low": "aproximado: poucos anúncios ou muito espalhados",
 };
 
 

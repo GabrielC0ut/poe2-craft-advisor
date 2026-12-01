@@ -475,6 +475,14 @@ const en = {
   "build.problem.too_many_desecrated": "Only one desecrated mod fits on an item",
   "build.problem.too_many_crafted": "Too many crafted mods: 1 per item, 2 with Astrid's Creativity",
   "build.problem.one_fracture": "Only one mod can be fractured",
+  "bp.attr": "Attribute:",
+  "bp.a.str": "Str",
+  "bp.a.dex": "Dex",
+  "bp.a.int": "Int",
+  "bp.a.str_dex": "Str/Dex",
+  "bp.a.str_int": "Str/Int",
+  "bp.a.dex_int": "Dex/Int",
+  "bp.a.str_dex_int": "Str/Dex/Int",
 };
 
 
@@ -951,6 +959,14 @@ const ptBR: Record<StringKey, string> = {
   "build.problem.too_many_desecrated": "Só cabe um mod profanado por item",
   "build.problem.too_many_crafted": "Mods craftados demais: 1 por item, 2 com Astrid's Creativity",
   "build.problem.one_fracture": "Só um mod pode ser fraturado",
+  "bp.attr": "Atributo:",
+  "bp.a.str": "Força",
+  "bp.a.dex": "Destreza",
+  "bp.a.int": "Inteligência",
+  "bp.a.str_dex": "Força/Destreza",
+  "bp.a.str_int": "Força/Int",
+  "bp.a.dex_int": "Destreza/Int",
+  "bp.a.str_dex_int": "Força/Destreza/Int",
 };
 
 

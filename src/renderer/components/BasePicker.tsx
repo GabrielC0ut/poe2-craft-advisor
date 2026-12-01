@@ -22,6 +22,17 @@ export const GROUPS: Array<{ key: string; classes: string[] }> = [
   { key: "flask", classes: ["LifeFlask", "ManaFlask", "UtilityFlask"] },
 ];
 const ORDER = GROUPS.flatMap((g) => g.classes);
+
+/** Attribute requirement of armour and shield bases, from their tags (e.g. str_int_armour). */
+const ATTRS = ["str", "dex", "int", "str_dex", "str_int", "dex_int", "str_dex_int"] as const;
+type Attr = (typeof ATTRS)[number];
+function attrOf(tags: string[]): Attr | null {
+  for (const t of tags) {
+    const m = /^((?:str|dex|int)(?:_(?:dex|int))*)_(?:armour|shield)$/.exec(t);
+    if (m && (ATTRS as readonly string[]).includes(m[1]!)) return m[1] as Attr;
+  }
+  return null;
+}
 const MAX_SHOWN = 60;
 
 /** Search + type chips + card grid of bases with their art; item level next to it. */
@@ -41,6 +52,7 @@ export function BasePicker({
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<string | null>(null);
+  const [attr, setAttr] = useState<Attr | null>(null);
   const [open, setOpen] = useState(false);
   const selected = gameData.basesById.get(baseId);
 
@@ -60,10 +72,11 @@ export function BasePicker({
     return gameData.raw.bases
       .filter((b) => ORDER.includes(b.itemClass))
       .filter((b) => !classes || classes.includes(b.itemClass))
+      .filter((b) => !attr || attrOf(b.tags) === attr)
       .filter((b) => !q || b.name.toLowerCase().includes(q) || b.itemClass.toLowerCase().includes(q))
       .filter((b) => (seen.has(b.name) ? false : (seen.add(b.name), true)))
       .sort((a, b) => ORDER.indexOf(a.itemClass) - ORDER.indexOf(b.itemClass) || b.dropLevel - a.dropLevel);
-  }, [query, group]);
+  }, [query, group, attr]);
 
   return (
     <div className="base-picker">
@@ -108,6 +121,14 @@ export function BasePicker({
               >
                 {groupIcon.get(g.key) && <BaseIcon id={groupIcon.get(g.key)} size={22} />}
                 <span>{t(`bp.g.${g.key}` as StringKey)}</span>
+              </button>
+            ))}
+          </div>
+          <div className="bp-groups" role="radiogroup" aria-label={t("bp.attr")}>
+            <span className="muted small">{t("bp.attr")}</span>
+            {ATTRS.map((a) => (
+              <button type="button" key={a} className={`bp-chip attr ${a}${attr === a ? " on" : ""}`} onClick={() => setAttr(attr === a ? null : a)}>
+                {t(`bp.a.${a}` as StringKey)}
               </button>
             ))}
           </div>

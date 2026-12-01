@@ -347,3 +347,7 @@ nav button { white-space: nowrap; flex: none; }
 .wallet-grid input { width: 64px; background: var(--panel); border: 1px solid var(--edge); border-radius: 5px; padding: 2px 5px; text-align: right; }
 .route-afford { color: var(--dim); }
 .toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--gold); border-radius: 8px; padding: 6px 12px; font-size: 13px; z-index: 50; }
+.bp-chip.attr { padding: 2px 9px; }
+.bp-chip.attr.str.on, .bp-chip.attr.str_dex.on, .bp-chip.attr.str_int.on { border-color: #d0563f; }
+.bp-chip.attr.dex.on, .bp-chip.attr.dex_int.on { border-color: #5fbf5a; }
+.bp-chip.attr.int.on { border-color: #5b8fe0; }

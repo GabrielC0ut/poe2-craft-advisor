@@ -1,3 +1,4 @@
+import { useWallet } from "../walletStore";
 import { useState } from "react";
 import { costOfSteps, formatPrice, iconUrl, oneIn, stepItemName, type Advice, type PriceSnapshot, type Target } from "../../engine";
 import { useI18n } from "../i18n/i18n";
@@ -12,6 +13,8 @@ function Icon({ name, prices }: { name: string | null; prices: PriceSnapshot | n
 
 function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
+  const wallet = useWallet();
+  const owned = (n: string | null) => (n && wallet[n] !== undefined ? <span className="muted small"> ×{wallet[n]}</span> : null);
   return (
     <div className="chips">
       {steps.map((s, i) => (
@@ -21,12 +24,14 @@ function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapsho
             <span key={o} className="chip omen">
               <Icon name={o} prices={prices} />
               {o}
+              {owned(o)}
             </span>
           ))}
           {s.omens.length > 0 && <span className="muted">+</span>}
           <span className="chip currency">
             <Icon name={stepItemName(s.key)} prices={prices} />
             {s.key.startsWith("item:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey)}
+            {owned(stepItemName(s.key))}
           </span>
         </span>
       ))}

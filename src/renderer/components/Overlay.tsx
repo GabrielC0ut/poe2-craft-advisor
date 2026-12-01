@@ -1,6 +1,7 @@
+import { parseCurrencyStack, setWalletItem } from "../walletStore";
 import { PriceCheck } from "./PriceCheck";
 import { BaseIcon } from "./Icons";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ItemMod } from "../../engine";
 import { useI18n } from "../i18n/i18n";
 import { useLayout } from "../layoutStore";
@@ -20,7 +21,12 @@ export function Overlay() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  const { item, target, prices, advice, sell } = useGuide(text, { learn: true });
+  // Ctrl+D on a currency stack: add it to My currency instead of guiding.
+  const stack = useMemo(() => parseCurrencyStack(text), [text]);
+  useEffect(() => {
+    if (stack) setWalletItem(stack.name, stack.qty);
+  }, [stack]);
+  const { item, target, prices, advice, sell } = useGuide(stack ? "" : text, { learn: true });
   const close = () => void window.advisor?.hideOverlay?.();
   const mods = (side: "prefix" | "suffix") => item?.explicits.filter((m: ItemMod) => m.side === side) ?? [];
 
@@ -38,7 +44,8 @@ export function Overlay() {
         </span>
       </div>
       <div className="ov-body">
-        {!item && <p className="muted small">{t("overlay.empty")}</p>}
+        {stack && <p className="notice small">{t("wallet.added").replace("{n}", String(stack.qty)).replace("{item}", stack.name)}</p>}
+        {!item && !stack && <p className="muted small">{t("overlay.empty")}</p>}
         {item && !target && (
           <p className="notice small">
             {t("guide.noTarget")}{" "}

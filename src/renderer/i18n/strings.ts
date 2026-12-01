@@ -461,6 +461,16 @@ const en = {
   "why.magic_reroll_cheaper": "A wrong mod blocks this magic item. A fresh base + Transmute + Augment costs less than an Annulment: start a new base.",
   "build.basePrice": "Base price (div)",
   "build.basePriceHint": "What the base with the bought mods costs you. Routes count it for every new base, and the guide only risks that mod when the odds pay for it.",
+  "wallet.title": "My currency",
+  "wallet.how": "Type what you own, or hover a currency stack in game and press Ctrl+D: it's added with the exact amount. The planner and guide then show what you can afford.",
+  "wallet.total": "Worth about",
+  "wallet.more": "Show more currencies",
+  "wallet.less": "Show fewer",
+  "wallet.added": "Added to My currency: {n} × {item}",
+  "wallet.afford": "Your currency covers about {n} finished items",
+  "wallet.affordNone": "Your currency doesn't cover one finished item yet",
+  "wallet.missing": "You don't have:",
+  "wallet.have": "you have {n}",
 };
 
 
@@ -923,6 +933,16 @@ const ptBR: Record<StringKey, string> = {
   "why.magic_reroll_cheaper": "Um mod errado trava este item mágico. Base nova + Transmute + Augment custa menos que um Annulment: comece outra base.",
   "build.basePrice": "Preço da base (div)",
   "build.basePriceHint": "Quanto custa a base com os mods comprados. As rotas contam isso a cada base nova, e o guia só arrisca esse mod quando a chance compensa.",
+  "wallet.title": "Minha currency",
+  "wallet.how": "Digite o que você tem, ou passe o mouse numa pilha de currency no jogo e aperte Ctrl+D: entra com a quantidade exata. O planejador e o guia mostram o que dá para pagar.",
+  "wallet.total": "Vale cerca de",
+  "wallet.more": "Mostrar mais currencies",
+  "wallet.less": "Mostrar menos",
+  "wallet.added": "Adicionado à Minha currency: {n} × {item}",
+  "wallet.afford": "Sua currency cobre cerca de {n} itens prontos",
+  "wallet.affordNone": "Sua currency ainda não cobre um item pronto",
+  "wallet.missing": "Você não tem:",
+  "wallet.have": "você tem {n}",
 };
 
 

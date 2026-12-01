@@ -1,3 +1,4 @@
+import { useWallet, walletValue } from "../walletStore";
 import { CurrencyIcon } from "./Icons";
 import { useRef, useState } from "react";
 import { formatPrice, stepItemName, type Recipe, type Target } from "../../engine";
@@ -17,6 +18,7 @@ function stepLabel(t: (k: StringKey) => string, s: { key: string; omens: string[
 export function RoutePlanner({ target }: { target: Target }) {
   const { t } = useI18n();
   const prices = usePrices();
+  const wallet = useWallet();
   const [results, setResults] = useState<RouteResult[] | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
@@ -88,6 +90,26 @@ export function RoutePlanner({ target }: { target: Target }) {
                 <span>{t("route.avg")} <b>{r.meanCost !== null && prices ? formatPrice(r.meanCost, prices) : "—"}</b></span>
                 <span>{t("route.bad")} <b>{r.p90 !== null && prices ? formatPrice(r.p90, prices) : "—"}</b></span>
               </div>
+              {(() => {
+                const have = walletValue(wallet, prices);
+                const need = [...new Set(r.typical.flatMap((s) => [...s.omens, stepItemName(s.key)]).filter((n): n is string => !!n))];
+                const lacking = need.filter((n) => !wallet[n]);
+                if (!Object.keys(wallet).length) return null;
+                return (
+                  <div className="route-afford small">
+                    {r.costPerItem
+                      ? have >= r.costPerItem
+                        ? t("wallet.afford").replace("{n}", String(Math.floor(have / r.costPerItem)))
+                        : t("wallet.affordNone")
+                      : null}
+                    {lacking.length > 0 && (
+                      <span className="mat-icons">
+                        {" · "}{t("wallet.missing")} {lacking.map((n) => <CurrencyIcon key={n} name={n} prices={prices} size={18} />)}
+                      </span>
+                    )}
+                  </div>
+                );
+              })()}
               <ol className="route-chips">
                 {r.typical.map((s, j) => (
                   <li key={j} title={stepLabel(t, s)}>

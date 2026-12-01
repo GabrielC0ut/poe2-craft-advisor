@@ -238,3 +238,12 @@ describe("jewels", () => {
     expect(pool.eligibleCount).toBeGreaterThan(10);
   });
 });
+
+import { parseCurrencyStack } from "../src/engine/currencyStack";
+describe("currency stacks", () => {
+  it("reads name and stack size from a copied currency stack", () => {
+    const txt = "Item Class: Stackable Currency\nRarity: Currency\nExalted Orb\n--------\nStack Size: 1,234/5,000\n--------\nAugments a Rare item with a new random modifier";
+    expect(parseCurrencyStack(txt)).toEqual({ name: "Exalted Orb", qty: 1234 });
+    expect(parseCurrencyStack("Item Class: Helmets\nRarity: Rare\nDoom Spiral\nAncestral Tiara")).toBeNull();
+  });
+});

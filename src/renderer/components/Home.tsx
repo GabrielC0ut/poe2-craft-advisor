@@ -1,3 +1,4 @@
+import { Wallet } from "./Wallet";
 import { useAllRecipes } from "../customRecipes";
 import { CurrencyIcon } from "./Icons";
 import { BaseIcon } from "./Icons";
@@ -122,6 +123,8 @@ export function Home({ go }: { go: (tab: "build" | "item" | "recipes" | "profit"
           <p className="muted small">{t("home.noGoal")}</p>
         )}
       </section>
+
+      <Wallet />
 
       <section className="card">
         <h3>{t("home.learned")}</h3>

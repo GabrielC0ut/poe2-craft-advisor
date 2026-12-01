@@ -1,3 +1,4 @@
+import { parseCurrencyStack, setWalletItem } from "../walletStore";
 import { PriceCheck } from "./PriceCheck";
 import { BaseIcon } from "./Icons";
 import { useEffect, useMemo, useState } from "react";
@@ -59,7 +60,11 @@ export function ItemPanel() {
   useEffect(() => window.advisor?.onItemText((txt) => { setQuiet(false); setText(txt); }), []);
   useEffect(() => window.advisor?.onItemTextQuiet?.((txt) => { setQuiet(true); setText(txt); }), []);
 
-  const { item, base, target, prices, advice, sell } = useGuide(text, { learn: !quiet });
+  const stack = useMemo(() => parseCurrencyStack(text), [text]);
+  useEffect(() => {
+    if (stack && !quiet) setWalletItem(stack.name, stack.qty);
+  }, [stack, quiet]);
+  const { item, base, target, prices, advice, sell } = useGuide(stack ? "" : text, { learn: !quiet });
   const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
 
   const isMagic = item?.rarity === "Magic";

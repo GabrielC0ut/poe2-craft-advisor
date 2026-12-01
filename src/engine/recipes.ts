@@ -304,6 +304,31 @@ export const RECIPES: Recipe[] = [
       { side: "prefix", shape: "#% increased spell damage", maxTier: 1, required: true },
     ],
   },
+  {
+    id: "SS-spirit-projectile-amulet",
+    name: "Spirit + projectile amulet (fractured spirit)",
+    base: "Gold Amulet",
+    itemLevel: 82,
+    luck: "gamble",
+    technique: "expert",
+    materials: ["Fracturing Orb", "Perfect Exalted Orb", "Omen of Sinistral Annulment", "Omen of Abyssal Echoes", "Omen of Sinistral Crystallisation"],
+    steps: [
+      "Buy a magic Gold Amulet (ilvl 79+) with spirit and +projectile levels; fracture spirit (1 in 3 with 3 mods).",
+      "Exalt the suffixes first (rarity, global defences); Sinistral/Dextral Annulment removes misses on one side only.",
+      "Perfect Exalt + Sinistral Crystallisation (with a defence catalyst) for the ES prefix; flat vs % is about 50/50.",
+      "Stop at T2–T3 defences: pushing T1 costs hundreds more for little value.",
+    ],
+    sell: "Creator: ~30 div per fractured base; similar amulets listed ~166 div. Gold base matters (rarity implicit).",
+    source: "Spicysushi",
+    sourceUrl: "https://www.youtube.com/watch?v=6ASYwBaEpIY",
+    confidence: "low",
+    targets: [
+      { side: "prefix", shape: "+# to spirit", maxTier: 2, required: true, start: "fractured" },
+      { side: "suffix", shape: "+# to level of all projectile skills", maxTier: 2, required: true },
+      { side: "prefix", shape: "#% increased maximum energy shield", maxTier: 3, required: true },
+      { side: "suffix", shape: "#% increased rarity of items found", maxTier: 3, required: false },
+    ],
+  },
 ];
 
 /** Builds a target from a recipe; specs that match nothing on the base are skipped. */

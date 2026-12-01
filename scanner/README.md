@@ -2,7 +2,7 @@
 
 The hourly GitHub Actions job runs independently of the desktop overlay. It prices currency downgrades (one higher-tier orb disenchants into three lower-tier orbs) and selected material baskets for helmets, bows and tablets. Exchange averages are indicative. A positive conversion margin can disappear after spreads and fees. Rare gear needs comparable sales before a profit estimate is meaningful.
 
-The private `profit-snapshots` branch stores latest.json and the last 720 successful hourly observations (30 days) in history.json; only the newest 24 keep the full build sample. The Profit tab refreshes when opened and hourly while open. It reads the snapshot directly when accessible and uses GitHub CLI for authenticated access to this private repository. Install GitHub CLI and sign in with `gh auth login` on each desktop. No token is bundled in the app.
+The `profit-snapshots` branch stores latest.json and the last 720 successful hourly observations (30 days) in history.json; only the newest 24 keep the full build sample. The Profit tab refreshes when opened and hourly while open. The repository is public, so the app reads the snapshot directly with no sign-in. No token is bundled in the app. An external scheduler (cron-job.org) starts the scanner every hour through the workflow_dispatch API, because GitHub's own schedule often skips runs on quiet repositories.
 
 ## Recording sales
 

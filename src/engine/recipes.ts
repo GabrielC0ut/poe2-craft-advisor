@@ -19,6 +19,8 @@ export interface RecipeTargetSpec {
   maxTier: number;
   required: boolean;
   desecrated?: boolean;
+  /** Buy the base with this mod already on it (fractured or not). */
+  start?: "bought" | "fractured";
 }
 
 export interface Recipe {
@@ -180,6 +182,128 @@ export const RECIPES: Recipe[] = [
       { side: "suffix", shape: "#% increased critical hit chance for attacks", maxTier: 1, required: true },
     ],
   },
+  {
+    id: "KS-es-helmet-fractured-res",
+    name: "ES helmet on a fractured resist base",
+    base: "Ancestral Tiara",
+    itemLevel: 82,
+    luck: "medium",
+    technique: "moderate",
+    materials: ["Chaos Orb", "Preserved Rib", "Omen of Abyssal Echoes", "Omen of Sinistral Necromancy"],
+    steps: [
+      "Buy an ilvl 82 helmet with a fractured T1 resistance (cheaper than fracturing yourself).",
+      "Chaos spam the suffixes until a second good resistance.",
+      "Prefixes: % ES and flat ES with Exalts (side omens); ilvl 82 keeps the pool clean.",
+      "Preserved Rib + Sinistral Necromancy + Echoes for a hybrid ES prefix; Omen of Light removes a miss.",
+    ],
+    sell: "Creator: under 200 chaos in, sold for ~505 chaos.",
+    source: "Keyson",
+    sourceUrl: "https://www.youtube.com/watch?v=HQIfKiKzpaY",
+    confidence: "medium",
+    targets: [
+      { side: "suffix", shape: "+#% to fire resistance", maxTier: 2, required: true, start: "fractured" },
+      { side: "suffix", shape: "+#% to cold resistance", maxTier: 3, required: true },
+      { side: "prefix", shape: "#% increased energy shield", maxTier: 2, required: true },
+      { side: "prefix", shape: "+# to maximum energy shield", maxTier: 3, required: false },
+    ],
+  },
+  {
+    id: "MB-caster-ring",
+    name: "Caster mana ring (fractured cast speed)",
+    base: "Gold Ring",
+    itemLevel: 82,
+    luck: "gamble",
+    technique: "advanced",
+    materials: ["Chaos Orb", "Greater Exalted Orb", "Essence of the Breach", "Omen of Sinistral Crystallisation"],
+    steps: [
+      "Buy a ring with fractured cast speed (MazBro failed 16 fractures doing it himself).",
+      "Exalt the open slot, then Essence of the Breach for +20% quality.",
+      "Mana catalyst to 40% quality, then Chaos spam for T1 flat mana / T1 mana regeneration.",
+      "Greater Exalt the last prefix; Sinistral Crystallisation + essence to fix a bad prefix.",
+    ],
+    sell: "Creator: ~100 div per ring, sold 190–500+ div. Settle for T2 when budgeting.",
+    source: "MazBro",
+    sourceUrl: "https://www.youtube.com/watch?v=o3Fh1DJmxBA",
+    confidence: "medium",
+    targets: [
+      { side: "suffix", shape: "#% increased cast speed", maxTier: 2, required: true, start: "fractured" },
+      { side: "prefix", shape: "+# to maximum mana", maxTier: 2, required: true },
+      { side: "suffix", shape: "#% increased mana regeneration rate", maxTier: 2, required: true },
+    ],
+  },
+  {
+    id: "BT-plus-levels-wand",
+    name: "+levels spell wand under 100 div",
+    base: "Dueling Wand",
+    itemLevel: 80,
+    luck: "medium",
+    technique: "advanced",
+    materials: ["Greater Essence of Sorcery", "Astrid's Creativity", "Transcendent Alloy", "Omen of Sinistral Exaltation", "Preserved Jawbone"],
+    steps: [
+      "Buy an ilvl 80 wand with +4 to all spell skills and no prefix (ilvl 80 keeps bad top tiers out).",
+      "Greater Essence of Sorcery → rare with spell damage.",
+      "Socket Astrid's Creativity (second crafted mod).",
+      "Transcendent Alloy for cast speed; Sinistral Exaltation + Exalt for a prefix.",
+      "Preserved Jawbone desecration for the last suffix.",
+    ],
+    sell: "Creator: base ~61 div, finished wand well above cost early league.",
+    source: "Belton",
+    sourceUrl: "https://www.youtube.com/watch?v=j0FeuX0NZQI",
+    confidence: "medium",
+    targets: [
+      { side: "suffix", shape: "+# to level of all spell skills", maxTier: 1, required: true, start: "bought" },
+      { side: "prefix", shape: "#% increased spell damage", maxTier: 3, required: true },
+      { side: "suffix", shape: "#% increased cast speed", maxTier: 3, required: true },
+    ],
+  },
+  {
+    id: "DZ-spirit-vile-robe",
+    name: "Spirit ES Vile Robe (fractured spirit)",
+    base: "Vile Robe",
+    itemLevel: 82,
+    luck: "gamble",
+    technique: "expert",
+    materials: ["Greater Exalted Orb", "Greater Chaos Orb", "Preserved Rib", "Omen of Abyssal Echoes", "Omen of Light"],
+    steps: [
+      "Fracture spirit first (or buy it fractured).",
+      "Build ES prefixes with Greater Exalts and side omens.",
+      "Desecrate a suffix (Rib + Echoes) for spirit reservation efficiency; Omen of Light removes misses.",
+      "Fill resistances; quality and sockets last.",
+    ],
+    sell: "Creator: ~515 div spent, a similar robe sold for 999 div.",
+    source: "Diztoh",
+    sourceUrl: "https://www.youtube.com/watch?v=S0ZwZEHGwcI",
+    confidence: "medium",
+    targets: [
+      { side: "prefix", shape: "+# to spirit", maxTier: 1, required: true, start: "fractured" },
+      { side: "prefix", shape: "#% increased energy shield", maxTier: 2, required: true },
+      { side: "prefix", shape: "+# to maximum energy shield", maxTier: 2, required: true },
+      { side: "suffix", shape: "#% increased spirit reservation efficiency of skills", maxTier: 1, required: false, desecrated: true },
+    ],
+  },
+  {
+    id: "BT-spell-jewel",
+    name: "Spell crit jewel (Sapphire)",
+    base: "Sapphire",
+    itemLevel: 82,
+    luck: "gamble",
+    technique: "expert",
+    materials: ["Chaos Orb", "Orb of Annulment", "Omen of Dextral Exaltation", "Exalted Orb"],
+    steps: [
+      "Fracture or buy crit damage first (only fracture top-tier crit).",
+      "Annul down, then side-omen Exalts to force the missing side.",
+      "Craft in batches of 5–10 jewels to smooth bad luck.",
+    ],
+    sell: "Creator: ~158 div average per finished jewel; batch of 527 div sold for 1,268 div.",
+    source: "Belton",
+    sourceUrl: "https://www.youtube.com/watch?v=YwahcwQF_HE",
+    confidence: "medium",
+    targets: [
+      { side: "suffix", shape: "#% increased critical spell damage bonus", maxTier: 1, required: true, start: "fractured" },
+      { side: "suffix", shape: "#% increased critical hit chance for spells", maxTier: 1, required: true },
+      { side: "prefix", shape: "#% increased spell damage", maxTier: 1, required: true },
+    ],
+  },
 ];
 
 /** Builds a target from a recipe; specs that match nothing on the base are skipped. */
@@ -200,7 +324,14 @@ export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target
       const lines = displayModText(top.text).split("\n").length;
       if (lines === 1 && statShape(firstLine) === spec.shape) {
         const tiers = ladder.filter((m) => m.level <= recipe.itemLevel).length;
-        found = { family: key, side: spec.side, maxTier: Math.min(spec.maxTier, tiers), required: spec.required, label: displayModText(top.text) };
+        found = {
+          family: key,
+          side: spec.side,
+          maxTier: Math.min(spec.maxTier, tiers),
+          required: spec.required,
+          label: displayModText(top.text),
+          ...(spec.start ? { start: spec.start } : {}),
+        };
         break;
       }
     }

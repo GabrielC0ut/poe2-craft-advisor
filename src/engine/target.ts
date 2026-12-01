@@ -11,6 +11,8 @@ export interface TargetMod {
   /** Worst acceptable in-game tier (1 = only the best tier). */
   maxTier: number;
   required: boolean;
+  /** The craft starts from a bought base that already has this mod (optionally fractured). */
+  start?: "bought" | "fractured";
   /** Display text of the best tier, for labels. */
   label: string;
 }

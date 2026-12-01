@@ -176,12 +176,25 @@ function quantile(sorted: number[], q: number): number | null {
   return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!;
 }
 
+/**
+ * Fresh base for a run. Mods marked `start` are already on it (the meta: buy the hardest mod,
+ * often fractured); they get the worst acceptable tier, to stay conservative.
+ */
 export function startItem(data: GameData, target: Target): ItemState {
   const base = data.basesById.get(target.baseId)!;
+  const explicits: ItemMod[] = [];
+  for (const tm of target.mods) {
+    if (!tm.start) continue;
+    const ladder = data.ladders(base).get(tm.family)?.filter((m) => m.level <= target.itemLevel) ?? [];
+    const mod = ladder[Math.min(tm.maxTier, ladder.length) - 1];
+    if (mod) explicits.push(toItemMod(data, base, mod, { fractured: tm.start === "fractured" }));
+  }
+  const fractured = explicits.some((m) => m.fractured);
   return {
-    itemClass: base.itemClass, rarity: "Normal", name: null, baseName: base.name, baseId: base.id, itemLevel: target.itemLevel,
-    quality: 20, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false,
-    unidentified: false, implicits: [], enchants: [], runeLines: [], explicits: [], advanced: true, warnings: [],
+    itemClass: base.itemClass, rarity: explicits.length === 0 ? "Normal" : fractured || explicits.length > 2 ? "Rare" : "Magic",
+    name: null, baseName: base.name, baseId: base.id, itemLevel: target.itemLevel,
+    quality: 20, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: fractured,
+    unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [],
   };
 }
 

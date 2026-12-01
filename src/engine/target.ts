@@ -79,12 +79,25 @@ export function tierOfItemMod(data: GameData, base: BaseItem, m: ItemMod): numbe
   return def ? data.tierOf(def, base) : null;
 }
 
+/**
+ * True when this item level can't roll an accepted tier of some required mod. The goal's own
+ * item level is only a planning default: a lower-level item is fine if the wanted tiers unlock.
+ */
+export function itemLevelBlocks(data: GameData, base: BaseItem, itemLevel: number, target: Target): boolean {
+  const ladders = data.ladders(base);
+  return target.mods.some((tm) => {
+    if (!tm.required) return false;
+    const ladder = ladders.get(tm.family);
+    return !!ladder && !ladder.slice(0, tm.maxTier).some((m) => m.level <= itemLevel);
+  });
+}
+
 export function compareToTarget(data: GameData, base: BaseItem, item: ItemState, target: Target): ItemVsTarget {
   const blockers: string[] = [];
   if (item.corrupted) blockers.push("corrupted");
   if (item.sanctified) blockers.push("sanctified");
   if (item.mirrored) blockers.push("mirrored");
-  if ((item.itemLevel ?? 0) < target.itemLevel) blockers.push("item_level_too_low");
+  if (itemLevelBlocks(data, base, item.itemLevel ?? 0, target)) blockers.push("item_level_too_low");
 
   const used = new Set<ItemMod>();
   const progress: TargetProgress[] = target.mods.map((tm) => {

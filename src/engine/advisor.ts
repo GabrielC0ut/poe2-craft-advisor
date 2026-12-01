@@ -9,7 +9,7 @@ import { CATALYST_MULT, CATALYST_TAGS, CATALYSTS_PER_USE } from "./prices";
  */
 import { GameData, ladderKey } from "./data";
 import { buildPool, type AddAction, type PoolResult } from "./pool";
-import { compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
+import { itemLevelBlocks, compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
 import type { BaseItem, ItemMod, ItemState, Side } from "./types";
 import { costOfSteps, type PriceSnapshot } from "./prices";
 
@@ -616,7 +616,7 @@ function putrefactionGuide(data: GameData, base: BaseItem, item: ItemState, targ
   const unrevealed = item.explicits.filter((m) => m.unrevealed);
   if (!item.corrupted && unrevealed.length === 0) {
     if (item.explicits.some((m) => m.desecrated)) return make("restart", "putrefaction_has_desecrated");
-    if ((item.itemLevel ?? 0) < target.itemLevel) return make("restart", "item_level_too_low");
+    if (itemLevelBlocks(data, base, item.itemLevel ?? 0, target)) return make("restart", "item_level_too_low");
     if (item.rarity !== "Rare") return make("go", "putrefaction_prepare_rare", [{ key: "alch", omens: [] }]);
     if ((item.quality ?? 0) < 20) return make("go", "putrefaction_prepare_quality", [{ key: "scrap", omens: [] }]);
     return make("go", "putrefaction_apply", [{ key: boneFor(base), omens: ["Omen of Putrefaction"] }], target.mods);

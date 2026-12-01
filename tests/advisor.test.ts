@@ -307,3 +307,14 @@ describe("impossible targets", () => {
     }
   });
 });
+
+describe("item level vs goal", () => {
+  it("accepts a lower item level when the wanted tiers still unlock", () => {
+    const r = RECIPES.find((x) => x.id === "AR-putrefaction-es-helmet")!;
+    const t = { ...recipeToTarget(data, r).target!, itemLevel: 82 };
+    const base = data.basesById.get(t.baseId)!;
+    const it80 = { ...item("Rare", []), itemLevel: 80, quality: 20 };
+    expect(advise(data, it80, t).why).not.toBe("item_level_too_low");
+    expect(compareToTarget(data, base, it80, t).blockers).not.toContain("item_level_too_low");
+  });
+});

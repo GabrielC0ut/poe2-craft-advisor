@@ -60,7 +60,10 @@ let history = [];
 try { history = JSON.parse(await readFile(path, "utf8")); }
 catch (err) { if (err.code !== "ENOENT") throw err; }
 const hour = checked.slice(0,13);
-history = history.filter(s => s.league === league && s.checked.slice(0,13) !== hour).slice(-167);
+// Keep 30 days (720 hourly snapshots). Only the last 24 keep their bulky build sample; older ones
+// keep prices (rows, materials) for the history charts, so the file stays small.
+history = history.filter(s => s.league === league && s.checked.slice(0,13) !== hour).slice(-719)
+  .map((s, i, all) => i < all.length - 23 ? {league: s.league, unit: s.unit, checked: s.checked, rows: s.rows, materials: s.materials} : s);
 const previous = history.at(-1);
 const sales = JSON.parse(await readFile(new URL("./sales.json", import.meta.url), "utf8"));
 const usage = await buildUsage(league, checked, previous);

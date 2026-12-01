@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { costOfSteps, filtersForTarget, formatPrice, RECIPES, recipeToTarget, type Recipe } from "../../engine";
+import { costOfSteps, filtersForTarget, formatPrice, recipeToTarget, type Recipe } from "../../engine";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { usePrices } from "../priceStore";
 import { saveTarget } from "../targetStore";
+import { deleteCustomRecipe, useAllRecipes } from "../customRecipes";
 import { MarketCheck } from "./MarketCheck";
 
 export function LuckChips({ r }: { r: Recipe }) {
@@ -21,11 +22,12 @@ export function LuckChips({ r }: { r: Recipe }) {
 export function RecipesTab({ onUse }: { onUse: () => void }) {
   const { t } = useI18n();
   const prices = usePrices();
-  const [open, setOpen] = useState<string | null>(RECIPES[0]?.id ?? null);
+  const all = useAllRecipes();
+  const [open, setOpen] = useState<string | null>(all[0]?.id ?? null);
   return (
     <div className="panel-stack">
       <p className="muted small">{t("recipes.intro")}</p>
-      {RECIPES.map((r) => {
+      {all.map((r) => {
         const { target } = recipeToTarget(gameData, r);
         const mat = costOfSteps([{ key: "reveal", omens: r.materials }], prices);
         const isOpen = open === r.id;
@@ -74,6 +76,11 @@ export function RecipesTab({ onUse }: { onUse: () => void }) {
                     {t("recipes.use")}
                   </button>
                   {target && <MarketCheck baseName={r.base} filters={filtersForTarget(gameData, target)} prices={prices} />}
+                  {r.customTarget && (
+                    <button className="ghost" onClick={() => deleteCustomRecipe(r.id)}>
+                      {t("recipes.delete")}
+                    </button>
+                  )}
                 </div>
               </>
             )}

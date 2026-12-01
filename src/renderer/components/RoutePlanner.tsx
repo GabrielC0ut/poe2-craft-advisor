@@ -1,0 +1,116 @@
+import { useRef, useState } from "react";
+import { formatPrice, stepItemName, type Recipe, type Target } from "../../engine";
+import type { RouteResult } from "../../engine/simulate";
+import { gameData } from "../gameData";
+import { useI18n } from "../i18n/i18n";
+import type { StringKey } from "../i18n/strings";
+import { usePrices } from "../priceStore";
+import { saveCustomRecipe } from "../customRecipes";
+
+function stepLabel(t: (k: StringKey) => string, s: { key: string; omens: string[] }): string {
+  const main = s.key.startsWith("item:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey);
+  return s.omens.length ? `${s.omens.join(" + ")} + ${main}` : main;
+}
+
+/** Simulates the saved target under different strategies and ranks the routes. */
+export function RoutePlanner({ target }: { target: Target }) {
+  const { t } = useI18n();
+  const prices = usePrices();
+  const [results, setResults] = useState<RouteResult[] | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
+  const worker = useRef<Worker | null>(null);
+
+  const run = () => {
+    worker.current?.terminate();
+    const w = new Worker(new URL("../optimizer.worker.ts", import.meta.url), { type: "module" });
+    worker.current = w;
+    setResults(null);
+    setSaved(null);
+    setProgress("0/6");
+    w.onmessage = (e) => {
+      if (e.data.type === "progress") setProgress(`${e.data.done}/${e.data.total}`);
+      if (e.data.type === "done") {
+        setResults(e.data.results);
+        setProgress(null);
+        w.terminate();
+      }
+    };
+    w.postMessage({ target, prices, runs: 60 });
+  };
+
+  const save = (r: RouteResult) => {
+    const base = gameData.basesById.get(target.baseId)!;
+    const recipe: Recipe = {
+      id: `custom-${Date.now()}`,
+      name: `${target.name || base.name} (${t((r.name === "best" ? "route.best_name" : `route.${r.name}`) as StringKey)})`,
+      base: base.name,
+      itemLevel: target.itemLevel,
+      luck: r.luck,
+      technique: r.typical.some((s) => s.omens.length) ? "moderate" : "easy",
+      materials: [...new Set(r.typical.flatMap((s) => [...s.omens, stepItemName(s.key)].filter((n): n is string => !!n)))],
+      steps: r.typical.map((s) => stepLabel(t, s)),
+      sell: "",
+      source: t("route.source"),
+      sourceUrl: "",
+      confidence: "low",
+      targets: [],
+      customTarget: target,
+    };
+    saveCustomRecipe(recipe);
+    setSaved(r.name);
+  };
+
+  return (
+    <section className="card">
+      <h3>{t("route.title")}</h3>
+      <p className="small muted">{t("route.intro")}</p>
+      <div className="row-actions">
+        <button className="primary" onClick={run} disabled={!!progress}>
+          {progress ? `${t("route.running")} ${progress}` : t("route.run")}
+        </button>
+      </div>
+      {results && (
+        <div className="tw">
+          <table className="opps">
+            <thead>
+              <tr>
+                <th>{t("route.strategy")}</th>
+                <th className="num">{t("route.success")}</th>
+                <th className="num">{t("route.avg")}</th>
+                <th className="num">{t("route.bad")}</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {results.map((r, i) => (
+                <tr key={r.name}>
+                  <td>
+                    <b>{t((r.name === "best" ? "route.best_name" : `route.${r.name}`) as StringKey)}</b> {i === 0 && <span className="pill luck-low">{t("route.best")}</span>}
+                    <div className="chips">
+                      <span className={`pill luck-${r.luck}`}>{t(`luck.${r.luck}` as StringKey)}</span>
+                    </div>
+                    <ol className="route-steps small">
+                      {r.typical.map((s, j) => (
+                        <li key={j}>{stepLabel(t, s)}</li>
+                      ))}
+                    </ol>
+                  </td>
+                  <td className="num">{Math.round(r.successRate * 100)}%</td>
+                  <td className="num">{r.meanCost !== null && prices ? formatPrice(r.meanCost, prices) : "—"}</td>
+                  <td className="num">{r.p90 !== null && prices ? formatPrice(r.p90, prices) : "—"}</td>
+                  <td>
+                    <button className="ghost" onClick={() => save(r)} disabled={r.successRate === 0}>
+                      {saved === r.name ? "✓" : t("route.save")}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="small muted">{t("route.note")}</p>
+        </div>
+      )}
+    </section>
+  );
+}

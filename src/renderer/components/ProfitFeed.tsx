@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { costOfSteps, filtersForTarget, formatPrice, RECIPES, recipeToTarget, type PriceSnapshot } from "../../engine";
+import { costOfSteps, filtersForTarget, formatPrice, recipeToTarget, type PriceSnapshot, type Recipe } from "../../engine";
+import { useAllRecipes } from "../customRecipes";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import { marketKey, useMarket } from "../marketStore";
@@ -49,10 +50,9 @@ declare global {
 }
 
 /** One recipe row: materials per attempt (live prices) vs market (button-driven trade check). */
-function OpportunityRow({ id }: { id: string }) {
+function OpportunityRow({ r }: { r: Recipe }) {
   const { t } = useI18n();
   const prices = usePrices();
-  const r = RECIPES.find((x) => x.id === id)!;
   const { target } = useMemo(() => recipeToTarget(gameData, r), [r]);
   const filters = useMemo(() => (target ? filtersForTarget(gameData, target) : []), [target]);
   const market = useMarket(marketKey(r.base, filters));
@@ -271,6 +271,7 @@ function Watch() {
 }
 
 export function ProfitFeed() {
+  const all = useAllRecipes();
   const { t } = useI18n();
   return (
     <div className="panel-stack">
@@ -289,8 +290,8 @@ export function ProfitFeed() {
               </tr>
             </thead>
             <tbody>
-              {RECIPES.map((r) => (
-                <OpportunityRow key={r.id} id={r.id} />
+              {all.map((r) => (
+                <OpportunityRow key={r.id} r={r} />
               ))}
             </tbody>
           </table>

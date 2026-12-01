@@ -272,17 +272,23 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   const candidates: Candidate[] = [];
 
   // ---- Normal: transmute
-  if (item.rarity === "Normal" || item.explicits.length === 0 && item.rarity !== "Rare") {
-    const c = bestAddVariant(data, base, item, TRANSMUTE_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantedAll, []);
+  if (item.rarity === "Normal" || (item.explicits.length === 0 && item.rarity !== "Rare")) {
+    // Transmutation only works on Normal items; an empty Magic item takes an Augmentation.
+    const variants = item.rarity === "Normal" ? TRANSMUTE_VARIANTS : AUG_VARIANTS;
+    const c = bestAddVariant(data, base, item, variants, { domain: "item", resultRarity: "Magic" }, wantedAll, []);
     if (c) return finish(c, cmp, "start_magic");
     return empty("check", "no_action", cmp);
   }
 
   // ---- Magic
   if (item.rarity === "Magic") {
-    if (bad.length > 0) {
-      // A magic item with a wrong mod: annul it away (or start a new base).
-      const pRemove = bad.filter((m) => !m.fractured).length / item.explicits.filter((m) => !m.fractured).length;
+    // A wrong mod only matters on a magic item when it sits on a side we still need and
+    // that side can't take another mod; otherwise augment the open side and deal with it later.
+    const neededSides = new Set(wantedAll.map((w) => w.side));
+    const blocking = bad.filter((m) => !m.fractured && m.side && neededSides.has(m.side));
+    const openForWanted = wantedAll.some((w) => !item.explicits.some((m) => m.side === w.side));
+    if (blocking.length > 0 && !openForWanted) {
+      const pRemove = blocking.length / item.explicits.filter((m) => !m.fractured).length;
       return finish({ steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [] }, cmp, "remove_bad");
     }
     const sidesOpen: Side[] = [];

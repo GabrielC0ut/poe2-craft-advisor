@@ -38,6 +38,8 @@ export interface Recipe {
   targets: RecipeTargetSpec[];
   /** Special guide flow; default is the normal step-by-step guide. */
   mode?: "putrefaction";
+  /** Recipes made by the route optimizer keep their exact target. */
+  customTarget?: Target;
 }
 
 export const RECIPES: Recipe[] = [
@@ -182,6 +184,7 @@ export const RECIPES: Recipe[] = [
 
 /** Builds a target from a recipe; specs that match nothing on the base are skipped. */
 export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target | null; unmatched: string[] } {
+  if (recipe.customTarget) return { target: { ...recipe.customTarget, recipeId: recipe.id }, unmatched: [] };
   const base = data.findBase(recipe.base);
   if (!base) return { target: null, unmatched: [recipe.base] };
   const ladders = data.ladders(base);

@@ -5,6 +5,7 @@ import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { loadTarget, saveTarget } from "../targetStore";
 import { BasePicker } from "./BasePicker";
+import { RoutePlanner } from "./RoutePlanner";
 
 export function TargetBuilder() {
   const { t } = useI18n();
@@ -116,6 +117,7 @@ export function TargetBuilder() {
           {saved && <span className="ok small">{t("build.saved")}</span>}
         </div>
       </section>
+      {mods.length > 0 && problems.length === 0 && <RoutePlanner target={target} />}
 
       <input id="mod-filter" type="search" placeholder={t("build.filter")} value={filter} onChange={(e) => setFilter(e.target.value)} />
       {sections.map((s) =>

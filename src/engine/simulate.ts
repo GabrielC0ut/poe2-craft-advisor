@@ -191,7 +191,7 @@ export function simulateRoute(
   target: Target,
   prices: PriceSnapshot | null,
   strategy: { name: string; options: AdviseOptions },
-  { runs = 200, maxActions = 80, seed = 1, baseCost = 0 } = {},
+  { runs = 200, maxActions = 150, seed = 1, baseCost = 0 } = {},
 ): RouteResult {
   const base = data.basesById.get(target.baseId)!;
   const r = rng(seed);
@@ -205,11 +205,25 @@ export function simulateRoute(
     let spent = baseCost;
     let done = false;
     let order = 0;
+    let bestHits = 0;
+    let sinceProgress = 0;
     for (let a = 0; a < maxActions; a++) {
       const adv = advise(data, item, target, prices, strategy.options);
       if (adv.verdict === "done") {
         done = true;
         break;
+      }
+      // Real crafters drop a base that stops progressing: no new target mod in 12 actions -> fresh base.
+      const hits = adv.comparison.progress.filter((p) => p.status === "hit").length;
+      if (hits > bestHits) {
+        bestHits = hits;
+        sinceProgress = 0;
+      } else if (++sinceProgress > 12) {
+        item = startItem(data, target);
+        spent += baseCost;
+        bestHits = 0;
+        sinceProgress = 0;
+        continue;
       }
       if (adv.verdict !== "go" || !adv.steps.length) {
         // Bricked or stuck: buy a fresh base and start over.

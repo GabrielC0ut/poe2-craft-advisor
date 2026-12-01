@@ -221,3 +221,20 @@ describe("putrefaction recipe flow", () => {
     expect(advise(data, it2, putre()).verdict).toBe("restart");
   });
 });
+
+import { simulateRoute, applyStep, rng } from "../src/engine/simulate";
+describe("route simulator", () => {
+  it("simulates a simple target to completion most of the time", () => {
+    const life = topMod("prefix", "maximum Life");
+    const res = simulateRoute(data, target([life]), null, { name: "best", options: {} }, { runs: 20, maxActions: 40 });
+    expect(res.successRate).toBeGreaterThan(0.5);
+    expect(res.unsupported).toBe(0);
+  });
+  it("an exalt with a suffix omen adds a suffix", () => {
+    const base = data.findBase(BASE)!;
+    const r = rng(7);
+    const out = applyStep(data, base, item("Rare", []), { key: "exalt", omens: ["Omen of Dextral Exaltation"] }, target([]), r)!;
+    expect(out.explicits).toHaveLength(1);
+    expect(out.explicits[0]!.side).toBe("suffix");
+  });
+});

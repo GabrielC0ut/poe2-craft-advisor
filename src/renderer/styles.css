@@ -226,7 +226,6 @@ html:has(.overlay-root), html:has(.overlay-root) body { background: transparent;
 .overlay-root.compact .ov-body { padding: 6px; gap: 6px; }
 
 /* Start tab, step headings, keycaps */
-.tab-icon { opacity: 0.8; }
 kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--edge); border-bottom-width: 3px; border-radius: 5px; background: var(--panel-2); color: var(--ink); font: 600 12px/1.4 var(--font); text-align: center; }
 .keys { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; }

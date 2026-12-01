@@ -13,9 +13,7 @@ import { loadTarget } from "./targetStore";
 
 type Tab = "home" | "profit" | "build" | "item" | "recipes" | "browser" | "settings";
 
-const TABS: Array<[Tab, string]> = [
-  ["home", "⌂"], ["build", "✎"], ["item", "⚒"], ["recipes", "📜"], ["profit", "◈"], ["browser", "☰"], ["settings", "⚙"],
-];
+const TABS: Tab[] = ["home", "build", "item", "recipes", "profit", "browser", "settings"];
 
 export function App() {
   const { t } = useI18n();
@@ -31,9 +29,9 @@ export function App() {
       <header className="topbar">
         <h1>{t("app.title")}</h1>
         <nav role="tablist">
-          {TABS.map(([k, icon]) => (
+          {TABS.map((k) => (
             <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
-              <span className="tab-icon" aria-hidden>{icon}</span> {t(`tab.${k}`)}
+              {t(`tab.${k}`)}
             </button>
           ))}
         </nav>

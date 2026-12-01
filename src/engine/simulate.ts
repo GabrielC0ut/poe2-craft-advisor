@@ -254,8 +254,10 @@ export function simulateRoute(
       // Fracture strategy: lock a wanted mod as soon as fracturing is likely to hit one
       // (rare, 4+ mods, at least half of the visible ones wanted). A wrong lock ruins the base.
       if (strategy.options.fracture && item.rarity === "Rare" && !item.explicits.some((m) => m.fractured) && item.explicits.length >= 4) {
-        const wantedMods = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && !p.itemMod.crafted && !p.itemMod.desecrated).map((p) => p.itemMod!);
-        const visible = item.explicits.filter((m) => !m.unrevealed);
+        // Eligible for the fracture draw: revealed normal or crafted mods. Desecrated (bone) and
+        // unrevealed mods count toward the 4-mod minimum but are never chosen (reported, §1 of the audit).
+        const wantedMods = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && !p.itemMod.desecrated && !p.itemMod.unrevealed).map((p) => p.itemMod!);
+        const visible = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
         if (wantedMods.length && wantedMods.length * 2 >= visible.length) {
           const pick = visible[Math.floor(r() * visible.length)]!;
           spent += costOfSteps([{ key: "fracture", omens: [] }], prices).divine ?? 0;

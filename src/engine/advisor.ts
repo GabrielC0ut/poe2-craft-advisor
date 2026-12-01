@@ -640,11 +640,13 @@ function fractureOption(item: ItemState, adv: Advice): { chance: number } | unde
   if (adv.verdict !== "go" || item.rarity !== "Rare") return undefined;
   const risky = adv.steps.some((s) => RISKY.has(s.key) || s.key.startsWith("chaos") || s.key.startsWith("item:Perfect") || s.key.includes("Alloy"));
   if (!risky) return undefined;
-  const mods = item.explicits.filter((m) => !m.unrevealed);
-  if (mods.length < 4 || mods.some((m) => m.fractured)) return undefined;
-  const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod).length;
-  if (!hits) return undefined;
-  return { chance: hits / mods.length };
+  // All explicits (unrevealed included) count toward the 4-mod minimum; only revealed
+  // non-desecrated mods can be chosen (audit §1, reported).
+  if (item.explicits.length < 4 || item.explicits.some((m) => m.fractured)) return undefined;
+  const eligible = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
+  const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && eligible.includes(p.itemMod)).length;
+  if (!hits || !eligible.length) return undefined;
+  return { chance: hits / eligible.length };
 }
 
 export { tierOfItemMod };

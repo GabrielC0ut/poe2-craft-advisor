@@ -109,8 +109,11 @@ export const CATALYST_TAGS: Record<string, string[]> = {
   Skittering: ["speed"],
   Adaptive: ["attribute"],
 };
-/** Catalysts needed for 20% quality (estimate) and the weight multiplier at 20% (creator estimate ≈ ×2). */
-export const CATALYSTS_PER_USE = 10;
+/**
+ * Catalysts for 0→20% quality on an ilvl 82 rare ring/amulet: best available estimate 20
+ * (docs/research/gpt/0.5.5-crafting-market-audit.md §1). Multiplier ≈ ×2 is an unconfirmed creator estimate.
+ */
+export const CATALYSTS_PER_USE = 20;
 export const CATALYST_MULT = 2;
 
 /** Catalyst in a step's omens, e.g. "10× Refined Flesh Catalyst" -> its tags. */

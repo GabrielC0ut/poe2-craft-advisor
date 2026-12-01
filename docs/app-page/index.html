@@ -101,6 +101,7 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
     <div class="card"><h3>Affix browser</h3><p>Every prefix and suffix a base can roll, its tiers and estimated weight, and what blocks what.</p></div>
     <div class="card"><h3>Profit calculator</h3><p>Cost to craft against market value, expected profit and chance of loss, priced from live feeds.</p></div>
     <div class="card"><h3>Profit Finder</h3><p>Ranks what is profitable to craft this league, with chance of loss, competition, how fast it sells, and how much luck and skill the craft needs.</p></div>
+    <div class="card"><h3>Learns from you</h3><p>Every Ctrl+D after the suggested orb is logged. Mods that roll more or less than expected get corrected odds, and your real spend and profit per craft are tracked. Share journals with friends to learn faster.</p></div>
     <div class="card"><h3>Recipe library</h3><p>The best methods from YouTubers and guides, encoded as steps the planner can run and price.</p></div>
   </div>
 </section>
@@ -115,8 +116,8 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
       <tr><td>3. Open questions</td><td>Vaal and Chance odds, omen stacking, Well of Souls, item text</td><td><span class="pill ok">Done, gaps flagged</span></td></tr>
       <tr><td>4. GitHub project</td><td>Repo with notes, data, spec, plan and code (<a href="https://github.com/GabrielC0ut/poe2-craft-advisor" target="_blank" rel="noopener">GitHub</a>)</td><td><span class="pill ok">Done</span></td></tr>
       <tr><td>4b. Outside review</td><td>ChatGPT review of rules and recipes, checked against poe2db and merged</td><td><span class="pill ok">Done</span></td></tr>
-      <tr><td>5. Engine</td><td>Data pipeline, item parser, mod pool and affix browser done; currency rules and simulator next</td><td><span class="pill warn">In progress</span></td></tr>
-      <tr><td>6. Overlay app</td><td>Window, hotkey, item reader, affix browser, English and Portuguese, Windows build; planner and advisor next</td><td><span class="pill warn">In progress</span></td></tr>
+      <tr><td>5. Engine</td><td>Parser, mod pool, guide, route optimizer (Monte Carlo), learning from real crafts</td><td><span class="pill ok">Done</span></td></tr>
+      <tr><td>6. Overlay app</td><td>Tray app, Ctrl+D overlay, Start/Plan/Craft tabs, English and Portuguese, Windows build; in-game test pending</td><td><span class="pill warn">Testing</span></td></tr>
       <tr><td>6b. Profit Finder</td><td>Ranks profitable crafts this league: craft cost vs market price, risk, competition, sell speed</td><td><span class="pill warn">Designed</span></td></tr>
       <tr><td>7. 1.0 update</td><td>Refresh data and rules after Dec 11 patch</td><td><span class="pill todo">Planned</span></td></tr>
     </tbody>
@@ -138,6 +139,7 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
 <section aria-labelledby="h-log">
   <h2 id="h-log">Changelog</h2>
   <div class="log">
+    <div class="entry"><time datetime="2026-12-01T09:00">Dec 1, 2026</time><div>The app now learns from your crafts: each orb result corrects the mod odds, and the new Start tab shows what it learned, your hit rate vs the guide, money spent and profit on sold items (export and import journals with friends). Clearer UI: 3-step how-to, numbered steps when planning, shorter tabs, a glossary. Five new recipes from recent videos (Keyson, MazBro, Belton, Diztoh), and the optimizer can start from a bought or fractured base.</div></div>
     <div class="entry"><time datetime="2026-12-01T05:00">Dec 1, 2026</time><div>One-click download: every build is published as the latest release. The guide now follows the Putrefaction flow step by step, and checks the market automatically to show 'Sell now' vs 'Average if you keep going' (switches to 'Sell it' when selling pays more).</div></div>
     <div class="entry"><time datetime="2026-12-01T04:00">Dec 1, 2026</time><div>Recipes tab (6 proven crafts, one click to set as target), Profit Finder (materials per attempt vs market price, plus the hourly scanner with sale-batch profits), sell price checks from the trade site, optional Fracturing Orb hint, jewel mods fixed, and wide/compact layouts in Settings.</div></div>
     <div class="entry"><time datetime="2026-12-01T02:00">Dec 1, 2026</time><div>One-key capture: hover an item in game and press Ctrl+D. Guide now uses essences, alloys and liquid emotions. Live poe.ninja prices on each PC: cost per try, expected cost to hit, and the cheapest path is chosen (avoids costly omens when a cheap path does the same). Profit feed works without extra tools.</div></div>

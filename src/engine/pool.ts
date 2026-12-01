@@ -20,6 +20,8 @@ export interface AddAction {
   lordTag?: string;
   /** Rarity of the item after the action; magic items hold 1 prefix + 1 suffix. Default Rare. */
   resultRarity?: "Magic" | "Rare";
+  /** Catalysing Exaltation: mods with any of these tags weigh `mult` times more (catalyst quality). */
+  catalyst?: { tags: string[]; mult: number };
 }
 
 export type ExclusionReason =
@@ -165,7 +167,9 @@ function buildPoolUncached(data: GameData, base: BaseItem, item: ItemState, acti
   const eligible = entries.filter((e) => !e.excluded);
   const weightsKnown = eligible.length > 0 && eligible.every((e) => e.weight !== null && !e.weightIsPlaceholder);
   // Unknown weights fall back to equal weights (flagged via weightsKnown=false).
-  const w = (e: PoolEntry) => (weightsKnown ? (e.weight as number) : 1);
+  const cat = action.catalyst;
+  const boost = (e: PoolEntry) => (cat && e.mod.tags.some((t) => cat.tags.includes(t)) ? cat.mult : 1);
+  const w = (e: PoolEntry) => (weightsKnown ? (e.weight as number) : 1) * boost(e);
   const total = eligible.reduce((s, e) => s + w(e), 0);
   if (check.legal && total > 0) for (const e of eligible) e.probability = w(e) / total;
 

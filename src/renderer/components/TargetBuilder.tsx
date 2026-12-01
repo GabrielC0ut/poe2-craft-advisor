@@ -93,6 +93,16 @@ export function TargetBuilder() {
                 <button className={`chip-toggle ${m.required ? "on" : ""}`} onClick={() => update(m.family, { required: !m.required })}>
                   {m.required ? t("build.required") : t("build.optional")}
                 </button>
+                <button
+                  className={`chip-toggle ${m.start ? "on" : ""}`}
+                  title={t("build.start.hint")}
+                  onClick={() => {
+                    const next = m.start === undefined ? "bought" : m.start === "bought" ? "fractured" : undefined;
+                    update(m.family, { start: next });
+                  }}
+                >
+                  {t(m.start === "bought" ? "build.start.bought" : m.start === "fractured" ? "build.start.fractured" : "build.start.none")}
+                </button>
                 <button className="icon-btn" aria-label="remove" onClick={() => toggle(m.family, m.side, m.label, tiers)}>
                   ×
                 </button>

@@ -19,6 +19,7 @@ export interface PriceSnapshot {
 
 /** English item names for guide step keys (the game and poe.ninja use these). */
 export const STEP_ITEM_NAMES: Record<string, string | null> = {
+  fracture: "Fracturing Orb",
   transmute: "Orb of Transmutation",
   transmute_greater: "Greater Orb of Transmutation",
   transmute_perfect: "Perfect Orb of Transmutation",
@@ -59,9 +60,13 @@ export function costOfSteps(steps: StepItem[], prices: PriceSnapshot | null): St
   const missing: string[] = [];
   for (const s of steps) {
     const names = [...s.omens, stepItemName(s.key)].filter((n): n is string => !!n);
-    for (const n of names) {
+    for (const raw of names) {
+      // "10× Flesh Catalyst" = ten of that item.
+      const m = /^(\d+)× (.+)$/.exec(raw);
+      const n = m ? m[2]! : raw;
+      const qty = m ? Number(m[1]) : 1;
       const p = prices.items[n];
-      if (p) total += p.divine;
+      if (p) total += p.divine * qty;
       else missing.push(n);
     }
   }
@@ -82,4 +87,35 @@ export function iconUrl(entry: PriceEntry | undefined): string | null {
 /** Inventory icon of a base item (poe2db CDN), or null when the art is unknown. */
 export function baseIconUrl(base: { art?: string } | undefined): string | null {
   return base?.art ? `https://cdn.poe2db.tw/image/${base.art}.webp` : null;
+}
+
+/**
+ * Catalysts and the mod tags they favour with Omen of Catalysing Exaltation.
+ * Ordinary catalysts: rings and amulets. Refined: jewels. (docs/CRAFTING_RULES.md §4)
+ */
+export const CATALYST_TAGS: Record<string, string[]> = {
+  Flesh: ["life"],
+  Neural: ["mana"],
+  Carapace: ["defences"],
+  "Uul-Netol's": ["physical"],
+  "Xoph's": ["fire"],
+  "Tul's": ["cold"],
+  "Esh's": ["lightning"],
+  "Chayula's": ["chaos"],
+  Reaver: ["attack"],
+  Sibilant: ["caster"],
+  Skittering: ["speed"],
+  Adaptive: ["attribute"],
+};
+/** Catalysts needed for 20% quality (estimate) and the weight multiplier at 20% (creator estimate ≈ ×2). */
+export const CATALYSTS_PER_USE = 10;
+export const CATALYST_MULT = 2;
+
+/** Catalyst in a step's omens, e.g. "10× Refined Flesh Catalyst" -> its tags. */
+export function catalystOf(omens: string[]): { tags: string[]; mult: number } | undefined {
+  for (const o of omens) {
+    const m = /^\d+× (?:Refined )?(.+) Catalyst$/.exec(o);
+    if (m && CATALYST_TAGS[m[1]!]) return { tags: CATALYST_TAGS[m[1]!]!, mult: CATALYST_MULT };
+  }
+  return undefined;
 }

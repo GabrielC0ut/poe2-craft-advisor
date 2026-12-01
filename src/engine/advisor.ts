@@ -1,3 +1,4 @@
+import { CATALYST_MULT, CATALYST_TAGS, CATALYSTS_PER_USE } from "./prices";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -27,6 +28,8 @@ export interface AdviseOptions {
   orbs?: "any" | "plain" | "no_perfect";
   /** Budget mode: no Chaos or Annulment (when the base is stuck, start a fresh one). */
   noRemoval?: boolean;
+  /** Simulator only: Fracturing Orb once a rare has 4+ mods and half of them are wanted. */
+  fracture?: boolean;
 }
 let activeOpts: AdviseOptions = {};
 
@@ -217,6 +220,35 @@ function bestAddVariant(
   return best;
 }
 
+/**
+ * Catalysing Exaltation: catalyst quality (rings/amulets; refined catalysts on jewels) makes mods
+ * of the catalyst's type more likely on the next Exalt. Stacks with the side omens.
+ */
+function catalystCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget, missing: Record<Side, TargetMod[]>): Candidate[] {
+  const jewel = base.itemClass === "Jewel";
+  if (!jewel && base.itemClass !== "Ring" && base.itemClass !== "Amulet") return [];
+  const out: Candidate[] = [];
+  for (const side of ["prefix", "suffix"] as Side[]) {
+    const open = side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes;
+    if (!open || !missing[side].length) continue;
+    const wantedTags = new Set(
+      missing[side].flatMap((w) => data.ladders(base).get(w.family)?.[0]?.tags ?? []),
+    );
+    for (const [name, tags] of Object.entries(CATALYST_TAGS)) {
+      if (!tags.some((t) => wantedTags.has(t))) continue;
+      const catalyst = `${CATALYSTS_PER_USE}× ${jewel ? "Refined " : ""}${name} Catalyst`;
+      const c = bestAddVariant(
+        data, base, item, EXALT_VARIANTS,
+        { domain: "item", side, catalyst: { tags, mult: CATALYST_MULT } },
+        missing[side],
+        ["Omen of Catalysing Exaltation", catalyst, sideOmen("exalt", side)],
+      );
+      if (c) out.push(c);
+    }
+  }
+  return out;
+}
+
 function missingBySide(cmp: ItemVsTarget): Record<Side, TargetMod[]> {
   const out: Record<Side, TargetMod[]> = { prefix: [], suffix: [] };
   for (const p of cmp.progress) {
@@ -344,6 +376,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item" }, wantedAll, []);
     if (c) candidates.push(c);
   }
+  candidates.push(...catalystCandidates(data, base, item, cmp, missing));
 
   // ---- Desecrated targets: bone + Necromancy (+ Abyssal Echoes)
   if (desecratedMissing.length && !item.explicits.some((m) => m.desecrated)) {

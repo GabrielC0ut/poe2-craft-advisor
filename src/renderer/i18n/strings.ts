@@ -401,6 +401,12 @@ const en = {
   "mine.byType": "By craft",
   "mine.avgSpent": "avg spent",
   "mine.avgProfit": "avg profit",
+  "route.fracture": "Fracture a key mod early",
+  "act.fracture": "Fracturing Orb",
+  "build.start.none": "Craft it",
+  "build.start.bought": "Buy base with it",
+  "build.start.fractured": "Buy it fractured",
+  "build.start.hint": "Craft it / Buy base with it / Buy it fractured: buying the hardest mod on the base is often cheapest. The route planner then starts from that base (base price not included).",
 };
 
 
@@ -803,6 +809,12 @@ const ptBR: Record<StringKey, string> = {
   "mine.byType": "Por craft",
   "mine.avgSpent": "gasto médio",
   "mine.avgProfit": "lucro médio",
+  "route.fracture": "Fraturar um mod-chave cedo",
+  "act.fracture": "Fracturing Orb",
+  "build.start.none": "Craftar",
+  "build.start.bought": "Comprar base com ele",
+  "build.start.fractured": "Comprar fraturado",
+  "build.start.hint": "Craftar / Comprar base com ele / Comprar fraturado: comprar a base já com o mod mais difícil costuma ser mais barato. O planejador de rota começa dessa base (preço da base não incluído).",
 };
 
 

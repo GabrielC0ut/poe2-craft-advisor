@@ -278,3 +278,14 @@ describe("budget route", () => {
     expect(res.costPerItem).not.toBeUndefined();
   });
 });
+
+describe("catalysing exaltation", () => {
+  it("raises the chance of mods with the catalyst's tag", () => {
+    const ring = data.findBase("Gold Ring")!;
+    const it0 = { ...item("Rare", []), baseName: ring.name, baseId: ring.id, itemClass: ring.itemClass };
+    const plain = buildPool(data, ring, it0, { domain: "item", side: "prefix" });
+    const cat = buildPool(data, ring, it0, { domain: "item", side: "prefix", catalyst: { tags: ["life"], mult: 2 } });
+    const life = (p: typeof plain) => p.entries.filter((e) => e.mod.tags.includes("life") && e.probability).reduce((s, e) => s + e.probability!, 0);
+    expect(life(cat)).toBeGreaterThan(life(plain));
+  });
+});

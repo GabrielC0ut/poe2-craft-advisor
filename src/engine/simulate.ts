@@ -1,3 +1,4 @@
+import { catalystOf } from "./prices";
 /**
  * Route optimizer: simulates crafting a target many times, following the guide's advice
  * under different strategies, and ranks the strategies by cost and luck.
@@ -75,6 +76,8 @@ export function addActionForStep(step: StepItem): AddAction | null {
   const min = minLevelOf(step.key);
   const a = (x: AddAction): AddAction => (min ? { ...x, minModLevel: min } : x);
   const k = step.key;
+  const catalyst = catalystOf(step.omens);
+  if (catalyst && k.startsWith("exalt")) return a({ domain: "item", ...(side ? { side } : {}), catalyst });
   if (k.startsWith("transmute") || k.startsWith("aug")) return a({ domain: "item", resultRarity: "Magic" });
   if (k.startsWith("regal") || k.startsWith("exalt")) return a({ domain: "item", ...(side ? { side } : {}) });
   if (k === "chaos") return a({ domain: "item" });
@@ -99,7 +102,8 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   if (key.startsWith("aug")) return add(item, withMin({ domain: "item", resultRarity: "Magic" }));
   if (key.startsWith("regal")) return add({ ...item, rarity: "Rare" }, withMin({ domain: "item", ...(side ? { side } : {}) }));
   if (key.startsWith("exalt")) {
-    let it = add(item, withMin({ domain: "item", ...(side ? { side } : {}) }));
+    const catalyst = catalystOf(step.omens);
+    let it = add(item, withMin({ domain: "item", ...(side ? { side } : {}), ...(catalyst ? { catalyst } : {}) }));
     if (step.omens.includes("Omen of Greater Exaltation")) it = add(it, withMin({ domain: "item", ...(side ? { side } : {}) }));
     return it;
   }
@@ -184,6 +188,7 @@ export const STRATEGIES: Array<{ name: string; options: AdviseOptions }> = [
   { name: "plain_orbs", options: { orbs: "plain", omens: false } },
   { name: "no_perfect", options: { orbs: "no_perfect" } },
   { name: "budget", options: { noRemoval: true, orbs: "no_perfect" } },
+  { name: "fracture", options: { fracture: true } },
 ];
 
 function quantile(sorted: number[], q: number): number | null {
@@ -241,6 +246,30 @@ export function simulateRoute(
       if (adv.verdict === "done") {
         done = true;
         break;
+      }
+      // Fracture strategy: lock a wanted mod as soon as fracturing is likely to hit one
+      // (rare, 4+ mods, at least half of the visible ones wanted). A wrong lock ruins the base.
+      if (strategy.options.fracture && item.rarity === "Rare" && !item.explicits.some((m) => m.fractured) && item.explicits.length >= 4) {
+        const wantedMods = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && !p.itemMod.crafted && !p.itemMod.desecrated).map((p) => p.itemMod!);
+        const visible = item.explicits.filter((m) => !m.unrevealed);
+        if (wantedMods.length && wantedMods.length * 2 >= visible.length) {
+          const pick = visible[Math.floor(r() * visible.length)]!;
+          spent += costOfSteps([{ key: "fracture", omens: [] }], prices).divine ?? 0;
+          actions++;
+          if (!wantedMods.includes(pick)) {
+            item = startItem(data, target);
+            spent += baseCost;
+            bestHits = 0;
+            sinceProgress = 0;
+            continue;
+          }
+          item = { ...item, fracturedItem: true, explicits: item.explicits.map((m) => (m === pick ? { ...m, fractured: true } : m)) };
+          const k = "fracture|";
+          const e = firstSteps.get(k);
+          if (e) e.count++;
+          else firstSteps.set(k, { step: { key: "fracture", omens: [] }, count: 1, order: order++ });
+          continue;
+        }
       }
       // Real crafters drop a base that stops progressing: no new target mod in 12 actions -> fresh base.
       const hits = adv.comparison.progress.filter((p) => p.status === "hit").length;

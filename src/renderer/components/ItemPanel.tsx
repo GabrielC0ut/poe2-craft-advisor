@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { advise, buildPool, costOfSteps, filtersForItem, filtersForTarget, parseItemText, type ItemMod, type ItemState } from "../../engine";
-import { autoCheck, marketKey, useMarket } from "../marketStore";
+import { buildPool, type ItemMod } from "../../engine";
+import { useGuide } from "../useGuide";
 import { MarketCheck } from "./MarketCheck";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
@@ -8,8 +8,6 @@ import type { StringKey } from "../i18n/strings";
 import { ActionPicker, toAction, type ActionChoice } from "./ActionPicker";
 import { PoolView } from "./PoolView";
 import { GuideCard } from "./GuideCard";
-import { useTarget } from "../targetStore";
-import { usePrices } from "../priceStore";
 
 function ModLine({ m }: { m: ItemMod }) {
   const { t } = useI18n();
@@ -56,32 +54,10 @@ export function ItemPanel() {
   const [choice, setChoice] = useState<ActionChoice>({ presetId: "exalt", side: "" });
 
   useEffect(() => window.advisor?.onItemText((txt) => setText(txt)), []);
+  useEffect(() => window.advisor?.onItemTextQuiet?.((txt) => setText(txt)), []);
 
-  const item: ItemState | null = useMemo(() => (text.trim() ? parseItemText(text, gameData) : null), [text]);
-  const base = item?.baseId ? gameData.basesById.get(item.baseId) : undefined;
+  const { item, base, target, prices, advice, sell, itemFilters } = useGuide(text);
   const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
-  const target = useTarget();
-  const prices = usePrices();
-  const advice = useMemo(() => (item && target ? advise(gameData, item, target, prices) : null), [item, target, prices]);
-
-  // Sell now vs keep going: market value of this item and of the finished target (auto, throttled).
-  const itemFilters = useMemo(() => (item && item.rarity === "Rare" ? filtersForItem(item) : []), [item]);
-  const targetBaseName = target ? gameData.basesById.get(target.baseId)?.name ?? "" : "";
-  const targetFilters = useMemo(() => (target ? filtersForTarget(gameData, target) : []), [target]);
-  useEffect(() => {
-    if (item?.baseName && itemFilters.length && advice?.verdict === "go") autoCheck(item.baseName, itemFilters);
-    if (targetBaseName && targetFilters.length && advice?.verdict === "go") autoCheck(targetBaseName, targetFilters);
-  }, [item, itemFilters, targetBaseName, targetFilters, advice?.verdict]);
-  const nowAns = useMarket(item?.baseName ? marketKey(item.baseName, itemFilters) : "");
-  const targetAns = useMarket(marketKey(targetBaseName, targetFilters));
-  const sell = useMemo(() => {
-    const now = nowAns && nowAns.ok ? nowAns.median : null;
-    const done = targetAns && targetAns.ok ? targetAns.median : null;
-    if (!advice || advice.verdict !== "go" || advice.chance === null || now === null || done === null || !prices) return { now, done, keep: null, sellBetter: false };
-    const cost = costOfSteps(advice.steps, prices).divine ?? 0;
-    const keep = advice.chance * done + (1 - advice.chance) * now - cost;
-    return { now, done, keep, sellBetter: keep < now };
-  }, [nowAns, targetAns, advice, prices]);
 
   const isMagic = item?.rarity === "Magic";
   const maxP = base ? (isMagic ? 1 : base.maxPrefixes) : 3;
@@ -149,7 +125,7 @@ export function ItemPanel() {
           </div>
           {item.baseName && item.rarity === "Rare" && (
             <div className="pad-box">
-              <MarketCheck baseName={item.baseName} filters={filtersForItem(item)} prices={prices} label={t("market.sellCheck")} />
+              <MarketCheck baseName={item.baseName} filters={itemFilters} prices={prices} label={t("market.sellCheck")} />
             </div>
           )}
           {item.runeLines.length > 0 && (

@@ -15,6 +15,30 @@ import { costOfSteps, type PriceSnapshot } from "./prices";
 /** Prices for the current advise() call; null = rank by chance only. */
 let activePrices: PriceSnapshot | null = null;
 
+/** Strategy switches used by the route optimizer to compare different ways of crafting. */
+export interface AdviseOptions {
+  /** Allow omens (side omens, Whittling, Erasure, Light, Echoes...). Default true. */
+  omens?: boolean;
+  /** Allow essences, alloys, liquid emotions. Default true. */
+  crafts?: boolean;
+  /** Allow desecration (bones). Default true. */
+  desecration?: boolean;
+  /** "plain" = only normal orbs; "no_perfect" = skip Perfect orbs; "any" (default). */
+  orbs?: "any" | "plain" | "no_perfect";
+}
+let activeOpts: AdviseOptions = {};
+
+function allowed(steps: StepItem[]): boolean {
+  for (const s of steps) {
+    if (activeOpts.omens === false && s.omens.length) return false;
+    if (activeOpts.crafts === false && s.key.startsWith("item:")) return false;
+    if (activeOpts.desecration === false && s.key.startsWith("bone_")) return false;
+    if (activeOpts.orbs === "plain" && /_(greater|perfect)$/.test(s.key)) return false;
+    if (activeOpts.orbs === "no_perfect" && /_perfect$/.test(s.key)) return false;
+  }
+  return true;
+}
+
 /** Expected cost to hit in Divine (cost per try / chance), or null when not priceable. */
 function expectedCost(c: { steps: StepItem[]; chance: number }): number | null {
   if (!activePrices || c.chance <= 0) return null;
@@ -181,6 +205,7 @@ function bestAddVariant(
     if (!pool.check.legal) continue;
     const chance = hitChance(pool, wanted);
     const cand: Candidate = { steps: [{ key: v.key, omens }], chance, estimated: !pool.weightsKnown, aim: wanted };
+    if (!allowed(cand.steps)) continue;
     if (!best) best = cand;
     else if (activePrices && expectedCost(cand) !== null && expectedCost(best) !== null) {
       if (score(cand) < score(best)) best = cand;
@@ -200,14 +225,22 @@ function missingBySide(cmp: ItemVsTarget): Record<Side, TargetMod[]> {
   return out;
 }
 
-export function advise(data: GameData, item: ItemState, target: Target, prices: PriceSnapshot | null = null): Advice {
+export function advise(
+  data: GameData,
+  item: ItemState,
+  target: Target,
+  prices: PriceSnapshot | null = null,
+  opts: AdviseOptions = {},
+): Advice {
   activePrices = prices;
+  activeOpts = opts;
   try {
     const adv = adviseInner(data, item, target);
     adv.protect = fractureOption(item, adv);
     return adv;
   } finally {
     activePrices = null;
+    activeOpts = {};
   }
 }
 
@@ -263,11 +296,9 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     candidates.push(...craftCandidates(data, base, item, cmp, wantedAll));
     // Regal to rare once the magic part is good.
     const regalWanted = wantedAll;
-    for (const side of [undefined, "prefix", "suffix"] as const) {
-      const omens = side ? [sideOmen("regal", side)] : [];
-      const want = side ? regalWanted.filter((w) => w.side === side) : regalWanted;
-      if (!want.length) continue;
-      const c = bestAddVariant(data, base, { ...item, rarity: "Rare" }, REGAL_VARIANTS, { domain: "item", ...(side ? { side } : {}) }, want, omens);
+    // Side Coronation omens can no longer be obtained (0.3.0): plain Regal only.
+    if (regalWanted.length) {
+      const c = bestAddVariant(data, base, { ...item, rarity: "Rare" }, REGAL_VARIANTS, { domain: "item" }, regalWanted, []);
       if (c) candidates.push(c);
     }
     return pick(candidates, cmp, "add_target");
@@ -299,7 +330,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
       if (g) candidates.push({ ...g, chance: 1 - (1 - g.chance) ** 2 });
     }
   }
-  if (cmp.openPrefixes && cmp.openSuffixes && wantedAll.length) {
+  if ((cmp.openPrefixes || cmp.openSuffixes) && wantedAll.length) {
     const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item" }, wantedAll, []);
     if (c) candidates.push(c);
   }
@@ -425,7 +456,7 @@ function bestRemoval(
       options.push({ steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, ...steps], chance, estimated, aim: wanted.filter((w) => w.side === side) });
     }
   }
-  return options.sort((a, b) => score(a) - score(b))[0] ?? null;
+  return options.filter((o) => allowed(o.steps)).sort((a, b) => score(a) - score(b))[0] ?? null;
 }
 
 function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
@@ -443,7 +474,7 @@ function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
 }
 
 function pick(cands: Candidate[], cmp: ItemVsTarget, why: string): Advice {
-  const sorted = cands.filter((c) => c.chance > 0).sort((a, b) => score(a) - score(b));
+  const sorted = cands.filter((c) => c.chance > 0 && allowed(c.steps)).sort((a, b) => score(a) - score(b));
   const best = sorted[0];
   if (!best) {
     return { verdict: "check", why: "no_action", steps: [], aim: [], chance: null, tries: null, estimated: false, alternatives: [], comparison: cmp };

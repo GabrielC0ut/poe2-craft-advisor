@@ -19,6 +19,7 @@ export function App() {
     void window.advisor?.setWide?.(layout.wide);
   }, [layout.wide]);
   useEffect(() => window.advisor?.onItemText(() => setTab("item")), []);
+  useEffect(() => window.advisor?.onOpenTab?.((k) => setTab(k as Tab)), []);
   return (
     <div className={`app${layout.wide ? " wide" : ""}${layout.compact ? " compact" : ""}`}>
       <header className="topbar">

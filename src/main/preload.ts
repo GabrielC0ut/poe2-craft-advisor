@@ -6,6 +6,18 @@ contextBridge.exposeInMainWorld("advisor", {
     ipcRenderer.on("item-text", listener);
     return () => ipcRenderer.removeListener("item-text", listener);
   },
+  onItemTextQuiet(cb: (text: string) => void) {
+    const listener = (_e: IpcRendererEvent, text: string) => cb(text);
+    ipcRenderer.on("item-text-quiet", listener);
+    return () => ipcRenderer.removeListener("item-text-quiet", listener);
+  },
+  onOpenTab(cb: (tab: string) => void) {
+    const listener = (_e: IpcRendererEvent, tab: string) => cb(tab);
+    ipcRenderer.on("open-tab", listener);
+    return () => ipcRenderer.removeListener("open-tab", listener);
+  },
+  hideOverlay: () => ipcRenderer.invoke("overlay:hide"),
+  openApp: (tab?: string) => ipcRenderer.invoke("app:open", tab),
   onPrices(cb: (snap: unknown) => void) {
     const listener = (_e: IpcRendererEvent, snap: unknown) => cb(snap);
     ipcRenderer.on("prices", listener);

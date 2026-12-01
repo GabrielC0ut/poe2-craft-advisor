@@ -94,6 +94,20 @@ export function checkAction(base: BaseItem, item: ItemState, action: AddAction):
 }
 
 export function buildPool(data: GameData, base: BaseItem, item: ItemState, action: AddAction): PoolResult {
+  // Same item + same action always gives the same pool: memoise (big speed-up for the simulator).
+  const key = `pool|${base.id}|${item.itemLevel}|${item.rarity}|${item.corrupted}|${item.sanctified}|${item.mirrored}|${item.explicits
+    .map((m) => `${m.modId ?? "?"}:${m.side}:${m.desecrated ? 1 : 0}${m.unrevealed ? "u" : ""}`)
+    .sort()
+    .join(",")}|${JSON.stringify(action)}`;
+  const hit = data.memo.get(key) as PoolResult | undefined;
+  if (hit) return hit;
+  const res = buildPoolUncached(data, base, item, action);
+  if (data.memo.size > 50000) data.memo.clear();
+  data.memo.set(key, res);
+  return res;
+}
+
+function buildPoolUncached(data: GameData, base: BaseItem, item: ItemState, action: AddAction): PoolResult {
   const check = checkAction(base, item, action);
   const ilvl = item.itemLevel ?? 0;
   const { prefix, suffix } = countSides(item);

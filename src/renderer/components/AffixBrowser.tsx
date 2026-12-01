@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { buildPool, type ItemState } from "../../engine";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
+import { LevelInput } from "./LevelInput";
 import { ActionPicker, toAction, type ActionChoice } from "./ActionPicker";
 import { PoolView } from "./PoolView";
 
@@ -55,10 +56,8 @@ export function AffixBrowser() {
           </select>
         </label>
         <label>
-          <span>
-            {t("browser.ilvl")}: <b>{ilvl}</b>
-          </span>
-          <input id="ilvl" type="range" min={1} max={86} value={ilvl} onChange={(e) => setIlvl(Number(e.target.value))} />
+          <span>{t("browser.ilvl")}</span>
+          <LevelInput id="ilvl" value={ilvl} onChange={setIlvl} />
         </label>
       </div>
       <ActionPicker value={choice} onChange={setChoice} filter={(p) => p.needs === "Rare"} />

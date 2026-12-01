@@ -8,6 +8,8 @@ export class GameData {
   readonly basesByName = new Map<string, BaseItem>();
   private spawnCache = new Map<string, ModDef[]>();
   private ladderCache = new Map<string, Map<string, ModDef[]>>();
+  /** Memo for pure, expensive lookups keyed by item signature (used by the pool and simulator). */
+  readonly memo = new Map<string, unknown>();
 
   constructor(raw: EngineData) {
     this.raw = raw;

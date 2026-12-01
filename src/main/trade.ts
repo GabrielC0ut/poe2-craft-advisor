@@ -21,6 +21,7 @@ async function throttled(url: string, init: RequestInit = {}): Promise<Response>
 }
 
 let statIndex: Map<string, string> | null = null;
+let pseudoIndex: Map<string, string> | null = null;
 
 /** Maps stat shapes ("+# to maximum life") to explicit trade stat ids. */
 async function stats(): Promise<Map<string, string>> {
@@ -29,9 +30,10 @@ async function stats(): Promise<Map<string, string>> {
   if (!res.ok) throw new Error(`stats: HTTP ${res.status}`);
   const d = (await res.json()) as { result: Array<{ id: string; entries: Array<{ id: string; text: string }> }> };
   statIndex = new Map();
+  pseudoIndex = new Map();
   for (const group of d.result) {
-    if (group.id !== "explicit") continue;
-    for (const e of group.entries) statIndex.set(statShape(e.text), e.id);
+    if (group.id === "explicit") for (const e of group.entries) statIndex.set(statShape(e.text), e.id);
+    if (group.id === "pseudo") for (const e of group.entries) pseudoIndex.set(e.text.toLowerCase(), e.id);
   }
   return statIndex;
 }
@@ -62,23 +64,69 @@ const CURRENCY_NAMES: Record<string, string> = {
   mirror: "Mirror of Kalandra",
 };
 
-export async function searchTrade(league: string, baseName: string, filters: StatFilter[], prices: PriceSnapshot | null): Promise<TradeResult> {
+const RES = /^\+(\d+(?:\.\d+)?)%? to (Fire|Cold|Lightning|Chaos) Resistance$/i;
+const ALL_RES = /^\+(\d+(?:\.\d+)?)%? to all Elemental Resistances$/i;
+
+function findPseudo(words: string[]): string | null {
+  if (!pseudoIndex) return null;
+  for (const [text, id] of pseudoIndex) if (words.every((w) => text.includes(w))) return id;
+  return null;
+}
+
+/**
+ * "Similar items" search, like the popular overlays: resistances are summed into pseudo
+ * totals, other mods use a lower minimum (85% of the roll), and an item may miss one of
+ * the mods (count group), so the search finds comparable items, not exact copies.
+ */
+export async function searchTrade(
+  league: string,
+  baseName: string,
+  filters: StatFilter[],
+  prices: PriceSnapshot | null,
+  similar = true,
+): Promise<TradeResult> {
   const index = await stats();
   const unmatched: string[] = [];
-  const statFilters = [];
+  const statFilters: Array<{ id: string; value: { min?: number }; disabled: boolean }> = [];
+  let ele = 0;
+  let chaos = 0;
+  const rest: StatFilter[] = [];
+  for (const f of filters) {
+    const clean = f.line.replace(/\([^)]*\)/g, "").trim();
+    const r = similar ? RES.exec(clean) : null;
+    const a = similar ? ALL_RES.exec(clean) : null;
+    if (r) {
+      if (r[2]!.toLowerCase() === "chaos") chaos += Number(r[1]);
+      else ele += Number(r[1]);
+    } else if (a) ele += 3 * Number(a[1]);
+    else rest.push(f);
+  }
+  const eleId = ele ? findPseudo(["total", "elemental resistance"]) : null;
+  const chaosId = chaos ? findPseudo(["total", "chaos resistance"]) : null;
+  if (ele && eleId) statFilters.push({ id: eleId, value: { min: Math.floor(ele * 0.85) }, disabled: false });
+  else if (ele) rest.push(...filters.filter((f) => RES.test(f.line.replace(/\([^)]*\)/g, "").trim()) && !/chaos/i.test(f.line)));
+  if (chaos && chaosId) statFilters.push({ id: chaosId, value: { min: Math.floor(chaos * 0.85) }, disabled: false });
+  else if (chaos) rest.push(...filters.filter((f) => /chaos resistance/i.test(f.line)));
+  filters = rest;
   for (const f of filters) {
     const id = index.get(statShape(f.line));
     if (!id) {
       unmatched.push(f.line);
       continue;
     }
-    statFilters.push({ id, value: f.min !== null ? { min: f.min } : {}, disabled: false });
+    const min = f.min !== null && similar ? Math.floor(f.min * 0.95) : f.min; // filtersForItem already uses 90%
+    statFilters.push({ id, value: min !== null ? { min } : {}, disabled: false });
   }
+  // Similar: allow one missing mod when there are 3+ filters.
+  const stats2 =
+    similar && statFilters.length >= 3
+      ? [{ type: "count", value: { min: statFilters.length - 1 }, filters: statFilters }]
+      : [{ type: "and", filters: statFilters }];
   const query = {
     query: {
       status: { option: "securable" },
       type: baseName,
-      stats: [{ type: "and", filters: statFilters }],
+      stats: stats2,
       filters: { type_filters: { filters: { rarity: { option: "nonunique" } } }, misc_filters: { filters: { corrupted: { option: "false" } } } },
     },
     sort: { price: "asc" },

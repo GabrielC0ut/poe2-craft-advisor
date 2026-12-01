@@ -1,0 +1,265 @@
+/**
+ * Route optimizer: simulates crafting a target many times, following the guide's advice
+ * under different strategies, and ranks the strategies by cost and luck.
+ *
+ * Every random outcome is drawn from the same mod pools and community weight estimates
+ * the guide uses (docs/CRAFTING_RULES.md); unknown odds use the same assumptions, so
+ * results are estimates.
+ */
+import { advise, type AdviseOptions, type StepItem } from "./advisor";
+import { GameData } from "./data";
+import { buildPool, type AddAction } from "./pool";
+import { costOfSteps, type PriceSnapshot } from "./prices";
+import { compareToTarget, type Target } from "./target";
+import type { BaseItem, ItemMod, ItemState, ModDef, Side } from "./types";
+
+/** Small seeded RNG (mulberry32) so results are repeatable. */
+export function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const VARIANT_MIN: Record<string, number> = { greater: 0, perfect: 0 };
+function minLevelOf(key: string): number | undefined {
+  if (/^(transmute|aug)_greater$/.test(key)) return 44;
+  if (/^(transmute|aug)_perfect$/.test(key)) return 70;
+  if (/_greater$/.test(key)) return 35;
+  if (/_perfect$/.test(key)) return 50;
+  void VARIANT_MIN;
+  return undefined;
+}
+
+function toItemMod(data: GameData, base: BaseItem, mod: ModDef, flags: Partial<ItemMod> = {}): ItemMod {
+  return {
+    modId: mod.id, side: mod.side, name: mod.name, tier: data.tierOf(mod, base), tags: mod.tags, lines: [], values: [],
+    fractured: false, desecrated: mod.domain === "desecrated", crafted: false, unrevealed: false, ...flags,
+  };
+}
+
+/** Draws one mod from a pool (weights, equal if unknown); null if nothing can roll. */
+function draw(data: GameData, base: BaseItem, item: ItemState, action: AddAction, r: () => number): ModDef | null {
+  const pool = buildPool(data, base, item, action);
+  if (!pool.check.legal) return null;
+  let x = r();
+  for (const e of pool.entries) {
+    if (e.excluded || e.probability === null) continue;
+    x -= e.probability;
+    if (x <= 0) return e.mod;
+  }
+  const last = pool.entries.filter((e) => !e.excluded).at(-1);
+  return last?.mod ?? null;
+}
+
+function removeRandom(item: ItemState, r: () => number, filter: (m: ItemMod) => boolean): ItemState {
+  const cands = item.explicits.filter((m) => !m.fractured && !m.unrevealed && filter(m));
+  if (!cands.length) return item;
+  const pick = cands[Math.floor(r() * cands.length)]!;
+  return { ...item, explicits: item.explicits.filter((m) => m !== pick) };
+}
+
+function sideOf(omens: string[]): Side | undefined {
+  if (omens.some((o) => / Sinistral /.test(o))) return "prefix";
+  if (omens.some((o) => / Dextral /.test(o))) return "suffix";
+  return undefined;
+}
+
+/**
+ * Applies one guide step to a simulated item. Returns null for steps the simulator
+ * does not model (the run then stops as "unsupported").
+ */
+export function applyStep(data: GameData, base: BaseItem, item: ItemState, step: StepItem, target: Target, r: () => number): ItemState | null {
+  const side = sideOf(step.omens);
+  const key = step.key;
+  const add = (it: ItemState, action: AddAction): ItemState => {
+    const m = draw(data, base, it, action, r);
+    return m ? { ...it, explicits: [...it.explicits, toItemMod(data, base, m)] } : it;
+  };
+  const min = minLevelOf(key);
+  const withMin = (a: AddAction): AddAction => (min ? { ...a, minModLevel: min } : a);
+
+  if (key.startsWith("transmute")) return add({ ...item, rarity: "Magic" }, withMin({ domain: "item", resultRarity: "Magic" }));
+  if (key.startsWith("aug")) return add(item, withMin({ domain: "item", resultRarity: "Magic" }));
+  if (key.startsWith("regal")) return add({ ...item, rarity: "Rare" }, withMin({ domain: "item", ...(side ? { side } : {}) }));
+  if (key.startsWith("exalt")) {
+    let it = add(item, withMin({ domain: "item", ...(side ? { side } : {}) }));
+    if (step.omens.includes("Omen of Greater Exaltation")) it = add(it, withMin({ domain: "item", ...(side ? { side } : {}) }));
+    return it;
+  }
+  if (key === "annul") {
+    if (step.omens.includes("Omen of Light")) return removeRandom(item, r, (m) => m.desecrated);
+    return removeRandom(item, r, (m) => !side || m.side === side);
+  }
+  if (key === "chaos") {
+    let it: ItemState;
+    if (step.omens.includes("Omen of Whittling")) {
+      const live = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.modId);
+      if (!live.length) return item;
+      const lvl = (m: ItemMod) => data.modsById.get(m.modId!)?.level ?? 0;
+      const min = Math.min(...live.map(lvl));
+      const lowest = live.filter((m) => lvl(m) === min);
+      const pick = lowest[Math.floor(r() * lowest.length)]!;
+      it = { ...item, explicits: item.explicits.filter((m) => m !== pick) };
+    } else it = removeRandom(item, r, (m) => !side || m.side === side);
+    return add(it, withMin({ domain: "item" }));
+  }
+  if (key.startsWith("item:")) {
+    const name = key.slice(5);
+    const craft = data.craftsForBase(base).find((c) => c.item === name);
+    if (!craft) return null;
+    let it = item;
+    if (craft.removes) {
+      const full = it.explicits.filter((m) => m.side === craft.side).length >= (craft.side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+      const rmSide = full ? craft.side : side;
+      it = removeRandom(it, r, (m) => !rmSide || m.side === rmSide);
+    } else it = { ...it, rarity: "Rare" };
+    return { ...it, explicits: [...it.explicits, toItemMod(data, base, craft.mod, { side: craft.side, crafted: true })] };
+  }
+  if (key.startsWith("bone_")) {
+    // Desecrate + reveal: three options from the desecrated pool on that side; pick a wanted one.
+    // Abyssal Echoes rerolls the three options once. Option weights are unknown: equal draw.
+    const dSide = side ?? (r() < 0.5 ? "prefix" : "suffix");
+    let it = item;
+    const full = it.explicits.length >= base.maxPrefixes + base.maxSuffixes;
+    if (full) it = removeRandom(it, r, () => true);
+    const wantedFamilies = new Set(target.mods.map((m) => m.family));
+    const offer = () => {
+      const opts: ModDef[] = [];
+      for (let i = 0; i < 3; i++) {
+        const m = draw(data, base, it, { domain: "desecrated", side: dSide }, r);
+        if (m) opts.push(m);
+      }
+      return opts;
+    };
+    let options = offer();
+    const fits = (o: ModDef[]) => o.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`));
+    if (!fits(options) && step.omens.includes("Omen of Abyssal Echoes")) options = offer();
+    const chosen = fits(options) ?? options[0];
+    return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
+  }
+  if (key === "reveal") return item; // handled together with the bone
+  return null;
+}
+
+export interface RouteResult {
+  name: string;
+  options: AdviseOptions;
+  runs: number;
+  successRate: number;
+  /** Costs in Divine over successful runs. */
+  meanCost: number | null;
+  p50: number | null;
+  p90: number | null;
+  meanActions: number;
+  /** Most common first steps in order (typical route). */
+  typical: StepItem[];
+  luck: "deterministic" | "low" | "medium" | "gamble" | "lottery";
+  unsupported: number;
+}
+
+export const STRATEGIES: Array<{ name: string; options: AdviseOptions }> = [
+  { name: "best", options: {} },
+  { name: "no_omens", options: { omens: false } },
+  { name: "no_essences", options: { crafts: false } },
+  { name: "no_desecration", options: { desecration: false } },
+  { name: "plain_orbs", options: { orbs: "plain", omens: false } },
+  { name: "no_perfect", options: { orbs: "no_perfect" } },
+];
+
+function quantile(sorted: number[], q: number): number | null {
+  if (!sorted.length) return null;
+  return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!;
+}
+
+export function startItem(data: GameData, target: Target): ItemState {
+  const base = data.basesById.get(target.baseId)!;
+  return {
+    itemClass: base.itemClass, rarity: "Normal", name: null, baseName: base.name, baseId: base.id, itemLevel: target.itemLevel,
+    quality: 20, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false,
+    unidentified: false, implicits: [], enchants: [], runeLines: [], explicits: [], advanced: true, warnings: [],
+  };
+}
+
+/** Simulates one strategy. `baseCost` (Divine) is paid for every fresh base. */
+export function simulateRoute(
+  data: GameData,
+  target: Target,
+  prices: PriceSnapshot | null,
+  strategy: { name: string; options: AdviseOptions },
+  { runs = 200, maxActions = 80, seed = 1, baseCost = 0 } = {},
+): RouteResult {
+  const base = data.basesById.get(target.baseId)!;
+  const r = rng(seed);
+  const costs: number[] = [];
+  let actions = 0;
+  let unsupported = 0;
+  const firstSteps = new Map<string, { step: StepItem; count: number; order: number }>();
+
+  for (let run = 0; run < runs; run++) {
+    let item = startItem(data, target);
+    let spent = baseCost;
+    let done = false;
+    let order = 0;
+    for (let a = 0; a < maxActions; a++) {
+      const adv = advise(data, item, target, prices, strategy.options);
+      if (adv.verdict === "done") {
+        done = true;
+        break;
+      }
+      if (adv.verdict !== "go" || !adv.steps.length) {
+        // Bricked or stuck: buy a fresh base and start over.
+        item = startItem(data, target);
+        spent += baseCost;
+        continue;
+      }
+      let next: ItemState | null = item;
+      for (const st of adv.steps) {
+        if (!next) break;
+        next = applyStep(data, base, next, st, target, r);
+        const k = `${st.key}|${st.omens.join("+")}`;
+        const e = firstSteps.get(k);
+        if (e) e.count++;
+        else firstSteps.set(k, { step: st, count: 1, order: order });
+        order++;
+      }
+      spent += costOfSteps(adv.steps, prices).divine ?? 0;
+      actions++;
+      if (!next) {
+        unsupported++;
+        break;
+      }
+      item = next;
+    }
+    if (done) costs.push(spent);
+  }
+  costs.sort((a, b) => a - b);
+  const successRate = costs.length / runs;
+  const mean = costs.length ? costs.reduce((s, c) => s + c, 0) / costs.length : null;
+  const p50 = quantile(costs, 0.5);
+  const p90 = quantile(costs, 0.9);
+  const spread = p50 && p90 ? p90 / Math.max(p50, 1e-9) : Infinity;
+  const luck: RouteResult["luck"] =
+    successRate < 0.05 ? "lottery" : successRate < 0.5 || spread >= 3 ? "gamble" : spread >= 1.5 ? "medium" : actions / runs <= 6 ? "deterministic" : "low";
+  const typical = [...firstSteps.values()]
+    .filter((e) => e.count >= runs * 0.2)
+    .sort((a, b) => a.order - b.order || b.count - a.count)
+    .slice(0, 8)
+    .map((e) => e.step);
+  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, p50, p90, meanActions: actions / runs, typical, luck, unsupported };
+}
+
+/** Runs every strategy and ranks them: successful first, then by mean cost. */
+export function optimizeRoute(data: GameData, target: Target, prices: PriceSnapshot | null, opts: { runs?: number; baseCost?: number } = {}): RouteResult[] {
+  const results = STRATEGIES.map((s, i) => simulateRoute(data, target, prices, s, { ...opts, seed: 1 + i }));
+  return results.sort((a, b) => {
+    if ((a.successRate >= 0.5) !== (b.successRate >= 0.5)) return a.successRate >= 0.5 ? -1 : 1;
+    return (a.meanCost ?? Infinity) / Math.max(a.successRate, 0.01) - (b.meanCost ?? Infinity) / Math.max(b.successRate, 0.01);
+  });
+}
+
+export { compareToTarget };

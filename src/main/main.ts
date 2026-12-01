@@ -1,49 +1,135 @@
 /**
  * Electron main process.
  *
- * GGG overlay rule: read the clipboard only once per manual key press, never poll.
+ * Runs in the background with a tray icon. Two windows:
+ *  - the app window (Build, Recipes, Profit, Settings): closing it hides it, the app keeps running;
+ *  - the overlay: a small always-on-top panel shown next to the cursor when you press Ctrl+D in game.
+ *
+ * GGG overlay rule: one game action and one clipboard read per manual key press, never polling.
  * Ctrl+D: hover an item in game and press it; the app sends one Ctrl+Alt+C and reads the item.
  * Ctrl+Shift+D: fallback that reads item text already in the clipboard.
+ * Esc (while the overlay has focus) or clicking elsewhere hides the overlay.
  */
-import { app, BrowserWindow, clipboard, globalShortcut, ipcMain } from "electron";
+import { app, BrowserWindow, clipboard, globalShortcut, ipcMain, Menu, nativeImage, screen, Tray } from "electron";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
 import { PriceService, fetchLeagues } from "./prices";
 import { captureItem, releaseKey } from "./capture";
 import { searchTrade, type StatFilter } from "./trade";
+import { TRAY_ICON } from "./icon";
 
-/** One key: hover an item in game and press it (sends Ctrl+Alt+C once, reads the item). */
 const CAPTURE_HOTKEY = "Control+D";
-/** Fallback: read whatever item text is already in the clipboard. */
 const HOTKEY = "CommandOrControl+Shift+D";
+const OVERLAY_W = 440;
+const OVERLAY_H = 640;
+
 let win: BrowserWindow | null = null;
+let overlay: BrowserWindow | null = null;
+let tray: Tray | null = null;
+let quitting = false;
 let prices: PriceService | null = null;
 
-function createWindow() {
+const webPreferences = () => ({
+  preload: path.join(__dirname, "preload.cjs"),
+  contextIsolation: true,
+  nodeIntegration: false,
+  sandbox: true,
+});
+
+function load(w: BrowserWindow, hash = "") {
+  const devUrl = process.env.VITE_DEV_SERVER_URL;
+  if (devUrl) void w.loadURL(devUrl + hash);
+  else void w.loadFile(path.join(__dirname, "..", "renderer", "index.html"), hash ? { hash: hash.slice(1) } : undefined);
+}
+
+function createAppWindow() {
   win = new BrowserWindow({
-    width: 520,
-    height: 820,
+    width: 560,
+    height: 860,
     minWidth: 380,
     backgroundColor: "#100d0a",
     title: "PoE2 Craft Advisor",
     autoHideMenuBar: true,
-    alwaysOnTop: true,
-    webPreferences: {
-      preload: path.join(__dirname, "preload.cjs"),
-      contextIsolation: true,
-      nodeIntegration: false,
-      sandbox: true,
-    },
+    show: true,
+    webPreferences: webPreferences(),
   });
-  const devUrl = process.env.VITE_DEV_SERVER_URL;
-  if (devUrl) void win.loadURL(devUrl);
-  else void win.loadFile(path.join(__dirname, "..", "renderer", "index.html"));
+  load(win);
+  // Closing the window keeps the app running in the tray (overlay still works).
+  win.on("close", (e) => {
+    if (!quitting) {
+      e.preventDefault();
+      win?.hide();
+    }
+  });
 }
+
+function createOverlay() {
+  overlay = new BrowserWindow({
+    width: OVERLAY_W,
+    height: OVERLAY_H,
+    show: false,
+    frame: false,
+    transparent: true,
+    resizable: false,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    fullscreenable: false,
+    hasShadow: false,
+    webPreferences: webPreferences(),
+  });
+  overlay.setAlwaysOnTop(true, "screen-saver");
+  overlay.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  load(overlay, "#overlay");
+  overlay.on("blur", () => overlay?.hide());
+}
+
+function showApp() {
+  if (!win) createAppWindow();
+  win!.show();
+  win!.focus();
+}
+
+/** Shows the overlay next to the cursor (kept on the same screen). */
+function showOverlay(text: string) {
+  if (!overlay) createOverlay();
+  const cursor = screen.getCursorScreenPoint();
+  const area = screen.getDisplayNearestPoint(cursor).workArea;
+  let x = cursor.x + 24;
+  if (x + OVERLAY_W > area.x + area.width) x = cursor.x - OVERLAY_W - 24;
+  const y = Math.min(Math.max(area.y, cursor.y - 120), area.y + area.height - OVERLAY_H);
+  overlay!.setBounds({ x: Math.max(area.x, x), y, width: OVERLAY_W, height: OVERLAY_H });
+  overlay!.webContents.send("item-text", text);
+  win?.webContents.send("item-text-quiet", text); // keep the app's Item tab in sync without jumping
+  overlay!.show();
+  overlay!.focus(); // focus so Esc works; clicking back into the game hides it
+}
+
+function createTray() {
+  tray = new Tray(nativeImage.createFromDataURL(TRAY_ICON));
+  tray.setToolTip("PoE2 Craft Advisor — Ctrl+D on an item in game");
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      { label: "Open PoE2 Craft Advisor", click: showApp },
+      { type: "separator" },
+      {
+        label: "Quit",
+        click: () => {
+          quitting = true;
+          app.quit();
+        },
+      },
+    ]),
+  );
+  tray.on("click", showApp);
+}
+
+// Only one copy of the app may run (a second launch just opens the window).
+if (!app.requestSingleInstanceLock()) app.quit();
+app.on("second-instance", showApp);
 
 app.whenReady().then(() => {
   ipcMain.handle("profit-snapshot", async () => {
-    // Public repo: read the snapshot directly (works without the gh CLI); gh as fallback.
     const sources: Array<[string, Record<string, string>]> = [
       ["https://raw.githubusercontent.com/GabrielC0ut/poe2-craft-advisor/profit-snapshots/latest.json", {}],
       [
@@ -66,35 +152,41 @@ app.whenReady().then(() => {
     );
     return JSON.parse(stdout);
   });
-  createWindow();
+
+  createAppWindow();
+  createOverlay();
+  createTray();
+
   globalShortcut.register(CAPTURE_HOTKEY, () => {
     releaseKey("D");
     void captureItem(["Ctrl"]).then((text) => {
-      if (text && win) {
-        win.webContents.send("item-text", text);
-        win.showInactive();
-      }
+      if (text) showOverlay(text);
     });
   });
   globalShortcut.register(HOTKEY, () => {
-    if (!win) return;
     const text = clipboard.readText(); // one read per key press
-    if (text.includes("Item Class:")) {
-      win.webContents.send("item-text", text);
-      win.showInactive();
-    }
+    if (text.includes("Item Class:")) showOverlay(text);
   });
+
   ipcMain.handle("app-version", () => app.getVersion());
-  // Wide layout: widen the window for two columns (keeps the height the player chose).
+  ipcMain.handle("overlay:hide", () => overlay?.hide());
+  ipcMain.handle("app:open", (_e, tab?: string) => {
+    showApp();
+    if (tab) win?.webContents.send("open-tab", tab);
+    overlay?.hide();
+  });
   ipcMain.handle("window:wide", (_e, wide: boolean) => {
     if (!win) return;
     const [w, h] = win.getSize();
-    const target = wide ? Math.max(w ?? 0, 1040) : Math.min(w ?? 520, 560);
-    if (target !== w) win.setSize(target, h ?? 820);
+    const target = wide ? Math.max(w ?? 0, 1040) : Math.min(w ?? 560, 600);
+    if (target !== w) win.setSize(target, h ?? 860);
   });
 
-  // Prices: fetched here (main process) so the page itself never talks to other sites.
-  prices = new PriceService("Forbidden Rites", (snap) => win?.webContents.send("prices", snap));
+  // Prices: fetched here (main process) so pages never talk to other sites themselves.
+  prices = new PriceService("Forbidden Rites", (snap) => {
+    win?.webContents.send("prices", snap);
+    overlay?.webContents.send("prices", snap);
+  });
   ipcMain.handle("prices:get", () => prices?.current ?? null);
   ipcMain.handle("prices:refresh", () => prices?.refresh() ?? null);
   ipcMain.handle("prices:setLeague", (_e, league: string) => prices?.setLeague(league));
@@ -114,8 +206,14 @@ app.whenReady().then(() => {
   );
 });
 
+app.on("before-quit", () => {
+  quitting = true;
+});
 app.on("will-quit", () => {
   globalShortcut.unregisterAll();
   prices?.stop();
 });
-app.on("window-all-closed", () => app.quit());
+// Keep running in the tray when windows are closed.
+app.on("window-all-closed", () => {
+  /* stay alive */
+});

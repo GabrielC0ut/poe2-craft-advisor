@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { costOfSteps, filtersForTarget, formatPrice, RECIPES, recipeToTarget } from "../../engine";
+import { costOfSteps, filtersForTarget, formatPrice, RECIPES, recipeToTarget, type PriceSnapshot } from "../../engine";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import { marketKey, useMarket } from "../marketStore";
@@ -128,7 +128,35 @@ function BuildWatch({ data }: { data: Snapshot }) {
   );
 }
 
-/** Hourly scanner snapshot (GitHub Actions → profit-snapshots branch). */
+/** Slug like the scanner's ids: "Omen of the Liege" -> "omen-of-the-liege". */
+const slug = (n: string) => n.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-");
+const BASKETS: Record<string, string[]> = {
+  "Putrefaction helmet": ["omen-of-putrefaction", "preserved-rib"],
+  "Physical bow": ["greater-essence-of-abrasion", "preserved-jawbone", "omen-of-the-liege"],
+  "Tablet (Regal + Exalt finish)": ["regal-orb", "exalted-orb"],
+};
+
+/** Same snapshot as the hourly scanner, computed right now from fresh poe.ninja prices on this PC. */
+function localSnapshot(p: PriceSnapshot, previous?: Snapshot): Snapshot {
+  const bySlug = new Map(Object.entries(p.items).map(([n, e]) => [slug(n), e.divine]));
+  const rows: Snapshot["rows"] = [];
+  for (const orb of ["exalted-orb", "chaos-orb", "regal-orb", "orb-of-augmentation", "orb-of-transmutation"]) {
+    for (const [input, result] of [["perfect-" + orb, "greater-" + orb], ["greater-" + orb, orb]] as const) {
+      const cost = bySlug.get(input);
+      const sale = bySlug.get(result);
+      if (cost && sale) rows.push({ name: `${input} → 3 × ${result}`, cost, margin: 3 * sale - cost });
+    }
+  }
+  rows.sort((a, b) => b.margin - a.margin);
+  const materials = Object.entries(BASKETS).map(([name, inputs]) => {
+    const cost = inputs.every((i) => bySlug.has(i)) ? inputs.reduce((s, i) => s + bySlug.get(i)!, 0) : null;
+    const prev = previous?.materials.find((m) => m.name === name);
+    return { name, inputs, cost, change: cost !== null && prev?.cost != null ? cost - prev.cost : null, attempts: prev?.attempts, profit: prev?.profit, lastSaleBatch: prev?.lastSaleBatch };
+  });
+  return { ...previous, league: p.league, checked: new Date().toISOString(), unit: "divine", previousCheck: previous?.checked ?? null, rows, materials };
+}
+
+/** Hourly scanner snapshot (GitHub Actions → profit-snapshots branch), or a local one on demand. */
 function Watch() {
   const { lang, t } = useI18n();
   const format = (v: number) => v.toLocaleString(lang, { maximumSignificantDigits: 4 });
@@ -136,6 +164,19 @@ function Watch() {
   const [data, setData] = useState<Snapshot>();
   const [error, setError] = useState(false);
   const [refresh, setRefresh] = useState(0);
+  const [local, setLocal] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const snapshotNow = async () => {
+    if (!window.advisor) return;
+    setBusy(true);
+    const fresh = await window.advisor.refreshPrices();
+    if (fresh) {
+      setData((prev) => localSnapshot(fresh, prev));
+      setLocal(true);
+      setError(false);
+    }
+    setBusy(false);
+  };
   useEffect(() => {
     let active = true;
     async function load() {
@@ -161,10 +202,13 @@ function Watch() {
     <section className="card">
       <h3>{t("profit.title")}</h3>
       <div className="row-actions">
-        <button onClick={() => setRefresh((v) => v + 1)}>{t("profit.refresh")}</button>
+        <button className="primary" onClick={() => void snapshotNow()} disabled={busy || !window.advisor}>
+          {busy ? t("market.checking") : t("profit.snapshotNow")}
+        </button>
+        <button onClick={() => { setLocal(false); setRefresh((v) => v + 1); }}>{t("profit.refresh")}</button>
         {data && (
           <span className="small muted">
-            {data.league} · {date(data.checked)} · poe.ninja
+            {data.league} · {date(data.checked)} · poe.ninja · {local ? t("profit.localSnap") : t("profit.hourlySnap")}
           </span>
         )}
       </div>

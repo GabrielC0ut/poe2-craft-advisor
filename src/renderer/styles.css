@@ -209,3 +209,18 @@ ul.plain li { display: flex; justify-content: space-between; gap: 10px; font-siz
 .app.compact .money div { padding: 6px 10px; }
 .app.compact .money strong { font-size: 15px; }
 .app.compact .progress { padding: 0 12px 8px; }
+.level-input { width: 100px; background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; padding: 8px; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* ---- In-game overlay window ---- */
+html:has(.overlay-root), html:has(.overlay-root) body { background: transparent; }
+.overlay-root { height: 100%; display: flex; flex-direction: column; background: rgba(16, 13, 10, 0.94); border: 1px solid var(--gold); border-radius: 10px; overflow: hidden; }
+.ov-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel-2); border-bottom: 1px solid var(--edge); -webkit-app-region: drag; }
+.ov-bar b { color: var(--rare); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-actions { display: flex; gap: 8px; align-items: center; -webkit-app-region: no-drag; }
+.ov-body { flex: 1; overflow: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.ov-mods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+.ov-mods ul { list-style: none; margin: 0; padding: 6px 8px; background: var(--panel); border-radius: 6px; display: flex; flex-direction: column; gap: 3px; }
+.ov-mods li { display: flex; justify-content: space-between; gap: 6px; color: var(--magic); }
+.ov-mods li.fractured { color: var(--fractured); } .ov-mods li.desecrated { color: var(--desecrated); } .ov-mods li.crafted { color: var(--crafted); }
+.center { text-align: center; margin: 0; }
+.overlay-root.compact .ov-body { padding: 6px; gap: 6px; }

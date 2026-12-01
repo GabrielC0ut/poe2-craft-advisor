@@ -1,0 +1,2 @@
+/** 32x32 tray icon (gold diamond), embedded so the app needs no image files. */
+export const TRAY_ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAjElEQVR4nO3W0QmAMAxF0Q7kJI7QcV3FQRT9klIlbZN3RQz0+x5Q2qT0z8DkedqOg8YRRBmXIq7BdcnnkSFqcRniKR6OsMTDEC1xd0RP3A0xEh9GeMS7EZ7xZkRE3IyIjJsQOAD/BK/4CSMQ6F2A3oboe4C+iOhOgG5F6F4oi9cQ8vgdQhovEUj8M7MDKI0wUe8nMw8AAAAASUVORK5CYII=";

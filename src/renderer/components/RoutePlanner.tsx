@@ -2,7 +2,7 @@ import { useWallet, walletValue } from "../walletStore";
 import { CurrencyIcon } from "./Icons";
 import { useRef, useState } from "react";
 import { formatPrice, stepItemName, type Recipe, type Target } from "../../engine";
-import type { RouteResult } from "../../engine/simulate";
+import { STRATEGIES, type RouteResult } from "../../engine/simulate";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
@@ -30,7 +30,7 @@ export function RoutePlanner({ target }: { target: Target }) {
     worker.current = w;
     setResults(null);
     setSaved(null);
-    setProgress("0/6");
+    setProgress(`0/${STRATEGIES.length}`);
     w.onmessage = (e) => {
       if (e.data.type === "progress") setProgress(`${e.data.done}/${e.data.total}`);
       if (e.data.type === "done") {
@@ -85,6 +85,8 @@ export function RoutePlanner({ target }: { target: Target }) {
                   {saved === r.name ? "✓" : t("route.save")}
                 </button>
               </div>
+              {r.notModelled && <p className="small bad">{t("route.notModelled")}</p>}
+              {r.missingPrices?.length > 0 && <p className="small muted">{t("route.missingPrices").replace("{n}", r.missingPrices.join(", "))}</p>}
               <div className="route-stats small">
                 <span>{t("route.success")} <b>{Math.round(r.successRate * 100)}%</b></span>
                 <span>{t("route.avg")} <b>{r.meanCost !== null && prices ? formatPrice(r.meanCost, prices) : "—"}</b></span>

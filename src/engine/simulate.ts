@@ -98,6 +98,14 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   const min = minLevelOf(key);
   const withMin = (a: AddAction): AddAction => (min ? { ...a, minModLevel: min } : a);
 
+  // Orb of Alchemy: normal/magic -> rare with 4 random mods (existing magic mods are rerolled).
+  if (key === "alch") {
+    let it: ItemState = { ...item, rarity: "Rare", explicits: item.explicits.filter((m) => m.fractured) };
+    for (let i = 0; i < 4; i++) it = add(it, { domain: "item" });
+    return it;
+  }
+  // Armourer's Scrap etc.: quality only, no mod change.
+  if (key === "scrap") return { ...item, quality: 20 };
   if (key.startsWith("transmute")) return add({ ...item, rarity: "Magic" }, withMin({ domain: "item", resultRarity: "Magic" }));
   if (key.startsWith("aug")) return add(item, withMin({ domain: "item", resultRarity: "Magic" }));
   if (key.startsWith("regal")) return add({ ...item, rarity: "Rare" }, withMin({ domain: "item", ...(side ? { side } : {}) }));
@@ -162,6 +170,9 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   return null;
 }
 
+/** Price assumed for an item missing from the price feed (it is listed in the result). */
+const UNPRICED_DIVINE = 0.1;
+
 export interface RouteResult {
   name: string;
   options: AdviseOptions;
@@ -178,6 +189,10 @@ export interface RouteResult {
   typical: StepItem[];
   luck: "deterministic" | "low" | "medium" | "gamble" | "lottery";
   unsupported: number;
+  /** True when this kind of craft can't be simulated (e.g. Putrefaction reveals). */
+  notModelled?: boolean;
+  /** Items whose price was missing (counted at a small estimate, not as free). */
+  missingPrices: string[];
 }
 
 export const STRATEGIES: Array<{ name: string; options: AdviseOptions }> = [
@@ -236,6 +251,21 @@ export function simulateRoute(
   let actions = 0;
   let unsupported = 0;
   let total = 0;
+  const missingPrices = new Set<string>();
+  // Putrefaction (six hidden mods, pick 1 of 3 at each reveal) is a gamble the simulator
+  // doesn't model: report it as not simulated instead of a misleading 0%.
+  if (target.mode === "putrefaction") {
+    return { name: strategy.name, options: strategy.options, runs: 0, successRate: 0, meanCost: null, costPerItem: null, p50: null, p90: null, meanActions: 0, typical: [], luck: "gamble", unsupported: runs, missingPrices: [], notModelled: true };
+  }
+  /** Step cost in Divine; unpriced items count at a small estimate and are reported, never as free. */
+  const stepCost = (steps: StepItem[]) => {
+    if (!prices) return 0;
+    const sc = costOfSteps(steps, prices);
+    if (sc.divine !== null) return sc.divine;
+    for (const n of sc.missing) missingPrices.add(n);
+    const filled = { ...prices, items: { ...prices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: UNPRICED_DIVINE, image: null }])) } };
+    return costOfSteps(steps, filled).divine ?? 0;
+  };
   const firstSteps = new Map<string, { step: StepItem; count: number; order: number }>();
 
   for (let run = 0; run < runs; run++) {
@@ -260,7 +290,7 @@ export function simulateRoute(
         const visible = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
         if (wantedMods.length && wantedMods.length * 2 >= visible.length) {
           const pick = visible[Math.floor(r() * visible.length)]!;
-          spent += costOfSteps([{ key: "fracture", omens: [] }], prices).divine ?? 0;
+          spent += stepCost([{ key: "fracture", omens: [] }]);
           actions++;
           if (!wantedMods.includes(pick)) {
             item = startItem(data, target);
@@ -305,7 +335,7 @@ export function simulateRoute(
         else firstSteps.set(k, { step: st, count: 1, order: order });
         order++;
       }
-      spent += costOfSteps(adv.steps, prices).divine ?? 0;
+      spent += stepCost(adv.steps);
       actions++;
       if (!next) {
         unsupported++;
@@ -313,6 +343,8 @@ export function simulateRoute(
       }
       item = next;
     }
+    // The last allowed action may have finished the item: check once more after the loop.
+    if (!done && advise(data, item, target, prices, strategy.options).verdict === "done") done = true;
     total += spent;
     if (done) costs.push(spent);
   }
@@ -329,7 +361,7 @@ export function simulateRoute(
     .sort((a, b) => a.order - b.order || b.count - a.count)
     .slice(0, 8)
     .map((e) => e.step);
-  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, costPerItem: costs.length ? total / costs.length : null, p50, p90, meanActions: actions / runs, typical, luck, unsupported };
+  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, costPerItem: costs.length ? total / costs.length : null, p50, p90, meanActions: actions / runs, typical, luck, unsupported, missingPrices: [...missingPrices] };
 }
 
 /** Runs every strategy and ranks them: successful first, then by mean cost. */

@@ -318,3 +318,28 @@ describe("item level vs goal", () => {
     expect(compareToTarget(data, base, it80, t).blockers).not.toContain("item_level_too_low");
   });
 });
+
+describe("QA fixes (PR #3)", () => {
+  it("never treats missing prices as free and reports them", () => {
+    const life = topMod("prefix", "maximum Life");
+    const empty = { league: "T", fetchedAt: new Date().toISOString(), exaltedPerDivine: 400, source: "t", items: {} };
+    const r = simulateRoute(data, target([life]), empty, { name: "best", options: {} }, { runs: 6, maxActions: 60, seed: 2 });
+    if (r.successRate > 0) expect(r.costPerItem!).toBeGreaterThan(0);
+    expect(r.missingPrices.length).toBeGreaterThan(0);
+  });
+  it("a longer action limit never loses a success (same seed)", () => {
+    const life = topMod("prefix", "maximum Life");
+    let prev = 0;
+    for (let limit = 1; limit <= 40; limit++) {
+      const r = simulateRoute(data, target([life]), null, { name: "best", options: {} }, { runs: 1, maxActions: limit, seed: 5 });
+      expect(r.successRate).toBeGreaterThanOrEqual(prev);
+      prev = r.successRate;
+    }
+    expect(prev).toBe(1);
+  });
+  it("marks Putrefaction as not simulated instead of 0%", () => {
+    const r = RECIPES.find((x) => x.id === "AR-putrefaction-es-helmet")!;
+    const res = simulateRoute(data, recipeToTarget(data, r).target!, null, { name: "best", options: {} }, { runs: 3 });
+    expect(res.notModelled).toBe(true);
+  });
+});

@@ -520,6 +520,8 @@ const en = {
   "build.cat.minion": "Minion",
   "build.cat.other": "Other",
   "wallet.toastHint": "Saved. Ctrl+D the next stack.",
+  "route.notModelled": "Not simulated: Putrefaction is a reveal gamble (pick 1 of 3, six times). Follow the guide step by step instead.",
+  "route.missingPrices": "No price for {n}: counted at about 0.1 div each, so the real cost may differ.",
 };
 
 
@@ -1041,6 +1043,8 @@ const ptBR: Record<StringKey, string> = {
   "build.cat.minion": "Lacaio",
   "build.cat.other": "Outros",
   "wallet.toastHint": "Salvo. Ctrl+D na próxima pilha.",
+  "route.notModelled": "Não simulado: Putrefaction é uma aposta de revelação (escolher 1 de 3, seis vezes). Siga o guia passo a passo.",
+  "route.missingPrices": "Sem preço para {n}: contado como cerca de 0,1 div cada, então o custo real pode ser diferente.",
 };
 
 

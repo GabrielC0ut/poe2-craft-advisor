@@ -235,17 +235,25 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
   const filters: Array<{ id: string; value: { min?: number; max?: number }; disabled: boolean }> = [];
   let ele = 0;
   let chaos = 0;
+  const eleLines: PriceCheckStat[] = [];
+  const chaosLines: PriceCheckStat[] = [];
   for (const st of req.stats.filter((x) => x.enabled)) {
     const clean = st.line.replace(/\([^)]*\)/g, "").trim();
     const r = req.pseudoRes ? RES.exec(clean) : null;
     const a = req.pseudoRes ? ALL_RES.exec(clean) : null;
     if (r && st.min !== null) {
-      if (r[2]!.toLowerCase() === "chaos") chaos += st.min;
-      else ele += st.min;
+      if (r[2]!.toLowerCase() === "chaos") {
+        chaos += st.min;
+        chaosLines.push(st);
+      } else {
+        ele += st.min;
+        eleLines.push(st);
+      }
       continue;
     }
     if (a && st.min !== null) {
       ele += 3 * st.min;
+      eleLines.push(st);
       continue;
     }
     const id = index.get(statShape(st.line));
@@ -260,8 +268,23 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
   }
   const eleId = ele ? findPseudo(["total", "elemental resistance"]) : null;
   const chaosId = chaos ? findPseudo(["total", "chaos resistance"]) : null;
-  if (eleId) filters.push({ id: eleId, value: { min: ele }, disabled: false });
-  if (chaosId) filters.push({ id: chaosId, value: { min: chaos }, disabled: false });
+  // Use the summed pseudo filter when the site offers it; otherwise search each resistance line
+  // on its own. A selected resistance is never dropped silently.
+  const addLines = (lines: PriceCheckStat[]) => {
+    for (const st of lines) {
+      const id = index.get(statShape(st.line));
+      if (id) filters.push({ id, value: { min: st.min ?? undefined }, disabled: false });
+      else unmatched.push(st.line);
+    }
+  };
+  if (ele) {
+    if (eleId) filters.push({ id: eleId, value: { min: ele }, disabled: false });
+    else addLines(eleLines);
+  }
+  if (chaos) {
+    if (chaosId) filters.push({ id: chaosId, value: { min: chaos }, disabled: false });
+    else addLines(chaosLines);
+  }
 
   const statsGroup =
     req.missing > 0 && filters.length > req.missing
@@ -288,7 +311,8 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
   const ids = sr.result.slice(0, 20);
   for (let i = 0; i < ids.length; i += 10) {
     const f = await throttled(`${BASE}/api/trade2/fetch/${ids.slice(i, i + 10).join(",")}?query=${sr.id}`);
-    if (!f.ok) break;
+    // A failed fetch must not look like an empty market (and must not be cached).
+    if (!f.ok) throw new Error(f.status === 429 ? "rate-limited" : `fetch: HTTP ${f.status}`);
     const fr = (await f.json()) as {
       result: Array<{
         listing?: { indexed: string; fee?: number; price?: { amount: number; currency: string }; account?: { online?: { status?: string } | null } };

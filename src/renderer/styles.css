@@ -354,3 +354,12 @@ nav button { white-space: nowrap; flex: none; }
 .pill.rel-high { color: var(--go); border-color: var(--go); }
 .pill.rel-medium { color: #f0b35a; border-color: #f0b35a; }
 .pill.rel-low { color: var(--bad); border-color: var(--bad); }
+.hist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.hist-list li { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; gap: 10px; align-items: center; }
+.hist-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spark { display: block; }
+.saved-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.saved-list li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; background: var(--panel-2); border-radius: 6px; padding: 6px 8px; }
+.saved-list li.hit { border: 1px solid var(--go); }
+.saved-actions { display: flex; gap: 6px; align-items: center; }
+.saved-actions input { width: 70px; margin-left: 4px; background: var(--panel); border: 1px solid var(--edge); border-radius: 5px; padding: 2px 5px; }

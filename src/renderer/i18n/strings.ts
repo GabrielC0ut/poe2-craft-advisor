@@ -490,6 +490,20 @@ const en = {
   "pc.rel.high": "reliable",
   "pc.rel.medium": "fair",
   "pc.rel.low": "rough: few or scattered listings",
+  "hist.title": "Price history",
+  "hist.intro": "Material cost of each craft over the hourly snapshots (up to 7 days). Green = getting cheaper to craft, red = more expensive.",
+  "hist.unavailable": "History isn't readable here (private repo without GitHub CLI, or no connection).",
+  "hist.few": "Not enough snapshots yet: history fills in hour by hour.",
+  "hist.span": "{n} snapshots since {from}",
+  "saved.title": "Saved searches and alerts",
+  "saved.intro": "Save a price check (Craft tab or overlay) to watch it. While the app runs, each one is re-checked about every 20 minutes; set an alert to get a desktop notification when the cheapest listing drops to your price.",
+  "saved.empty": "Nothing saved yet. Use \"Save search\" in a price check.",
+  "saved.never": "not checked yet",
+  "saved.alert": "Alert at ≤",
+  "saved.check": "Check now",
+  "saved.delete": "Delete",
+  "saved.hit": "Alert: at or below your price",
+  "saved.save": "Save search",
 };
 
 
@@ -981,6 +995,20 @@ const ptBR: Record<StringKey, string> = {
   "pc.rel.high": "confiável",
   "pc.rel.medium": "razoável",
   "pc.rel.low": "aproximado: poucos anúncios ou muito espalhados",
+  "hist.title": "Histórico de preços",
+  "hist.intro": "Custo de materiais de cada craft nos snapshots por hora (até 7 dias). Verde = ficando mais barato de craftar, vermelho = mais caro.",
+  "hist.unavailable": "O histórico não pode ser lido aqui (repo privado sem GitHub CLI, ou sem conexão).",
+  "hist.few": "Ainda há poucos snapshots: o histórico enche hora a hora.",
+  "hist.span": "{n} snapshots desde {from}",
+  "saved.title": "Buscas salvas e alertas",
+  "saved.intro": "Salve uma checagem de preço (aba Craftar ou overlay) para acompanhar. Com o app aberto, cada uma é checada de novo a cada ~20 minutos; defina um alerta para receber uma notificação quando o anúncio mais barato chegar no seu preço.",
+  "saved.empty": "Nada salvo ainda. Use \"Salvar busca\" numa checagem de preço.",
+  "saved.never": "ainda não checado",
+  "saved.alert": "Alerta em ≤",
+  "saved.check": "Checar agora",
+  "saved.delete": "Apagar",
+  "saved.hit": "Alerta: no seu preço ou abaixo",
+  "saved.save": "Salvar busca",
 };
 
 

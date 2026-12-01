@@ -1,3 +1,4 @@
+import { saveSearch } from "../savedSearches";
 import { useEffect, useMemo, useState } from "react";
 import { formatPrice, type ItemState } from "../../engine";
 import { useI18n } from "../i18n/i18n";
@@ -73,21 +74,23 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
     setRows((rs) => rs.map((r) => ({ ...r, min: r.value === null ? null : Math.floor(r.value * MODES[m]) })));
   };
 
-  const run = async () => {
-    if (!window.advisor?.priceCheck || !item.baseName) return;
-    setBusy(true);
-    const res = (await window.advisor.priceCheck(savedLeague(), {
-      baseName: item.baseName,
+  const buildReq = () => ({
+      baseName: item.baseName ?? "",
       stats: mode === "base" ? [] : rows.map((r) => ({ line: r.line, min: r.min, max: null, enabled: r.enabled })),
       listing,
       itemLevelMin: ilvl || mode === "base" ? item.itemLevel : null,
       corrupted: item.corrupted ? "any" : "false",
       missing: missing && rows.filter((r) => r.enabled).length >= 3 ? 1 : 0,
       pseudoRes: pseudo,
-    })) as Answer;
+  });
+  const run = async () => {
+    if (!window.advisor?.priceCheck || !item.baseName) return;
+    setBusy(true);
+    const res = (await window.advisor.priceCheck(savedLeague(), buildReq())) as Answer;
     setAns(res);
     setBusy(false);
   };
+  const [savedMsg, setSavedMsg] = useState(false);
 
   const fmt = (n: number | null) => (n === null ? "—" : prices ? formatPrice(n, prices) : `${n.toFixed(2)} div`);
 
@@ -139,6 +142,16 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
           {busy ? t("pc.searching") : t("pc.search")}
         </button>
         {!window.advisor?.priceCheck && <span className="muted small">{t("pop.desktopOnly")}</span>}
+        {item.baseName && (
+          <button
+            onClick={() => {
+              saveSearch({ name: `${item.name ?? item.baseName} (${t(`pc.mode.${mode}` as StringKey)})`, baseName: item.baseName!, req: buildReq() });
+              setSavedMsg(true);
+            }}
+          >
+            {savedMsg ? "✓" : t("saved.save")}
+          </button>
+        )}
       </div>
       {ans && !ans.ok && (
         <p className="bad small">{ans.error.includes("rate-limited") ? t("pc.rate").replace("{s}", String(ans.cooldown ?? 60)) : t("pc.error")}</p>

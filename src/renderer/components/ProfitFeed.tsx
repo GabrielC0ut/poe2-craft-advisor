@@ -1,3 +1,5 @@
+import { SavedSearches } from "./SavedSearches";
+import { PriceHistory } from "./PriceHistory";
 import { CurrencyIcon } from "./Icons";
 import { usePrices as usePricesForIcons } from "../priceStore";
 
@@ -278,6 +280,8 @@ export function ProfitFeed({ onUse }: { onUse?: () => void } = {}) {
       <MyCrafts />
       <PopularCrafts onUse={() => onUse?.()} />
       <Watch />
+      <SavedSearches />
+      <PriceHistory />
     </div>
   );
 }

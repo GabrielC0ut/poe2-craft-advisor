@@ -1,3 +1,4 @@
+import { startSavedChecks } from "./savedSearches";
 import { useEffect, useState } from "react";
 import { AffixBrowser } from "./components/AffixBrowser";
 import { ItemPanel } from "./components/ItemPanel";
@@ -23,6 +24,7 @@ export function App() {
     void window.advisor?.setWide?.(layout.wide);
   }, [layout.wide]);
   useEffect(() => window.advisor?.onItemText(() => setTab("item")), []);
+  useEffect(() => startSavedChecks(), []);
   useEffect(() => window.advisor?.onOpenTab?.((k) => setTab(k as Tab)), []);
   return (
     <div className={`app${layout.wide ? " wide" : ""}${layout.compact ? " compact" : ""}`}>

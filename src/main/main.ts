@@ -133,11 +133,12 @@ if (!app.requestSingleInstanceLock()) app.quit();
 app.on("second-instance", showApp);
 
 app.whenReady().then(() => {
-  ipcMain.handle("profit-snapshot", async () => {
+  /** Reads a file from the shared profit-snapshots branch (raw → API → GitHub CLI). */
+  const snapshotFile = async (file: string): Promise<unknown> => {
     const sources: Array<[string, Record<string, string>]> = [
-      ["https://raw.githubusercontent.com/GabrielC0ut/poe2-craft-advisor/profit-snapshots/latest.json", {}],
+      [`https://raw.githubusercontent.com/GabrielC0ut/poe2-craft-advisor/profit-snapshots/${file}`, {}],
       [
-        "https://api.github.com/repos/GabrielC0ut/poe2-craft-advisor/contents/latest.json?ref=profit-snapshots",
+        `https://api.github.com/repos/GabrielC0ut/poe2-craft-advisor/contents/${file}?ref=profit-snapshots`,
         { Accept: "application/vnd.github.raw+json", "User-Agent": "poe2-craft-advisor" },
       ],
     ];
@@ -151,11 +152,13 @@ app.whenReady().then(() => {
     }
     const { stdout } = await promisify(execFile)(
       "gh",
-      ["api", "--hostname", "github.com", "-H", "Accept: application/vnd.github.raw+json", "repos/GabrielC0ut/poe2-craft-advisor/contents/latest.json?ref=profit-snapshots"],
-      { timeout: 15000, windowsHide: true },
+      ["api", "--hostname", "github.com", "-H", "Accept: application/vnd.github.raw+json", `repos/GabrielC0ut/poe2-craft-advisor/contents/${file}?ref=profit-snapshots`],
+      { timeout: 20000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 },
     );
     return JSON.parse(stdout);
-  });
+  };
+  ipcMain.handle("profit-snapshot", () => snapshotFile("latest.json"));
+  ipcMain.handle("profit-history", () => snapshotFile("history.json"));
 
   // "Snapshot now": run the shared scanner on GitHub so the result is saved for everyone.
   // Needs GitHub CLI signed in with access to the repo; otherwise the snapshot stays local.

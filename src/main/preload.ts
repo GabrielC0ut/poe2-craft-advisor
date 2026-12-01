@@ -38,5 +38,6 @@ contextBridge.exposeInMainWorld("advisor", {
 
 contextBridge.exposeInMainWorld("profitFeed", {
   latest: () => ipcRenderer.invoke("profit-snapshot"),
+  history: () => ipcRenderer.invoke("profit-history"),
   share: () => ipcRenderer.invoke("profit-share"),
 });

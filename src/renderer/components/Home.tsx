@@ -1,3 +1,4 @@
+import { useAllRecipes } from "../customRecipes";
 import { CurrencyIcon } from "./Icons";
 import { BaseIcon } from "./Icons";
 import { useRef, useState } from "react";
@@ -33,8 +34,9 @@ const GLOSSARY = ["tier", "sides", "omen", "fractured", "desecrated", "essence",
 
 /** Start tab: how the app works in 3 steps, the current goal, and what the app has learned. */
 export function Home({ go }: { go: (tab: "build" | "item" | "recipes" | "profit") => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const target = useTarget();
+  const all = useAllRecipes();
   const prices = usePrices();
   const { journal, learned } = useJournal();
   const [msg, setMsg] = useState("");
@@ -99,6 +101,10 @@ export function Home({ go }: { go: (tab: "build" | "item" | "recipes" | "profit"
               <BaseIcon id={base.id} size={40} />
               <b>{target.name || base.name}</b> <span className="muted">· {base.name} · {t("browser.ilvl")} {target.itemLevel}</span>
             </p>
+            {(() => {
+              const r = all.find((x) => x.id === target.recipeId);
+              return r?.idea ? <p className="recipe-idea small">{lang === "pt-BR" ? r.idea.pt : r.idea.en}</p> : null;
+            })()}
             <ul className="goal-mods">
               {target.mods.map((m) => (
                 <li key={m.family}>

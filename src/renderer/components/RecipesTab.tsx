@@ -21,7 +21,7 @@ export function LuckChips({ r }: { r: Recipe }) {
 }
 
 export function RecipesTab({ onUse }: { onUse: () => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const prices = usePrices();
   const all = useAllRecipes();
   const [open, setOpen] = useState<string | null>(all[0]?.id ?? null);
@@ -42,6 +42,7 @@ export function RecipesTab({ onUse }: { onUse: () => void }) {
               </span>
               <LuckChips r={r} />
             </button>
+            {r.idea && <p className={`recipe-idea small${isOpen ? "" : " clamp"}`}>{lang === "pt-BR" ? r.idea.pt : r.idea.en}</p>}
             {isOpen && (
               <>
                 <ol className="recipe-steps">

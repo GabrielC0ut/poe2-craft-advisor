@@ -42,6 +42,8 @@ export interface Recipe {
   targets: RecipeTargetSpec[];
   /** Special guide flow; default is the normal step-by-step guide. */
   mode?: "putrefaction";
+  /** What the recipe relies on, in plain words (English, Brazilian Portuguese). */
+  idea?: { en: string; pt: string };
   /** Who wears this item (for demand from class popularity). */
   audience?: Audience;
   /** Recipes made by the route optimizer keep their exact target. */
@@ -51,6 +53,7 @@ export interface Recipe {
 export const RECIPES: Recipe[] = [
   {
     id: "AR-putrefaction-es-helmet",
+    idea: { en: "A gamble on the Well of Souls. Putrefaction turns the helmet into 6 hidden mods; you reveal them one by one and pick the best of 3 each time. You win when the reveals give flat ES + % ES and good suffixes. Do it in bulk: most helmets end mediocre, a few sell for a lot.", pt: "Uma aposta no Poço das Almas. A Putrefaction transforma o elmo em 6 mods ocultos; você revela um por um e escolhe o melhor de 3 a cada vez. Você ganha quando as revelações dão ES fixo + % ES e bons sufixos. Faça em quantidade: a maioria sai mediana, algumas vendem muito." },
     audience: "caster",
     ...watchRecipes["AR-putrefaction-es-helmet"],
     mode: "putrefaction",
@@ -76,6 +79,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "AW-budget-phys-bow",
+    idea: { en: "Low-risk and mostly guaranteed. The essence fixes flat physical damage, the bone + Necromancy puts attack speed on the suffix side, and a Greater Exaltation fills the rest. Little luck needed: a good league-start weapon to sell.", pt: "Pouco risco e quase garantido. A essência garante dano físico fixo, o osso + Necromancy coloca velocidade de ataque nos sufixos e a Greater Exaltation completa o resto. Pouca sorte: boa arma de início de liga para vender." },
     audience: "bow",
     ...watchRecipes["AW-budget-phys-bow"],
     itemLevel: 75,
@@ -100,6 +104,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "CW-wand-crit-cast",
+    idea: { en: "Build the wand from guaranteed mods: an essence for spell crit, Astrid's Creativity to allow a second crafted mod, an alloy for cast speed. Only the last Exalt is luck.", pt: "Monta a varinha com mods garantidos: essência para crítico de feitiço, Astrid's Creativity para permitir um segundo mod craftado, liga para velocidade de conjuração. Só o último Exalt depende de sorte." },
     audience: "caster",
     ...watchRecipes["CW-wand-crit-cast"],
     itemLevel: 82,
@@ -124,6 +129,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "AR-ms-res-boots",
+    idea: { en: "Start from boots that already have the hard part (30%+ movement speed), then add resistances with an essence and side-targeted Exalts. Cheap and steady: every build needs these boots.", pt: "Começa de botas que já têm a parte difícil (30%+ de velocidade de movimento) e adiciona resistências com essência e Exalts direcionados. Barato e estável: toda build precisa dessas botas." },
     audience: "all",
     ...watchRecipes["AR-ms-res-boots"],
     itemLevel: 82,
@@ -148,6 +154,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "JW-life-res-ring",
+    idea: { en: "Catalyst trick: Flesh catalysts raise the odds of life on the next Exalt (with Omen of Catalysing Exaltation). The essence guarantees a second resistance, so the only luck is the life slam.", pt: "Truque do catalisador: catalisadores Flesh aumentam a chance de vida no próximo Exalt (com Omen of Catalysing Exaltation). A essência garante a segunda resistência; a única sorte é o slam de vida." },
     audience: "all",
     ...watchRecipes["JW-life-res-ring"],
     itemLevel: 82,
@@ -171,6 +178,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "JL-crit-jewel",
+    idea: { en: "Expert jewel craft using Liquid Contempt to allow an extra suffix, then desecration for attack speed. Several 50/50 steps: high value when it lands, expensive when it doesn't.", pt: "Craft avançado de joia: Liquid Contempt permite um sufixo extra, depois profanação para velocidade de ataque. Vários passos 50/50: vale muito quando acerta, caro quando não." },
     audience: "attack",
     ...watchRecipes["JL-crit-jewel"],
     itemLevel: 82,
@@ -194,6 +202,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "KS-es-helmet-fractured-res",
+    idea: { en: "Buy the helmet with a fractured resistance (it can never be removed), so you can Chaos the other suffixes freely. Then fill ES prefixes with side-targeted Exalts. The fracture removes most of the risk.", pt: "Compre o elmo com resistência fraturada (nunca sai), assim você pode usar Chaos nos outros sufixos à vontade. Depois complete os prefixos de ES com Exalts direcionados. A fratura tira boa parte do risco." },
     audience: "caster",
     name: "ES helmet on a fractured resist base",
     base: "Ancestral Tiara",
@@ -220,6 +229,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MB-caster-ring",
+    idea: { en: "Buy a ring with fractured cast speed, raise quality with Essence of the Breach and a mana catalyst, then Chaos for top mana mods. A long gamble for a very valuable ring: settle for T2 on a budget.", pt: "Compre um anel com velocidade de conjuração fraturada, suba qualidade com Essence of the Breach e catalisador de mana, depois Chaos por mods de mana top. Aposta longa por um anel muito valioso: aceite T2 se o orçamento for curto." },
     audience: "caster",
     name: "Caster mana ring (fractured cast speed)",
     base: "Gold Ring",
@@ -245,6 +255,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "BT-plus-levels-wand",
+    idea: { en: "The expensive mod (+levels to spells) is bought on the base. Everything after is guaranteed or side-targeted: essence, Astrid's Creativity, an alloy, a side-omen Exalt and a desecration.", pt: "O mod caro (+níveis de feitiço) vem comprado na base. O resto é garantido ou direcionado: essência, Astrid's Creativity, liga, Exalt com omen de lado e profanação." },
     audience: "caster",
     name: "+levels spell wand under 100 div",
     base: "Dueling Wand",
@@ -271,6 +282,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "DZ-spirit-vile-robe",
+    idea: { en: "Fracture spirit first so it is locked, then build energy shield prefixes and use a desecration for spirit reservation efficiency. High budget: big rewards, big swings.", pt: "Fratura o spirit primeiro para travar, depois monta prefixos de energy shield e usa profanação para eficiência de reserva de spirit. Orçamento alto: grandes ganhos, grandes variações." },
     audience: "caster",
     name: "Spirit ES Vile Robe (fractured spirit)",
     base: "Vile Robe",
@@ -297,6 +309,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "BT-spell-jewel",
+    idea: { en: "Lock crit damage with a fracture, then annul and side-Exalt until the other spell mods line up. Done in batches of 5–10 jewels so good and bad luck average out.", pt: "Trava dano crítico com fratura, depois annul e Exalt direcionado até alinhar os outros mods de feitiço. Feito em lotes de 5–10 joias para equilibrar sorte e azar." },
     audience: "caster",
     name: "Spell crit jewel (Sapphire)",
     base: "Sapphire",
@@ -321,6 +334,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "SS-spirit-projectile-amulet",
+    idea: { en: "Fracture spirit on a Gold Amulet that already has +projectile levels, then fill suffixes before prefixes, using side annulments to fix one side at a time. Stop at T2–T3 defences: T1 costs far more than it adds.", pt: "Fratura spirit num Gold Amulet que já tem +níveis de projétil, depois complete sufixos antes dos prefixos, usando annul de um lado para corrigir um lado por vez. Pare em defesa T2–T3: T1 custa muito mais do que vale." },
     audience: "bow",
     name: "Spirit + projectile amulet (fractured spirit)",
     base: "Gold Amulet",
@@ -347,6 +361,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MT-life-res-belt",
+    idea: { en: "Volume craft: cheap orbs on cheap bases, keep the ones that hit life + 2 resistances, start over when a base goes wrong. Small profit each, sells all league.", pt: "Craft em volume: orbes baratos em bases baratas, fique com as que acertam vida + 2 resistências e recomece quando a base der errado. Lucro pequeno por item, vende a liga toda." },
     audience: "all",
     name: "Life + resist belt",
     base: "Heavy Belt",
@@ -367,6 +382,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MT-life-res-amulet",
+    idea: { en: "Volume craft on Gold Amulets (rarity implicit adds value): slam for life and all resistances, start over when a base goes wrong.", pt: "Craft em volume em Gold Amulets (o implícito de raridade agrega valor): slam por vida e todas as resistências, recomece quando a base der errado." },
     audience: "all",
     name: "Life + all-res amulet",
     base: "Gold Amulet",
@@ -386,6 +402,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MT-life-res-gloves",
+    idea: { en: "Volume craft for melee builds: life plus two resistances on armour gloves with cheap orbs; start over when a base goes wrong.", pt: "Craft em volume para builds corpo a corpo: vida mais duas resistências em luvas de armadura com orbes baratos; recomece quando a base der errado." },
     audience: "attack",
     name: "Life + resist armour gloves",
     base: "Massive Mitts",
@@ -406,6 +423,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MT-projectile-quiver",
+    idea: { en: "Aim for +projectile levels first (the valuable part), then physical damage and crit with side-targeted Exalts. Harder than it looks: plan several bases.", pt: "Mire em +níveis de projétil primeiro (a parte valiosa), depois dano físico e crítico com Exalts direcionados. Mais difícil do que parece: planeje várias bases." },
     audience: "bow",
     name: "Projectile levels quiver",
     base: "Visceral Quiver",

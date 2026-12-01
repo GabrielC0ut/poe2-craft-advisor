@@ -196,3 +196,28 @@ describe("trade filters", () => {
     expect(f[0]!.min).toBeGreaterThan(100);
   });
 });
+
+describe("putrefaction recipe flow", () => {
+  const putre = () => recipeToTarget(data, RECIPES.find((r) => r.mode === "putrefaction")!).target!;
+  it("prepares the base, then applies the omen", () => {
+    expect(advise(data, item("Magic", []), putre()).steps[0]!.key).toBe("alch");
+    const low = item("Rare", []);
+    low.quality = 5;
+    expect(advise(data, low, putre()).steps[0]!.key).toBe("scrap");
+    const a = advise(data, item("Rare", []), putre());
+    expect(a.steps[0]!.omens).toContain("Omen of Putrefaction");
+  });
+  it("guides reveals on the corrupted item instead of refusing it", () => {
+    const it2 = item("Rare", []);
+    it2.corrupted = true;
+    it2.explicits = Array.from({ length: 6 }, (_, i) => ({ modId: null, side: i < 3 ? "prefix" : "suffix", name: null, tier: null, tags: [], lines: [], values: [], fractured: false, desecrated: true, crafted: false, unrevealed: true }));
+    const a = advise(data, it2, putre());
+    expect(a.verdict).toBe("go");
+    expect(a.steps[0]!.key).toBe("reveal");
+  });
+  it("says dump when fully revealed without the key mods", () => {
+    const it2 = item("Rare", [topMod("prefix", "maximum Life")]);
+    it2.corrupted = true;
+    expect(advise(data, it2, putre()).verdict).toBe("restart");
+  });
+});

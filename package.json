@@ -37,7 +37,7 @@
       "output": "dist-release"
     },
     "portable": {
-      "artifactName": "PoE2-Craft-Advisor-${version}-portable.exe"
+      "artifactName": "PoE2-Craft-Advisor.exe"
     },
     "asarUnpack": [
       "node_modules/uiohook-napi/**"

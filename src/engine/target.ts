@@ -20,6 +20,9 @@ export interface Target {
   baseId: string;
   itemLevel: number;
   mods: TargetMod[];
+  /** Special craft flow from a recipe (e.g. Omen of Putrefaction bulk crafts). */
+  mode?: "putrefaction";
+  recipeId?: string;
 }
 
 export type TargetStatus = "hit" | "low_tier" | "missing";

@@ -22,6 +22,11 @@ jobs:
   windows:
     needs: test
     runs-on: windows-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-latest
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,3 +42,14 @@ jobs:
           name: PoE2-Craft-Advisor-windows
           path: dist-release/*.exe
           if-no-files-found: error
+      - name: Publish as the "latest" release (fixed download link)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist-release/PoE2-Craft-Advisor.exe \
+            --title "PoE2 Craft Advisor (latest build)" \
+            --notes "Built automatically from commit ${GITHUB_SHA::7}. Download PoE2-Craft-Advisor.exe and run it (no installer). Windows may warn because the app is not signed: More info -> Run anyway." \
+            --target "$GITHUB_SHA" --latest

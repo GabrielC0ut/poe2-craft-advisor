@@ -1,5 +1,12 @@
 # PoE2 Craft Advisor
 
+## ⬇️ [Download for Windows (PoE2-Craft-Advisor.exe)](https://github.com/GabrielC0ut/poe2-craft-advisor/releases/latest/download/PoE2-Craft-Advisor.exe)
+
+Always the newest build · [all releases](https://github.com/GabrielC0ut/poe2-craft-advisor/releases) · no installer: download and run.
+Windows may show "Windows protected your PC" because the app is not signed: click **More info → Run anyway**.
+
+**Use:** in the **Build** tab pick the item you want (or a recipe in **Recipes**), then in game hover your item and press **Ctrl+D**.
+
 A desktop overlay for Path of Exile 2 that tells you how to craft the item you want:
 which currencies and omens to use, in what order, what each step costs, and when to
 stop, sell or gamble. Built for me and my friends (non-commercial).
@@ -14,12 +21,9 @@ stop, sell or gamble. Built for me and my friends (non-commercial).
 - **Profit calculator**: craft cost vs market value from live price feeds.
 - **Recipe library**: best methods from creators and guides, encoded as runnable steps.
 
-## Try it (Windows)
-Every push to `main` builds a portable Windows app: open the **Actions** tab on GitHub, pick the latest
-"Test and build" run, and download **PoE2-Craft-Advisor-windows** (a zip with the `.exe`).
-
-In game: hover an item, press **Ctrl+Alt+C** (copies it with tiers), then press **Ctrl+Shift+D** —
-the app reads the clipboard once and shows the item and what can roll next.
+## How it works in game
+Hover an item and press **Ctrl+D**: the app sends one Ctrl+Alt+C to the game (advanced copy), reads the item
+and shows the next step. Fallback: press Ctrl+Alt+C yourself, then **Ctrl+Shift+D**.
 
 ## Develop
 ```bash

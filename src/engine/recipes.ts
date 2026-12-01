@@ -35,11 +35,14 @@ export interface Recipe {
   sourceUrl: string;
   confidence: "high" | "medium" | "low";
   targets: RecipeTargetSpec[];
+  /** Special guide flow; default is the normal step-by-step guide. */
+  mode?: "putrefaction";
 }
 
 export const RECIPES: Recipe[] = [
   {
     id: "AR-putrefaction-es-helmet",
+    mode: "putrefaction",
     name: "Putrefaction ES helmet (bulk)",
     base: "Ancestral Tiara",
     itemLevel: 82,
@@ -213,7 +216,9 @@ export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target
     else if (!found) unmatched.push(spec.shape);
   }
   return {
-    target: mods.length ? { name: recipe.name, baseId: base.id, itemLevel: recipe.itemLevel, mods } : null,
+    target: mods.length
+      ? { name: recipe.name, baseId: base.id, itemLevel: recipe.itemLevel, mods, recipeId: recipe.id, ...(recipe.mode ? { mode: recipe.mode } : {}) }
+      : null,
     unmatched,
   };
 }

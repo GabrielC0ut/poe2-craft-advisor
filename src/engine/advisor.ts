@@ -224,6 +224,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   if (!base || !targetBase) return empty("check", "unknown_base", blankCmp);
   if (base.itemClass !== targetBase.itemClass) return empty("check", "wrong_class", blankCmp, targetBase.itemClass);
 
+  if (target.mode === "putrefaction") return putrefactionGuide(data, base, item, target);
   const cmp = compareToTarget(data, base, item, target);
   if (cmp.allDone || (cmp.requiredDone && !hasOpenOptional(cmp))) return empty("done", "done", cmp);
   if (cmp.blockers.length) return empty("restart", cmp.blockers[0]!, cmp);
@@ -450,6 +451,39 @@ function pick(cands: Candidate[], cmp: ItemVsTarget, why: string): Advice {
   const adv = finish(best, cmp, why);
   adv.alternatives = sorted.slice(1, 4).map((c) => ({ steps: c.steps, chance: c.chance }));
   return adv;
+}
+
+/**
+ * Omen of Putrefaction flow (XTheFarmerX bulk method, docs/reports/Video recipes addendum.md):
+ * prepare (rare, 20% quality, sockets) → Putrefaction + Preserved bone → reveal 6 mods one by
+ * one at the Well of Souls (prefixes first) → keep or dump. The item is corrupted after the
+ * bone, so the usual "corrupted = stop" rule does not apply here.
+ */
+function putrefactionGuide(data: GameData, base: BaseItem, item: ItemState, target: Target): Advice {
+  const cmpItem = { ...item, corrupted: false };
+  const cmp = compareToTarget(data, base, cmpItem, target);
+  const make = (verdict: Verdict, why: string, steps: StepItem[] = [], aim: TargetMod[] = []): Advice => ({
+    verdict, why, steps, aim: aim.map((a) => a.label), chance: null, tries: null, estimated: true, alternatives: [], comparison: cmp,
+  });
+  const unrevealed = item.explicits.filter((m) => m.unrevealed);
+  if (!item.corrupted && unrevealed.length === 0) {
+    if (item.explicits.some((m) => m.desecrated)) return make("restart", "putrefaction_has_desecrated");
+    if ((item.itemLevel ?? 0) < target.itemLevel) return make("restart", "item_level_too_low");
+    if (item.rarity !== "Rare") return make("go", "putrefaction_prepare_rare", [{ key: "alch", omens: [] }]);
+    if ((item.quality ?? 0) < 20) return make("go", "putrefaction_prepare_quality", [{ key: "scrap", omens: [] }]);
+    return make("go", "putrefaction_apply", [{ key: boneFor(base), omens: ["Omen of Putrefaction"] }], target.mods);
+  }
+  if (unrevealed.length > 0) {
+    // Reveal prefixes first. Echoes only when the item is still on track (creator's "raw dog" rule).
+    const side = unrevealed.some((m) => m.side === "prefix") ? "prefix" : "suffix";
+    const wanted = cmp.progress.filter((p) => p.status !== "hit" && p.mod.side === side).map((p) => p.mod);
+    const prefixGood = cmp.progress.filter((p) => p.mod.side === "prefix" && p.mod.required).every((p) => p.status === "hit");
+    const anyHit = cmp.progress.some((p) => p.status === "hit");
+    const useEchoes = wanted.some((w) => w.required) && (side === "prefix" ? anyHit || unrevealed.length >= 6 : prefixGood);
+    return make("go", useEchoes ? "putrefaction_reveal_echoes" : "putrefaction_reveal", [{ key: "reveal", omens: useEchoes ? ["Omen of Abyssal Echoes"] : [] }], wanted);
+  }
+  // Corrupted and fully revealed: nothing more to craft.
+  return cmp.requiredDone ? make("done", "putrefaction_done") : make("restart", "putrefaction_dump");
 }
 
 const RISKY = new Set(["annul", "chaos"]);

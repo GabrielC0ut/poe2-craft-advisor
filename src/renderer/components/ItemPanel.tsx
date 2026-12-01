@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { advise, buildPool, filtersForItem, parseItemText, type ItemMod, type ItemState } from "../../engine";
+import { advise, buildPool, costOfSteps, filtersForItem, filtersForTarget, parseItemText, type ItemMod, type ItemState } from "../../engine";
+import { autoCheck, marketKey, useMarket } from "../marketStore";
 import { MarketCheck } from "./MarketCheck";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
@@ -63,6 +64,25 @@ export function ItemPanel() {
   const prices = usePrices();
   const advice = useMemo(() => (item && target ? advise(gameData, item, target, prices) : null), [item, target, prices]);
 
+  // Sell now vs keep going: market value of this item and of the finished target (auto, throttled).
+  const itemFilters = useMemo(() => (item && item.rarity === "Rare" ? filtersForItem(item) : []), [item]);
+  const targetBaseName = target ? gameData.basesById.get(target.baseId)?.name ?? "" : "";
+  const targetFilters = useMemo(() => (target ? filtersForTarget(gameData, target) : []), [target]);
+  useEffect(() => {
+    if (item?.baseName && itemFilters.length && advice?.verdict === "go") autoCheck(item.baseName, itemFilters);
+    if (targetBaseName && targetFilters.length && advice?.verdict === "go") autoCheck(targetBaseName, targetFilters);
+  }, [item, itemFilters, targetBaseName, targetFilters, advice?.verdict]);
+  const nowAns = useMarket(item?.baseName ? marketKey(item.baseName, itemFilters) : "");
+  const targetAns = useMarket(marketKey(targetBaseName, targetFilters));
+  const sell = useMemo(() => {
+    const now = nowAns && nowAns.ok ? nowAns.median : null;
+    const done = targetAns && targetAns.ok ? targetAns.median : null;
+    if (!advice || advice.verdict !== "go" || advice.chance === null || now === null || done === null || !prices) return { now, done, keep: null, sellBetter: false };
+    const cost = costOfSteps(advice.steps, prices).divine ?? 0;
+    const keep = advice.chance * done + (1 - advice.chance) * now - cost;
+    return { now, done, keep, sellBetter: keep < now };
+  }, [nowAns, targetAns, advice, prices]);
+
   const isMagic = item?.rarity === "Magic";
   const maxP = base ? (isMagic ? 1 : base.maxPrefixes) : 3;
   const maxS = base ? (isMagic ? 1 : base.maxSuffixes) : 3;
@@ -80,7 +100,7 @@ export function ItemPanel() {
         rows={4}
       />
       {!target && <p className="notice small">{t("guide.noTarget")}</p>}
-      {advice && target && <GuideCard advice={advice} target={target} prices={prices} />}
+      {advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
       {!item && <p className="muted">{t("item.empty")}</p>}
       </div>
       <div className="col">

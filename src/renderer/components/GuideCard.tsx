@@ -34,12 +34,20 @@ function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapsho
   );
 }
 
-export function GuideCard({ advice, target, prices }: { advice: Advice; target: Target; prices: PriceSnapshot | null }) {
+export interface SellInfo {
+  now: number | null;
+  done: number | null;
+  keep: number | null;
+  sellBetter: boolean;
+}
+
+export function GuideCard({ advice, target, prices, sell }: { advice: Advice; target: Target; prices: PriceSnapshot | null; sell?: SellInfo }) {
   const { t } = useI18n();
+  const sellBetter = !!sell?.sellBetter && advice.verdict === "go";
   const cost = costOfSteps(advice.steps, prices);
   const ageMin = prices ? Math.max(0, Math.round((Date.now() - Date.parse(prices.fetchedAt)) / 60000)) : 0;
   const [showAlt, setShowAlt] = useState(false);
-  const cls = VERDICT_CLASS[advice.verdict];
+  const cls = sellBetter ? "done" : VERDICT_CLASS[advice.verdict];
   return (
     <section className={`guide ${cls}`} aria-live="polite">
       <header className="guide-head">
@@ -48,10 +56,10 @@ export function GuideCard({ advice, target, prices }: { advice: Advice; target: 
       </header>
       <div className="verdict">
         <span className="dot" aria-hidden="true" />
-        <span className="vword">{t(`guide.verdict.${advice.verdict}` as StringKey)}</span>
+        <span className="vword">{sellBetter ? t("guide.verdict.sell") : t(`guide.verdict.${advice.verdict}` as StringKey)}</span>
       </div>
       <p className="why">
-        {t(`why.${advice.why}` as StringKey)} {advice.detail}
+        {sellBetter ? t("why.sell_better") : <>{t(`why.${advice.why}` as StringKey)} {advice.detail}</>}
       </p>
 
       {advice.steps.length > 0 && (
@@ -86,6 +94,18 @@ export function GuideCard({ advice, target, prices }: { advice: Advice; target: 
           <div>
             <small>{t("guide.costExpected")}</small>
             <strong>{advice.chance ? formatPrice(cost.divine / advice.chance, prices) : "—"}</strong>
+          </div>
+        </div>
+      )}
+      {prices && sell && sell.now !== null && sell.keep !== null && (
+        <div className="money">
+          <div>
+            <small>{t("guide.sellNow")}</small>
+            <strong className={sellBetter ? "ok" : ""}>{formatPrice(sell.now, prices)}</strong>
+          </div>
+          <div>
+            <small>{t("guide.keepGoing")}</small>
+            <strong className={sellBetter ? "" : "ok"}>{formatPrice(Math.max(0, sell.keep), prices)}</strong>
           </div>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { PopularCrafts } from "./PopularCrafts";
 import { useEffect, useMemo, useState } from "react";
 import { costOfSteps, filtersForTarget, formatPrice, recipeToTarget, type PriceSnapshot, type Recipe } from "../../engine";
 import { useAllRecipes } from "../customRecipes";
@@ -270,12 +271,13 @@ function Watch() {
   );
 }
 
-export function ProfitFeed() {
+export function ProfitFeed({ onUse }: { onUse?: () => void } = {}) {
   const all = useAllRecipes();
   const { t } = useI18n();
   return (
     <div className="panel-stack">
       <p className="muted small">{t("profit.intro")}</p>
+      <PopularCrafts onUse={() => onUse?.()} />
       <section className="card">
         <h3>{t("profit.opportunities")}</h3>
         <p className="muted small legend">{t("profit.legend")}</p>

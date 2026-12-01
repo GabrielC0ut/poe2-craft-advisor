@@ -44,7 +44,7 @@ export function App() {
         {tab === "build" && <TargetBuilder />}
         {tab === "recipes" && <RecipesTab onUse={() => setTab("item")} />}
         {tab === "browser" && <AffixBrowser />}
-        {tab === "profit" && <ProfitFeed />}
+        {tab === "profit" && <ProfitFeed onUse={() => setTab("item")} />}
         {tab === "settings" && <Settings />}
       </main>
     </div>

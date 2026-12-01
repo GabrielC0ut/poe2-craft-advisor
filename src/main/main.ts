@@ -203,6 +203,25 @@ app.whenReady().then(() => {
     }
   });
   prices.start();
+  // Class popularity for the chosen league (poe.ninja builds), cached 30 min.
+  let classCache: { at: number; league: string; rows: unknown[] } | null = null;
+  ipcMain.handle("meta:classes", async (_e, league: string) => {
+    if (classCache && classCache.league === league && Date.now() - classCache.at < 30 * 60_000) return classCache.rows;
+    try {
+      const res = await fetch("https://poe.ninja/poe2/api/data/build-index-state", {
+        headers: { "User-Agent": "poe2-craft-advisor" },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) return [];
+      const j = (await res.json()) as { leagueBuilds?: Array<{ leagueName: string; total: number; statistics: unknown[] }> };
+      const lb = j.leagueBuilds?.find((l) => l.leagueName === league) ?? j.leagueBuilds?.[0];
+      const rows = lb?.statistics ?? [];
+      classCache = { at: Date.now(), league, rows };
+      return rows;
+    } catch {
+      return [];
+    }
+  });
   ipcMain.handle("trade:search", (_e, league: string, baseName: string, filters: StatFilter[]) =>
     searchTrade(league, baseName, filters, prices?.current ?? null).then(
       (r) => ({ ok: true as const, ...r }),

@@ -24,6 +24,7 @@ declare global {
       getLeagues: () => Promise<string[]>;
       setWide?: (wide: boolean) => Promise<void>;
       checkUpdate?: () => Promise<void>;
+      metaClasses?: (league: string) => Promise<Array<{ class: string; percentage: number; trend: number }>>;
       appVersion?: () => Promise<string>;
       searchTrade: (league: string, baseName: string, filters: import("../engine").StatFilterSpec[]) => Promise<TradeAnswer>;
     };

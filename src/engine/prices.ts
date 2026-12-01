@@ -34,6 +34,8 @@ export const STEP_ITEM_NAMES: Record<string, string | null> = {
   exalt_perfect: "Perfect Exalted Orb",
   annul: "Orb of Annulment",
   chaos: "Chaos Orb",
+  chaos_greater: "Greater Chaos Orb",
+  chaos_perfect: "Perfect Chaos Orb",
   reveal: null,
   alch: "Orb of Alchemy",
   scrap: "Armourer's Scrap",

@@ -80,7 +80,7 @@ export function addActionForStep(step: StepItem): AddAction | null {
   if (catalyst && k.startsWith("exalt")) return a({ domain: "item", ...(side ? { side } : {}), catalyst });
   if (k.startsWith("transmute") || k.startsWith("aug")) return a({ domain: "item", resultRarity: "Magic" });
   if (k.startsWith("regal") || k.startsWith("exalt")) return a({ domain: "item", ...(side ? { side } : {}) });
-  if (k === "chaos") return a({ domain: "item" });
+  if (k.startsWith("chaos")) return a({ domain: "item" });
   return null;
 }
 
@@ -111,7 +111,7 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     if (step.omens.includes("Omen of Light")) return removeRandom(item, r, (m) => m.desecrated);
     return removeRandom(item, r, (m) => !side || m.side === side);
   }
-  if (key === "chaos") {
+  if (key.startsWith("chaos")) {
     let it: ItemState;
     if (step.omens.includes("Omen of Whittling")) {
       const live = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.modId);

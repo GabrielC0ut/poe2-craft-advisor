@@ -426,6 +426,8 @@ const en = {
   "bp.g.melee": "Melee weapons",
   "bp.g.jewel": "Jewels",
   "bp.g.flask": "Flasks",
+  "act.chaos_greater": "Greater Chaos Orb",
+  "act.chaos_perfect": "Perfect Chaos Orb",
 };
 
 
@@ -853,6 +855,8 @@ const ptBR: Record<StringKey, string> = {
   "bp.g.melee": "Armas corpo a corpo",
   "bp.g.jewel": "Joias",
   "bp.g.flask": "Frascos",
+  "act.chaos_greater": "Greater Chaos Orb",
+  "act.chaos_perfect": "Perfect Chaos Orb",
 };
 
 

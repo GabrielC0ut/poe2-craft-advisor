@@ -40,7 +40,7 @@ function allowed(steps: StepItem[]): boolean {
     if (activeOpts.desecration === false && s.key.startsWith("bone_")) return false;
     if (activeOpts.orbs === "plain" && /_(greater|perfect)$/.test(s.key)) return false;
     if (activeOpts.orbs === "no_perfect" && /_perfect$/.test(s.key)) return false;
-    if (activeOpts.noRemoval && (s.key === "chaos" || s.key === "annul")) return false;
+    if (activeOpts.noRemoval && (s.key.startsWith("chaos") || s.key === "annul")) return false;
   }
   return true;
 }
@@ -56,7 +56,9 @@ function expectedCost(c: { steps: StepItem[]; chance: number }): number | null {
 function score(c: { steps: StepItem[]; chance: number }): number {
   if (c.chance <= 0) return Infinity;
   const e = expectedCost(c);
-  return e ?? -c.chance;
+  if (e !== null) return e;
+  // With prices loaded, an option we can't price ranks after every priced one (it used to win).
+  return activePrices ? 1e9 - c.chance : -c.chance;
 }
 
 export type Verdict = "go" | "done" | "restart" | "check";
@@ -95,6 +97,11 @@ const EXALT_VARIANTS = [
   { key: "exalt", min: 0 },
   { key: "exalt_greater", min: 35 },
   { key: "exalt_perfect", min: 50 },
+];
+const CHAOS_VARIANTS = [
+  { key: "chaos", min: 0 },
+  { key: "chaos_greater", min: 35 },
+  { key: "chaos_perfect", min: 50 },
 ];
 const REGAL_VARIANTS = [
   { key: "regal", min: 0 },
@@ -433,7 +440,9 @@ function bestRemoval(
 
   const without = (m: ItemMod): ItemState => ({ ...item, explicits: item.explicits.filter((x) => x !== m) });
   /** Chance a plain random addition (Chaos re-add) lands a wanted mod after removing `m`. */
-  const reAdd = (m: ItemMod) => hitChance(buildPool(data, base, without(m), { domain: "item" }), wanted);
+  const reAdd = (m: ItemMod, min = 0) => hitChance(buildPool(data, base, without(m), { domain: "item", ...(min ? { minModLevel: min } : {}) }), wanted);
+  // Greater/Perfect Chaos re-add at a minimum mod level (better tiers, fewer low rolls).
+  const chaosVariants = CHAOS_VARIANTS.filter((v) => (item.itemLevel ?? 0) >= v.min);
   /** Best side-steered Exalt after removing `m` (second step of the Annul path). */
   const exaltAfter = (m: ItemMod) =>
     bestAddVariant(data, base, without(m), EXALT_VARIANTS, { domain: "item", side }, wanted.filter((w) => w.side === side), [sideOmen("exalt", side)]);
@@ -459,21 +468,27 @@ function bestRemoval(
   if (levels.length) {
     const min = Math.min(...levels.map((l) => l.level));
     const lowest = levels.filter((l) => l.level === min).map((l) => l.m);
-    const chance = lowest.reduce((s, m) => s + (bad.includes(m) ? reAdd(m) : 0), 0) / lowest.length;
-    if (chance > 0) options.push({ steps: [{ key: "chaos", omens: ["Omen of Whittling"] }], chance, estimated, aim: wanted });
+    for (const v of chaosVariants) {
+      const chance = lowest.reduce((s, m) => s + (bad.includes(m) ? reAdd(m, v.min) : 0), 0) / lowest.length;
+      if (chance > 0) options.push({ steps: [{ key: v.key, omens: ["Omen of Whittling"] }], chance, estimated, aim: wanted });
+    }
   }
 
   // Side Erasure + Chaos: removes a random mod on that side, then adds a random mod.
   {
-    const chance = removalTargets(onSide).reduce((s, r) => s + (r.isBad ? reAdd(r.m) : 0), 0) / onSide.length;
-    if (chance > 0) options.push({ steps: [{ key: "chaos", omens: [sideOmen("erasure", side)] }], chance, estimated, aim: wanted });
+    for (const v of chaosVariants) {
+      const chance = removalTargets(onSide).reduce((s, r) => s + (r.isBad ? reAdd(r.m, v.min) : 0), 0) / onSide.length;
+      if (chance > 0) options.push({ steps: [{ key: v.key, omens: [sideOmen("erasure", side)] }], chance, estimated, aim: wanted });
+    }
   }
 
   // Plain Chaos / plain Annulment (no omen): cheaper, removal from any side.
   {
     const all = item.explicits.filter((m) => !m.fractured && !m.unrevealed);
-    const chaos = all.reduce((acc, m) => acc + (bad.includes(m) ? reAdd(m) : 0), 0) / Math.max(1, all.length);
-    if (chaos > 0) options.push({ steps: [{ key: "chaos", omens: [] }], chance: chaos, estimated, aim: wanted });
+    for (const v of chaosVariants) {
+      const chaos = all.reduce((acc, m) => acc + (bad.includes(m) ? reAdd(m, v.min) : 0), 0) / Math.max(1, all.length);
+      if (chaos > 0) options.push({ steps: [{ key: v.key, omens: [] }], chance: chaos, estimated, aim: wanted });
+    }
     let annul = 0;
     let steps: StepItem[] = [];
     for (const m of all) {
@@ -564,7 +579,7 @@ const RISKY = new Set(["annul", "chaos"]);
 
 function fractureOption(item: ItemState, adv: Advice): { chance: number } | undefined {
   if (adv.verdict !== "go" || item.rarity !== "Rare") return undefined;
-  const risky = adv.steps.some((s) => RISKY.has(s.key) || s.key.startsWith("item:Perfect") || s.key.includes("Alloy"));
+  const risky = adv.steps.some((s) => RISKY.has(s.key) || s.key.startsWith("chaos") || s.key.startsWith("item:Perfect") || s.key.includes("Alloy"));
   if (!risky) return undefined;
   const mods = item.explicits.filter((m) => !m.unrevealed);
   if (mods.length < 4 || mods.some((m) => m.fractured)) return undefined;

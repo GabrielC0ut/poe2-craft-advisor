@@ -97,7 +97,7 @@ export const RECIPES: Recipe[] = [
     sourceUrl: "https://www.youtube.com/watch?v=1OAQs3PpI7Y",
     confidence: "high",
     targets: [
-      { side: "prefix", shape: "#% increased physical damage", maxTier: 3, required: true },
+      { side: "prefix", shape: "#% increased physical damage", maxTier: 3, required: true , start: "bought" },
       { side: "prefix", shape: "adds # to # physical damage", maxTier: 3, required: true },
       { side: "suffix", shape: "#% increased attack speed", maxTier: 3, required: true },
     ],
@@ -146,7 +146,7 @@ export const RECIPES: Recipe[] = [
     sourceUrl: "https://maxroll.gg/poe2/resources/how-to-craft-in-path-of-exile-2",
     confidence: "high",
     targets: [
-      { side: "prefix", shape: "#% increased movement speed", maxTier: 2, required: true },
+      { side: "prefix", shape: "#% increased movement speed", maxTier: 2, required: true , start: "bought" },
       { side: "suffix", shape: "+#% to fire resistance", maxTier: 3, required: false },
       { side: "suffix", shape: "+#% to cold resistance", maxTier: 3, required: false },
       { side: "suffix", shape: "+#% to lightning resistance", maxTier: 3, required: false },
@@ -172,7 +172,7 @@ export const RECIPES: Recipe[] = [
     confidence: "high",
     targets: [
       { side: "prefix", shape: "+# to maximum life", maxTier: 3, required: true },
-      { side: "suffix", shape: "+#% to fire resistance", maxTier: 3, required: true },
+      { side: "suffix", shape: "+#% to fire resistance", maxTier: 3, required: true , start: "bought" },
       { side: "suffix", shape: "+#% to lightning resistance", maxTier: 3, required: true },
     ],
   },

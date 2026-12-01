@@ -31,6 +31,8 @@ contextBridge.exposeInMainWorld("advisor", {
   checkUpdate: () => ipcRenderer.invoke("update:check"),
   appVersion: () => ipcRenderer.invoke("app-version") as Promise<string>,
   setWide: (wide: boolean) => ipcRenderer.invoke("window:wide", wide),
+  priceCheck: (league: string, req: unknown) => ipcRenderer.invoke("trade:priceCheck", league, req),
+  tradeCooldown: () => ipcRenderer.invoke("trade:cooldown") as Promise<number>,
   searchTrade: (league: string, baseName: string, filters: unknown) => ipcRenderer.invoke("trade:search", league, baseName, filters),
 });
 

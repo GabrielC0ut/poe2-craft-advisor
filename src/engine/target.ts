@@ -25,6 +25,8 @@ export interface Target {
   /** Special craft flow from a recipe (e.g. Omen of Putrefaction bulk crafts). */
   mode?: "putrefaction";
   recipeId?: string;
+  /** What the player pays for the starting base (Divine), when mods are bought on it. */
+  basePrice?: number;
 }
 
 export type TargetStatus = "hit" | "low_tier" | "missing";

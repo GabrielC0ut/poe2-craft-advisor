@@ -46,14 +46,21 @@ function allowed(steps: StepItem[]): boolean {
 }
 
 /** Expected cost to hit in Divine (cost per try / chance), or null when not priceable. */
-function expectedCost(c: { steps: StepItem[]; chance: number }): number | null {
+/** Price used for an item missing from the price feed (usually a cheap, rarely traded one). */
+const UNKNOWN_ITEM_DIVINE = 0.1;
+
+function expectedCost(c: { steps: StepItem[]; chance: number; missCost?: number }): number | null {
   if (!activePrices || c.chance <= 0) return null;
-  const cost = costOfSteps(c.steps, activePrices).divine;
-  return cost === null ? null : cost / c.chance;
+  const sc = costOfSteps(c.steps, activePrices);
+  const miss = (1 - c.chance) * (c.missCost ?? 0);
+  if (sc.divine !== null) return (sc.divine + miss) / c.chance;
+  // Some items unpriced: known part + a small estimate for each missing one.
+  const known = costOfSteps(c.steps, { ...activePrices, items: { ...activePrices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: UNKNOWN_ITEM_DIVINE, image: null }])) } }).divine;
+  return known === null ? null : (known + miss) / c.chance;
 }
 
 /** Lower is better: expected cost when priced, otherwise negative chance. */
-function score(c: { steps: StepItem[]; chance: number }): number {
+function score(c: { steps: StepItem[]; chance: number; missCost?: number }): number {
   if (c.chance <= 0) return Infinity;
   const e = expectedCost(c);
   if (e !== null) return e;
@@ -144,6 +151,8 @@ interface Candidate {
   aim: TargetMod[];
   /** Overrides the advice reason (e.g. "use_essence"). */
   why?: string;
+  /** Divine needed to recover when the step misses (e.g. annul a wrong mod that now blocks). */
+  missCost?: number;
 }
 
 /** Crafted-mod allowance: 1, or 2 with Astrid's Creativity socketed (docs/CRAFTING_RULES.md §1). */
@@ -195,8 +204,14 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
       cand = { steps: [{ key: `item:${c.item}`, omens: o.omens }], chance: o.p, estimated: c.kind === "alloy" && o.omens.length > 0, aim: [w], why: "use_essence" };
     }
     // Prefer the cheapest craft that does the job (lowest level), unless a better chance exists.
+    // With prices: the lowest expected cost wins. Without: best chance, then the lowest-level craft.
     const prev = best.get(w.family);
-    if (!prev || cand.chance > prev.chance || (cand.chance === prev.chance && c.level < prev.level)) best.set(w.family, { ...cand, level: c.level });
+    const better = !prev
+      ? true
+      : activePrices
+        ? score(cand) < score(prev)
+        : cand.chance > prev.chance || (cand.chance === prev.chance && c.level < prev.level);
+    if (better) best.set(w.family, { ...cand, level: c.level });
   }
   return [...best.values()];
 }
@@ -250,7 +265,8 @@ function catalystCandidates(data: GameData, base: BaseItem, item: ItemState, cmp
         missing[side],
         ["Omen of Catalysing Exaltation", catalyst, sideOmen("exalt", side)],
       );
-      if (c) out.push(c);
+      // The catalyst multiplier is a creator estimate, not game data: always flag these odds.
+      if (c) out.push({ ...c, estimated: true });
     }
   }
   return out;
@@ -331,8 +347,18 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const openForWanted = wantedAll.some((w) => !item.explicits.some((m) => m.side === w.side));
     if (blocking.length > 0 && !openForWanted) {
       if (activeOpts.noRemoval) return empty("restart", "remove_bad", cmp); // budget: start a fresh base
+      // A fresh magic base (transmute + augment) is often far cheaper than annulling a magic item.
+      if (activePrices && !target.mods.some((m) => m.start)) {
+        const annulCost = costOfSteps([{ key: "annul", omens: [] }], activePrices).divine;
+        const fresh = costOfSteps([{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine;
+        if (annulCost !== null && fresh !== null && annulCost > fresh * 3) return empty("restart", "magic_reroll_cheaper", cmp);
+      }
       const pRemove = blocking.length / item.explicits.filter((m) => !m.fractured).length;
-      return finish({ steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [] }, cmp, "remove_bad");
+      const annulCand: Candidate = { steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [] };
+      // Essences also turn the magic item rare with a guaranteed mod: compare them too.
+      const ess = craftCandidates(data, base, item, cmp, wantedAll);
+      if (ess.length) return pick([annulCand, ...ess], cmp, "remove_bad");
+      return finish(annulCand, cmp, "remove_bad");
     }
     const sidesOpen: Side[] = [];
     if (!item.explicits.some((m) => m.side === "prefix")) sidesOpen.push("prefix");
@@ -340,6 +366,12 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const wantOnOpen = wantedAll.filter((w) => sidesOpen.includes(w.side));
     if (item.explicits.length < 2 && wantOnOpen.length) {
       const c = bestAddVariant(data, base, item, AUG_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantOnOpen, []);
+      // A wrong augment fills the magic item: recovering costs an Annulment (bought base) or a fresh base.
+      if (c && activePrices) {
+        const bought = target.mods.some((m) => m.start);
+        const rec = costOfSteps(bought ? [{ key: "annul", omens: [] }] : [{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine;
+        if (rec !== null) c.missCost = rec;
+      }
       if (c) candidates.push(c);
     }
     candidates.push(...craftCandidates(data, base, item, cmp, wantedAll));
@@ -348,6 +380,11 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     // Side Coronation omens can no longer be obtained (0.3.0): plain Regal only.
     if (regalWanted.length) {
       const c = bestAddVariant(data, base, { ...item, rarity: "Rare" }, REGAL_VARIANTS, { domain: "item" }, regalWanted, []);
+      // A Regal that misses leaves a junk mod that will need removing later.
+      if (c && activePrices) {
+        const rec = costOfSteps([{ key: "annul", omens: [] }], activePrices).divine;
+        if (rec !== null) c.missCost = rec;
+      }
       if (c) candidates.push(c);
     }
     return pick(candidates, cmp, "add_target");
@@ -360,7 +397,9 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   for (const side of ["prefix", "suffix"] as Side[]) {
     if (!needsSide(side)) continue;
     const wantedHere = [...missing.prefix, ...missing.suffix, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)];
-    const removal = bestRemoval(data, base, item, bad, side, wantedHere);
+    // Mods the player bought on the base must never be put at risk by a random removal.
+    const protect = cmp.progress.filter((p) => p.status === "hit" && p.mod.start && p.itemMod).map((p) => p.itemMod!);
+    const removal = bestRemoval(data, base, item, bad, side, wantedHere, protect, target.basePrice);
     if (removal) candidates.push(removal);
   }
   const crafts = craftCandidates(data, base, item, cmp, [...wantedAll, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)]);
@@ -433,6 +472,8 @@ function bestRemoval(
   bad: ItemMod[],
   side: Side,
   wanted: TargetMod[],
+  protect: ItemMod[] = [],
+  protectValue?: number,
 ): Candidate | null {
   const onSide = item.explicits.filter((m) => m.side === side && !m.fractured);
   const badOnSide = bad.filter((m) => m.side === side && !m.fractured);
@@ -513,6 +554,24 @@ function bestRemoval(
     if (chance > 0) {
       options.push({ steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, ...steps], chance, estimated, aim: wanted.filter((w) => w.side === side) });
     }
+  }
+  // Which mods the first (removal) step can take away; drop options that could hit a protected mod.
+  const lowestMods = (() => {
+    const lv = item.explicits.filter((m) => !m.fractured && m.modId).map((m) => ({ m, level: data.modsById.get(m.modId!)!.level }));
+    const min = Math.min(...lv.map((l) => l.level));
+    return lv.filter((l) => l.level === min).map((l) => l.m);
+  })();
+  const canRemove = (st: StepItem): ItemMod[] => {
+    if (st.omens.includes("Omen of Light")) return item.explicits.filter((m) => m.desecrated);
+    if (st.omens.includes("Omen of Whittling")) return lowestMods;
+    if (st.omens.some((o) => /Erasure|Annulment/.test(o))) return onSide;
+    return item.explicits.filter((m) => !m.fractured && !m.unrevealed);
+  };
+  // Risking a bought mod is allowed (it is part of the gamble) but priced: losing it costs a new base.
+  for (const o of options) {
+    const pool = canRemove(o.steps[0]!);
+    const p = pool.length ? pool.filter((m) => protect.includes(m)).length / pool.length : 0;
+    if (p > 0) o.missCost = (o.missCost ?? 0) + (p / Math.max(1 - o.chance, 0.01)) * (protectValue ?? 0.5);
   }
   return options.filter((o) => allowed(o.steps)).sort((a, b) => score(a) - score(b))[0] ?? null;
 }

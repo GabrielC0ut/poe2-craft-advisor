@@ -16,6 +16,7 @@ export function TargetBuilder() {
   const [mods, setMods] = useState<TargetMod[]>(initial?.baseId === baseId ? initial.mods : []);
   const [filter, setFilter] = useState("");
   const [saved, setSaved] = useState(false);
+  const [basePrice, setBasePrice] = useState<number | undefined>(initial?.basePrice);
 
   const base = gameData.basesById.get(baseId)!;
   const families = useMemo(() => {
@@ -28,7 +29,7 @@ export function TargetBuilder() {
     return all.filter((f) => !q || displayModText(f.label).toLowerCase().includes(q));
   }, [base, ilvl, filter]);
 
-  const target: Target = { name, baseId, itemLevel: ilvl, mods };
+  const target: Target = { name, baseId, itemLevel: ilvl, mods, ...(mods.some((m) => m.start) && basePrice ? { basePrice } : {}) };
   const problems = validateTarget(gameData, base, target);
 
   function toggle(family: string, side: "prefix" | "suffix", label: string, tiers: number) {
@@ -110,6 +111,13 @@ export function TargetBuilder() {
             );
           })}
         </ul>
+        {mods.some((m) => m.start) && (
+          <label className="base-price small">
+            <span>{t("build.basePrice")}</span>
+            <input type="number" min={0} step={0.1} placeholder="div" value={basePrice ?? ""} onChange={(e) => { setBasePrice(e.target.value === "" ? undefined : Number(e.target.value)); setSaved(false); }} />
+            <span className="muted">{t("build.basePriceHint")}</span>
+          </label>
+        )}
         {problems.length > 0 && (
           <ul className="warnings inline">
             {problems.map((p) => {

@@ -1,8 +1,8 @@
+import { PriceCheck } from "./PriceCheck";
 import { BaseIcon } from "./Icons";
 import { useEffect, useMemo, useState } from "react";
 import { buildPool, type ItemMod } from "../../engine";
 import { useGuide } from "../useGuide";
-import { MarketCheck } from "./MarketCheck";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
@@ -59,7 +59,7 @@ export function ItemPanel() {
   useEffect(() => window.advisor?.onItemText((txt) => { setQuiet(false); setText(txt); }), []);
   useEffect(() => window.advisor?.onItemTextQuiet?.((txt) => { setQuiet(true); setText(txt); }), []);
 
-  const { item, base, target, prices, advice, sell, itemFilters } = useGuide(text, { learn: !quiet });
+  const { item, base, target, prices, advice, sell } = useGuide(text, { learn: !quiet });
   const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
 
   const isMagic = item?.rarity === "Magic";
@@ -136,11 +136,6 @@ export function ItemPanel() {
             <Side title={t("item.prefixes")} mods={item.explicits.filter((m) => m.side === "prefix")} max={maxP} />
             <Side title={t("item.suffixes")} mods={item.explicits.filter((m) => m.side === "suffix")} max={maxS} />
           </div>
-          {item.baseName && item.rarity === "Rare" && (
-            <div className="pad-box">
-              <MarketCheck baseName={item.baseName} filters={itemFilters} prices={prices} label={t("market.sellCheck")} />
-            </div>
-          )}
           {item.runeLines.length > 0 && (
             <p className="small muted">
               {t("item.runes")}: {item.runeLines.join(" · ")}
@@ -148,6 +143,7 @@ export function ItemPanel() {
           )}
         </article>
       )}
+      {item && item.rarity !== "Unique" && item.rarity !== "Normal" && <PriceCheck item={item} />}
       {pool && (
         <section className="card">
           <h3>{t("pool.title")}</h3>

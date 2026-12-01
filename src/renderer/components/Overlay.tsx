@@ -1,3 +1,4 @@
+import { PriceCheck } from "./PriceCheck";
 import { BaseIcon } from "./Icons";
 import { useEffect, useState } from "react";
 import type { ItemMod } from "../../engine";
@@ -60,6 +61,12 @@ export function Overlay() {
               </ul>
             ))}
           </div>
+        )}
+        {item && item.rarity !== "Unique" && item.rarity !== "Normal" && (
+          <details className="ov-pc" open={!target}>
+            <summary className="small">{t("pc.title")}</summary>
+            <PriceCheck item={item} compact />
+          </details>
         )}
         <p className="small muted center">{t("overlay.hint")}</p>
       </div>

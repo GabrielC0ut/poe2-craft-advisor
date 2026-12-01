@@ -205,8 +205,12 @@ export function startItem(data: GameData, target: Target): ItemState {
   const explicits: ItemMod[] = [];
   for (const tm of target.mods) {
     if (!tm.start) continue;
-    const ladder = data.ladders(base).get(tm.family)?.filter((m) => m.level <= target.itemLevel) ?? [];
-    const mod = ladder[Math.min(tm.maxTier, ladder.length) - 1];
+    // Worst acceptable tier (game tier numbers count from the top of the full ladder) that
+    // can exist at this item level; if none can, the best tier that can.
+    const full = data.ladders(base).get(tm.family) ?? [];
+    const fits = full.filter((m) => m.level <= target.itemLevel);
+    const ok = fits.filter((m) => (data.tierOf(m, base) ?? 99) <= tm.maxTier);
+    const mod = ok.length ? ok[ok.length - 1] : fits[0];
     if (mod) explicits.push(toItemMod(data, base, mod, { fractured: tm.start === "fractured" }));
   }
   const fractured = explicits.some((m) => m.fractured);
@@ -224,7 +228,7 @@ export function simulateRoute(
   target: Target,
   prices: PriceSnapshot | null,
   strategy: { name: string; options: AdviseOptions },
-  { runs = 200, maxActions = 150, seed = 1, baseCost = 0 } = {},
+  { runs = 200, maxActions = 150, seed = 1, baseCost = target.basePrice ?? 0 } = {},
 ): RouteResult {
   const base = data.basesById.get(target.baseId)!;
   const r = rng(seed);

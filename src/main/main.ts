@@ -16,7 +16,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 import { PriceService, fetchLeagues } from "./prices";
 import { captureItem, releaseKey } from "./capture";
-import { searchTrade, type StatFilter } from "./trade";
+import { priceCheck, searchTrade, tradeCooldown, type PriceCheckRequest, type StatFilter } from "./trade";
 import { APP_ICON, TRAY_ICON } from "./icon";
 import { checkForUpdate, startUpdateChecks } from "./updater";
 
@@ -239,6 +239,13 @@ app.whenReady().then(() => {
       return [];
     }
   });
+  ipcMain.handle("trade:priceCheck", (_e, league: string, req: PriceCheckRequest) =>
+    priceCheck(league, req, prices?.current ?? null).then(
+      (r) => ({ ok: true as const, ...r }),
+      (e: unknown) => ({ ok: false as const, error: String(e), cooldown: tradeCooldown() }),
+    ),
+  );
+  ipcMain.handle("trade:cooldown", () => tradeCooldown());
   ipcMain.handle("trade:search", (_e, league: string, baseName: string, filters: StatFilter[]) =>
     searchTrade(league, baseName, filters, prices?.current ?? null).then(
       (r) => ({ ok: true as const, ...r }),

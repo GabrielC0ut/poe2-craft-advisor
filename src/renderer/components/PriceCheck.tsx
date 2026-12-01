@@ -1,0 +1,177 @@
+import { useEffect, useMemo, useState } from "react";
+import { formatPrice, type ItemState } from "../../engine";
+import { useI18n } from "../i18n/i18n";
+import type { StringKey } from "../i18n/strings";
+import { savedLeague, usePrices } from "../priceStore";
+import { CurrencyIcon } from "./Icons";
+
+interface Row {
+  line: string;
+  value: number | null; // rolled value on the item (avg for "# to #")
+  min: number | null;
+  enabled: boolean;
+}
+interface Listing {
+  amount: number;
+  currency: string;
+  divine: number | null;
+  indexed: string;
+  instant: boolean;
+  online: "online" | "afk" | "offline";
+  itemLevel: number | null;
+}
+type Answer =
+  | { ok: true; total: number; listings: Listing[]; median: number | null; url: string; unmatched: string[]; cached: boolean }
+  | { ok: false; error: string; cooldown?: number };
+
+const MODES = { exact: 1, close: 0.9, similar: 0.8 } as const;
+type Mode = keyof typeof MODES;
+
+function valueOf(line: string): number | null {
+  const nums = [...line.replace(/\([^)]*\)/g, "").matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+  if (!nums.length) return null;
+  return nums.length === 2 ? (nums[0]! + nums[1]!) / 2 : nums[0]!;
+}
+
+function ago(iso: string, lang: string): string {
+  const s = (Date.parse(iso) - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto", style: "short" });
+  const a = Math.abs(s);
+  if (a < 3600) return rtf.format(Math.round(s / 60), "minute");
+  if (a < 86400) return rtf.format(Math.round(s / 3600), "hour");
+  return rtf.format(Math.round(s / 86400), "day");
+}
+
+/** Price check like the popular overlays: pick mods and minimums, see real listings. */
+export function PriceCheck({ item, compact = false }: { item: ItemState; compact?: boolean }) {
+  const { t, lang } = useI18n();
+  const prices = usePrices();
+  const [mode, setMode] = useState<Mode>("close");
+  const [listing, setListing] = useState<"securable" | "online" | "any">("securable");
+  const [missing, setMissing] = useState(true);
+  const [pseudo, setPseudo] = useState(true);
+  const [ilvl, setIlvl] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [ans, setAns] = useState<Answer | null>(null);
+
+  const initial = useMemo<Row[]>(
+    () =>
+      item.explicits
+        .filter((m) => !m.unrevealed)
+        .flatMap((m) => m.lines.map((line) => ({ line, value: valueOf(line), min: null, enabled: !m.crafted || true }))),
+    [item],
+  );
+  const [rows, setRows] = useState<Row[]>(initial);
+  useEffect(() => {
+    setRows(initial.map((r) => ({ ...r, min: r.value === null ? null : Math.floor(r.value * MODES[mode]) })));
+    setAns(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initial]);
+  const applyMode = (m: Mode) => {
+    setMode(m);
+    setRows((rs) => rs.map((r) => ({ ...r, min: r.value === null ? null : Math.floor(r.value * MODES[m]) })));
+  };
+
+  const run = async () => {
+    if (!window.advisor?.priceCheck || !item.baseName) return;
+    setBusy(true);
+    const res = (await window.advisor.priceCheck(savedLeague(), {
+      baseName: item.baseName,
+      stats: rows.map((r) => ({ line: r.line, min: r.min, max: null, enabled: r.enabled })),
+      listing,
+      itemLevelMin: ilvl ? item.itemLevel : null,
+      corrupted: item.corrupted ? "any" : "false",
+      missing: missing && rows.filter((r) => r.enabled).length >= 3 ? 1 : 0,
+      pseudoRes: pseudo,
+    })) as Answer;
+    setAns(res);
+    setBusy(false);
+  };
+
+  const fmt = (n: number | null) => (n === null ? "—" : prices ? formatPrice(n, prices) : `${n.toFixed(2)} div`);
+
+  return (
+    <section className={`card pc${compact ? " compact" : ""}`}>
+      <h3>{t("pc.title")}</h3>
+      <div className="pc-opts">
+        <div className="segmented" role="radiogroup">
+          {(Object.keys(MODES) as Mode[]).map((m) => (
+            <button key={m} className={mode === m ? "on" : ""} onClick={() => applyMode(m)} title={t(`pc.mode.${m}.d` as StringKey)}>
+              {t(`pc.mode.${m}` as StringKey)}
+            </button>
+          ))}
+        </div>
+        <select value={listing} onChange={(e) => setListing(e.target.value as typeof listing)} aria-label={t("pc.listing")}>
+          <option value="securable">{t("pc.instant")}</option>
+          <option value="online">{t("pc.online")}</option>
+          <option value="any">{t("pc.any")}</option>
+        </select>
+      </div>
+      <ul className="pc-rows">
+        {rows.map((r, i) => (
+          <li key={i} className={r.enabled ? "" : "off"}>
+            <label className="pc-check">
+              <input type="checkbox" checked={r.enabled} onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, enabled: e.target.checked } : x)))} />
+              <span className="pc-line">{r.line.replace(/\([^)]*\)/g, "")}</span>
+            </label>
+            {r.value !== null && (
+              <input
+                className="pc-min"
+                type="number"
+                value={r.min ?? ""}
+                aria-label={t("pc.min")}
+                onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, min: e.target.value === "" ? null : Number(e.target.value) } : x)))}
+              />
+            )}
+          </li>
+        ))}
+      </ul>
+      <div className="pc-flags small">
+        <label><input type="checkbox" checked={pseudo} onChange={(e) => setPseudo(e.target.checked)} /> {t("pc.pseudo")}</label>
+        <label><input type="checkbox" checked={missing} onChange={(e) => setMissing(e.target.checked)} /> {t("pc.missing")}</label>
+        {item.itemLevel !== null && (
+          <label><input type="checkbox" checked={ilvl} onChange={(e) => setIlvl(e.target.checked)} /> {t("pc.ilvl").replace("{n}", String(item.itemLevel))}</label>
+        )}
+      </div>
+      <div className="row-actions">
+        <button className="primary" onClick={() => void run()} disabled={busy || !window.advisor?.priceCheck}>
+          {busy ? t("pc.searching") : t("pc.search")}
+        </button>
+        {!window.advisor?.priceCheck && <span className="muted small">{t("pop.desktopOnly")}</span>}
+      </div>
+      {ans && !ans.ok && (
+        <p className="bad small">{ans.error.includes("rate-limited") ? t("pc.rate").replace("{s}", String(ans.cooldown ?? 60)) : t("pc.error")}</p>
+      )}
+      {ans && ans.ok && (
+        <>
+          <div className="pc-summary">
+            <span>{t("pc.cheapest")} <b>{fmt(ans.listings.find((l) => l.divine !== null)?.divine ?? null)}</b></span>
+            <span>{t("pc.typical")} <b>{fmt(ans.median)}</b></span>
+            <span className="muted">{t("pc.forSale").replace("{n}", String(ans.total))}{ans.cached ? ` · ${t("pc.cached")}` : ""}</span>
+            <a href={ans.url} target="_blank" rel="noreferrer">{t("pc.open")}</a>
+          </div>
+          {ans.unmatched.length > 0 && <p className="muted small">{t("pc.unmatched")}: {ans.unmatched.join(" · ")}</p>}
+          {ans.listings.length === 0 ? (
+            <p className="muted small">{t("pc.none")}</p>
+          ) : (
+            <ul className="pc-list">
+              {ans.listings.slice(0, compact ? 8 : 20).map((l, i) => (
+                <li key={i}>
+                  <span className="pc-price">
+                    <CurrencyIcon name={l.currency} prices={prices} size={20} />
+                    <b>{l.amount}</b>
+                    {l.currency !== "Divine Orb" && l.divine !== null && <span className="muted small">≈ {fmt(l.divine)}</span>}
+                  </span>
+                  <span className="muted small">{ago(l.indexed, lang)}</span>
+                  {l.instant && <span className="tag good">{t("pc.instantTag")}</span>}
+                  <span className={`dot ${l.online}`} title={t(`pc.st.${l.online}` as StringKey)} />
+                  {l.itemLevel !== null && <span className="muted small">ilvl {l.itemLevel}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

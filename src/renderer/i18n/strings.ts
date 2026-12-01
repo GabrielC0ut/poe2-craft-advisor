@@ -471,6 +471,10 @@ const en = {
   "wallet.affordNone": "Your currency doesn't cover one finished item yet",
   "wallet.missing": "You don't have:",
   "wallet.have": "you have {n}",
+  "build.problem.ilvl_too_low": "Item level too low for the tier you picked:",
+  "build.problem.too_many_desecrated": "Only one desecrated mod fits on an item",
+  "build.problem.too_many_crafted": "Too many crafted mods: 1 per item, 2 with Astrid's Creativity",
+  "build.problem.one_fracture": "Only one mod can be fractured",
 };
 
 
@@ -943,6 +947,10 @@ const ptBR: Record<StringKey, string> = {
   "wallet.affordNone": "Sua currency ainda não cobre um item pronto",
   "wallet.missing": "Você não tem:",
   "wallet.have": "você tem {n}",
+  "build.problem.ilvl_too_low": "Nível do item baixo demais para o tier escolhido:",
+  "build.problem.too_many_desecrated": "Só cabe um mod profanado por item",
+  "build.problem.too_many_crafted": "Mods craftados demais: 1 por item, 2 com Astrid's Creativity",
+  "build.problem.one_fracture": "Só um mod pode ser fraturado",
 };
 
 

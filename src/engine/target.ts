@@ -145,6 +145,16 @@ export function validateTarget(data: GameData, base: BaseItem, target: Target): 
       if (seen.has(g)) problems.push(`group_conflict:${tm.label}`);
       seen.set(g, tm.family);
     }
+    // The accepted tiers must exist at this item level (tier 1 = top of the full ladder).
+    const ladder = ladders.get(tm.family);
+    if (ladder && !ladder.slice(0, tm.maxTier).some((m) => m.level <= target.itemLevel)) problems.push(`ilvl_too_low:${tm.label}`);
   }
+  // Only one desecrated mod per item (Putrefaction is the exception).
+  if (target.mode !== "putrefaction" && target.mods.filter((m) => m.family.startsWith("desecrated|")).length > 1) problems.push("too_many_desecrated");
+  // Crafted-only mods (essences, alloys...): 1 per item, 2 with Astrid's Creativity.
+  const craftedOnly = target.mods.filter((m) => !m.family.startsWith("desecrated|") && !ladders.has(m.family)).length;
+  if (craftedOnly > 2) problems.push("too_many_crafted");
+  // An item can carry only one fractured mod.
+  if (target.mods.filter((m) => m.start === "fractured").length > 1) problems.push("one_fracture");
   return problems;
 }

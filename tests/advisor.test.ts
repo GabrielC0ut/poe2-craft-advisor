@@ -289,3 +289,21 @@ describe("catalysing exaltation", () => {
     expect(life(cat)).toBeGreaterThan(life(plain));
   });
 });
+
+describe("impossible targets", () => {
+  it("flags two fractured mods, a tier above the item level and recipes stay valid", () => {
+    const base = data.findBase(BASE)!;
+    const life = topMod("prefix", "maximum Life");
+    const fire = topMod("suffix", "Fire Resistance");
+    const t = target([life, fire]);
+    t.mods = t.mods.map((m) => ({ ...m, start: "fractured" as const }));
+    expect(validateTarget(data, base, t)).toContain("one_fracture");
+    const low = { ...target([life]), itemLevel: 10 };
+    low.mods = low.mods.map((m) => ({ ...m, maxTier: 1 }));
+    expect(validateTarget(data, base, low).some((p) => p.startsWith("ilvl_too_low"))).toBe(true);
+    for (const r of RECIPES) {
+      const rt = recipeToTarget(data, r).target!;
+      expect(validateTarget(data, data.basesById.get(rt.baseId)!, rt), r.id).toEqual([]);
+    }
+  });
+});

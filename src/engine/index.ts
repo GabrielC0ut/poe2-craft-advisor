@@ -17,3 +17,5 @@ export { RECIPES, recipeToTarget } from "./recipes";
 export type { Recipe, LuckClass, Technique } from "./recipes";
 export { filtersForItem, filtersForTarget } from "./tradeQuery";
 export type { StatFilterSpec } from "./tradeQuery";
+export { observeStep, learnFrom, sameItem } from "./learn";
+export type { CraftEvent, Learned } from "./learn";

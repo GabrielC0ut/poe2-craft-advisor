@@ -1,17 +1,32 @@
-import { useEffect, useMemo } from "react";
-import { advise, costOfSteps, filtersForItem, filtersForTarget, parseItemText, type ItemState } from "../engine";
+import { useEffect, useMemo, useRef } from "react";
+import { advise, costOfSteps, observeStep, filtersForItem, filtersForTarget, parseItemText, type ItemState } from "../engine";
 import { gameData } from "./gameData";
 import { autoCheck, marketKey, useMarket } from "./marketStore";
 import { usePrices } from "./priceStore";
 import { useTarget } from "./targetStore";
+import { recordEvent, useJournal } from "./journalStore";
 
 /** Everything the guide needs for one copied item: parsed item, advice, prices, sell-vs-continue. */
-export function useGuide(text: string) {
+export function useGuide(text: string, opts: { learn?: boolean } = {}) {
   const item: ItemState | null = useMemo(() => (text.trim() ? parseItemText(text, gameData) : null), [text]);
   const base = item?.baseId ? gameData.basesById.get(item.baseId) : undefined;
   const target = useTarget();
   const prices = usePrices();
-  const advice = useMemo(() => (item && target ? advise(gameData, item, target, prices) : null), [item, target, prices]);
+  const { learned } = useJournal(); // re-advise when learned odds change
+  const advice = useMemo(() => (item && target ? advise(gameData, item, target, prices) : null), [item, target, prices, learned]);
+
+  // Learning: compare this copy with the previous one; if the advised action was used, log the result.
+  const prevRef = useRef<{ item: ItemState; advice: typeof advice } | null>(null);
+  useEffect(() => {
+    if (!item) return;
+    const prev = prevRef.current;
+    if (opts.learn && prev && prev.item !== item && prev.advice?.verdict === "go" && prev.advice.steps[0]) {
+      const ev = observeStep(gameData, prev.item, item, prev.advice.steps[0], target, prev.advice.chance, prices);
+      if (ev) recordEvent(ev, prev.item, target?.name || item.baseName || "");
+    }
+    prevRef.current = { item, advice };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item, advice]);
 
   const itemFilters = useMemo(() => (item && item.rarity === "Rare" ? filtersForItem(item) : []), [item]);
   const targetBaseName = target ? gameData.basesById.get(target.baseId)?.name ?? "" : "";

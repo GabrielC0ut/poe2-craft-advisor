@@ -8,12 +8,18 @@ import { useLayout } from "./layoutStore";
 
 import { ProfitFeed } from "./components/ProfitFeed";
 import { RecipesTab } from "./components/RecipesTab";
+import { Home } from "./components/Home";
+import { loadTarget } from "./targetStore";
 
-type Tab = "profit" | "build" | "item" | "recipes" | "browser" | "settings";
+type Tab = "home" | "profit" | "build" | "item" | "recipes" | "browser" | "settings";
+
+const TABS: Array<[Tab, string]> = [
+  ["home", "⌂"], ["build", "✎"], ["item", "⚒"], ["recipes", "📜"], ["profit", "◈"], ["browser", "☰"], ["settings", "⚙"],
+];
 
 export function App() {
   const { t } = useI18n();
-  const [tab, setTab] = useState<Tab>("build");
+  const [tab, setTab] = useState<Tab>(() => (loadTarget() ? "item" : "home"));
   const layout = useLayout();
   useEffect(() => {
     void window.advisor?.setWide?.(layout.wide);
@@ -25,9 +31,9 @@ export function App() {
       <header className="topbar">
         <h1>{t("app.title")}</h1>
         <nav role="tablist">
-          {(["build", "item", "recipes", "profit", "browser", "settings"] as const).map((k) => (
+          {TABS.map(([k, icon]) => (
             <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
-              {t(`tab.${k}`)}
+              <span className="tab-icon" aria-hidden>{icon}</span> {t(`tab.${k}`)}
             </button>
           ))}
         </nav>
@@ -36,6 +42,7 @@ export function App() {
         <div hidden={tab !== "item"}>
           <ItemPanel />
         </div>
+        {tab === "home" && <Home go={setTab} />}
         {tab === "build" && <TargetBuilder />}
         {tab === "recipes" && <RecipesTab onUse={() => setTab("item")} />}
         {tab === "browser" && <AffixBrowser />}

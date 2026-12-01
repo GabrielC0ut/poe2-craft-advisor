@@ -56,6 +56,7 @@ export function TargetBuilder() {
   return (
     <div className="panel-stack">
       <p className="muted small">{t("build.intro")}</p>
+      <h3 className="step-h"><span className="step-num">1</span>{t("build.step1")}</h3>
       <label className="field">
         <span>{t("build.name")}</span>
         <input id="target-name" type="text" value={name} placeholder={t("build.namePlaceholder")} onChange={(e) => { setName(e.target.value); setSaved(false); }} />
@@ -68,7 +69,9 @@ export function TargetBuilder() {
         onIlvl={(n) => { setIlvl(n); setSaved(false); }}
       />
 
-      <section className="card">
+      <h3 className="step-h"><span className="step-num">2</span>{t("build.step2")}</h3>
+      <p className="muted small">{t("build.step2d")}</p>
+      <section className="card selected-card">
         <h3>
           {t("build.selected")} <span className="muted">· {t("build.prefixes")} {countP}/{base.maxPrefixes} · {t("build.suffixes")} {countS}/{base.maxSuffixes}</span>
         </h3>
@@ -109,6 +112,7 @@ export function TargetBuilder() {
             })}
           </ul>
         )}
+        <p className="muted small"><span className="step-num sm">3</span>{t("build.step3d")}</p>
         <div className="row-actions">
           <button className="primary" disabled={!mods.length || problems.length > 0} onClick={() => { saveTarget(target); setSaved(true); }}>
             {t("build.save")}

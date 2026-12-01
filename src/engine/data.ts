@@ -10,6 +10,8 @@ export class GameData {
   private ladderCache = new Map<string, Map<string, ModDef[]>>();
   /** Memo for pure, expensive lookups keyed by item signature (used by the pool and simulator). */
   readonly memo = new Map<string, unknown>();
+  /** Learned weight multipliers from the player's own results, key `${weightPage}|${modId}`. */
+  private weightAdjust = new Map<string, number>();
 
   constructor(raw: EngineData) {
     this.raw = raw;
@@ -72,7 +74,15 @@ export class GameData {
   weightOf(mod: ModDef, base: BaseItem): number | null {
     if (!base.weightPage) return null;
     const w = this.raw.weightPages[base.weightPage]?.weights[mod.id];
-    return w === undefined ? null : w;
+    if (w === undefined) return null;
+    if (w <= 1) return w; // placeholder: keep it flagged as unknown
+    return w * (this.weightAdjust.get(`${base.weightPage}|${mod.id}`) ?? 1);
+  }
+
+  /** Replaces the learned weight multipliers and clears cached pools. */
+  setWeightAdjust(adjust: Map<string, number>) {
+    this.weightAdjust = adjust;
+    this.memo.clear();
   }
 
   /** Essences, alloys and liquid emotions usable on this base, with their mod definitions. */

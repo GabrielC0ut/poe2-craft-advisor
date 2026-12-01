@@ -18,7 +18,7 @@ export function Overlay() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  const { item, target, prices, advice, sell } = useGuide(text);
+  const { item, target, prices, advice, sell } = useGuide(text, { learn: true });
   const close = () => void window.advisor?.hideOverlay?.();
   const mods = (side: "prefix" | "suffix") => item?.explicits.filter((m: ItemMod) => m.side === side) ?? [];
 

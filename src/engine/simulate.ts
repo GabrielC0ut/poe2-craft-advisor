@@ -69,6 +69,18 @@ function sideOf(omens: string[]): Side | undefined {
   return undefined;
 }
 
+/** The "add a random mod" part of a step (what pool it draws from), or null for other steps. */
+export function addActionForStep(step: StepItem): AddAction | null {
+  const side = sideOf(step.omens);
+  const min = minLevelOf(step.key);
+  const a = (x: AddAction): AddAction => (min ? { ...x, minModLevel: min } : x);
+  const k = step.key;
+  if (k.startsWith("transmute") || k.startsWith("aug")) return a({ domain: "item", resultRarity: "Magic" });
+  if (k.startsWith("regal") || k.startsWith("exalt")) return a({ domain: "item", ...(side ? { side } : {}) });
+  if (k === "chaos") return a({ domain: "item" });
+  return null;
+}
+
 /**
  * Applies one guide step to a simulated item. Returns null for steps the simulator
  * does not model (the run then stops as "unsupported").

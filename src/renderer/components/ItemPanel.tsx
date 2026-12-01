@@ -51,12 +51,14 @@ function Side({ title, mods, max }: { title: string; mods: ItemMod[]; max: numbe
 export function ItemPanel() {
   const { t } = useI18n();
   const [text, setText] = useState("");
+  // Quiet copies come from the overlay, which already logs them for learning.
+  const [quiet, setQuiet] = useState(false);
   const [choice, setChoice] = useState<ActionChoice>({ presetId: "exalt", side: "" });
 
-  useEffect(() => window.advisor?.onItemText((txt) => setText(txt)), []);
-  useEffect(() => window.advisor?.onItemTextQuiet?.((txt) => setText(txt)), []);
+  useEffect(() => window.advisor?.onItemText((txt) => { setQuiet(false); setText(txt); }), []);
+  useEffect(() => window.advisor?.onItemTextQuiet?.((txt) => { setQuiet(true); setText(txt); }), []);
 
-  const { item, base, target, prices, advice, sell, itemFilters } = useGuide(text);
+  const { item, base, target, prices, advice, sell, itemFilters } = useGuide(text, { learn: !quiet });
   const pool = useMemo(() => (item && base ? buildPool(gameData, base, item, toAction(choice)) : null), [item, base, choice]);
 
   const isMagic = item?.rarity === "Magic";
@@ -66,18 +68,27 @@ export function ItemPanel() {
   return (
     <div className="panel-stack item-layout">
       <div className="col">
-      <p className="muted small">{t("item.howto")}</p>
-      <textarea
-        id="item-text"
-        aria-label={t("item.paste")}
-        placeholder={t("item.paste")}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        rows={4}
-      />
+      {!item && (
+        <div className="howto-hero">
+          <p>
+            {t("item.howtoTitle")} <span className="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span>
+          </p>
+          <p className="muted small">{t("item.howtoSub")}</p>
+        </div>
+      )}
+      <details className="paste" open={!item}>
+        <summary className="small muted">{t("item.pasteToggle")}</summary>
+        <textarea
+          id="item-text"
+          aria-label={t("item.paste")}
+          placeholder={t("item.paste")}
+          value={text}
+          onChange={(e) => { setQuiet(false); setText(e.target.value); }}
+          rows={4}
+        />
+      </details>
       {!target && <p className="notice small">{t("guide.noTarget")}</p>}
       {advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
-      {!item && <p className="muted">{t("item.empty")}</p>}
       </div>
       <div className="col">
       {item && (

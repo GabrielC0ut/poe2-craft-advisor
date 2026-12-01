@@ -238,3 +238,33 @@ describe("route simulator", () => {
     expect(out.explicits[0]!.side).toBe("suffix");
   });
 });
+
+import { observeStep, learnFrom } from "../src/engine/learn";
+import { buildPool } from "../src/engine/pool";
+import { addActionForStep } from "../src/engine/simulate";
+
+describe("learning from real crafts", () => {
+  it("records an exalt result and raises the weight of mods that keep rolling", () => {
+    const base = data.findBase(BASE)!;
+    const step = { key: "exalt", omens: [] };
+    const prev = item("Rare", []);
+    const pool = buildPool(data, base, prev, addActionForStep(step)!);
+    const pick = pool.entries.find((e) => !e.excluded && e.probability && e.probability < 0.05)!;
+    const next = item("Rare", [pick.mod.id]);
+    const ev = observeStep(data, prev, next, step, null, null, null)!;
+    expect(ev.added).toEqual([pick.mod.id]);
+    expect(Object.keys(ev.expected).length).toBeGreaterThan(5);
+    const learned = learnFrom(Array.from({ length: 10 }, () => ev));
+    const key = `${base.weightPage}|${pick.mod.id}`;
+    expect(learned.adjust.get(key)!).toBeGreaterThan(1.5);
+    const before = data.weightOf(pick.mod, base)!;
+    data.setWeightAdjust(learned.adjust);
+    expect(data.weightOf(pick.mod, base)!).toBeGreaterThan(before);
+    data.setWeightAdjust(new Map());
+  });
+  it("ignores a different item", () => {
+    const prev = item("Rare", []);
+    const other = { ...item("Rare", []), itemLevel: 50 };
+    expect(observeStep(data, prev, other, { key: "exalt", omens: [] }, null, null, null)).toBeNull();
+  });
+});

@@ -278,6 +278,7 @@ export function ProfitFeed() {
       <p className="muted small">{t("profit.intro")}</p>
       <section className="card">
         <h3>{t("profit.opportunities")}</h3>
+        <p className="muted small legend">{t("profit.legend")}</p>
         <div className="tw">
           <table className="opps">
             <thead>

@@ -1,7 +1,7 @@
 {
   "league": "Forbidden Rites",
   "unit": "divine",
-  "checked": "2026-12-01T00:19:52.717Z",
+  "checked": "2026-12-01T00:37:38.553Z",
   "rows": [
     {
       "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
@@ -92,6 +92,43 @@
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
+    },
+    {
+      "name": "Budget physical bow (league start)",
+      "inputs": [
+        "greater-essence-of-abrasion",
+        "preserved-jawbone",
+        "omen-of-dextral-necromancy",
+        "omen-of-abyssal-echoes",
+        "greater-exalted-orb",
+        "omen-of-greater-exaltation"
+      ],
+      "cost": 0.5639799999999999,
+      "change": null,
+      "attempts": 0,
+      "profit": null,
+      "lastSaleBatch": null
+    },
+    {
+      "name": "Spell wand: crit + cast speed",
+      "inputs": [
+        "greater-essence-of-seeking",
+        "astrids-creativity",
+        "transcendent-alloy",
+        "omen-of-sinistral-crystallisation",
+        "perfect-exalted-orb"
+      ],
+      "cost": 10.127880000000001,
+      "change": null,
+      "attempts": 0,
+      "profit": null,
+      "lastSaleBatch": null
     }
-  ]
+  ],
+  "buildUsage": {
+    "source": "https://pobarchives.com/meta?game=poe2",
+    "observedAt": "2026-12-01T00:37:38.553Z",
+    "status": "unavailable"
+  },
+  "candidates": []
 }

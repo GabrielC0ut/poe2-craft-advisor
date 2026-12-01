@@ -400,10 +400,10 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     // Mods the player bought on the base must never be put at risk by a random removal.
     const protect = cmp.progress.filter((p) => p.status === "hit" && p.mod.start && p.itemMod).map((p) => p.itemMod!);
     const removal = bestRemoval(data, base, item, bad, side, wantedHere, protect, target.basePrice);
-    if (removal) candidates.push(removal);
+    if (removal) candidates.push({ ...removal, why: removal.why ?? "remove_bad" });
   }
   const crafts = craftCandidates(data, base, item, cmp, [...wantedAll, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)]);
-  if (candidates.length) return pick([...candidates, ...crafts], cmp, "remove_bad");
+  // Removal no longer short-circuits: it competes with adding on open slots (cheapest expected cost wins).
   candidates.push(...crafts);
 
   // ---- Rare: add a missing target on an open side

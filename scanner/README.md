@@ -20,7 +20,19 @@ The estimate is (total realised revenue − other costs − basket count × curr
 
 Each scan takes the first temporary trade league from poe.ninja's PoE2 economy league list. The scanner reads the public [PoB Archives PoE2 rankings](https://pobarchives.com/meta?game=poe2) at most once per six hours after a successful check. It retries an unavailable source on the following hourly run. The desktop shows the source league and observation time. A different source league suppresses its rankings and recipe suggestions. History comparisons and sale batches use the active league.
 
-Skill, ascendancy and unique-item counts describe published community builds. The scanner matches ranked main skills to plausible craft targets in [the shared recipe watchlist](../src/engine/build-watch.json). The first matches cover physical bows and crit/cast-speed wands. A match identifies a candidate for pricing. The actual weapon, affix rolls and the proportion of all players using it require separate evidence. Unique usage is displayed for context. New builds can match existing recipes. New crafting methods and skill mappings require review after patch changes.
+Skill, ascendancy and unique-item counts describe published community builds. The scanner matches ranked main skills to plausible craft targets in [the shared recipe watchlist](../src/engine/build-watch.json). The first matches cover physical bows and crit/cast-speed wands. A match identifies a candidate for pricing. A skill match cannot establish the actual weapon or affix rolls. Unique usage is displayed for context. New builds can match existing recipes. New crafting methods and skill mappings require review after patch changes.
+
+### Connecting a build and equipment sample
+
+An opt-in community or data partner can publish an HTTPS JSON file and set the Actions repository variable `POE2_BUILD_USAGE_URL` to its URL. The scanner will poll it hourly. Publish only aggregate counts from a source you can redistribute. Each count refers to distinct sampled characters. In `rareBases`, count equipped **rare** items only, deduplicating a base per character. Use an exact PoE2 base name. All six recipes in the watchlist can match an observed rare base. Counts of popular uniques are contextual. The source must identify its league, sample size, and UTC observation time. Observations expire after 48 hours.
+
+Example structure with illustrative counts:
+
+```json
+{"league":"Example league","observedAt":"2026-12-01T00:00:00Z","sampleSize":50,"builds":[{"name":"Ice Shot Deadeye","count":12}],"skills":[{"name":"Ice Shot","count":12}],"rareBases":[{"name":"Obliterator Bow","count":6}],"uniques":[],"ascendancies":[{"name":"Deadeye","count":18}]}
+```
+
+The archive can refuse GitHub-hosted requests. The Profit tab then reports unavailable, and the market snapshot still publishes. With the partner variable set, the scanner uses only that provider for the build sample.
 
 Each candidate includes the matching skills, published build counts, price of one listed material basket, and any estimated margin from completed batches. Use the full recipe name for its sale batches. The older “Physical bow” basket uses different inputs and has a separate sales history. Production reads prices on GitHub even when the overlay is closed. The local scanner requires Python 3 for its standard-library HTML reader.
 

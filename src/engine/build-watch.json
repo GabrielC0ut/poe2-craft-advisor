@@ -37,5 +37,48 @@
       "Fireball",
       "Flameblast"
     ]
+  },
+  "AR-putrefaction-es-helmet": {
+    "name": "Putrefaction ES helmet (bulk)",
+    "base": "Ancestral Tiara",
+    "materials": [
+      "Omen of Putrefaction",
+      "Preserved Rib",
+      "Omen of Abyssal Echoes"
+    ],
+    "skills": []
+  },
+  "AR-ms-res-boots": {
+    "name": "Movement speed boots with resists",
+    "base": "Sandsworn Sandals",
+    "materials": [
+      "Greater Essence of Insulation",
+      "Greater Exalted Orb",
+      "Omen of Dextral Exaltation"
+    ],
+    "skills": []
+  },
+  "JW-life-res-ring": {
+    "name": "Life + resist ring (catalyst)",
+    "base": "Gold Ring",
+    "materials": [
+      "Greater Essence of Insulation",
+      "Omen of Catalysing Exaltation",
+      "Omen of Sinistral Exaltation",
+      "Exalted Orb"
+    ],
+    "skills": []
+  },
+  "JL-crit-jewel": {
+    "name": "Crit jewel (Emerald)",
+    "base": "Emerald",
+    "materials": [
+      "Chaos Orb",
+      "Potent Liquid Contempt",
+      "Preserved Cranium",
+      "Omen of Abyssal Echoes",
+      "Potent Liquid Ferocity"
+    ],
+    "skills": []
   }
 }

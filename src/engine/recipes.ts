@@ -43,13 +43,11 @@ export interface Recipe {
 export const RECIPES: Recipe[] = [
   {
     id: "AR-putrefaction-es-helmet",
+    ...watchRecipes["AR-putrefaction-es-helmet"],
     mode: "putrefaction",
-    name: "Putrefaction ES helmet (bulk)",
-    base: "Ancestral Tiara",
     itemLevel: 82,
     luck: "gamble",
     technique: "easy",
-    materials: ["Omen of Putrefaction", "Preserved Rib", "Omen of Abyssal Echoes"],
     steps: [
       "Buy ilvl 82 Ancestral Tiara bases (not corrupted, no desecrated mod); make them rare.",
       "20% quality with Armourer's Scraps; add the socket first (the item gets corrupted).",
@@ -115,12 +113,10 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "AR-ms-res-boots",
-    name: "Movement speed boots with resists",
-    base: "Sandsworn Sandals",
+    ...watchRecipes["AR-ms-res-boots"],
     itemLevel: 82,
     luck: "medium",
     technique: "easy",
-    materials: ["Greater Essence of Insulation", "Greater Exalted Orb", "Omen of Dextral Exaltation"],
     steps: [
       "Buy magic boots with 30%+ movement speed and a resist.",
       "Greater Essence (resist or life) instead of a Regal.",
@@ -140,12 +136,10 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "JW-life-res-ring",
-    name: "Life + resist ring (catalyst)",
-    base: "Gold Ring",
+    ...watchRecipes["JW-life-res-ring"],
     itemLevel: 82,
     luck: "medium",
     technique: "moderate",
-    materials: ["Greater Essence of Insulation", "Omen of Catalysing Exaltation", "Omen of Sinistral Exaltation", "Exalted Orb"],
     steps: [
       "Magic ring with a good resist.",
       "Greater Essence of Insulation → second resist.",
@@ -164,12 +158,10 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "JL-crit-jewel",
-    name: "Crit jewel (Emerald)",
-    base: "Emerald",
+    ...watchRecipes["JL-crit-jewel"],
     itemLevel: 82,
     luck: "gamble",
     technique: "expert",
-    materials: ["Chaos Orb", "Potent Liquid Contempt", "Preserved Cranium", "Omen of Abyssal Echoes", "Potent Liquid Ferocity"],
     steps: [
       "Buy or fracture 20% crit damage.",
       "Chaos for increased crit chance (suffix).",

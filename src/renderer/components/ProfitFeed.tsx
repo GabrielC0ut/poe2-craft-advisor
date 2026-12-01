@@ -11,13 +11,17 @@ interface BuildCount { name: string; count: string }
 interface BuildUsage {
   status: "ready" | "different-league" | "unavailable";
   sourceLeague?: string;
+  provider?: "partner";
+  sampleSize?: number;
+  builds?: BuildCount[];
+  rareBases?: BuildCount[];
   observedAt: string;
   skills?: BuildCount[];
   uniques?: BuildCount[];
   ascendancies?: BuildCount[];
 }
 interface Candidate {
-  id: string; name: string; base: string; matched: BuildCount[];
+  id: string; name: string; base: string; matched: BuildCount[]; baseUsage?: BuildCount;
   cost: number | null; profit: number | null; attempts: number;
 }
 interface Snapshot {
@@ -94,16 +98,17 @@ function BuildWatch({ data }: { data: Snapshot }) {
     <>
       <h4 className="sub">{t("season.title")}</h4>
       <p className="small muted">
-        <a href="https://pobarchives.com/meta?game=poe2" target="_blank" rel="noreferrer">PoB Archives</a>
+        {usage.provider === "partner" ? t("season.provider") : <a href="https://pobarchives.com/meta?game=poe2" target="_blank" rel="noreferrer">PoB Archives</a>}
+        {usage.sampleSize != null && " · " + usage.sampleSize.toLocaleString(lang) + " " + t("season.characters")}
         {" · "}{new Date(usage.observedAt).toLocaleString(lang)}
       </p>
       {usage.status === "different-league" && <p>{t("season.wait")} {usage.sourceLeague}.</p>}
       {usage.status === "unavailable" && <p>{t("season.down")}</p>}
       {usage.status === "ready" && <>
-        <p className="small muted">{t("season.sample")}</p>
-        {([["season.skills", usage.skills], ["season.uniques", usage.uniques], ["season.classes", usage.ascendancies]] as const).map(([label, rows]) => (
+        <p className="small muted">{t(usage.provider === "partner" ? "season.observed" : "season.sample")}</p>
+        {([["season.builds", usage.builds], ["season.bases", usage.rareBases], ["season.skills", usage.skills], ["season.uniques", usage.uniques], ["season.classes", usage.ascendancies]] as const).map(([label, rows]) => (
           rows?.length ? <details key={label}>
-            <summary>{t(label)} · {rows[0].name} ({rows[0].count})</summary>
+            <summary>{t(label)} · {rows[0]?.name} ({rows[0]?.count})</summary>
             <ol>{rows.map(row => <li key={row.name}>{row.name} ({row.count})</li>)}</ol>
           </details> : null
         ))}
@@ -111,6 +116,7 @@ function BuildWatch({ data }: { data: Snapshot }) {
         {!data.candidates?.length && <p className="small muted">{t("season.none")}</p>}
         <ul className="plain">{data.candidates?.map(row => <li key={row.id}>
           <span><b>{row.name}</b> · {row.base}<br />
+            {row.baseUsage && <span className="small">{t("season.bases")}: {row.baseUsage.name} ({row.baseUsage.count})<br /></span>}
             <span className="small">{row.matched.map(s => s.name + " (" + s.count + ")").join(", ")}</span><br />
             <span className="small">{t("season.basket")}: {row.cost == null ? t("profit.missing") : price(row.cost)}</span><br />
             <span className="small">{row.profit == null ? t(row.attempts ? "profit.unavailable" : "profit.needs")

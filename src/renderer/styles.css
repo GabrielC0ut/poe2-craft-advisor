@@ -370,3 +370,5 @@ nav button { white-space: nowrap; flex: none; }
 .bp-chip.origin-desecrated.on { border-color: var(--desecrated); }
 .chip-sep { width: 1px; background: var(--edge); margin: 0 4px; }
 .pick-row { flex-wrap: wrap; }
+.overlay-root.toast-root { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; height: 100vh; box-sizing: border-box; overflow: hidden; }
+.toast-root b { font-size: 14px; }

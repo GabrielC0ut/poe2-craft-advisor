@@ -519,6 +519,7 @@ const en = {
   "build.cat.attribute": "Attribute",
   "build.cat.minion": "Minion",
   "build.cat.other": "Other",
+  "wallet.toastHint": "Saved. Ctrl+D the next stack.",
 };
 
 
@@ -1039,6 +1040,7 @@ const ptBR: Record<StringKey, string> = {
   "build.cat.attribute": "Atributo",
   "build.cat.minion": "Lacaio",
   "build.cat.other": "Outros",
+  "wallet.toastHint": "Salvo. Ctrl+D na próxima pilha.",
 };
 
 

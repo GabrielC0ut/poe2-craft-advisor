@@ -107,8 +107,34 @@ function showApp() {
   win!.focus();
 }
 
+let toastTimer: NodeJS.Timeout | null = null;
+const TOAST_W = 340;
+const TOAST_H = 96;
+
+/**
+ * Currency stacks: a small notice next to the cursor that does NOT take focus, so the game
+ * keeps receiving keys and the player can Ctrl+D the next stack right away. Fades out on its own.
+ */
+function showCurrencyToast(text: string) {
+  if (!overlay) createOverlay();
+  const cursor = screen.getCursorScreenPoint();
+  const area = screen.getDisplayNearestPoint(cursor).workArea;
+  let x = cursor.x + 24;
+  if (x + TOAST_W > area.x + area.width) x = cursor.x - TOAST_W - 24;
+  const y = Math.min(Math.max(area.y, cursor.y - TOAST_H - 12), area.y + area.height - TOAST_H);
+  overlay!.setBounds({ x: Math.max(area.x, x), y, width: TOAST_W, height: TOAST_H });
+  overlay!.webContents.send("item-text", text);
+  overlay!.showInactive();
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    if (overlay && !overlay.isFocused()) overlay.hide();
+  }, 2500);
+}
+
 /** Shows the overlay next to the cursor (kept on the same screen). */
 function showOverlay(text: string) {
+  if (/^Rarity:\s*Currency/m.test(text) && /^Stack Size:/m.test(text)) return showCurrencyToast(text);
+  if (toastTimer) clearTimeout(toastTimer);
   if (!overlay) createOverlay();
   const cursor = screen.getCursorScreenPoint();
   const area = screen.getDisplayNearestPoint(cursor).workArea;

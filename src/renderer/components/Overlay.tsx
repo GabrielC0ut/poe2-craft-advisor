@@ -1,4 +1,7 @@
-import { parseCurrencyStack, setWalletItem } from "../walletStore";
+import { parseCurrencyStack, setWalletItem, useWallet, walletValue } from "../walletStore";
+import { usePrices } from "../priceStore";
+import { CurrencyIcon } from "./Icons";
+import { formatPrice } from "../../engine";
 import { PriceCheck } from "./PriceCheck";
 import { BaseIcon } from "./Icons";
 import { useEffect, useMemo, useState } from "react";
@@ -30,6 +33,7 @@ export function Overlay() {
   const close = () => void window.advisor?.hideOverlay?.();
   const mods = (side: "prefix" | "suffix") => item?.explicits.filter((m: ItemMod) => m.side === side) ?? [];
 
+  if (stack) return <CurrencyToast name={stack.name} qty={stack.qty} />;
   return (
     <div className={`overlay-root${layout.compact ? " compact" : ""}`}>
       <div className="ov-bar">
@@ -44,8 +48,7 @@ export function Overlay() {
         </span>
       </div>
       <div className="ov-body">
-        {stack && <p className="notice small">{t("wallet.added").replace("{n}", String(stack.qty)).replace("{item}", stack.name)}</p>}
-        {!item && !stack && <p className="muted small">{t("overlay.empty")}</p>}
+        {!item && <p className="muted small">{t("overlay.empty")}</p>}
         {item && !target && (
           <p className="notice small">
             {t("guide.noTarget")}{" "}
@@ -76,6 +79,28 @@ export function Overlay() {
           </details>
         )}
         <p className="small muted center">{t("overlay.hint")}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Small notice for Ctrl+D on a currency stack (window shown without focus, fades out). */
+function CurrencyToast({ name, qty }: { name: string; qty: number }) {
+  const { t } = useI18n();
+  const prices = usePrices();
+  const wallet = useWallet();
+  const total = walletValue(wallet, prices);
+  const each = prices?.items[name]?.divine;
+  return (
+    <div className="overlay-root toast-root">
+      <CurrencyIcon name={name} prices={prices} size={40} />
+      <div>
+        <b>{name} × {qty.toLocaleString()}</b>
+        <div className="small muted">
+          {each !== undefined && prices ? `${formatPrice(each * qty, prices)} · ` : ""}
+          {t("wallet.title")}: {prices ? formatPrice(total, prices) : "—"}
+        </div>
+        <div className="small muted">{t("wallet.toastHint")}</div>
       </div>
     </div>
   );

@@ -165,6 +165,8 @@ export interface RouteResult {
   successRate: number;
   /** Costs in Divine over successful runs. */
   meanCost: number | null;
+  /** Everything spent over all runs (failed ones too) divided by finished items, in Divine. */
+  costPerItem: number | null;
   p50: number | null;
   p90: number | null;
   meanActions: number;
@@ -181,6 +183,7 @@ export const STRATEGIES: Array<{ name: string; options: AdviseOptions }> = [
   { name: "no_desecration", options: { desecration: false } },
   { name: "plain_orbs", options: { orbs: "plain", omens: false } },
   { name: "no_perfect", options: { orbs: "no_perfect" } },
+  { name: "budget", options: { noRemoval: true, orbs: "no_perfect" } },
 ];
 
 function quantile(sorted: number[], q: number): number | null {
@@ -223,6 +226,7 @@ export function simulateRoute(
   const costs: number[] = [];
   let actions = 0;
   let unsupported = 0;
+  let total = 0;
   const firstSteps = new Map<string, { step: StepItem; count: number; order: number }>();
 
   for (let run = 0; run < runs; run++) {
@@ -274,6 +278,7 @@ export function simulateRoute(
       }
       item = next;
     }
+    total += spent;
     if (done) costs.push(spent);
   }
   costs.sort((a, b) => a - b);
@@ -289,7 +294,7 @@ export function simulateRoute(
     .sort((a, b) => a.order - b.order || b.count - a.count)
     .slice(0, 8)
     .map((e) => e.step);
-  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, p50, p90, meanActions: actions / runs, typical, luck, unsupported };
+  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, costPerItem: costs.length ? total / costs.length : null, p50, p90, meanActions: actions / runs, typical, luck, unsupported };
 }
 
 /** Runs every strategy and ranks them: successful first, then by mean cost. */

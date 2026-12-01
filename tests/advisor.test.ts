@@ -268,3 +268,13 @@ describe("learning from real crafts", () => {
     expect(observeStep(data, prev, other, { key: "exalt", omens: [] }, null, null, null)).toBeNull();
   });
 });
+
+describe("budget route", () => {
+  it("never uses Chaos or Annulment and reports cost per finished item", () => {
+    const life = topMod("prefix", "maximum Life");
+    const res = simulateRoute(data, target([life]), null, { name: "budget", options: { noRemoval: true } }, { runs: 10, maxActions: 60 });
+    expect(res.typical.every((s) => s.key !== "chaos" && s.key !== "annul")).toBe(true);
+    expect(res.successRate).toBeGreaterThan(0);
+    expect(res.costPerItem).not.toBeUndefined();
+  });
+});

@@ -381,7 +381,10 @@ const en = {
   "pop.profit": "per item",
   "pop.fewSellers": "Few sellers",
   "pop.craft": "Craft this",
-  "pop.note": "Cost = materials per finished item, failed tries included (no base price). Profit = 90% of the typical asking price minus cost. \"Few sellers\" = many players can use it but under 25 are listed: a good chance to sell fast.",
+  "pop.notWorth": "Not worth it now (costs more than it sells for)",
+  "pop.tooHard": "Rarely finished in the simulation",
+  "pop.note": "Cost = everything spent per finished item, failed bases included, using the cheapest route (budget crafters skip Chaos and Annul and start a fresh base instead). Profit = 90% of the typical asking price minus cost. \"Few sellers\" = many players can use it but under 25 are listed.",
+  "route.budget": "Budget: no Chaos or Annul, fresh base when stuck",
 };
 
 
@@ -764,7 +767,10 @@ const ptBR: Record<StringKey, string> = {
   "pop.profit": "por item",
   "pop.fewSellers": "Poucos vendedores",
   "pop.craft": "Craftar este",
-  "pop.note": "Custo = materiais por item pronto, incluindo tentativas falhas (sem o preço da base). Lucro = 90% do preço típico menos o custo. \"Poucos vendedores\" = muitos jogadores podem usar mas há menos de 25 à venda: boa chance de vender rápido.",
+  "pop.notWorth": "Não compensa agora (custa mais do que vende)",
+  "pop.tooHard": "Raramente termina na simulação",
+  "pop.note": "Custo = tudo gasto por item pronto, incluindo bases falhas, pela rota mais barata (crafters econômicos não usam Chaos nem Annul: começam outra base). Lucro = 90% do preço típico menos o custo. \"Poucos vendedores\" = muitos jogadores podem usar mas há menos de 25 à venda.",
+  "route.budget": "Econômico: sem Chaos nem Annul, base nova quando travar",
 };
 
 

@@ -32,14 +32,17 @@ function simulate(r: Recipe, prices: unknown): Promise<RouteResult | null> {
     w.onmessage = (e) => {
       if (e.data.type === "done") {
         w.terminate();
-        resolve((e.data.results as RouteResult[])[0] ?? null);
+        // Cheapest route per finished item (failed bases included).
+        const list = (e.data.results as RouteResult[]).filter((x) => x.costPerItem !== null);
+        list.sort((a, b) => a.costPerItem! - b.costPerItem!);
+        resolve(list[0] ?? null);
       }
     };
     w.onerror = () => {
       w.terminate();
       resolve(null);
     };
-    w.postMessage({ target, prices, runs: 40, only: ["best"], maxActions: 300 });
+    w.postMessage({ target, prices, runs: 40, only: ["best", "budget"], maxActions: 300 });
   });
 }
 
@@ -82,7 +85,7 @@ export function PopularCrafts({ onUse }: { onUse: () => void }) {
       if (stop.current) break;
       set(r.id, { r, share, status: "sim" });
       const route = await simulate(r, prices);
-      const cost = route && route.meanCost !== null && route.successRate > 0 ? route.meanCost / route.successRate : null;
+      const cost = route?.costPerItem ?? null;
       set(r.id, { cost, success: route?.successRate ?? 0, status: "market" });
       const { target } = recipeToTarget(gameData, r);
       if (!target || !window.advisor) {
@@ -154,7 +157,9 @@ export function PopularCrafts({ onUse }: { onUse: () => void }) {
                       {x.url ? <a href={x.url} target="_blank" rel="noreferrer"><b>{fmt(x.price)}</b></a> : <b>{fmt(x.price)}</b>}
                     </span>
                     {x.listed !== undefined && <span className="muted">{t("pop.listed").replace("{n}", String(x.listed))}</span>}
-                    {profit !== null && <span className={profit >= 0 ? "ok" : "bad"}><b>{profit >= 0 ? "+" : ""}{fmt(profit)}</b> {t("pop.profit")}</span>}
+                    {profit !== null && profit >= 0 && <span className="ok"><b>+{fmt(profit)}</b> {t("pop.profit")}</span>}
+                    {profit !== null && profit < 0 && <span className="bad">{t("pop.notWorth")}</span>}
+                    {x.cost === null && <span className="muted">{t("pop.tooHard")}</span>}
                     {few && profit !== null && profit > 0 && <span className="tag good">{t("pop.fewSellers")}</span>}
                   </>
                 )}

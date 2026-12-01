@@ -25,6 +25,8 @@ export interface AdviseOptions {
   desecration?: boolean;
   /** "plain" = only normal orbs; "no_perfect" = skip Perfect orbs; "any" (default). */
   orbs?: "any" | "plain" | "no_perfect";
+  /** Budget mode: no Chaos or Annulment (when the base is stuck, start a fresh one). */
+  noRemoval?: boolean;
 }
 let activeOpts: AdviseOptions = {};
 
@@ -35,6 +37,7 @@ function allowed(steps: StepItem[]): boolean {
     if (activeOpts.desecration === false && s.key.startsWith("bone_")) return false;
     if (activeOpts.orbs === "plain" && /_(greater|perfect)$/.test(s.key)) return false;
     if (activeOpts.orbs === "no_perfect" && /_perfect$/.test(s.key)) return false;
+    if (activeOpts.noRemoval && (s.key === "chaos" || s.key === "annul")) return false;
   }
   return true;
 }
@@ -288,6 +291,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const blocking = bad.filter((m) => !m.fractured && m.side && neededSides.has(m.side));
     const openForWanted = wantedAll.some((w) => !item.explicits.some((m) => m.side === w.side));
     if (blocking.length > 0 && !openForWanted) {
+      if (activeOpts.noRemoval) return empty("restart", "remove_bad", cmp); // budget: start a fresh base
       const pRemove = blocking.length / item.explicits.filter((m) => !m.fractured).length;
       return finish({ steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [] }, cmp, "remove_bad");
     }

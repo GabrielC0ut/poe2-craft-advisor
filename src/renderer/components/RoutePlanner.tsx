@@ -72,50 +72,35 @@ export function RoutePlanner({ target }: { target: Target }) {
         </button>
       </div>
       {results && (
-        <div className="tw">
-          <table className="opps">
-            <thead>
-              <tr>
-                <th>{t("route.strategy")}</th>
-                <th className="num">{t("route.success")}</th>
-                <th className="num">{t("route.avg")}</th>
-                <th className="num">{t("route.bad")}</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {results.map((r, i) => (
-                <tr key={r.name}>
-                  <td>
-                    <b>{t((r.name === "best" ? "route.best_name" : `route.${r.name}`) as StringKey)}</b> {i === 0 && <span className="pill luck-low">{t("route.best")}</span>}
-                    <div className="chips">
-                      <span className={`pill luck-${r.luck}`}>{t(`luck.${r.luck}` as StringKey)}</span>
-                    </div>
-                    <ol className="route-steps small">
-                      {r.typical.map((s, j) => (
-                        <li key={j}>
-                          <span className="pop-title">
-                            {[...s.omens, stepItemName(s.key) ?? (s.key.startsWith("item:") ? s.key.slice(5) : "")].filter(Boolean).map((n) => (
-                              <CurrencyIcon key={n} name={n} prices={prices} size={20} />
-                            ))}
-                            {stepLabel(t, s)}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                  </td>
-                  <td className="num">{Math.round(r.successRate * 100)}%</td>
-                  <td className="num">{r.meanCost !== null && prices ? formatPrice(r.meanCost, prices) : "—"}</td>
-                  <td className="num">{r.p90 !== null && prices ? formatPrice(r.p90, prices) : "—"}</td>
-                  <td>
-                    <button className="ghost" onClick={() => save(r)} disabled={r.successRate === 0}>
-                      {saved === r.name ? "✓" : t("route.save")}
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="routes">
+          {results.map((r, i) => (
+            <article key={r.name} className={`route-card${i === 0 ? " best" : ""}`}>
+              <div className="route-head">
+                <b>{t((r.name === "best" ? "route.best_name" : `route.${r.name}`) as StringKey)}</b>
+                {i === 0 && <span className="pill luck-low">{t("route.best")}</span>}
+                <span className={`pill luck-${r.luck}`}>{t(`luck.${r.luck}` as StringKey)}</span>
+                <button className="ghost small-btn" onClick={() => save(r)} disabled={r.successRate === 0}>
+                  {saved === r.name ? "✓" : t("route.save")}
+                </button>
+              </div>
+              <div className="route-stats small">
+                <span>{t("route.success")} <b>{Math.round(r.successRate * 100)}%</b></span>
+                <span>{t("route.avg")} <b>{r.meanCost !== null && prices ? formatPrice(r.meanCost, prices) : "—"}</b></span>
+                <span>{t("route.bad")} <b>{r.p90 !== null && prices ? formatPrice(r.p90, prices) : "—"}</b></span>
+              </div>
+              <ol className="route-chips">
+                {r.typical.map((s, j) => (
+                  <li key={j} title={stepLabel(t, s)}>
+                    <span className="step-n">{j + 1}</span>
+                    {[...s.omens, stepItemName(s.key) ?? (s.key.startsWith("item:") ? s.key.slice(5) : "")].filter(Boolean).map((n) => (
+                      <CurrencyIcon key={n} name={n} prices={prices} size={20} />
+                    ))}
+                    <span className="step-label">{stepLabel(t, s)}</span>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
           <p className="small muted">{t("route.note")}</p>
         </div>
       )}

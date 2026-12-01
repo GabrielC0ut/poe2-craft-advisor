@@ -1,7 +1,7 @@
 {
   "league": "Forbidden Rites",
   "unit": "divine",
-  "checked": "2026-12-01T00:37:38.553Z",
+  "checked": "2026-12-01T00:40:19.200Z",
   "rows": [
     {
       "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
@@ -123,11 +123,66 @@
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
+    },
+    {
+      "name": "Putrefaction ES helmet (bulk)",
+      "inputs": [
+        "omen-of-putrefaction",
+        "preserved-rib",
+        "omen-of-abyssal-echoes"
+      ],
+      "cost": 0.15824,
+      "change": null,
+      "attempts": 0,
+      "profit": null,
+      "lastSaleBatch": null
+    },
+    {
+      "name": "Movement speed boots with resists",
+      "inputs": [
+        "greater-essence-of-insulation",
+        "greater-exalted-orb",
+        "omen-of-dextral-exaltation"
+      ],
+      "cost": 0.17568,
+      "change": null,
+      "attempts": 0,
+      "profit": null,
+      "lastSaleBatch": null
+    },
+    {
+      "name": "Life + resist ring (catalyst)",
+      "inputs": [
+        "greater-essence-of-insulation",
+        "omen-of-catalysing-exaltation",
+        "omen-of-sinistral-exaltation",
+        "exalted-orb"
+      ],
+      "cost": 0.29733200000000004,
+      "change": null,
+      "attempts": 0,
+      "profit": null,
+      "lastSaleBatch": null
+    },
+    {
+      "name": "Crit jewel (Emerald)",
+      "inputs": [
+        "chaos-orb",
+        "potent-liquid-contempt",
+        "preserved-cranium",
+        "omen-of-abyssal-echoes",
+        "potent-liquid-ferocity"
+      ],
+      "cost": 35.92876,
+      "change": null,
+      "attempts": 0,
+      "profit": null,
+      "lastSaleBatch": null
     }
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-01T00:37:38.553Z",
+    "observedAt": "2026-12-01T00:40:19.200Z",
     "status": "unavailable"
   },
   "candidates": []

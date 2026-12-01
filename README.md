@@ -1,3 +1,5 @@
+<img src="build/icon.png" width="96" alt="" align="right">
+
 # PoE2 Craft Advisor
 
 ## ⬇️ [Download for Windows (PoE2-Craft-Advisor.exe)](https://github.com/GabrielC0ut/poe2-craft-advisor/releases/latest/download/PoE2-Craft-Advisor.exe)

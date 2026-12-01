@@ -17,7 +17,7 @@ import path from "node:path";
 import { PriceService, fetchLeagues } from "./prices";
 import { captureItem, releaseKey } from "./capture";
 import { searchTrade, type StatFilter } from "./trade";
-import { TRAY_ICON } from "./icon";
+import { APP_ICON, TRAY_ICON } from "./icon";
 import { checkForUpdate, startUpdateChecks } from "./updater";
 
 const CAPTURE_HOTKEY = "Control+D";
@@ -51,6 +51,7 @@ function createAppWindow() {
     minWidth: 380,
     backgroundColor: "#100d0a",
     title: "PoE2 Craft Advisor",
+    icon: nativeImage.createFromDataURL(APP_ICON),
     autoHideMenuBar: true,
     show: true,
     webPreferences: webPreferences(),

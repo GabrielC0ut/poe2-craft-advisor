@@ -138,6 +138,8 @@ function localSnapshot(p: PriceSnapshot, previous?: Snapshot): Snapshot {
   return { ...previous, league: p.league, checked: new Date().toISOString(), unit: "divine", previousCheck: previous?.checked ?? null, rows, materials };
 }
 
+let staleNudged = false;
+
 /** Hourly scanner snapshot (GitHub Actions → profit-snapshots branch), or a local one on demand. */
 function Watch() {
   const { lang, t } = useI18n();
@@ -176,6 +178,12 @@ function Watch() {
         if (active) {
           setData(next);
           setError(false);
+        }
+        // GitHub often skips scheduled runs: if the shared snapshot is stale, ask for a fresh one
+        // (needs GitHub CLI signed in; at most once per app session).
+        if (Date.now() - Date.parse(next.checked) > 90 * 60_000 && !staleNudged) {
+          staleNudged = true;
+          void window.profitFeed.share?.();
         }
       } catch {
         if (active) setError(true);

@@ -1,0 +1,41 @@
+{
+  "AW-budget-phys-bow": {
+    "name": "Budget physical bow (league start)",
+    "base": "Obliterator Bow",
+    "materials": [
+      "Greater Essence of Abrasion",
+      "Preserved Jawbone",
+      "Omen of Dextral Necromancy",
+      "Omen of Abyssal Echoes",
+      "Greater Exalted Orb",
+      "Omen of Greater Exaltation"
+    ],
+    "skills": [
+      "Ice Shot",
+      "Lightning Arrow",
+      "Tornado Shot",
+      "Stormcaller Arrow",
+      "Snipe",
+      "Spiral Volley"
+    ]
+  },
+  "CW-wand-crit-cast": {
+    "name": "Spell wand: crit + cast speed",
+    "base": "Dueling Wand",
+    "materials": [
+      "Greater Essence of Seeking",
+      "Astrid's Creativity",
+      "Transcendent Alloy",
+      "Omen of Sinistral Crystallisation",
+      "Perfect Exalted Orb"
+    ],
+    "skills": [
+      "Spark",
+      "Arc",
+      "Comet",
+      "Frostbolt",
+      "Fireball",
+      "Flameblast"
+    ]
+  }
+}

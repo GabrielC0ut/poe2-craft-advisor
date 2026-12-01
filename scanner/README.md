@@ -1,4 +1,4 @@
-# Forbidden Rites market scanner
+# Seasonal market and build scanner
 
 The hourly GitHub Actions job runs independently of the desktop overlay. It prices currency downgrades (one higher-tier orb disenchants into three lower-tier orbs) and selected material baskets for helmets, bows and tablets. Exchange averages are indicative. A positive conversion margin can disappear after spreads and fees. Rare gear needs comparable sales before a profit estimate is meaningful.
 
@@ -15,6 +15,14 @@ Example format (illustrative numbers only):
 ```
 
 The estimate is (total realised revenue − other costs − basket count × current basket cost) / total attempts. It uses batches closed within seven days. Missing market prices, a different pricing unit or missing recent sales suppress the estimate. Material cost changes compare against the preceding stored hour. Old snapshots remain readable in older builds. Use history.json for the full series.
+
+## Seasonal build watch
+
+Each scan takes the first temporary trade league from poe.ninja's PoE2 economy league list. The scanner reads the public [PoB Archives PoE2 rankings](https://pobarchives.com/meta?game=poe2) at most once per six hours after a successful check. It retries an unavailable source on the following hourly run. The desktop shows the source league and observation time. A different source league suppresses its rankings and recipe suggestions. History comparisons and sale batches use the active league.
+
+Skill, ascendancy and unique-item counts describe published community builds. The scanner matches ranked main skills to plausible craft targets in [the shared recipe watchlist](../src/engine/build-watch.json). The first matches cover physical bows and crit/cast-speed wands. A match identifies a candidate for pricing. The actual weapon, affix rolls and the proportion of all players using it require separate evidence. Unique usage is displayed for context. New builds can match existing recipes. New crafting methods and skill mappings require review after patch changes.
+
+Each candidate includes the matching skills, published build counts, price of one listed material basket, and any estimated margin from completed batches. Use the full recipe name for its sale batches. The older “Physical bow” basket uses different inputs and has a separate sales history. Production reads prices on GitHub even when the overlay is closed. The local scanner requires Python 3 for its standard-library HTML reader.
 
 Run locally with Node 22: `node scanner/scan.mjs ./snapshots`. Actions can also run the scanner manually. Scheduled workflows run on the default branch.
 

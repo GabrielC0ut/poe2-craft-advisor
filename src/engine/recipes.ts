@@ -2,6 +2,7 @@
  * Recipe library: proven crafts from docs/reports/*recipes* encoded as targets + steps.
  * Targets are matched to the game data by stat shape, so they survive tier renumbering.
  */
+import watchRecipes from "./build-watch.json";
 import { GameData, ladderKey } from "./data";
 import { statShape } from "./parser";
 import { displayModText } from "./text";
@@ -68,12 +69,10 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "AW-budget-phys-bow",
-    name: "Budget physical bow (league start)",
-    base: "Obliterator Bow",
+    ...watchRecipes["AW-budget-phys-bow"],
     itemLevel: 75,
     luck: "low",
     technique: "easy",
-    materials: ["Greater Essence of Abrasion", "Preserved Jawbone", "Omen of Dextral Necromancy", "Omen of Abyssal Echoes", "Greater Exalted Orb", "Omen of Greater Exaltation"],
     steps: [
       "Buy a magic bow with high % physical damage.",
       "Greater Essence of Abrasion → rare with guaranteed flat physical damage.",
@@ -93,12 +92,10 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "CW-wand-crit-cast",
-    name: "Spell wand: crit + cast speed",
-    base: "Dueling Wand",
+    ...watchRecipes["CW-wand-crit-cast"],
     itemLevel: 82,
     luck: "medium",
     technique: "advanced",
-    materials: ["Greater Essence of Seeking", "Astrid's Creativity", "Transcendent Alloy", "Omen of Sinistral Crystallisation", "Perfect Exalted Orb"],
     steps: [
       "Magic wand with +levels to your element (or all spells).",
       "Greater Essence of Seeking → guaranteed spell crit suffix.",

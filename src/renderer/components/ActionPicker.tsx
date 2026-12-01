@@ -1,3 +1,6 @@
+import { stepItemName } from "../../engine";
+import { usePrices } from "../priceStore";
+import { CurrencyIcon } from "./Icons";
 import { CURRENCY_PRESETS, type AddAction, type CurrencyPreset } from "../../engine";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
@@ -22,9 +25,11 @@ export function ActionPicker({
   filter?: (p: CurrencyPreset) => boolean;
 }) {
   const { t } = useI18n();
+  const prices = usePrices();
   const presets = CURRENCY_PRESETS.filter(filter ?? (() => true));
   return (
     <div className="picker">
+      {stepItemName(value.presetId) && <CurrencyIcon name={stepItemName(value.presetId)!} prices={prices} size={36} />}
       <label>
         <span>{t("pool.currency")}</span>
         <select id="currency" value={value.presetId} onChange={(e) => onChange({ ...value, presetId: e.target.value })}>

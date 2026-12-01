@@ -1,3 +1,4 @@
+import { CurrencyIcon } from "./Icons";
 import { BaseIcon } from "./Icons";
 import { useRef, useState } from "react";
 import { displayModText, formatPrice } from "../../engine";
@@ -21,6 +22,13 @@ function Keys({ keys }: { keys: string[] }) {
   );
 }
 
+const GLOSS_ICON: Partial<Record<string, string>> = {
+  omen: "Omen of Light",
+  fractured: "Fracturing Orb",
+  desecrated: "Preserved Rib",
+  essence: "Greater Essence of the Body",
+  chance: "Exalted Orb",
+};
 const GLOSSARY = ["tier", "sides", "omen", "fractured", "desecrated", "essence", "luck", "chance"] as const;
 
 /** Start tab: how the app works in 3 steps, the current goal, and what the app has learned. */
@@ -194,7 +202,10 @@ export function Home({ go }: { go: (tab: "build" | "item" | "recipes" | "profit"
         <dl>
           {GLOSSARY.map((g) => (
             <div key={g}>
-              <dt>{t(`gloss.${g}` as StringKey)}</dt>
+              <dt className="pop-title">
+                {GLOSS_ICON[g] && <CurrencyIcon name={GLOSS_ICON[g]!} prices={prices} size={22} />}
+                {t(`gloss.${g}` as StringKey)}
+              </dt>
               <dd>{t(`gloss.${g}.d` as StringKey)}</dd>
             </div>
           ))}

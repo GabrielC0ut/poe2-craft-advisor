@@ -1,3 +1,4 @@
+import { CurrencyIcon } from "./Icons";
 import { useRef, useState } from "react";
 import { formatPrice, stepItemName, type Recipe, type Target } from "../../engine";
 import type { RouteResult } from "../../engine/simulate";
@@ -92,7 +93,14 @@ export function RoutePlanner({ target }: { target: Target }) {
                     </div>
                     <ol className="route-steps small">
                       {r.typical.map((s, j) => (
-                        <li key={j}>{stepLabel(t, s)}</li>
+                        <li key={j}>
+                          <span className="pop-title">
+                            {[...s.omens, stepItemName(s.key) ?? (s.key.startsWith("item:") ? s.key.slice(5) : "")].filter(Boolean).map((n) => (
+                              <CurrencyIcon key={n} name={n} prices={prices} size={20} />
+                            ))}
+                            {stepLabel(t, s)}
+                          </span>
+                        </li>
                       ))}
                     </ol>
                   </td>

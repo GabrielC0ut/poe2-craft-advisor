@@ -279,3 +279,8 @@ nav button { white-space: nowrap; flex: none; }
 .goal-line { display: flex; align-items: center; gap: 10px; }
 .item-card header .base-icon { display: block; margin: 0 auto 4px; }
 .picker > .base-icon { align-self: center; }
+.sure-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sure-list li { background: var(--panel-2); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.sure-trade { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sure-nums { display: flex; gap: 12px; flex-wrap: wrap; }
+.picker > .cur-icon { align-self: center; }

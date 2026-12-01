@@ -1,14 +1,32 @@
+import { CurrencyIcon } from "./Icons";
+import { usePrices as usePricesForIcons } from "../priceStore";
+
+/** Icons for scanner ids like "omen-of-the-liege" (matched to price names). */
+function SlugIcons({ slugs, sep }: { slugs: string[]; sep?: string }) {
+  const prices = usePricesForIcons();
+  const s = (n: string) => n.toLowerCase().replace(/['’]/g, "").replace(/\s+/g, "-");
+  const names = prices ? Object.keys(prices.items) : [];
+  return (
+    <span className="mat-icons">
+      {slugs.map((id, i) => {
+        const name = names.find((n) => s(n) === id.trim());
+        return (
+          <span key={id + i} className="pop-title">
+            {i > 0 && sep && <span className="muted small">{sep}</span>}
+            {name ? <CurrencyIcon name={name} prices={prices} /> : <span className="cur-name">{id}</span>}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+import { SureProfit } from "./SureProfit";
+import { MyCrafts } from "./MyCrafts";
 import { BaseIcon } from "./Icons";
 import { PopularCrafts } from "./PopularCrafts";
-import { useEffect, useMemo, useState } from "react";
-import { costOfSteps, filtersForTarget, formatPrice, recipeToTarget, type PriceSnapshot, type Recipe } from "../../engine";
-import { useAllRecipes } from "../customRecipes";
-import { gameData } from "../gameData";
+import { useEffect, useState } from "react";
+import type { PriceSnapshot } from "../../engine";
 import { useI18n } from "../i18n/i18n";
-import { marketKey, useMarket } from "../marketStore";
-import { usePrices } from "../priceStore";
-import { LuckChips } from "./RecipesTab";
-import { MarketCheck } from "./MarketCheck";
 
 interface BuildCount { name: string; count: string }
 interface BuildUsage {
@@ -52,44 +70,6 @@ declare global {
 }
 
 /** One recipe row: materials per attempt (live prices) vs market (button-driven trade check). */
-function OpportunityRow({ r }: { r: Recipe }) {
-  const { t } = useI18n();
-  const prices = usePrices();
-  const { target } = useMemo(() => recipeToTarget(gameData, r), [r]);
-  const filters = useMemo(() => (target ? filtersForTarget(gameData, target) : []), [target]);
-  const market = useMarket(marketKey(r.base, filters));
-  const mat = costOfSteps([{ key: "reveal", omens: r.materials }], prices).divine;
-  const median = market && market.ok ? market.median : null;
-  const gross = median !== null && mat !== null ? median - mat : null;
-  return (
-    <tr>
-      <td>
-        <span className="pop-title"><BaseIcon name={r.base} size={28} /><b>{r.name}</b></span>
-        <div className="small muted">{r.base}</div>
-        <LuckChips r={r} />
-      </td>
-      <td className="num">{mat !== null && prices ? formatPrice(mat, prices) : "—"}</td>
-      <td className="num">
-        {median !== null && prices ? (
-          <a href={market && market.ok ? market.url : undefined} target="_blank" rel="noreferrer">
-            {formatPrice(median, prices)}
-          </a>
-        ) : (
-          "—"
-        )}
-        {market && market.ok && (
-          <div className="small muted">
-            {market.total} {t("market.listed")}
-          </div>
-        )}
-      </td>
-      <td className={`num ${gross !== null && gross > 0 ? "ok" : ""}`}>
-        {gross !== null && prices ? `${gross < 0 ? "−" : "+"}${formatPrice(Math.abs(gross), prices)}` : "—"}
-      </td>
-      <td>{target && <MarketCheck baseName={r.base} filters={filters} prices={prices} label={t("market.checkShort")} compact />}</td>
-    </tr>
-  );
-}
 
 function BuildWatch({ data }: { data: Snapshot }) {
   const { t, lang } = useI18n();
@@ -111,13 +91,13 @@ function BuildWatch({ data }: { data: Snapshot }) {
         {([["season.builds", usage.builds], ["season.bases", usage.rareBases], ["season.skills", usage.skills], ["season.uniques", usage.uniques], ["season.classes", usage.ascendancies]] as const).map(([label, rows]) => (
           rows?.length ? <details key={label}>
             <summary>{t(label)} · {rows[0]?.name} ({rows[0]?.count})</summary>
-            <ol>{rows.map(row => <li key={row.name}>{row.name} ({row.count})</li>)}</ol>
+            <ol>{rows.map(row => <li key={row.name}><span className="pop-title"><BaseIcon name={row.name} size={22} />{row.name} ({row.count})</span></li>)}</ol>
           </details> : null
         ))}
         <h4 className="sub">{t("season.candidates")}</h4>
         {!data.candidates?.length && <p className="small muted">{t("season.none")}</p>}
         <ul className="plain">{data.candidates?.map(row => <li key={row.id}>
-          <span><b>{row.name}</b> · {row.base}<br />
+          <span><span className="pop-title"><BaseIcon name={row.base} size={28} /><b>{row.name}</b> · {row.base}</span><br />
             {row.baseUsage && <span className="small">{t("season.bases")}: {row.baseUsage.name} ({row.baseUsage.count})<br /></span>}
             <span className="small">{row.matched.map(s => s.name + " (" + s.count + ")").join(", ")}</span><br />
             <span className="small">{t("season.basket")}: {row.cost == null ? t("profit.missing") : price(row.cost)}</span><br />
@@ -237,7 +217,7 @@ function Watch() {
                 <span>
                   <b>{row.name}</b>
                   <br />
-                  <span className="small muted">{row.inputs.join(", ")}</span>
+                  <SlugIcons slugs={row.inputs} />
                   {row.change != null && data.previousCheck && (
                     <>
                       <br />
@@ -268,7 +248,7 @@ function Watch() {
           <ul className="plain">
             {data.rows.map((row) => (
               <li key={row.name}>
-                <span>{row.name}</span>
+                <span className="pop-title"><SlugIcons slugs={row.name.split(/\s*→\s*3\s*×\s*/)} sep="→ 3 ×" />{row.name}</span>
                 <b className={row.margin > 0 ? "ok" : "bad"}>
                   {format(row.margin)} {data.unit}
                 </b>
@@ -282,35 +262,13 @@ function Watch() {
 }
 
 export function ProfitFeed({ onUse }: { onUse?: () => void } = {}) {
-  const all = useAllRecipes();
   const { t } = useI18n();
   return (
     <div className="panel-stack">
       <p className="muted small">{t("profit.intro")}</p>
+      <SureProfit />
+      <MyCrafts />
       <PopularCrafts onUse={() => onUse?.()} />
-      <section className="card">
-        <h3>{t("profit.opportunities")}</h3>
-        <p className="muted small legend">{t("profit.legend")}</p>
-        <div className="tw">
-          <table className="opps">
-            <thead>
-              <tr>
-                <th>{t("profit.craft")}</th>
-                <th className="num">{t("profit.matTry")}</th>
-                <th className="num">{t("profit.market")}</th>
-                <th className="num">{t("profit.gross")}</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {all.map((r) => (
-                <OpportunityRow key={r.id} r={r} />
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="small muted">{t("profit.note")}</p>
-      </section>
       <Watch />
     </div>
   );

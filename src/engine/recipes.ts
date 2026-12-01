@@ -57,11 +57,11 @@ export const RECIPES: Recipe[] = [
     audience: "caster",
     ...watchRecipes["AR-putrefaction-es-helmet"],
     mode: "putrefaction",
-    itemLevel: 82,
+    itemLevel: 80,
     luck: "gamble",
     technique: "easy",
     steps: [
-      "Buy ilvl 82 Ancestral Tiara bases (not corrupted, no desecrated mod); make them rare.",
+      "Buy Ancestral Tiara bases (any, ilvl 80+: every wanted tier unlocks by level 65) (not corrupted, no desecrated mod); make them rare.",
       "20% quality with Armourer's Scraps; add the socket first (the item gets corrupted).",
       "Omen of Putrefaction + Preserved Rib → 6 unrevealed mods.",
       "Reveal at the Well of Souls, prefixes first. Use Abyssal Echoes only after a good first prefix.",

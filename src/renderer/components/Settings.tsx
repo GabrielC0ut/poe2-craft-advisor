@@ -10,11 +10,23 @@ export function Settings() {
   const layout = useLayout();
   const [leagues, setLeagues] = useState<string[]>([]);
   const [league, setLeague] = useState(savedLeague());
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    void window.advisor?.appVersion?.().then(setVersion);
+  }, []);
   useEffect(() => {
     void window.advisor?.getLeagues().then(setLeagues);
   }, []);
   return (
     <div className="panel-stack">
+      <section className="card">
+        <h3>{t("settings.updates")}</h3>
+        <p className="muted small">{t("settings.updatesAuto")}</p>
+        <div className="row-actions">
+          {version && <span>{t("settings.version").replace("{v}", version)}</span>}
+          <button onClick={() => void window.advisor?.checkUpdate?.()}>{t("settings.checkUpdate")}</button>
+        </div>
+      </section>
       <section className="card">
         <h3>{t("settings.language")}</h3>
         <div className="segmented" role="radiogroup" aria-label={t("settings.language")}>

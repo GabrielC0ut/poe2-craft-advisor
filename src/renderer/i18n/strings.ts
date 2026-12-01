@@ -357,6 +357,10 @@ const en = {
   "build.step3": "Save the goal",
   "build.step3d": "Saved goals drive the overlay and the guide.",
   "profit.legend": "Materials / try: currency for one attempt. Market: typical asking price for the finished item. Gross: market minus materials. Press Check to look up the price (the trade site allows a few searches a minute).",
+  "settings.updates": "Updates",
+  "settings.version": "Version {v}",
+  "settings.checkUpdate": "Check for updates",
+  "settings.updatesAuto": "The app checks for a new version each time it opens and asks before updating.",
 };
 
 
@@ -715,6 +719,10 @@ const ptBR: Record<StringKey, string> = {
   "build.step3": "Salvar o objetivo",
   "build.step3d": "O objetivo salvo guia o overlay e o guia.",
   "profit.legend": "Materiais / tentativa: currency por tentativa. Mercado: preço típico do item pronto. Bruto: mercado menos materiais. Aperte Checar para buscar o preço (o site de trade permite poucas buscas por minuto).",
+  "settings.updates": "Atualizações",
+  "settings.version": "Versão {v}",
+  "settings.checkUpdate": "Procurar atualização",
+  "settings.updatesAuto": "O app procura uma versão nova toda vez que abre e pergunta antes de atualizar.",
 };
 
 

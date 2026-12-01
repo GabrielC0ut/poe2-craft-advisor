@@ -23,6 +23,8 @@ declare global {
       setLeague: (league: string) => Promise<void>;
       getLeagues: () => Promise<string[]>;
       setWide?: (wide: boolean) => Promise<void>;
+      checkUpdate?: () => Promise<void>;
+      appVersion?: () => Promise<string>;
       searchTrade: (league: string, baseName: string, filters: import("../engine").StatFilterSpec[]) => Promise<TradeAnswer>;
     };
   }

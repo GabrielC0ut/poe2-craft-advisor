@@ -34,6 +34,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Version from the build number (the app's updater compares it)
+        shell: bash
+        run: npm pkg set version=0.2.${{ github.run_number }}
       - run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -48,8 +51,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          v=$(node -p "require('./package.json').version")
+          msg=$(git log -1 --pretty=%s | head -c 200)
+          node -e "require('fs').writeFileSync('dist-release/version.json', JSON.stringify({version: process.argv[1], notes: process.argv[2]}))" "$v" "$msg"
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist-release/PoE2-Craft-Advisor.exe \
-            --title "PoE2 Craft Advisor (latest build)" \
+          gh release create latest dist-release/PoE2-Craft-Advisor.exe dist-release/version.json \
+            --title "PoE2 Craft Advisor $v" \
             --notes "Built automatically from commit ${GITHUB_SHA::7}. Download PoE2-Craft-Advisor.exe and run it (no installer). Windows may warn because the app is not signed: More info -> Run anyway." \
             --target "$GITHUB_SHA" --latest

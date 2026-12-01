@@ -18,6 +18,7 @@ import { PriceService, fetchLeagues } from "./prices";
 import { captureItem, releaseKey } from "./capture";
 import { searchTrade, type StatFilter } from "./trade";
 import { TRAY_ICON } from "./icon";
+import { checkForUpdate, startUpdateChecks } from "./updater";
 
 const CAPTURE_HOTKEY = "Control+D";
 const HOTKEY = "CommandOrControl+Shift+D";
@@ -111,6 +112,8 @@ function createTray() {
   tray.setContextMenu(
     Menu.buildFromTemplate([
       { label: "Open PoE2 Craft Advisor", click: showApp },
+      { label: "Check for updates", click: () => void checkForUpdate(win, true) },
+      { label: `Version ${app.getVersion()}`, enabled: false },
       { type: "separator" },
       {
         label: "Quit",
@@ -156,6 +159,7 @@ app.whenReady().then(() => {
   createAppWindow();
   createOverlay();
   createTray();
+  startUpdateChecks(() => win);
 
   globalShortcut.register(CAPTURE_HOTKEY, () => {
     releaseKey("D");
@@ -169,6 +173,7 @@ app.whenReady().then(() => {
   });
 
   ipcMain.handle("app-version", () => app.getVersion());
+  ipcMain.handle("update:check", () => checkForUpdate(win, true));
   ipcMain.handle("overlay:hide", () => overlay?.hide());
   ipcMain.handle("app:open", (_e, tab?: string) => {
     showApp();

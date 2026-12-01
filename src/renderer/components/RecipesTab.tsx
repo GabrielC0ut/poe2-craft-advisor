@@ -1,3 +1,4 @@
+import { BaseIcon, MaterialIcons } from "./Icons";
 import { useState } from "react";
 import { costOfSteps, filtersForTarget, formatPrice, recipeToTarget, type Recipe } from "../../engine";
 import { gameData } from "../gameData";
@@ -34,7 +35,8 @@ export function RecipesTab({ onUse }: { onUse: () => void }) {
         return (
           <article key={r.id} className="card recipe">
             <button className="recipe-head" onClick={() => setOpen(isOpen ? null : r.id)} aria-expanded={isOpen}>
-              <span>
+              <BaseIcon name={r.base} />
+              <span className="grow-text">
                 <b>{r.name}</b>
                 <span className="small muted"> · {r.base} · ilvl {r.itemLevel}</span>
               </span>
@@ -51,7 +53,7 @@ export function RecipesTab({ onUse }: { onUse: () => void }) {
                   <dt>{t("recipes.materials")}</dt>
                   <dd>
                     {mat.divine !== null && prices ? formatPrice(mat.divine, prices) : "—"}{" "}
-                    <span className="small muted">({r.materials.join(", ")})</span>
+                    <MaterialIcons names={r.materials} prices={prices} />
                   </dd>
                   <dt>{t("recipes.sell")}</dt>
                   <dd>{r.sell}</dd>

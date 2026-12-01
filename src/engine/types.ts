@@ -21,6 +21,8 @@ export interface BaseItem {
   maxSuffixes: number;
   /** Rarities this base can have (flasks and charms cannot be Rare). */
   allowedRarities: Rarity[];
+  /** Inventory art path without extension, e.g. "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt08". */
+  art?: string;
 }
 
 export interface ModStat {

@@ -34,4 +34,7 @@ contextBridge.exposeInMainWorld("advisor", {
   searchTrade: (league: string, baseName: string, filters: unknown) => ipcRenderer.invoke("trade:search", league, baseName, filters),
 });
 
-contextBridge.exposeInMainWorld("profitFeed", { latest: () => ipcRenderer.invoke("profit-snapshot") });
+contextBridge.exposeInMainWorld("profitFeed", {
+  latest: () => ipcRenderer.invoke("profit-snapshot"),
+  share: () => ipcRenderer.invoke("profit-share"),
+});

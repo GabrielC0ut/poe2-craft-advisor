@@ -1,3 +1,4 @@
+import { BaseIcon } from "./Icons";
 import { useEffect, useState } from "react";
 import type { ItemMod } from "../../engine";
 import { useI18n } from "../i18n/i18n";
@@ -25,7 +26,7 @@ export function Overlay() {
   return (
     <div className={`overlay-root${layout.compact ? " compact" : ""}`}>
       <div className="ov-bar">
-        <b>{item ? (item.name ?? item.baseName) : t("app.title")}</b>
+        <b className="ov-title">{item && <BaseIcon id={item.baseId} size={24} />}{item ? (item.name ?? item.baseName) : t("app.title")}</b>
         <span className="ov-actions">
           <button className="linkish" onClick={() => void window.advisor?.openApp?.("build")}>
             {t("overlay.open")}

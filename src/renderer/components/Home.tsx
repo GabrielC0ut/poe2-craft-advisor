@@ -1,3 +1,4 @@
+import { BaseIcon } from "./Icons";
 import { useRef, useState } from "react";
 import { displayModText, formatPrice } from "../../engine";
 import { gameData } from "../gameData";
@@ -87,6 +88,7 @@ export function Home({ go }: { go: (tab: "build" | "item" | "recipes" | "profit"
         {target && base ? (
           <>
             <p className="goal-line">
+              <BaseIcon id={base.id} size={40} />
               <b>{target.name || base.name}</b> <span className="muted">· {base.name} · {t("browser.ilvl")} {target.itemLevel}</span>
             </p>
             <ul className="goal-mods">

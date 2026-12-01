@@ -1,3 +1,4 @@
+import { BaseIcon } from "./Icons";
 import { PopularCrafts } from "./PopularCrafts";
 import { useEffect, useMemo, useState } from "react";
 import { costOfSteps, filtersForTarget, formatPrice, recipeToTarget, type PriceSnapshot, type Recipe } from "../../engine";
@@ -46,7 +47,7 @@ interface Snapshot {
 }
 declare global {
   interface Window {
-    profitFeed?: { latest(): Promise<Snapshot> };
+    profitFeed?: { latest(): Promise<Snapshot>; share?(): Promise<{ ok: true } | { ok: false; reason: string }> };
   }
 }
 
@@ -63,7 +64,7 @@ function OpportunityRow({ r }: { r: Recipe }) {
   return (
     <tr>
       <td>
-        <b>{r.name}</b>
+        <span className="pop-title"><BaseIcon name={r.base} size={28} /><b>{r.name}</b></span>
         <div className="small muted">{r.base}</div>
         <LuckChips r={r} />
       </td>
@@ -167,15 +168,23 @@ function Watch() {
   const [refresh, setRefresh] = useState(0);
   const [local, setLocal] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [shareMsg, setShareMsg] = useState<string | null>(null);
   const snapshotNow = async () => {
     if (!window.advisor) return;
     setBusy(true);
+    setShareMsg(null);
     const fresh = await window.advisor.refreshPrices();
     if (fresh) {
       setData((prev) => localSnapshot(fresh, prev));
       setLocal(true);
       setError(false);
     }
+    // Save it on GitHub for everyone: runs the shared scanner now (about 2-3 minutes).
+    const res = await window.profitFeed?.share?.();
+    if (res?.ok) {
+      setShareMsg(t("profit.shared"));
+      setTimeout(() => { setLocal(false); setRefresh((v) => v + 1); }, 4 * 60_000);
+    } else if (res) setShareMsg(t(res.reason === "no-gh" ? "profit.shareNoGh" : res.reason === "no-access" ? "profit.shareNoAccess" : "profit.shareFailed"));
     setBusy(false);
   };
   useEffect(() => {
@@ -207,6 +216,7 @@ function Watch() {
           {busy ? t("market.checking") : t("profit.snapshotNow")}
         </button>
         <button onClick={() => { setLocal(false); setRefresh((v) => v + 1); }}>{t("profit.refresh")}</button>
+        {shareMsg && <span className="small">{shareMsg}</span>}
         {data && (
           <span className="small muted">
             {data.league} · {date(data.checked)} · poe.ninja · {local ? t("profit.localSnap") : t("profit.hourlySnap")}

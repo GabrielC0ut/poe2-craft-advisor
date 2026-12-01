@@ -1,3 +1,4 @@
+import { BaseIcon } from "./Icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { audienceShare, filtersForTarget, formatPrice, recipeToTarget, type Recipe } from "../../engine";
 import type { RouteResult } from "../../engine/simulate";
@@ -140,7 +141,7 @@ export function PopularCrafts({ onUse }: { onUse: () => void }) {
           return (
             <li key={r.id} className="pop-row">
               <div className="pop-main">
-                <b>{r.name}</b>
+                <span className="pop-title"><BaseIcon name={r.base} size={32} /><b>{r.name}</b></span>
                 <span className="muted small">
                   {r.base} · {share !== null ? t("pop.usedBy").replace("{p}", share.toFixed(0)) : t("pop.unknownDemand")} · {t(`luck.${r.luck}` as StringKey)}
                 </span>

@@ -83,6 +83,7 @@ function main() {
       maxPrefixes: (isJewel ? 2 : 3) + cap.p,
       maxSuffixes: (isJewel ? 2 : 3) + cap.s,
       allowedRarities: isFlask ? ["Normal", "Magic", "Unique"] : ["Normal", "Magic", "Rare", "Unique"],
+      ...(b.visual_identity?.dds_file ? { art: String(b.visual_identity.dds_file).replace(/\.dds$/, "") } : {}),
     });
   }
 

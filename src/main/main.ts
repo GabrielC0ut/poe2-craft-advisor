@@ -156,6 +156,22 @@ app.whenReady().then(() => {
     return JSON.parse(stdout);
   });
 
+  // "Snapshot now": run the shared scanner on GitHub so the result is saved for everyone.
+  // Needs GitHub CLI signed in with access to the repo; otherwise the snapshot stays local.
+  ipcMain.handle("profit-share", async () => {
+    try {
+      await promisify(execFile)(
+        "gh",
+        ["api", "--hostname", "github.com", "-X", "POST", "repos/GabrielC0ut/poe2-craft-advisor/actions/workflows/profit-scanner.yml/dispatches", "-f", "ref=main"],
+        { timeout: 20000, windowsHide: true },
+      );
+      return { ok: true as const };
+    } catch (e) {
+      const msg = String((e as { stderr?: string }).stderr || e);
+      return { ok: false as const, reason: /ENOENT|not recognized|not found/i.test(msg) ? "no-gh" : /401|403|auth|login/i.test(msg) ? "no-access" : "failed" };
+    }
+  });
+
   createAppWindow();
   createOverlay();
   createTray();

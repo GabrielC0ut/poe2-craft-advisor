@@ -42,7 +42,7 @@ const en = {
   "profit.fxdesc": "Gross margin per conversion at observed exchange prices. Spread and gold fees can reduce it.",
   "profit.unavailable": "Estimate unavailable",
   "tab.profit": "Profit",
-  "profit.snapshotNow": "Snapshot now",
+  "profit.snapshotNow": "Snapshot now (saved for everyone)",
   "profit.localSnap": "taken now on this PC",
   "profit.hourlySnap": "hourly scanner",
   "profit.matTry": "Materials / try",
@@ -385,6 +385,10 @@ const en = {
   "pop.tooHard": "Rarely finished in the simulation",
   "pop.note": "Cost = everything spent per finished item, failed bases included, using the cheapest route (budget crafters skip Chaos and Annul and start a fresh base instead). Profit = 90% of the typical asking price minus cost. \"Few sellers\" = many players can use it but under 25 are listed.",
   "route.budget": "Budget: no Chaos or Annul, fresh base when stuck",
+  "profit.shared": "Saved to GitHub: everyone sees it in about 3 minutes.",
+  "profit.shareNoGh": "Shown here only. To save it for everyone, install GitHub CLI and run 'gh auth login'.",
+  "profit.shareNoAccess": "Shown here only: your GitHub account can't run the shared scanner (ask the repo owner for access).",
+  "profit.shareFailed": "Shown here only: GitHub didn't accept the request. Try again later.",
 };
 
 
@@ -395,7 +399,7 @@ const ptBR: Record<StringKey, string> = {
   "tab.item": "Craftar",
   "tab.browser": "Mods",
   "tab.profit": "Lucro",
-  "profit.snapshotNow": "Snapshot agora",
+  "profit.snapshotNow": "Snapshot agora (salvo para todos)",
   "profit.localSnap": "feito agora neste PC",
   "profit.hourlySnap": "scanner de hora em hora",
   "profit.matTry": "Material / tentativa",
@@ -771,6 +775,10 @@ const ptBR: Record<StringKey, string> = {
   "pop.tooHard": "Raramente termina na simulação",
   "pop.note": "Custo = tudo gasto por item pronto, incluindo bases falhas, pela rota mais barata (crafters econômicos não usam Chaos nem Annul: começam outra base). Lucro = 90% do preço típico menos o custo. \"Poucos vendedores\" = muitos jogadores podem usar mas há menos de 25 à venda.",
   "route.budget": "Econômico: sem Chaos nem Annul, base nova quando travar",
+  "profit.shared": "Salvo no GitHub: todos veem em cerca de 3 minutos.",
+  "profit.shareNoGh": "Só neste PC. Para salvar para todos, instale o GitHub CLI e rode 'gh auth login'.",
+  "profit.shareNoAccess": "Só neste PC: sua conta do GitHub não pode rodar o scanner compartilhado (peça acesso ao dono do repo).",
+  "profit.shareFailed": "Só neste PC: o GitHub não aceitou o pedido. Tente mais tarde.",
 };
 
 

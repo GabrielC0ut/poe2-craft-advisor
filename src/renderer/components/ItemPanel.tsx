@@ -1,3 +1,4 @@
+import { BaseIcon } from "./Icons";
 import { useEffect, useMemo, useState } from "react";
 import { buildPool, type ItemMod } from "../../engine";
 import { useGuide } from "../useGuide";
@@ -94,6 +95,7 @@ export function ItemPanel() {
       {item && (
         <article className="item-card">
           <header>
+            <BaseIcon id={item.baseId} size={56} />
             <div className={`item-name rarity-${(item.rarity ?? "normal").toLowerCase()}`}>{item.name ?? item.baseName}</div>
             {item.name && <div className="item-base">{item.baseName}</div>}
             <div className="item-facts">

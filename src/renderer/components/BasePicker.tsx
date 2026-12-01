@@ -1,3 +1,4 @@
+import { BaseIcon } from "./Icons";
 import { useMemo, useState } from "react";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
@@ -46,6 +47,7 @@ export function BasePicker({
           ))}
         </select>
       </label>
+      <BaseIcon id={baseId} size={56} />
       <label>
         <span>{t("browser.ilvl")}</span>
         <LevelInput id={`${idPrefix}-ilvl`} value={ilvl} onChange={onIlvl} />

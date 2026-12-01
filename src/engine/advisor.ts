@@ -53,6 +53,12 @@ export interface Advice {
   estimated: boolean;
   alternatives: Array<{ steps: StepItem[]; chance: number | null }>;
   comparison: ItemVsTarget;
+  /**
+   * Optional Fracturing Orb before a risky step (one that can remove mods): locks a random
+   * mod forever; `chance` = chance the locked mod is one you want. Needs a rare with ≥4 mods
+   * and no fractured mod (docs/CRAFTING_RULES.md §2).
+   */
+  protect?: { chance: number };
 }
 
 const EXALT_VARIANTS = [
@@ -197,7 +203,9 @@ function missingBySide(cmp: ItemVsTarget): Record<Side, TargetMod[]> {
 export function advise(data: GameData, item: ItemState, target: Target, prices: PriceSnapshot | null = null): Advice {
   activePrices = prices;
   try {
-    return adviseInner(data, item, target);
+    const adv = adviseInner(data, item, target);
+    adv.protect = fractureOption(item, adv);
+    return adv;
   } finally {
     activePrices = null;
   }
@@ -442,6 +450,19 @@ function pick(cands: Candidate[], cmp: ItemVsTarget, why: string): Advice {
   const adv = finish(best, cmp, why);
   adv.alternatives = sorted.slice(1, 4).map((c) => ({ steps: c.steps, chance: c.chance }));
   return adv;
+}
+
+const RISKY = new Set(["annul", "chaos"]);
+
+function fractureOption(item: ItemState, adv: Advice): { chance: number } | undefined {
+  if (adv.verdict !== "go" || item.rarity !== "Rare") return undefined;
+  const risky = adv.steps.some((s) => RISKY.has(s.key) || s.key.startsWith("item:Perfect") || s.key.includes("Alloy"));
+  if (!risky) return undefined;
+  const mods = item.explicits.filter((m) => !m.unrevealed);
+  if (mods.length < 4 || mods.some((m) => m.fractured)) return undefined;
+  const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod).length;
+  if (!hits) return undefined;
+  return { chance: hits / mods.length };
 }
 
 export { tierOfItemMod };

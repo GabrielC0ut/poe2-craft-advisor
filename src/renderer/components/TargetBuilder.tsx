@@ -44,8 +44,8 @@ export function TargetBuilder() {
   }
 
   const sections: Array<{ title: string; list: typeof families }> = [
-    { title: t("build.prefixes"), list: families.filter((f) => f.side === "prefix" && f.family.startsWith("item|") && !("crafted" in f)) },
-    { title: t("build.suffixes"), list: families.filter((f) => f.side === "suffix" && f.family.startsWith("item|") && !("crafted" in f)) },
+    { title: t("build.prefixes"), list: families.filter((f) => f.side === "prefix" && !f.family.startsWith("desecrated|") && !("crafted" in f)) },
+    { title: t("build.suffixes"), list: families.filter((f) => f.side === "suffix" && !f.family.startsWith("desecrated|") && !("crafted" in f)) },
     { title: t("build.crafted"), list: families.filter((f) => "crafted" in f) },
     { title: t("build.desecrated"), list: families.filter((f) => f.family.startsWith("desecrated|")) },
   ];

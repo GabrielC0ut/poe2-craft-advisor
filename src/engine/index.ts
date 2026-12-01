@@ -13,3 +13,7 @@ export type { Target, TargetMod, ItemVsTarget, TargetProgress, TargetStatus } fr
 export { costOfSteps, formatPrice, iconUrl, stepItemName, STEP_ITEM_NAMES } from "./prices";
 export type { PriceSnapshot, PriceEntry, StepCost } from "./prices";
 export { craftedAllowance } from "./advisor";
+export { RECIPES, recipeToTarget } from "./recipes";
+export type { Recipe, LuckClass, Technique } from "./recipes";
+export { filtersForItem, filtersForTarget } from "./tradeQuery";
+export type { StatFilterSpec } from "./tradeQuery";

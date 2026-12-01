@@ -1,20 +1,79 @@
-import { useEffect, useState } from "react";
-
+import { useEffect, useMemo, useState } from "react";
+import { costOfSteps, filtersForTarget, formatPrice, RECIPES, recipeToTarget } from "../../engine";
+import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
+import { marketKey, useMarket } from "../marketStore";
+import { usePrices } from "../priceStore";
+import { LuckChips } from "./RecipesTab";
+import { MarketCheck } from "./MarketCheck";
 
 interface Snapshot {
   league: string;
   checked: string;
   unit: string;
   previousCheck?: string | null;
-  rows: {name: string; cost: number; margin: number}[];
-  materials: {name: string; inputs: string[]; cost: number | null; change?: number | null; attempts?: number; profit?: number | null; lastSaleBatch?: string | null}[];
+  rows: { name: string; cost: number; margin: number }[];
+  materials: {
+    name: string;
+    inputs: string[];
+    cost: number | null;
+    change?: number | null;
+    attempts?: number;
+    profit?: number | null;
+    lastSaleBatch?: string | null;
+  }[];
 }
-declare global { interface Window { profitFeed?: {latest(): Promise<Snapshot>} } }
+declare global {
+  interface Window {
+    profitFeed?: { latest(): Promise<Snapshot> };
+  }
+}
 
-export function ProfitFeed() {
-  const {lang, t} = useI18n();
-  const format = (v: number) => v.toLocaleString(lang, {maximumSignificantDigits: 4});
+/** One recipe row: materials per attempt (live prices) vs market (button-driven trade check). */
+function OpportunityRow({ id }: { id: string }) {
+  const { t } = useI18n();
+  const prices = usePrices();
+  const r = RECIPES.find((x) => x.id === id)!;
+  const { target } = useMemo(() => recipeToTarget(gameData, r), [r]);
+  const filters = useMemo(() => (target ? filtersForTarget(gameData, target) : []), [target]);
+  const market = useMarket(marketKey(r.base, filters));
+  const mat = costOfSteps([{ key: "reveal", omens: r.materials }], prices).divine;
+  const median = market && market.ok ? market.median : null;
+  const gross = median !== null && mat !== null ? median - mat : null;
+  return (
+    <tr>
+      <td>
+        <b>{r.name}</b>
+        <div className="small muted">{r.base}</div>
+        <LuckChips r={r} />
+      </td>
+      <td className="num">{mat !== null && prices ? formatPrice(mat, prices) : "—"}</td>
+      <td className="num">
+        {median !== null && prices ? (
+          <a href={market && market.ok ? market.url : undefined} target="_blank" rel="noreferrer">
+            {formatPrice(median, prices)}
+          </a>
+        ) : (
+          "—"
+        )}
+        {market && market.ok && (
+          <div className="small muted">
+            {market.total} {t("market.listed")}
+          </div>
+        )}
+      </td>
+      <td className={`num ${gross !== null && gross > 0 ? "ok" : ""}`}>
+        {gross !== null && prices ? `${gross < 0 ? "−" : "+"}${formatPrice(Math.abs(gross), prices)}` : "—"}
+      </td>
+      <td>{target && <MarketCheck baseName={r.base} filters={filters} prices={prices} label={t("market.checkShort")} compact />}</td>
+    </tr>
+  );
+}
+
+/** Hourly scanner snapshot (GitHub Actions → profit-snapshots branch). */
+function Watch() {
+  const { lang, t } = useI18n();
+  const format = (v: number) => v.toLocaleString(lang, { maximumSignificantDigits: 4 });
   const date = (v: string) => new Date(v).toLocaleString(lang);
   const [data, setData] = useState<Snapshot>();
   const [error, setError] = useState(false);
@@ -25,36 +84,117 @@ export function ProfitFeed() {
       try {
         if (!window.profitFeed) throw Error();
         const next = await window.profitFeed.latest();
-        if (active) { setData(next); setError(false); }
+        if (active) {
+          setData(next);
+          setError(false);
+        }
       } catch {
         if (active) setError(true);
       }
     }
     void load();
     const timer = setInterval(load, 60 * 60 * 1000);
-    return () => { active = false; clearInterval(timer); };
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
   }, [refresh]);
-  return <section>
-    <h2>{t("profit.title")}</h2>
-    <button onClick={() => setRefresh(v => v + 1)}>{t("profit.refresh")}</button>
-    {error && <p role="status">{t("profit.error")}</p>}
-    {!data && !error && <p>{t("profit.loading")}</p>}
-    {data && <>
-      <p>{data.league} · {date(data.checked)} · poe.ninja</p>
-      {Date.now() - Date.parse(data.checked) > 2 * 3600_000 && <p>{t("profit.stale")}</p>}
-      <h3>{t("profit.materials")}</h3>
-      <p>{t("profit.desc")}</p>
-      {data.materials.map(row => <article key={row.name}>
-        <h4>{row.name}</h4>
-        <p>{t("profit.basket")} · {row.cost == null ? t("profit.missing") : format(row.cost) + " " + data.unit}<br />
-          <small>{row.inputs.join(", ")}</small></p>
-        {row.change != null && data.previousCheck && <p>{t("profit.change")} {date(data.previousCheck)} · {row.change > 0 ? "+" : ""}{format(row.change)} {data.unit}</p>}
-        {row.profit == null ? <p>{t(row.attempts ? "profit.unavailable" : "profit.needs")}</p> :
-          <p>{t("profit.margin")} · {format(row.profit)} {data.unit}<br />
-            <small>{t("profit.attempts")} · {row.attempts}{row.lastSaleBatch && " · " + t("profit.batch") + " · " + date(row.lastSaleBatch)}</small></p>}
-      </article>)}
-      <h3>{t("profit.fx")}</h3><p>{t("profit.fxdesc")}</p>
-      <ul>{data.rows.map(row => <li key={row.name}>{row.name} · {format(row.margin)} {data.unit}</li>)}</ul>
-    </>}
-  </section>;
+  return (
+    <section className="card">
+      <h3>{t("profit.title")}</h3>
+      <div className="row-actions">
+        <button onClick={() => setRefresh((v) => v + 1)}>{t("profit.refresh")}</button>
+        {data && (
+          <span className="small muted">
+            {data.league} · {date(data.checked)} · poe.ninja
+          </span>
+        )}
+      </div>
+      {error && <p className="small muted" role="status">{t("profit.error")}</p>}
+      {!data && !error && <p className="small muted">{t("profit.loading")}</p>}
+      {data && (
+        <>
+          {Date.now() - Date.parse(data.checked) > 2 * 3600_000 && <p className="small bad">{t("profit.stale")}</p>}
+          <h4 className="sub">{t("profit.materials")}</h4>
+          <p className="small muted">{t("profit.desc")}</p>
+          <ul className="plain">
+            {data.materials.map((row) => (
+              <li key={row.name}>
+                <span>
+                  <b>{row.name}</b>
+                  <br />
+                  <span className="small muted">{row.inputs.join(", ")}</span>
+                  {row.change != null && data.previousCheck && (
+                    <>
+                      <br />
+                      <span className="small muted">
+                        {t("profit.change")} {date(data.previousCheck)}: {row.change > 0 ? "+" : ""}
+                        {format(row.change)} {data.unit}
+                      </span>
+                    </>
+                  )}
+                  <br />
+                  <span className="small">
+                    {row.profit == null ? (
+                      t(row.attempts ? "profit.unavailable" : "profit.needs")
+                    ) : (
+                      <>
+                        {t("profit.margin")}: <b className={row.profit > 0 ? "ok" : "bad"}>{format(row.profit)} {data.unit}</b> · {t("profit.attempts")} {row.attempts}
+                        {row.lastSaleBatch && ` · ${t("profit.batch")} ${date(row.lastSaleBatch)}`}
+                      </>
+                    )}
+                  </span>
+                </span>
+                <b>{row.cost == null ? t("profit.missing") : `${format(row.cost)} ${data.unit}`}</b>
+              </li>
+            ))}
+          </ul>
+          <h4 className="sub">{t("profit.fx")}</h4>
+          <p className="small muted">{t("profit.fxdesc")}</p>
+          <ul className="plain">
+            {data.rows.map((row) => (
+              <li key={row.name}>
+                <span>{row.name}</span>
+                <b className={row.margin > 0 ? "ok" : "bad"}>
+                  {format(row.margin)} {data.unit}
+                </b>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+export function ProfitFeed() {
+  const { t } = useI18n();
+  return (
+    <div className="panel-stack">
+      <p className="muted small">{t("profit.intro")}</p>
+      <section className="card">
+        <h3>{t("profit.opportunities")}</h3>
+        <div className="tw">
+          <table className="opps">
+            <thead>
+              <tr>
+                <th>{t("profit.craft")}</th>
+                <th className="num">{t("profit.matTry")}</th>
+                <th className="num">{t("profit.market")}</th>
+                <th className="num">{t("profit.gross")}</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {RECIPES.map((r) => (
+                <OpportunityRow key={r.id} id={r.id} />
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="small muted">{t("profit.note")}</p>
+      </section>
+      <Watch />
+    </div>
+  );
 }

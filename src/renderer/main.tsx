@@ -3,6 +3,10 @@ import { App } from "./App";
 import { I18nProvider } from "./i18n/i18n";
 import "./styles.css";
 
+export type TradeAnswer =
+  | { ok: true; total: number; prices: number[]; median: number | null; url: string; unmatched: string[] }
+  | { ok: false; error: string };
+
 declare global {
   interface Window {
     advisor?: {
@@ -13,6 +17,7 @@ declare global {
       refreshPrices: () => Promise<import("../engine/prices").PriceSnapshot | null>;
       setLeague: (league: string) => Promise<void>;
       getLeagues: () => Promise<string[]>;
+      searchTrade: (league: string, baseName: string, filters: import("../engine").StatFilterSpec[]) => Promise<TradeAnswer>;
     };
   }
 }

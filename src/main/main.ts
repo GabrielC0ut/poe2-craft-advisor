@@ -11,6 +11,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 import { PriceService, fetchLeagues } from "./prices";
 import { captureItem, releaseKey } from "./capture";
+import { searchTrade, type StatFilter } from "./trade";
 
 /** One key: hover an item in game and press it (sends Ctrl+Alt+C once, reads the item). */
 const CAPTURE_HOTKEY = "Control+D";
@@ -92,6 +93,12 @@ app.whenReady().then(() => {
     }
   });
   prices.start();
+  ipcMain.handle("trade:search", (_e, league: string, baseName: string, filters: StatFilter[]) =>
+    searchTrade(league, baseName, filters, prices?.current ?? null).then(
+      (r) => ({ ok: true as const, ...r }),
+      (e: unknown) => ({ ok: false as const, error: String(e) }),
+    ),
+  );
 });
 
 app.on("will-quit", () => {

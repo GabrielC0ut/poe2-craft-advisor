@@ -230,3 +230,11 @@ Item Level: 80
     expect(item.explicits.every((m) => m.modId)).toBe(true);
   });
 });
+
+describe("jewels", () => {
+  it("jewel mods (misc domain) appear in the pool", () => {
+    const base = data.findBase("Emerald")!;
+    const pool = buildPool(data, base, emptyRare("Emerald", 82), { domain: "item" });
+    expect(pool.eligibleCount).toBeGreaterThan(10);
+  });
+});

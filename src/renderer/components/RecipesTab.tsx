@@ -1,0 +1,85 @@
+import { useState } from "react";
+import { costOfSteps, filtersForTarget, formatPrice, RECIPES, recipeToTarget, type Recipe } from "../../engine";
+import { gameData } from "../gameData";
+import { useI18n } from "../i18n/i18n";
+import type { StringKey } from "../i18n/strings";
+import { usePrices } from "../priceStore";
+import { saveTarget } from "../targetStore";
+import { MarketCheck } from "./MarketCheck";
+
+export function LuckChips({ r }: { r: Recipe }) {
+  const { t } = useI18n();
+  return (
+    <span className="chips">
+      <span className={`pill luck-${r.luck}`}>{t(`luck.${r.luck}` as StringKey)}</span>
+      <span className="pill">{t(`tech.${r.technique}` as StringKey)}</span>
+      <span className="pill muted">{t(`conf.${r.confidence}` as StringKey)}</span>
+    </span>
+  );
+}
+
+export function RecipesTab({ onUse }: { onUse: () => void }) {
+  const { t } = useI18n();
+  const prices = usePrices();
+  const [open, setOpen] = useState<string | null>(RECIPES[0]?.id ?? null);
+  return (
+    <div className="panel-stack">
+      <p className="muted small">{t("recipes.intro")}</p>
+      {RECIPES.map((r) => {
+        const { target } = recipeToTarget(gameData, r);
+        const mat = costOfSteps([{ key: "reveal", omens: r.materials }], prices);
+        const isOpen = open === r.id;
+        return (
+          <article key={r.id} className="card recipe">
+            <button className="recipe-head" onClick={() => setOpen(isOpen ? null : r.id)} aria-expanded={isOpen}>
+              <span>
+                <b>{r.name}</b>
+                <span className="small muted"> · {r.base} · ilvl {r.itemLevel}</span>
+              </span>
+              <LuckChips r={r} />
+            </button>
+            {isOpen && (
+              <>
+                <ol className="recipe-steps">
+                  {r.steps.map((s, i) => (
+                    <li key={i}>{s}</li>
+                  ))}
+                </ol>
+                <dl className="facts">
+                  <dt>{t("recipes.materials")}</dt>
+                  <dd>
+                    {mat.divine !== null && prices ? formatPrice(mat.divine, prices) : "—"}{" "}
+                    <span className="small muted">({r.materials.join(", ")})</span>
+                  </dd>
+                  <dt>{t("recipes.sell")}</dt>
+                  <dd>{r.sell}</dd>
+                  <dt>{t("recipes.source")}</dt>
+                  <dd>
+                    <a href={r.sourceUrl} target="_blank" rel="noreferrer">
+                      {r.source}
+                    </a>
+                  </dd>
+                </dl>
+                <div className="row-actions">
+                  <button
+                    className="primary"
+                    disabled={!target}
+                    onClick={() => {
+                      if (target) {
+                        saveTarget(target);
+                        onUse();
+                      }
+                    }}
+                  >
+                    {t("recipes.use")}
+                  </button>
+                  {target && <MarketCheck baseName={r.base} filters={filtersForTarget(gameData, target)} prices={prices} />}
+                </div>
+              </>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  );
+}

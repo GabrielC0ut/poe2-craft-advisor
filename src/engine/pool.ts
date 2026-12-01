@@ -116,7 +116,7 @@ export function buildPool(data: GameData, base: BaseItem, item: ItemState, actio
 
   const entries: PoolEntry[] = [];
   for (const mod of data.modsForBase(base)) {
-    if (mod.domain !== action.domain) continue;
+    if (action.domain === "desecrated" ? mod.domain !== "desecrated" : mod.domain === "desecrated") continue;
     const tier = data.tierOf(mod, base) ?? 0;
     let excluded: ExclusionReason | null = null;
     if (action.side && mod.side !== action.side) excluded = "wrong_side";

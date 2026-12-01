@@ -95,6 +95,12 @@ export function GuideCard({ advice, target, prices }: { advice: Advice; target: 
         </p>
       )}
 
+      {advice.protect && (
+        <p className="protect small">
+          <b>{t("guide.protect")}</b> {t("guide.protectText").replace("{odds}", oneIn(advice.protect.chance))}
+        </p>
+      )}
+
       <div className="progress">
         <span className="lbl">{t("guide.progress")}</span>
         <ul>

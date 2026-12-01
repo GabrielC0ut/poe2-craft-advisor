@@ -169,3 +169,30 @@ describe("price-aware choices", () => {
     expect(omens).not.toContain("Omen of Whittling");
   });
 });
+
+import { RECIPES, recipeToTarget } from "../src/engine/recipes";
+describe("recipe library", () => {
+  it("every recipe resolves to a target on its base", () => {
+    for (const r of RECIPES) {
+      const { target, unmatched } = recipeToTarget(data, r);
+      expect(target, r.id).not.toBeNull();
+      expect(unmatched, `${r.id}: ${unmatched.join(", ")}`).toEqual([]);
+    }
+  });
+});
+
+import { filtersForItem, filtersForTarget } from "../src/engine/tradeQuery";
+describe("trade filters", () => {
+  it("item filters use 90% of rolled values", () => {
+    const life = topMod("prefix", "maximum Life");
+    const it2 = item("Rare", [life]);
+    it2.explicits[0]!.lines = ["+160(150-174) to maximum Life"];
+    expect(filtersForItem(it2)).toEqual([{ line: "+160(150-174) to maximum Life", min: 144 }]);
+  });
+  it("target filters use the worst acceptable tier's minimum", () => {
+    const life = topMod("prefix", "maximum Life");
+    const f = filtersForTarget(data, target([life]));
+    expect(f).toHaveLength(1);
+    expect(f[0]!.min).toBeGreaterThan(100);
+  });
+});

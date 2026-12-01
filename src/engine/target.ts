@@ -58,7 +58,7 @@ export function familiesForBase(data: GameData, base: BaseItem, itemLevel: numbe
   }
   for (const [key, ladder] of data.ladders(base)) {
     const first = ladder[0];
-    if (!first || first.domain !== domain) continue;
+    if (!first || (domain === "desecrated") !== (first.domain === "desecrated")) continue;
     const tiers = ladder.filter((m) => m.level <= itemLevel);
     if (!tiers.length) continue;
     out.push({ family: key, side: first.side, tiers, label: first.text, groups: first.groups });

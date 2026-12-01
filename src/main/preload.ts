@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld("advisor", {
   refreshPrices: () => ipcRenderer.invoke("prices:refresh"),
   setLeague: (league: string) => ipcRenderer.invoke("prices:setLeague", league),
   getLeagues: () => ipcRenderer.invoke("leagues:get"),
+  searchTrade: (league: string, baseName: string, filters: unknown) => ipcRenderer.invoke("trade:search", league, baseName, filters),
 });
 
 contextBridge.exposeInMainWorld("profitFeed", { latest: () => ipcRenderer.invoke("profit-snapshot") });

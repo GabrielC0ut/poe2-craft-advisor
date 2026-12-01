@@ -1,0 +1,111 @@
+/**
+ * Official trade site lookups from the player's PC (the site blocks cloud servers).
+ * Only on a button press, one search + one fetch, spaced out and following the
+ * site's rate-limit headers (docs/PROFIT_FINDER.md §4). Prices are ASKING prices.
+ */
+import type { PriceSnapshot } from "../engine/prices";
+import { statShape } from "../engine/parser";
+
+const UA = "OAuth poe2-craft-advisor/0.1 (contact: github.com/GabrielC0ut/poe2-craft-advisor)";
+const BASE = "https://www.pathofexile.com";
+let nextAllowed = 0;
+
+async function throttled(url: string, init: RequestInit = {}): Promise<Response> {
+  const wait = nextAllowed - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  const res = await fetch(url, { ...init, headers: { "User-Agent": UA, "Content-Type": "application/json", ...(init.headers ?? {}) } });
+  // Stay well under the limits: at least 2 s between calls; honour Retry-After.
+  const retry = Number(res.headers.get("retry-after") ?? 0);
+  nextAllowed = Date.now() + Math.max(2000, retry * 1000);
+  return res;
+}
+
+let statIndex: Map<string, string> | null = null;
+
+/** Maps stat shapes ("+# to maximum life") to explicit trade stat ids. */
+async function stats(): Promise<Map<string, string>> {
+  if (statIndex) return statIndex;
+  const res = await throttled(`${BASE}/api/trade2/data/stats`);
+  if (!res.ok) throw new Error(`stats: HTTP ${res.status}`);
+  const d = (await res.json()) as { result: Array<{ id: string; entries: Array<{ id: string; text: string }> }> };
+  statIndex = new Map();
+  for (const group of d.result) {
+    if (group.id !== "explicit") continue;
+    for (const e of group.entries) statIndex.set(statShape(e.text), e.id);
+  }
+  return statIndex;
+}
+
+export interface StatFilter {
+  line: string; // display text, e.g. "+(85-99) to maximum Life" or "+92 to maximum Life"
+  min: number | null;
+}
+
+export interface TradeResult {
+  total: number;
+  prices: number[]; // in Divine, cheapest first
+  median: number | null;
+  url: string;
+  unmatched: string[];
+}
+
+const CURRENCY_NAMES: Record<string, string> = {
+  divine: "Divine Orb",
+  exalted: "Exalted Orb",
+  chaos: "Chaos Orb",
+  regal: "Regal Orb",
+  annul: "Orb of Annulment",
+  alch: "Orb of Alchemy",
+  aug: "Orb of Augmentation",
+  transmute: "Orb of Transmutation",
+  vaal: "Vaal Orb",
+  mirror: "Mirror of Kalandra",
+};
+
+export async function searchTrade(league: string, baseName: string, filters: StatFilter[], prices: PriceSnapshot | null): Promise<TradeResult> {
+  const index = await stats();
+  const unmatched: string[] = [];
+  const statFilters = [];
+  for (const f of filters) {
+    const id = index.get(statShape(f.line));
+    if (!id) {
+      unmatched.push(f.line);
+      continue;
+    }
+    statFilters.push({ id, value: f.min !== null ? { min: f.min } : {}, disabled: false });
+  }
+  const query = {
+    query: {
+      status: { option: "securable" },
+      type: baseName,
+      stats: [{ type: "and", filters: statFilters }],
+      filters: { type_filters: { filters: { rarity: { option: "nonunique" } } }, misc_filters: { filters: { corrupted: { option: "false" } } } },
+    },
+    sort: { price: "asc" },
+  };
+  const lg = encodeURIComponent(league);
+  const s = await throttled(`${BASE}/api/trade2/search/poe2/${lg}`, { method: "POST", body: JSON.stringify(query) });
+  if (!s.ok) throw new Error(`search: HTTP ${s.status}`);
+  const sr = (await s.json()) as { id: string; result: string[]; total: number };
+  const url = `${BASE}/trade2/search/poe2/${lg}/${sr.id}`;
+  const ids = sr.result.slice(0, 10);
+  const out: number[] = [];
+  if (ids.length) {
+    const f = await throttled(`${BASE}/api/trade2/fetch/${ids.join(",")}?query=${sr.id}`);
+    if (f.ok) {
+      const fr = (await f.json()) as { result: Array<{ listing?: { price?: { amount: number; currency: string } } }> };
+      for (const r of fr.result) {
+        const p = r.listing?.price;
+        if (!p) continue;
+        const name = CURRENCY_NAMES[p.currency];
+        const unit = p.currency === "divine" ? 1 : name && prices?.items[name]?.divine;
+        if (unit) out.push(p.amount * unit);
+      }
+    }
+  }
+  out.sort((a, b) => a - b);
+  // Median of the cheapest listings, skipping the very cheapest as possible bait.
+  const pool = out.length > 3 ? out.slice(1) : out;
+  const median = pool.length ? pool[Math.floor(pool.length / 2)]! : null;
+  return { total: sr.total, prices: out, median, url, unmatched };
+}

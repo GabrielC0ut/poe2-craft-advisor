@@ -54,6 +54,7 @@ th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacin
 .pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.todo{color:var(--todo)}
 ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 a{color:var(--magic)}
+.dl{display:inline-block;background:var(--rare);color:#1a1406;font-weight:700;padding:10px 16px;border-radius:6px;text-decoration:none;margin-right:10px}
 a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
 .log{display:flex;flex-direction:column;gap:14px}
 .entry{display:grid;grid-template-columns:110px 1fr;gap:12px}
@@ -66,6 +67,7 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
   <span class="eyebrow">Path of Exile 2 · crafting overlay · for friends</span>
   <h1>PoE2 Craft Advisor</h1>
   <p class="lead">A desktop overlay that tells you how to craft the item you want: which currencies and omens to use, in what order, what each step costs, and when to stop, sell or gamble.</p>
+  <p><a class="dl" href="https://github.com/GabrielC0ut/poe2-craft-advisor/releases/latest/download/PoE2-Craft-Advisor.exe" target="_blank" rel="noopener">⬇ Download for Windows</a> <span class="cap">Newest build · no installer · if Windows warns: More info → Run anyway</span></p>
   <div class="meta"><span>Stage: building (v0.1)</span><span>Rules baseline: patch 0.5.5</span><span>Next game patch: 1.0 on Dec 11, 2026</span><span>Updated Nov 30, 2026</span></div>
 </header>
 
@@ -136,6 +138,7 @@ a:focus-visible{outline:2px solid var(--magic);outline-offset:2px}
 <section aria-labelledby="h-log">
   <h2 id="h-log">Changelog</h2>
   <div class="log">
+    <div class="entry"><time datetime="2026-12-01T05:00">Dec 1, 2026</time><div>One-click download: every build is published as the latest release. The guide now follows the Putrefaction flow step by step, and checks the market automatically to show 'Sell now' vs 'Average if you keep going' (switches to 'Sell it' when selling pays more).</div></div>
     <div class="entry"><time datetime="2026-12-01T04:00">Dec 1, 2026</time><div>Recipes tab (6 proven crafts, one click to set as target), Profit Finder (materials per attempt vs market price, plus the hourly scanner with sale-batch profits), sell price checks from the trade site, optional Fracturing Orb hint, jewel mods fixed, and wide/compact layouts in Settings.</div></div>
     <div class="entry"><time datetime="2026-12-01T02:00">Dec 1, 2026</time><div>One-key capture: hover an item in game and press Ctrl+D. Guide now uses essences, alloys and liquid emotions. Live poe.ninja prices on each PC: cost per try, expected cost to hit, and the cheapest path is chosen (avoids costly omens when a cheap path does the same). Profit feed works without extra tools.</div></div>
     <div class="entry"><time datetime="2026-12-01T01:00">Dec 1, 2026</time><div>Item builder and step-by-step guide. Design the item you want (base, item level, wanted mods with an acceptable tier range, must-have or nice-to-have), then copy your item in game: the guide card says what to do next (orb plus omens), the chance, and a progress checklist. It picks the best normal, Greater or Perfect orb, steers sides with omens, plans removals of unwanted or low-tier mods, uses desecration for desecrated targets, and stops on corrupted or bricked items.</div></div>

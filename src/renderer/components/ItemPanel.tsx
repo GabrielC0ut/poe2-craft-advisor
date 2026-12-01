@@ -68,7 +68,8 @@ export function ItemPanel() {
   const maxS = base ? (isMagic ? 1 : base.maxSuffixes) : 3;
 
   return (
-    <div className="panel-stack">
+    <div className="panel-stack item-layout">
+      <div className="col">
       <p className="muted small">{t("item.howto")}</p>
       <textarea
         id="item-text"
@@ -81,6 +82,8 @@ export function ItemPanel() {
       {!target && <p className="notice small">{t("guide.noTarget")}</p>}
       {advice && target && <GuideCard advice={advice} target={target} prices={prices} />}
       {!item && <p className="muted">{t("item.empty")}</p>}
+      </div>
+      <div className="col">
       {item && (
         <article className="item-card">
           <header>
@@ -143,6 +146,7 @@ export function ItemPanel() {
           <PoolView pool={pool} />
         </section>
       )}
+      </div>
     </div>
   );
 }

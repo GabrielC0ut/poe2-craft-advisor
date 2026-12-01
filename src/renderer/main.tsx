@@ -17,6 +17,7 @@ declare global {
       refreshPrices: () => Promise<import("../engine/prices").PriceSnapshot | null>;
       setLeague: (league: string) => Promise<void>;
       getLeagues: () => Promise<string[]>;
+      setWide?: (wide: boolean) => Promise<void>;
       searchTrade: (league: string, baseName: string, filters: import("../engine").StatFilterSpec[]) => Promise<TradeAnswer>;
     };
   }

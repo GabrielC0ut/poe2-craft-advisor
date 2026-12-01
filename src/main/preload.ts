@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld("advisor", {
   refreshPrices: () => ipcRenderer.invoke("prices:refresh"),
   setLeague: (league: string) => ipcRenderer.invoke("prices:setLeague", league),
   getLeagues: () => ipcRenderer.invoke("leagues:get"),
+  setWide: (wide: boolean) => ipcRenderer.invoke("window:wide", wide),
   searchTrade: (league: string, baseName: string, filters: unknown) => ipcRenderer.invoke("trade:search", league, baseName, filters),
 });
 

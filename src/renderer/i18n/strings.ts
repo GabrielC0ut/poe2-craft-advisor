@@ -133,6 +133,9 @@ const en = {
 
   "settings.language": "Language",
   "settings.data": "Game data",
+  "settings.layout": "Layout",
+  "settings.wide": "Wide: two columns side by side (guide left, item and odds right)",
+  "settings.compact": "Compact: tighter spacing and smaller text",
   "settings.league": "League (prices)",
   "settings.prices": "Prices",
   "settings.refresh": "Refresh prices",
@@ -371,6 +374,9 @@ const ptBR: Record<StringKey, string> = {
 
   "settings.language": "Idioma",
   "settings.data": "Dados do jogo",
+  "settings.layout": "Layout",
+  "settings.wide": "Largo: duas colunas lado a lado (guia à esquerda, item e chances à direita)",
+  "settings.compact": "Compacto: espaçamento menor e texto menor",
   "settings.league": "Liga (preços)",
   "settings.prices": "Preços",
   "settings.refresh": "Atualizar preços",

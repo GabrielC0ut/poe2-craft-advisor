@@ -4,6 +4,7 @@ import { ItemPanel } from "./components/ItemPanel";
 import { Settings } from "./components/Settings";
 import { TargetBuilder } from "./components/TargetBuilder";
 import { useI18n } from "./i18n/i18n";
+import { useLayout } from "./layoutStore";
 
 import { ProfitFeed } from "./components/ProfitFeed";
 import { RecipesTab } from "./components/RecipesTab";
@@ -13,9 +14,13 @@ type Tab = "profit" | "build" | "item" | "recipes" | "browser" | "settings";
 export function App() {
   const { t } = useI18n();
   const [tab, setTab] = useState<Tab>("build");
+  const layout = useLayout();
+  useEffect(() => {
+    void window.advisor?.setWide?.(layout.wide);
+  }, [layout.wide]);
   useEffect(() => window.advisor?.onItemText(() => setTab("item")), []);
   return (
-    <div className="app">
+    <div className={`app${layout.wide ? " wide" : ""}${layout.compact ? " compact" : ""}`}>
       <header className="topbar">
         <h1>{t("app.title")}</h1>
         <nav role="tablist">

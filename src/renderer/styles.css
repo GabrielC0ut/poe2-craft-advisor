@@ -184,3 +184,28 @@ button.ghost:disabled { opacity: 0.5; cursor: not-allowed; }
 ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 ul.plain li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
 .opps a { color: var(--ink); }
+
+/* ---- Layout options ---- */
+.item-layout .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.app.wide .panel-stack { max-width: 1280px; }
+.app.wide .item-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.app.wide .item-layout .col:last-child { position: sticky; top: 0; }
+@media (max-width: 760px) { .app.wide .item-layout { grid-template-columns: 1fr; } }
+.app.compact { font-size: 12.5px; }
+.app.compact main { padding: 8px; }
+.app.compact .panel-stack, .app.compact .item-layout .col { gap: 8px; }
+.app.compact .card { padding: 8px 10px; gap: 6px; }
+.app.compact .topbar { padding: 6px 10px; }
+.app.compact nav button { padding: 3px 8px; }
+.app.compact .guide .verdict { padding: 8px 12px 2px; }
+.app.compact .guide .vword { font-size: 18px; }
+.app.compact .guide .next { padding: 8px 10px; margin: 0 10px 8px; gap: 6px; }
+.app.compact .family-row { padding: 4px 8px; }
+.app.compact .families { gap: 2px; }
+.app.compact .side { padding: 6px 10px; }
+.app.compact .side ul { gap: 3px; }
+.app.compact .item-card header { padding: 6px; }
+.app.compact textarea { padding: 6px; }
+.app.compact .money div { padding: 6px 10px; }
+.app.compact .money strong { font-size: 15px; }
+.app.compact .progress { padding: 0 12px 8px; }

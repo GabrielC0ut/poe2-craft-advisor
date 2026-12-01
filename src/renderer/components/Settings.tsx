@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { gameData } from "../gameData";
 import { chooseLeague, savedLeague, usePrices } from "../priceStore";
+import { setLayout, useLayout } from "../layoutStore";
 import { useI18n } from "../i18n/i18n";
 
 export function Settings() {
   const { t, lang, setLang } = useI18n();
   const prices = usePrices();
+  const layout = useLayout();
   const [leagues, setLeagues] = useState<string[]>([]);
   const [league, setLeague] = useState(savedLeague());
   useEffect(() => {
@@ -23,6 +25,17 @@ export function Settings() {
             Português (BR)
           </button>
         </div>
+      </section>
+      <section className="card">
+        <h3>{t("settings.layout")}</h3>
+        <label className="check">
+          <input id="layout-wide" type="checkbox" checked={layout.wide} onChange={(e) => setLayout({ ...layout, wide: e.target.checked })} />
+          {t("settings.wide")}
+        </label>
+        <label className="check">
+          <input id="layout-compact" type="checkbox" checked={layout.compact} onChange={(e) => setLayout({ ...layout, compact: e.target.checked })} />
+          {t("settings.compact")}
+        </label>
       </section>
       <section className="card">
         <h3>{t("settings.prices")}</h3>

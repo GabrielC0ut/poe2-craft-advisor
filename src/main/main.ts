@@ -79,6 +79,13 @@ app.whenReady().then(() => {
     }
   });
   ipcMain.handle("app-version", () => app.getVersion());
+  // Wide layout: widen the window for two columns (keeps the height the player chose).
+  ipcMain.handle("window:wide", (_e, wide: boolean) => {
+    if (!win) return;
+    const [w, h] = win.getSize();
+    const target = wide ? Math.max(w ?? 0, 1040) : Math.min(w ?? 520, 560);
+    if (target !== w) win.setSize(target, h ?? 820);
+  });
 
   // Prices: fetched here (main process) so the page itself never talks to other sites.
   prices = new PriceService("Forbidden Rites", (snap) => win?.webContents.send("prices", snap));

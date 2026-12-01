@@ -76,11 +76,12 @@ export async function checkForUpdate(parent: BrowserWindow | null, manual = fals
       skipped = latest.version;
       return;
     }
-    if (!exe || process.platform !== "win32") {
-      void dialog.showMessageBox({ type: "info", message: "Download the new version from the project page.", detail: BASE + "PoE2-Craft-Advisor.exe" });
+    if (process.platform !== "win32") {
+      void dialog.showMessageBox({ type: "info", message: "Download the new version from the project page.", detail: BASE + "PoE2-Craft-Advisor-Setup.exe" });
       return;
     }
-    await installUpdate(exe);
+    if (exe) await installPortableUpdate(exe);
+    else await installInstalledUpdate();
   } catch (e) {
     void dialog.showMessageBox({ type: "error", message: "The update failed.", detail: String(e) + "\n\nYou can download it from the project page instead." });
   } finally {
@@ -88,7 +89,23 @@ export async function checkForUpdate(parent: BrowserWindow | null, manual = fals
   }
 }
 
-async function installUpdate(exe: string) {
+/** Installed copy (setup exe): electron-updater downloads the new installer and restarts silently. */
+async function installInstalledUpdate() {
+  const { autoUpdater } = await import("electron-updater");
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = true;
+  const res = await autoUpdater.checkForUpdates();
+  if (!res?.isUpdateAvailable) return;
+  await autoUpdater.downloadUpdate();
+  autoUpdater.quitAndInstall(true, true);
+}
+
+/**
+ * Portable copy: download the new exe next to the current one, then a hidden PowerShell waits
+ * for this app and its portable launcher to exit, swaps the file (retrying while Windows still
+ * holds it) and starts the new version. No console window is shown.
+ */
+async function installPortableUpdate(exe: string) {
   const dir = path.dirname(exe);
   const tmp = path.join(dir, path.basename(exe, ".exe") + ".update.tmp");
   const ready = path.join(dir, path.basename(exe, ".exe") + ".update.exe");
@@ -97,20 +114,25 @@ async function installUpdate(exe: string) {
   await pipeline(Readable.fromWeb(res.body as import("node:stream/web").ReadableStream), createWriteStream(tmp));
   await rm(ready, { force: true });
   await rename(tmp, ready);
-  // Wait for this process to exit, swap the exe, start the new one, delete the script.
-  const script = path.join(dir, "poe2-craft-advisor-update.cmd");
+  const q = (p: string) => p.replace(/'/g, "''");
+  const script = path.join(dir, "poe2-craft-advisor-update.ps1");
   await writeFile(
     script,
     [
-      "@echo off",
-      ":wait",
-      `tasklist /FI "PID eq ${process.pid}" | find "${process.pid}" >nul && (timeout /t 1 /nobreak >nul & goto wait)`,
-      `move /y "${ready}" "${exe}" >nul`,
-      `start "" "${exe}"`,
-      `del "%~f0"`,
+      `$ids = @(${process.pid}, ${process.ppid})`,
+      "foreach ($id in $ids) { Wait-Process -Id $id -Timeout 60 -ErrorAction SilentlyContinue }",
+      "for ($i = 0; $i -lt 30; $i++) {",
+      `  try { Move-Item -LiteralPath '${q(ready)}' -Destination '${q(exe)}' -Force -ErrorAction Stop; break } catch { Start-Sleep -Milliseconds 500 }`,
+      "}",
+      `Start-Process -FilePath '${q(exe)}'`,
+      "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force",
     ].join("\r\n"),
   );
-  spawn("cmd.exe", ["/c", script], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+  spawn("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", script], {
+    detached: true,
+    stdio: "ignore",
+    windowsHide: true,
+  }).unref();
   app.exit(0);
 }
 

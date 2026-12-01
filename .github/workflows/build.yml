@@ -55,7 +55,7 @@ jobs:
           msg=$(git log -1 --pretty=%s | head -c 200)
           node -e "require('fs').writeFileSync('dist-release/version.json', JSON.stringify({version: process.argv[1], notes: process.argv[2]}))" "$v" "$msg"
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist-release/PoE2-Craft-Advisor.exe dist-release/version.json \
+          gh release create latest dist-release/PoE2-Craft-Advisor.exe dist-release/PoE2-Craft-Advisor-Setup.exe dist-release/PoE2-Craft-Advisor-Setup.exe.blockmap dist-release/latest.yml dist-release/version.json \
             --title "PoE2 Craft Advisor $v" \
-            --notes "Built automatically from commit ${GITHUB_SHA::7}. Download PoE2-Craft-Advisor.exe and run it (no installer). Windows may warn because the app is not signed: More info -> Run anyway." \
+            --notes "Built automatically from commit ${GITHUB_SHA::7}. Recommended: PoE2-Craft-Advisor-Setup.exe (installs for your user, opens fast, updates itself). Or PoE2-Craft-Advisor.exe (portable, no install, slower to open). Windows may warn because the app is not signed: More info -> Run anyway." \
             --target "$GITHUB_SHA" --latest

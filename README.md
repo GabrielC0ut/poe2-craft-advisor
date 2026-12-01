@@ -2,9 +2,9 @@
 
 # PoE2 Craft Advisor
 
-## ⬇️ [Download for Windows (PoE2-Craft-Advisor.exe)](https://github.com/GabrielC0ut/poe2-craft-advisor/releases/latest/download/PoE2-Craft-Advisor.exe)
+## ⬇️ [Download for Windows (installer, recommended)](https://github.com/GabrielC0ut/poe2-craft-advisor/releases/latest/download/PoE2-Craft-Advisor-Setup.exe)
 
-Always the newest build · [all releases](https://github.com/GabrielC0ut/poe2-craft-advisor/releases) · no installer: download and run.
+Installs for your user only (no admin), opens fast and updates itself. Portable version (no install, slower to open): [PoE2-Craft-Advisor.exe](https://github.com/GabrielC0ut/poe2-craft-advisor/releases/latest/download/PoE2-Craft-Advisor.exe) · [all releases](https://github.com/GabrielC0ut/poe2-craft-advisor/releases).
 Windows may show "Windows protected your PC" because the app is not signed: click **More info → Run anyway**.
 
 **Use:** in the **Build** tab pick the item you want (or a recipe in **Recipes**), then in game hover your item and press **Ctrl+D**.

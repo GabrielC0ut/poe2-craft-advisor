@@ -372,3 +372,4 @@ nav button { white-space: nowrap; flex: none; }
 .pick-row { flex-wrap: wrap; }
 .overlay-root.toast-root { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; height: 100vh; box-sizing: border-box; overflow: hidden; }
 .toast-root b { font-size: 14px; }
+.owned { margin-left: 6px; color: var(--dim); font-style: italic; }

@@ -14,7 +14,8 @@ function Icon({ name, prices }: { name: string | null; prices: PriceSnapshot | n
 function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
   const wallet = useWallet();
-  const owned = (n: string | null) => (n && wallet[n] !== undefined ? <span className="muted small"> ×{wallet[n]}</span> : null);
+  const owned = (n: string | null) =>
+    n && wallet[n] !== undefined ? <span className="owned small">{t("wallet.have").replace("{n}", String(wallet[n]))}</span> : null;
   return (
     <div className="chips">
       {steps.map((s, i) => (

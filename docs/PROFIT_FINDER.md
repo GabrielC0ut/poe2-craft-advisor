@@ -1,6 +1,6 @@
 # Profit Finder — design
 
-Status: **design only, not built.** Part of `docs/PLAN.md` (phase 9). Baseline patch 0.5.5; re-check every assumption at 1.0 (Dec 11, 2026).
+Status: The [hourly scanner](../scanner/README.md) and desktop Profit tab are live for currency conversions, watched craft input costs and estimates from recorded batch sales. The broader planner, comparable-listing search and risk simulations below remain design work. Part of `docs/PLAN.md` (phase 9). Baseline patch 0.5.5; re-check every assumption at 1.0 (Dec 11, 2026).
 
 ## 1. What it does
 

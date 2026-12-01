@@ -1,6 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import { evaluateCrafts } from "./opportunities.mjs";
+
 const league = "Forbidden Rites";
 const output = resolve(process.argv[2] || "snapshots");
 const prices = new Map();
@@ -40,13 +42,20 @@ const materials = Object.entries(baskets).map(([name, inputs]) => ({
   name, inputs, cost: inputs.every(id => prices.has(id)) ? inputs.reduce((sum,id) => sum + prices.get(id), 0) : null
 }));
 const now = new Date();
-const snapshot = {league, unit, checked: now.toISOString(), rows, materials};
+const checked = now.toISOString();
 await mkdir(output, {recursive:true});
 const path = resolve(output, "history.json");
 let history = [];
 try { history = JSON.parse(await readFile(path, "utf8")); }
 catch (err) { if (err.code !== "ENOENT") throw err; }
-const hour = snapshot.checked.slice(0,13);
+const hour = checked.slice(0,13);
 history = history.filter(s => s.league === league && s.checked.slice(0,13) !== hour).slice(-167);
+const previous = history.at(-1);
+const sales = JSON.parse(await readFile(new URL("./sales.json", import.meta.url), "utf8"));
+const snapshot = {
+  league, unit, checked, rows,
+  previousCheck: previous?.unit === unit ? previous.checked : null,
+  materials: evaluateCrafts(materials, sales, previous, {league, unit, checked})
+};
 await writeFile(path, JSON.stringify([...history, snapshot]));
 await writeFile(resolve(output, "latest.json"), JSON.stringify(snapshot, null, 2) + "\n");

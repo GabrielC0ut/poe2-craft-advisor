@@ -31,6 +31,7 @@ jobs:
             git -C snapshots checkout --orphan profit-snapshots
             git -C snapshots rm -rqf .
           fi
+      - run: node --test scanner/opportunities.checks.mjs
       - run: node scanner/scan.mjs snapshots
       - name: Publish snapshot and history
         working-directory: snapshots

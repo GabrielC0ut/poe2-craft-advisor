@@ -101,7 +101,7 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   // Orb of Alchemy: normal/magic -> rare with 4 random mods (existing magic mods are rerolled).
   if (key === "alch") {
     let it: ItemState = { ...item, rarity: "Rare", explicits: item.explicits.filter((m) => m.fractured) };
-    for (let i = 0; i < 4; i++) it = add(it, { domain: "item" });
+    for (let i = it.explicits.length; i < 4; i++) it = add(it, { domain: "item" });
     return it;
   }
   // Armourer's Scrap etc.: quality only, no mod change.
@@ -229,8 +229,9 @@ export function startItem(data: GameData, target: Target): ItemState {
     if (mod) explicits.push(toItemMod(data, base, mod, { fractured: tm.start === "fractured" }));
   }
   const fractured = explicits.some((m) => m.fractured);
+  const needsRare = fractured || new Set(explicits.map((m) => m.side)).size < explicits.length;
   return {
-    itemClass: base.itemClass, rarity: explicits.length === 0 ? "Normal" : fractured || explicits.length > 2 ? "Rare" : "Magic",
+    itemClass: base.itemClass, rarity: explicits.length === 0 ? "Normal" : needsRare ? "Rare" : "Magic",
     name: null, baseName: base.name, baseId: base.id, itemLevel: target.itemLevel,
     quality: 20, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: fractured,
     unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [],
@@ -350,9 +351,9 @@ export function simulateRoute(
   }
   costs.sort((a, b) => a - b);
   const successRate = costs.length / runs;
-  const mean = costs.length ? costs.reduce((s, c) => s + c, 0) / costs.length : null;
-  const p50 = quantile(costs, 0.5);
-  const p90 = quantile(costs, 0.9);
+  const mean = prices && costs.length ? costs.reduce((s, c) => s + c, 0) / costs.length : null;
+  const p50 = prices ? quantile(costs, 0.5) : null;
+  const p90 = prices ? quantile(costs, 0.9) : null;
   const spread = p50 && p90 ? p90 / Math.max(p50, 1e-9) : Infinity;
   const luck: RouteResult["luck"] =
     successRate < 0.05 ? "lottery" : successRate < 0.5 || spread >= 3 ? "gamble" : spread >= 1.5 ? "medium" : actions / runs <= 6 ? "deterministic" : "low";
@@ -361,16 +362,21 @@ export function simulateRoute(
     .sort((a, b) => a.order - b.order || b.count - a.count)
     .slice(0, 8)
     .map((e) => e.step);
-  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, costPerItem: costs.length ? total / costs.length : null, p50, p90, meanActions: actions / runs, typical, luck, unsupported, missingPrices: [...missingPrices] };
+  return { name: strategy.name, options: strategy.options, runs, successRate, meanCost: mean, costPerItem: prices && costs.length ? total / costs.length : null, p50, p90, meanActions: actions / runs, typical, luck, unsupported, missingPrices: [...missingPrices] };
 }
 
 /** Runs every strategy and ranks them: successful first, then by mean cost. */
 export function optimizeRoute(data: GameData, target: Target, prices: PriceSnapshot | null, opts: { runs?: number; baseCost?: number } = {}): RouteResult[] {
   const results = STRATEGIES.map((s, i) => simulateRoute(data, target, prices, s, { ...opts, seed: 1 + i }));
-  return results.sort((a, b) => {
-    if ((a.successRate >= 0.5) !== (b.successRate >= 0.5)) return a.successRate >= 0.5 ? -1 : 1;
-    return (a.meanCost ?? Infinity) / Math.max(a.successRate, 0.01) - (b.meanCost ?? Infinity) / Math.max(b.successRate, 0.01);
-  });
+  return results.sort(compareRoutes);
+}
+
+export function compareRoutes(a: RouteResult, b: RouteResult): number {
+  if ((a.successRate >= 0.5) !== (b.successRate >= 0.5)) return b.successRate - a.successRate;
+  const ac = a.costPerItem ?? Infinity;
+  const bc = b.costPerItem ?? Infinity;
+  if (ac !== bc) return ac - bc;
+  return b.successRate - a.successRate || a.meanActions - b.meanActions;
 }
 
 export { compareToTarget };

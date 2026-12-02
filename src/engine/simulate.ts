@@ -1,3 +1,4 @@
+import { minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
 /**
  * Route optimizer: simulates crafting a target many times, following the guide's advice
@@ -12,7 +13,7 @@ import { GameData } from "./data";
 import { buildPool, type AddAction } from "./pool";
 import { costOfSteps, type PriceSnapshot } from "./prices";
 import { compareToTarget, type Target } from "./target";
-import type { BaseItem, ItemMod, ItemState, ModDef, Side } from "./types";
+import type { BaseItem, ItemMod, ItemState, ModDef } from "./types";
 
 /** Small seeded RNG (mulberry32) so results are repeatable. */
 export function rng(seed: number): () => number {
@@ -26,15 +27,7 @@ export function rng(seed: number): () => number {
   };
 }
 
-const VARIANT_MIN: Record<string, number> = { greater: 0, perfect: 0 };
-function minLevelOf(key: string): number | undefined {
-  if (/^(transmute|aug)_greater$/.test(key)) return 44;
-  if (/^(transmute|aug)_perfect$/.test(key)) return 70;
-  if (/_greater$/.test(key)) return 35;
-  if (/_perfect$/.test(key)) return 50;
-  void VARIANT_MIN;
-  return undefined;
-}
+const minLevelOf = minModLevelOf;
 
 function toItemMod(data: GameData, base: BaseItem, mod: ModDef, flags: Partial<ItemMod> = {}): ItemMod {
   return {
@@ -64,11 +57,7 @@ function removeRandom(item: ItemState, r: () => number, filter: (m: ItemMod) => 
   return { ...item, explicits: item.explicits.filter((m) => m !== pick) };
 }
 
-function sideOf(omens: string[]): Side | undefined {
-  if (omens.some((o) => / Sinistral /.test(o))) return "prefix";
-  if (omens.some((o) => / Dextral /.test(o))) return "suffix";
-  return undefined;
-}
+const sideOf = sideOfOmens;
 
 /** The "add a random mod" part of a step (what pool it draws from), or null for other steps. */
 export function addActionForStep(step: StepItem): AddAction | null {
@@ -112,16 +101,16 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   if (key.startsWith("exalt")) {
     const catalyst = catalystOf(step.omens);
     let it = add(item, withMin({ domain: "item", ...(side ? { side } : {}), ...(catalyst ? { catalyst } : {}) }));
-    if (step.omens.includes("Omen of Greater Exaltation")) it = add(it, withMin({ domain: "item", ...(side ? { side } : {}) }));
+    if (step.omens.includes(RULES.omens.greaterExaltation)) it = add(it, withMin({ domain: "item", ...(side ? { side } : {}) }));
     return it;
   }
   if (key === "annul") {
-    if (step.omens.includes("Omen of Light")) return removeRandom(item, r, (m) => m.desecrated);
+    if (step.omens.includes(RULES.omens.light)) return removeRandom(item, r, (m) => m.desecrated);
     return removeRandom(item, r, (m) => !side || m.side === side);
   }
   if (key.startsWith("chaos")) {
     let it: ItemState;
-    if (step.omens.includes("Omen of Whittling")) {
+    if (step.omens.includes(RULES.omens.whittling)) {
       const live = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.modId);
       if (!live.length) return item;
       const lvl = (m: ItemMod) => data.modsById.get(m.modId!)?.level ?? 0;
@@ -162,7 +151,7 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     };
     let options = offer();
     const fits = (o: ModDef[]) => o.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`));
-    if (!fits(options) && step.omens.includes("Omen of Abyssal Echoes")) options = offer();
+    if (!fits(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
     const chosen = fits(options) ?? options[0];
     return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
   }
@@ -171,7 +160,6 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
 }
 
 /** Price assumed for an item missing from the price feed (it is listed in the result). */
-const UNPRICED_DIVINE = 0.1;
 
 export interface RouteResult {
   name: string;
@@ -264,7 +252,7 @@ export function simulateRoute(
     const sc = costOfSteps(steps, prices);
     if (sc.divine !== null) return sc.divine;
     for (const n of sc.missing) missingPrices.add(n);
-    const filled = { ...prices, items: { ...prices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: UNPRICED_DIVINE, image: null }])) } };
+    const filled = { ...prices, items: { ...prices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: RULES.unknownItemDivine, image: null }])) } };
     return costOfSteps(steps, filled).divine ?? 0;
   };
   const firstSteps = new Map<string, { step: StepItem; count: number; order: number }>();
@@ -284,7 +272,7 @@ export function simulateRoute(
       }
       // Fracture strategy: lock a wanted mod as soon as fracturing is likely to hit one
       // (rare, 4+ mods, at least half of the visible ones wanted). A wrong lock ruins the base.
-      if (strategy.options.fracture && item.rarity === "Rare" && !item.explicits.some((m) => m.fractured) && item.explicits.length >= 4) {
+      if (strategy.options.fracture && item.rarity === "Rare" && !item.explicits.some((m) => m.fractured) && item.explicits.length >= RULES.limits.fractureMinMods) {
         // Eligible for the fracture draw: revealed normal or crafted mods. Desecrated (bone) and
         // unrevealed mods count toward the 4-mod minimum but are never chosen (reported, §1 of the audit).
         const wantedMods = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && !p.itemMod.desecrated && !p.itemMod.unrevealed).map((p) => p.itemMod!);

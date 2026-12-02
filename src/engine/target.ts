@@ -1,3 +1,4 @@
+import { RULES } from "./rules";
 /**
  * Target items: what the player wants to build, and how far an item is from it.
  */
@@ -163,11 +164,11 @@ export function validateTarget(data: GameData, base: BaseItem, target: Target): 
     if (ladder && !ladder.slice(0, tm.maxTier).some((m) => m.level <= target.itemLevel)) problems.push(`ilvl_too_low:${tm.label}`);
   }
   // Only one desecrated mod per item (Putrefaction is the exception).
-  if (target.mode !== "putrefaction" && target.mods.filter((m) => m.family.startsWith("desecrated|")).length > 1) problems.push("too_many_desecrated");
+  if (target.mode !== "putrefaction" && target.mods.filter((m) => m.family.startsWith("desecrated|")).length > RULES.limits.desecrated) problems.push("too_many_desecrated");
   // Crafted-only mods (essences, alloys...): 1 per item, 2 with Astrid's Creativity.
   const craftedOnly = target.mods.filter((m) => !m.family.startsWith("desecrated|") && !ladders.has(m.family)).length;
-  if (craftedOnly > 2) problems.push("too_many_crafted");
+  if (craftedOnly > RULES.limits.craftedWithExtraSocket) problems.push("too_many_crafted");
   // An item can carry only one fractured mod.
-  if (target.mods.filter((m) => m.start === "fractured").length > 1) problems.push("one_fracture");
+  if (target.mods.filter((m) => m.start === "fractured").length > RULES.limits.fracturedPerItem) problems.push("one_fracture");
   return problems;
 }

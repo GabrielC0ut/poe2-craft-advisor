@@ -1,0 +1,227 @@
+/**
+ * Game rules that a patch can change, in one place.
+ *
+ * The engine (pool, advisor, simulator, prices, target checks) reads everything below through
+ * `RULES`, never from its own copies. To update for a new patch (e.g. 1.0):
+ *   1. refresh game data: `npm run data` (mods, tiers, weights, essences come from there);
+ *   2. copy PATCH_0_5_5 to a new rule set, change only what the patch notes change, and add it
+ *      to RULE_SETS (see docs/UPDATING_FOR_A_PATCH.md);
+ *   3. run the tests: tests/rules.test.ts checks the rule set is complete and consistent.
+ */
+import type { Side } from "./types";
+
+/** One tier of an orb family, e.g. Greater Exalted Orb. */
+export interface OrbTier {
+  /** Step key used by the guide and simulator, e.g. "exalt_greater". */
+  key: string;
+  /** English item name (game, trade site, poe.ninja). */
+  name: string;
+  /** Minimum modifier level of the mod it adds (also the minimum item level to use it). */
+  minModLevel: number;
+}
+
+export type OrbFamily = "transmute" | "aug" | "regal" | "exalt" | "chaos";
+export type SideOmenKind = "exalt" | "regal" | "annul" | "erasure" | "necro" | "crystal";
+export type BoneKey = "bone_rib" | "bone_jawbone" | "bone_collarbone" | "bone_cranium";
+
+export interface RuleSet {
+  /** Game patch these rules describe, e.g. "0.5.5". */
+  patch: string;
+  /** Orb families with their tiers, lowest first. */
+  orbs: Record<OrbFamily, OrbTier[]>;
+  /** Other step keys and their item names (null = an action, not an item). */
+  steps: Record<string, string | null>;
+  /** Side omens: Sinistral = prefix, Dextral = suffix, per family word. */
+  sideOmenWords: Record<SideOmenKind, string>;
+  /** Named omens the engine uses directly. */
+  omens: {
+    greaterExaltation: string;
+    whittling: string;
+    light: string;
+    abyssalEchoes: string;
+    putrefaction: string;
+    catalysingExaltation: string;
+  };
+  catalysts: {
+    /** Catalyst name (without "Catalyst"/"Refined") -> mod tags it favours. */
+    tags: Record<string, string[]>;
+    /** Catalysts to reach 20% quality (estimate). */
+    perUse: number;
+    /** Weight multiplier for matching mods at 20% quality (estimate). */
+    multiplier: number;
+    /** Item classes that take ordinary catalysts / refined catalysts. */
+    ordinaryClasses: string[];
+    refinedClasses: string[];
+  };
+  /** Which bone desecrates which item classes; anything else uses `boneDefault`. */
+  bones: Record<Exclude<BoneKey, "bone_jawbone">, string[]>;
+  boneDefault: BoneKey;
+  limits: {
+    /** Affixes a magic item can hold per side. */
+    magicPerSide: number;
+    /** Crafted (essence/alloy/emotion) mods per item, and with Astrid's Creativity. */
+    crafted: number;
+    craftedWithExtraSocket: number;
+    /** Desecrated mods per item (Putrefaction is the exception). */
+    desecrated: number;
+    /** Explicit mods needed before a Fracturing Orb can be used; fractured mods per item. */
+    fractureMinMods: number;
+    fracturedPerItem: number;
+  };
+  /** Price assumed for an item the price feed doesn't list (shown to the player). */
+  unknownItemDivine: number;
+}
+
+/** Path of Exile 2, patch 0.5.5 (Forbidden Rites). Sources: docs/CRAFTING_RULES.md, docs/research/gpt/. */
+export const PATCH_0_5_5: RuleSet = {
+  patch: "0.5.5",
+  orbs: {
+    transmute: [
+      { key: "transmute", name: "Orb of Transmutation", minModLevel: 0 },
+      { key: "transmute_greater", name: "Greater Orb of Transmutation", minModLevel: 44 },
+      { key: "transmute_perfect", name: "Perfect Orb of Transmutation", minModLevel: 70 },
+    ],
+    aug: [
+      { key: "aug", name: "Orb of Augmentation", minModLevel: 0 },
+      { key: "aug_greater", name: "Greater Orb of Augmentation", minModLevel: 44 },
+      { key: "aug_perfect", name: "Perfect Orb of Augmentation", minModLevel: 70 },
+    ],
+    regal: [
+      { key: "regal", name: "Regal Orb", minModLevel: 0 },
+      { key: "regal_greater", name: "Greater Regal Orb", minModLevel: 35 },
+      { key: "regal_perfect", name: "Perfect Regal Orb", minModLevel: 50 },
+    ],
+    exalt: [
+      { key: "exalt", name: "Exalted Orb", minModLevel: 0 },
+      { key: "exalt_greater", name: "Greater Exalted Orb", minModLevel: 35 },
+      { key: "exalt_perfect", name: "Perfect Exalted Orb", minModLevel: 50 },
+    ],
+    chaos: [
+      { key: "chaos", name: "Chaos Orb", minModLevel: 0 },
+      { key: "chaos_greater", name: "Greater Chaos Orb", minModLevel: 35 },
+      { key: "chaos_perfect", name: "Perfect Chaos Orb", minModLevel: 50 },
+    ],
+  },
+  steps: {
+    fracture: "Fracturing Orb",
+    annul: "Orb of Annulment",
+    alch: "Orb of Alchemy",
+    scrap: "Armourer's Scrap",
+    reveal: null,
+    bone_rib: "Preserved Rib",
+    bone_jawbone: "Preserved Jawbone",
+    bone_collarbone: "Preserved Collarbone",
+    bone_cranium: "Preserved Cranium",
+  },
+  sideOmenWords: {
+    exalt: "Exaltation",
+    regal: "Coronation",
+    annul: "Annulment",
+    erasure: "Erasure",
+    necro: "Necromancy",
+    crystal: "Crystallisation",
+  },
+  omens: {
+    greaterExaltation: "Omen of Greater Exaltation",
+    whittling: "Omen of Whittling",
+    light: "Omen of Light",
+    abyssalEchoes: "Omen of Abyssal Echoes",
+    putrefaction: "Omen of Putrefaction",
+    catalysingExaltation: "Omen of Catalysing Exaltation",
+  },
+  catalysts: {
+    tags: {
+      Flesh: ["life"],
+      Neural: ["mana"],
+      Carapace: ["defences"],
+      "Uul-Netol's": ["physical"],
+      "Xoph's": ["fire"],
+      "Tul's": ["cold"],
+      "Esh's": ["lightning"],
+      "Chayula's": ["chaos"],
+      Reaver: ["attack"],
+      Sibilant: ["caster"],
+      Skittering: ["speed"],
+      Adaptive: ["attribute"],
+    },
+    perUse: 20,
+    multiplier: 2,
+    ordinaryClasses: ["Ring", "Amulet"],
+    refinedClasses: ["Jewel"],
+  },
+  bones: {
+    bone_collarbone: ["Amulet", "Ring", "Belt"],
+    bone_rib: ["Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Buckler", "Focus"],
+    bone_cranium: ["Jewel"],
+  },
+  boneDefault: "bone_jawbone",
+  limits: {
+    magicPerSide: 1,
+    crafted: 1,
+    craftedWithExtraSocket: 2,
+    desecrated: 1,
+    fractureMinMods: 4,
+    fracturedPerItem: 1,
+  },
+  unknownItemDivine: 0.1,
+};
+
+/** Known rule sets, newest last. Add the next patch here. */
+export const RULE_SETS: RuleSet[] = [PATCH_0_5_5];
+
+/** The rule set the engine uses (newest by default). */
+export let RULES: RuleSet = RULE_SETS[RULE_SETS.length - 1]!;
+
+/** Switch rule sets (e.g. to compare patches in tests). */
+export function useRules(r: RuleSet): void {
+  RULES = r;
+}
+
+// ---- Helpers the engine uses (always read the current RULES) -------------------------------
+
+/** Tiers of an orb family as { key, min } for the advisor/simulator. */
+export function orbVariants(family: OrbFamily): Array<{ key: string; min: number }> {
+  return RULES.orbs[family].map((t) => ({ key: t.key, min: t.minModLevel }));
+}
+
+/** Minimum modifier level for a step key (Greater/Perfect orbs), or undefined. */
+export function minModLevelOf(key: string): number | undefined {
+  for (const tiers of Object.values(RULES.orbs)) {
+    const t = tiers.find((x) => x.key === key);
+    if (t) return t.minModLevel || undefined;
+  }
+  return undefined;
+}
+
+/** English item name for a step key, or null for actions such as "reveal". */
+export function itemNameOfStep(key: string): string | null {
+  if (key.startsWith("item:")) return key.slice(5);
+  for (const tiers of Object.values(RULES.orbs)) {
+    const t = tiers.find((x) => x.key === key);
+    if (t) return t.name;
+  }
+  return RULES.steps[key] ?? null;
+}
+
+/** All step keys with item names (for price lookups and labels). */
+export function allStepNames(): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const tiers of Object.values(RULES.orbs)) for (const t of tiers) out[t.key] = t.name;
+  return { ...out, ...RULES.steps };
+}
+
+export function sideOmen(kind: SideOmenKind, side: Side): string {
+  return `Omen of ${side === "prefix" ? "Sinistral" : "Dextral"} ${RULES.sideOmenWords[kind]}`;
+}
+
+/** Side an omen list forces (Sinistral = prefix, Dextral = suffix), if any. */
+export function sideOfOmens(omens: string[]): Side | undefined {
+  if (omens.some((o) => / Sinistral /.test(o))) return "prefix";
+  if (omens.some((o) => / Dextral /.test(o))) return "suffix";
+  return undefined;
+}
+
+export function boneFor(itemClass: string): BoneKey {
+  for (const [bone, classes] of Object.entries(RULES.bones)) if (classes.includes(itemClass)) return bone as BoneKey;
+  return RULES.boneDefault;
+}

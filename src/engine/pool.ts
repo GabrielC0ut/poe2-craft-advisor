@@ -1,3 +1,4 @@
+import { RULES } from "./rules";
 /**
  * Mod pool: which modifiers can be added to an item by a given action, with weights,
  * probabilities, and the reason every other modifier is excluded.
@@ -55,7 +56,7 @@ export interface PoolResult {
 }
 
 export function capacity(base: BaseItem, action: AddAction): { prefix: number; suffix: number } {
-  if (action.resultRarity === "Magic") return { prefix: 1, suffix: 1 };
+  if (action.resultRarity === "Magic") return { prefix: RULES.limits.magicPerSide, suffix: RULES.limits.magicPerSide };
   return { prefix: base.maxPrefixes, suffix: base.maxSuffixes };
 }
 

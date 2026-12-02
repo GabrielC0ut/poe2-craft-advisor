@@ -1,0 +1,45 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { PATCH_0_5_5, RULE_SETS, RULES, allStepNames, boneFor, itemNameOfStep, minModLevelOf, orbVariants, sideOmen, type RuleSet } from "../src/engine/rules";
+import { GameData } from "../src/engine/data";
+import type { EngineData } from "../src/engine/types";
+
+const data = new GameData(JSON.parse(readFileSync("data/generated/engine-data.json", "utf8")) as EngineData);
+
+/** Every rule set must pass these checks (add new patches to RULE_SETS). */
+function checkRuleSet(r: RuleSet) {
+  // Orb tiers: lowest first, rising minimum mod level, unique keys and names.
+  for (const [family, tiers] of Object.entries(r.orbs)) {
+    expect(tiers.length, family).toBeGreaterThan(0);
+    expect(tiers[0]!.minModLevel, family).toBe(0);
+    for (let i = 1; i < tiers.length; i++) expect(tiers[i]!.minModLevel, family).toBeGreaterThan(tiers[i - 1]!.minModLevel);
+  }
+  const names = Object.values({ ...Object.fromEntries(Object.values(r.orbs).flat().map((t) => [t.key, t.name])), ...r.steps }).filter(Boolean);
+  expect(new Set(names).size).toBe(names.length);
+  // Catalysts point at tags that exist on real mods.
+  const tags = new Set(data.raw.mods.flatMap((m) => m.tags));
+  for (const [cat, ts] of Object.entries(r.catalysts.tags)) for (const t of ts) expect(tags.has(t), `${cat}: ${t}`).toBe(true);
+  // Bone classes are real item classes.
+  const classes = new Set(data.raw.bases.map((b) => b.itemClass));
+  for (const cls of Object.values(r.bones).flat()) expect(classes.has(cls), cls).toBe(true);
+  // Limits are sane.
+  expect(r.limits.crafted).toBeLessThanOrEqual(r.limits.craftedWithExtraSocket);
+  expect(r.limits.fractureMinMods).toBeGreaterThan(0);
+}
+
+describe("game rule sets", () => {
+  it("are complete and consistent", () => {
+    for (const r of RULE_SETS) checkRuleSet(r);
+  });
+  it("drive the engine helpers", () => {
+    expect(RULES.patch).toBe(PATCH_0_5_5.patch);
+    expect(orbVariants("exalt").map((v) => v.min)).toEqual([0, 35, 50]);
+    expect(minModLevelOf("aug_perfect")).toBe(70);
+    expect(itemNameOfStep("chaos_greater")).toBe("Greater Chaos Orb");
+    expect(itemNameOfStep("item:Greater Essence of Haste")).toBe("Greater Essence of Haste");
+    expect(allStepNames().fracture).toBe("Fracturing Orb");
+    expect(sideOmen("exalt", "suffix")).toBe("Omen of Dextral Exaltation");
+    expect(boneFor("Helmet")).toBe("bone_rib");
+    expect(boneFor("Bow")).toBe("bone_jawbone");
+  });
+});

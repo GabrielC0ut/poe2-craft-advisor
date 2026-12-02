@@ -1,4 +1,4 @@
-import { CATALYST_MULT, CATALYST_TAGS, CATALYSTS_PER_USE } from "./prices";
+import { boneFor as boneForClass, orbVariants, RULES, sideOmen } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -47,7 +47,7 @@ function allowed(steps: StepItem[]): boolean {
 
 /** Expected cost to hit in Divine (cost per try / chance), or null when not priceable. */
 /** Price used for an item missing from the price feed (usually a cheap, rarely traded one). */
-const UNKNOWN_ITEM_DIVINE = 0.1;
+
 
 function expectedCost(c: { steps: StepItem[]; chance: number; missCost?: number }): number | null {
   if (!activePrices || c.chance <= 0) return null;
@@ -55,7 +55,7 @@ function expectedCost(c: { steps: StepItem[]; chance: number; missCost?: number 
   const miss = (1 - c.chance) * (c.missCost ?? 0);
   if (sc.divine !== null) return (sc.divine + miss) / c.chance;
   // Some items unpriced: known part + a small estimate for each missing one.
-  const known = costOfSteps(c.steps, { ...activePrices, items: { ...activePrices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: UNKNOWN_ITEM_DIVINE, image: null }])) } }).divine;
+  const known = costOfSteps(c.steps, { ...activePrices, items: { ...activePrices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: RULES.unknownItemDivine, image: null }])) } }).divine;
   return known === null ? null : (known + miss) / c.chance;
 }
 
@@ -100,37 +100,12 @@ export interface Advice {
   protect?: { chance: number };
 }
 
-const EXALT_VARIANTS = [
-  { key: "exalt", min: 0 },
-  { key: "exalt_greater", min: 35 },
-  { key: "exalt_perfect", min: 50 },
-];
-const CHAOS_VARIANTS = [
-  { key: "chaos", min: 0 },
-  { key: "chaos_greater", min: 35 },
-  { key: "chaos_perfect", min: 50 },
-];
-const REGAL_VARIANTS = [
-  { key: "regal", min: 0 },
-  { key: "regal_greater", min: 35 },
-  { key: "regal_perfect", min: 50 },
-];
-const AUG_VARIANTS = [
-  { key: "aug", min: 0 },
-  { key: "aug_greater", min: 44 },
-  { key: "aug_perfect", min: 70 },
-];
-const TRANSMUTE_VARIANTS = [
-  { key: "transmute", min: 0 },
-  { key: "transmute_greater", min: 44 },
-  { key: "transmute_perfect", min: 70 },
-];
-
-function sideOmen(kind: "exalt" | "regal" | "annul" | "erasure" | "necro" | "crystal", side: Side): string {
-  const s = side === "prefix" ? "Sinistral" : "Dextral";
-  const word = { exalt: "Exaltation", regal: "Coronation", annul: "Annulment", erasure: "Erasure", necro: "Necromancy", crystal: "Crystallisation" }[kind];
-  return `Omen of ${s} ${word}`;
-}
+// Orb tiers and side omens come from the patch rule set (src/engine/rules.ts).
+const EXALT_VARIANTS = orbVariants("exalt");
+const CHAOS_VARIANTS = orbVariants("chaos");
+const REGAL_VARIANTS = orbVariants("regal");
+const AUG_VARIANTS = orbVariants("aug");
+const TRANSMUTE_VARIANTS = orbVariants("transmute");
 
 /** Chance that one addition from `pool` lands an acceptable tier of any of `wanted`. */
 function hitChance(pool: PoolResult, wanted: TargetMod[]): number {
@@ -157,7 +132,7 @@ interface Candidate {
 
 /** Crafted-mod allowance: 1, or 2 with Astrid's Creativity socketed (docs/CRAFTING_RULES.md §1). */
 export function craftedAllowance(item: ItemState): number {
-  return item.runeLines.some((l) => /additional Crafted Modifier/i.test(l)) ? 2 : 1;
+  return item.runeLines.some((l) => /additional Crafted Modifier/i.test(l)) ? RULES.limits.craftedWithExtraSocket : RULES.limits.crafted;
 }
 
 /**
@@ -247,8 +222,8 @@ function bestAddVariant(
  * of the catalyst's type more likely on the next Exalt. Stacks with the side omens.
  */
 function catalystCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget, missing: Record<Side, TargetMod[]>): Candidate[] {
-  const jewel = base.itemClass === "Jewel";
-  if (!jewel && base.itemClass !== "Ring" && base.itemClass !== "Amulet") return [];
+  const jewel = RULES.catalysts.refinedClasses.includes(base.itemClass);
+  if (!jewel && !RULES.catalysts.ordinaryClasses.includes(base.itemClass)) return [];
   const out: Candidate[] = [];
   for (const side of ["prefix", "suffix"] as Side[]) {
     const open = side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes;
@@ -256,14 +231,14 @@ function catalystCandidates(data: GameData, base: BaseItem, item: ItemState, cmp
     const wantedTags = new Set(
       missing[side].flatMap((w) => data.ladders(base).get(w.family)?.[0]?.tags ?? []),
     );
-    for (const [name, tags] of Object.entries(CATALYST_TAGS)) {
+    for (const [name, tags] of Object.entries(RULES.catalysts.tags)) {
       if (!tags.some((t) => wantedTags.has(t))) continue;
-      const catalyst = `${CATALYSTS_PER_USE}× ${jewel ? "Refined " : ""}${name} Catalyst`;
+      const catalyst = `${RULES.catalysts.perUse}× ${jewel ? "Refined " : ""}${name} Catalyst`;
       const c = bestAddVariant(
         data, base, item, EXALT_VARIANTS,
-        { domain: "item", side, catalyst: { tags, mult: CATALYST_MULT } },
+        { domain: "item", side, catalyst: { tags, mult: RULES.catalysts.multiplier } },
         missing[side],
-        ["Omen of Catalysing Exaltation", catalyst, sideOmen("exalt", side)],
+        [RULES.omens.catalysingExaltation, catalyst, sideOmen("exalt", side)],
       );
       // The catalyst multiplier is a creator estimate, not game data: always flag these odds.
       if (c) out.push({ ...c, estimated: true });
@@ -414,7 +389,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], omens);
     if (c) candidates.push(c);
     if (open >= 2) {
-      const g = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], ["Omen of Greater Exaltation", ...omens]);
+      const g = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], [RULES.omens.greaterExaltation, ...omens]);
       if (g) candidates.push({ ...g, chance: 1 - (1 - g.chance) ** 2 });
     }
   }
@@ -433,7 +408,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
       const p1 = hitChance(pool, want);
       if (pool.check.legal && p1 > 0) {
         const offers = 1 - (1 - p1) ** 6; // 3 options, rerolled once with Echoes (assumed equal draw)
-        candidates.push({ steps: [{ key: boneFor(base), omens: [sideOmen("necro", side), "Omen of Abyssal Echoes"] }, { key: "reveal", omens: [] }], chance: offers, estimated: true, aim: want });
+        candidates.push({ steps: [{ key: boneFor(base), omens: [sideOmen("necro", side), RULES.omens.abyssalEchoes] }, { key: "reveal", omens: [] }], chance: offers, estimated: true, aim: want });
       }
     }
   }
@@ -450,11 +425,7 @@ function hasOpenOptional(cmp: ItemVsTarget): boolean {
 }
 
 function boneFor(base: BaseItem): string {
-  const c = base.itemClass;
-  if (["Amulet", "Ring", "Belt"].includes(c)) return "bone_collarbone";
-  if (["Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Buckler", "Focus"].includes(c)) return "bone_rib";
-  if (c === "Jewel") return "bone_cranium";
-  return "bone_jawbone";
+  return boneForClass(base.itemClass);
 }
 
 /**
@@ -497,7 +468,7 @@ function bestRemoval(
   if (desecBad) {
     const next = exaltAfter(desecBad);
     options.push({
-      steps: [{ key: "annul", omens: ["Omen of Light"] }, ...(next?.steps ?? [])],
+      steps: [{ key: "annul", omens: [RULES.omens.light] }, ...(next?.steps ?? [])],
       chance: next?.chance ?? 0,
       estimated,
       aim: wanted.filter((w) => w.side === side),
@@ -511,7 +482,7 @@ function bestRemoval(
     const lowest = levels.filter((l) => l.level === min).map((l) => l.m);
     for (const v of chaosVariants) {
       const chance = lowest.reduce((s, m) => s + (bad.includes(m) ? reAdd(m, v.min) : 0), 0) / lowest.length;
-      if (chance > 0) options.push({ steps: [{ key: v.key, omens: ["Omen of Whittling"] }], chance, estimated, aim: wanted });
+      if (chance > 0) options.push({ steps: [{ key: v.key, omens: [RULES.omens.whittling] }], chance, estimated, aim: wanted });
     }
   }
 
@@ -562,8 +533,8 @@ function bestRemoval(
     return lv.filter((l) => l.level === min).map((l) => l.m);
   })();
   const canRemove = (st: StepItem): ItemMod[] => {
-    if (st.omens.includes("Omen of Light")) return item.explicits.filter((m) => m.desecrated);
-    if (st.omens.includes("Omen of Whittling")) return lowestMods;
+    if (st.omens.includes(RULES.omens.light)) return item.explicits.filter((m) => m.desecrated);
+    if (st.omens.includes(RULES.omens.whittling)) return lowestMods;
     if (st.omens.some((o) => /Erasure|Annulment/.test(o))) return onSide;
     return item.explicits.filter((m) => !m.fractured && !m.unrevealed);
   };
@@ -619,7 +590,7 @@ function putrefactionGuide(data: GameData, base: BaseItem, item: ItemState, targ
     if (itemLevelBlocks(data, base, item.itemLevel ?? 0, target)) return make("restart", "item_level_too_low");
     if (item.rarity !== "Rare") return make("go", "putrefaction_prepare_rare", [{ key: "alch", omens: [] }]);
     if ((item.quality ?? 0) < 20) return make("go", "putrefaction_prepare_quality", [{ key: "scrap", omens: [] }]);
-    return make("go", "putrefaction_apply", [{ key: boneFor(base), omens: ["Omen of Putrefaction"] }], target.mods);
+    return make("go", "putrefaction_apply", [{ key: boneFor(base), omens: [RULES.omens.putrefaction] }], target.mods);
   }
   if (unrevealed.length > 0) {
     // Reveal prefixes first. Echoes only when the item is still on track (creator's "raw dog" rule).
@@ -628,7 +599,7 @@ function putrefactionGuide(data: GameData, base: BaseItem, item: ItemState, targ
     const prefixGood = cmp.progress.filter((p) => p.mod.side === "prefix" && p.mod.required).every((p) => p.status === "hit");
     const anyHit = cmp.progress.some((p) => p.status === "hit");
     const useEchoes = wanted.some((w) => w.required) && (side === "prefix" ? anyHit || unrevealed.length >= 6 : prefixGood);
-    return make("go", useEchoes ? "putrefaction_reveal_echoes" : "putrefaction_reveal", [{ key: "reveal", omens: useEchoes ? ["Omen of Abyssal Echoes"] : [] }], wanted);
+    return make("go", useEchoes ? "putrefaction_reveal_echoes" : "putrefaction_reveal", [{ key: "reveal", omens: useEchoes ? [RULES.omens.abyssalEchoes] : [] }], wanted);
   }
   // Corrupted and fully revealed: nothing more to craft.
   return cmp.requiredDone ? make("done", "putrefaction_done") : make("restart", "putrefaction_dump");
@@ -642,7 +613,7 @@ function fractureOption(item: ItemState, adv: Advice): { chance: number } | unde
   if (!risky) return undefined;
   // All explicits (unrevealed included) count toward the 4-mod minimum; only revealed
   // non-desecrated mods can be chosen (audit §1, reported).
-  if (item.explicits.length < 4 || item.explicits.some((m) => m.fractured)) return undefined;
+  if (item.explicits.length < RULES.limits.fractureMinMods || item.explicits.filter((m) => m.fractured).length >= RULES.limits.fracturedPerItem) return undefined;
   const eligible = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
   const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && eligible.includes(p.itemMod)).length;
   if (!hits || !eligible.length) return undefined;

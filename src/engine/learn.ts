@@ -1,3 +1,4 @@
+import { RULES } from "./rules";
 /**
  * Learning from the player's own crafts.
  *
@@ -66,7 +67,7 @@ export function observeStep(
   const expected: Record<string, number> = {};
   const action = addActionForStep(step);
   // Only single-add actions without removal before the draw give a clean pool (chaos removes first).
-  if (action && added.length === 1 && removed.length === 0 && !step.omens.includes("Omen of Greater Exaltation")) {
+  if (action && added.length === 1 && removed.length === 0 && !step.omens.includes(RULES.omens.greaterExaltation)) {
     const pool = buildPool(data, base, prev, action);
     for (const e of pool.entries) if (!e.excluded && e.probability) expected[e.mod.id] = e.probability;
   }

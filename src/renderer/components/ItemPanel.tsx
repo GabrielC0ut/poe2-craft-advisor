@@ -50,7 +50,8 @@ function Side({ title, mods, max }: { title: string; mods: ItemMod[]; max: numbe
   );
 }
 
-export function ItemPanel() {
+/** Copied item: crafting guide (mode "craft") or price check (mode "price"). */
+export function ItemPanel({ mode = "craft" }: { mode?: "craft" | "price" }) {
   const { t } = useI18n();
   const [text, setText] = useState("");
   // Quiet copies come from the overlay, which already logs them for learning.
@@ -93,8 +94,10 @@ export function ItemPanel() {
           rows={4}
         />
       </details>
-      {!target && <p className="notice small">{t("guide.noTarget")}</p>}
-      {advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
+      {mode === "price" && item && item.rarity !== "Unique" && item.rarity !== "Normal" && <PriceCheck item={item} />}
+      {mode === "price" && item && (item.rarity === "Unique" || item.rarity === "Normal") && <p className="muted small">{t("pc.onlyRare")}</p>}
+      {mode === "craft" && !target && <p className="notice small">{t("guide.noTarget")}</p>}
+      {mode === "craft" && advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
       </div>
       <div className="col">
       {item && (
@@ -148,8 +151,7 @@ export function ItemPanel() {
           )}
         </article>
       )}
-      {item && item.rarity !== "Unique" && item.rarity !== "Normal" && <PriceCheck item={item} />}
-      {pool && (
+      {mode === "craft" && pool && (
         <section className="card">
           <h3>{t("pool.title")}</h3>
           <ActionPicker value={choice} onChange={setChoice} />

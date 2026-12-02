@@ -528,6 +528,9 @@ const en = {
   "guide.skipHint": "Skip this item and show another way",
   "guide.skipped": "Skipping",
   "guide.unskip": "undo",
+  "overlay.tabCraft": "Crafting",
+  "tab.price": "Price check",
+  "pc.onlyRare": "Price check works on magic and rare items.",
 };
 
 
@@ -1057,6 +1060,9 @@ const ptBR: Record<StringKey, string> = {
   "guide.skipHint": "Pular este item e mostrar outro caminho",
   "guide.skipped": "Pulando",
   "guide.unskip": "desfazer",
+  "overlay.tabCraft": "Craft",
+  "tab.price": "Preço",
+  "pc.onlyRare": "A checagem de preço funciona em itens mágicos e raros.",
 };
 
 

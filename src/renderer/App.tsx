@@ -12,9 +12,9 @@ import { RecipesTab } from "./components/RecipesTab";
 import { Home } from "./components/Home";
 import { loadTarget } from "./targetStore";
 
-type Tab = "home" | "profit" | "build" | "item" | "recipes" | "browser" | "settings";
+type Tab = "home" | "profit" | "build" | "item" | "price" | "recipes" | "browser" | "settings";
 
-const TABS: Tab[] = ["home", "build", "item", "recipes", "profit", "browser", "settings"];
+const TABS: Tab[] = ["home", "build", "item", "price", "recipes", "profit", "browser", "settings"];
 
 export function App() {
   const { t } = useI18n();
@@ -23,7 +23,8 @@ export function App() {
   useEffect(() => {
     void window.advisor?.setWide?.(layout.wide);
   }, [layout.wide]);
-  useEffect(() => window.advisor?.onItemText(() => setTab("item")), []);
+  // Ctrl+D opens the guide, unless the player is on the price check tab.
+  useEffect(() => window.advisor?.onItemText(() => setTab((cur) => (cur === "price" ? "price" : "item"))), []);
   useEffect(() => startSavedChecks(), []);
   useEffect(() => window.advisor?.onOpenTab?.((k) => setTab(k as Tab)), []);
   return (
@@ -39,8 +40,8 @@ export function App() {
         </nav>
       </header>
       <main>
-        <div hidden={tab !== "item"}>
-          <ItemPanel />
+        <div hidden={tab !== "item" && tab !== "price"}>
+          <ItemPanel mode={tab === "price" ? "price" : "craft"} />
         </div>
         {tab === "home" && <Home go={setTab} />}
         {tab === "build" && <TargetBuilder />}

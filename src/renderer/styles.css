@@ -376,3 +376,6 @@ nav button { white-space: nowrap; flex: none; }
 .skip-btn { font-size: 11px; opacity: .7; margin-left: 2px; }
 .skip-btn:hover { opacity: 1; }
 .skipped-line { margin-top: 6px; }
+.ov-tabs { display: flex; gap: 2px; padding: 4px 10px 0; border-bottom: 1px solid var(--edge); background: var(--panel-2); }
+.ov-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--dim); padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.ov-tabs button.on { color: var(--ink); border-bottom-color: var(--gold); }

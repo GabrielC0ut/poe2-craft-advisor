@@ -6,7 +6,7 @@ export type { AddAction, PoolEntry, PoolResult, ExclusionReason, ActionCheck } f
 export { displayModText, modLines, oneIn } from "./text";
 export { CURRENCY_PRESETS } from "./presets";
 export type { CurrencyPreset } from "./presets";
-export { advise } from "./advisor";
+export { advise, skipName } from "./advisor";
 export type { Advice, Verdict, StepItem } from "./advisor";
 export { compareToTarget, familiesForBase, validateTarget } from "./target";
 export type { Target, TargetMod, ItemVsTarget, TargetProgress, TargetStatus } from "./target";

@@ -1,6 +1,7 @@
 import { useWallet } from "../walletStore";
+import { skipItem, unskipAll, useSkipped } from "../skipStore";
 import { useState } from "react";
-import { costOfSteps, formatPrice, iconUrl, oneIn, stepItemName, type Advice, type PriceSnapshot, type Target } from "../../engine";
+import { costOfSteps, formatPrice, iconUrl, oneIn, skipName, stepItemName, type Advice, type PriceSnapshot, type Target } from "../../engine";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 
@@ -16,6 +17,12 @@ function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapsho
   const wallet = useWallet();
   const owned = (n: string | null) =>
     n && wallet[n] !== undefined ? <span className="owned small">{t("wallet.have").replace("{n}", String(wallet[n]))}</span> : null;
+  const skip = (n: string | null) =>
+    n ? (
+      <button className="linkish small skip-btn" title={t("guide.skipHint")} onClick={() => skipItem(skipName(n))}>
+        {t("guide.skip")}
+      </button>
+    ) : null;
   return (
     <div className="chips">
       {steps.map((s, i) => (
@@ -26,6 +33,7 @@ function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapsho
               <Icon name={o} prices={prices} />
               {o}
               {owned(o)}
+              {skip(o)}
             </span>
           ))}
           {s.omens.length > 0 && <span className="muted">+</span>}
@@ -33,9 +41,25 @@ function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapsho
             <Icon name={stepItemName(s.key)} prices={prices} />
             {s.key.startsWith("item:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey)}
             {owned(stepItemName(s.key))}
+            {skip(stepItemName(s.key))}
           </span>
         </span>
       ))}
+    </div>
+  );
+}
+
+/** "Skipping: X, Y · undo" — shown whenever the player marked items they don't have. */
+function SkippedLine() {
+  const { t } = useI18n();
+  const skipped = useSkipped();
+  if (!skipped.length) return null;
+  return (
+    <div className="small muted skipped-line">
+      {t("guide.skipped")}: {skipped.join(", ")} ·{" "}
+      <button className="linkish small" onClick={unskipAll}>
+        {t("guide.unskip")}
+      </button>
     </div>
   );
 }
@@ -165,6 +189,7 @@ export function GuideCard({ advice, target, prices, sell }: { advice: Advice; ta
           ))}
         </ul>
       )}
+      <SkippedLine />
     </section>
   );
 }

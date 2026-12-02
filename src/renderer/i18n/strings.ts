@@ -524,6 +524,10 @@ const en = {
   "route.missingPrices": "No price for {n}: counted at about 0.1 div each, so the real cost may differ.",
   "wallet.clear": "Clear all",
   "wallet.clearAsk": "Set every currency in My currency to zero?",
+  "guide.skip": "I don't have",
+  "guide.skipHint": "Skip this item and show another way",
+  "guide.skipped": "Skipping",
+  "guide.unskip": "undo",
 };
 
 
@@ -1049,6 +1053,10 @@ const ptBR: Record<StringKey, string> = {
   "route.missingPrices": "Sem preço para {n}: contado como cerca de 0,1 div cada, então o custo real pode ser diferente.",
   "wallet.clear": "Limpar tudo",
   "wallet.clearAsk": "Zerar todas as currencies em Minha currency?",
+  "guide.skip": "Não tenho",
+  "guide.skipHint": "Pular este item e mostrar outro caminho",
+  "guide.skipped": "Pulando",
+  "guide.unskip": "desfazer",
 };
 
 

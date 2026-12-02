@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { GameData, ladderKey } from "../src/engine/data";
-import { advise } from "../src/engine/advisor";
+import { advise, skipName } from "../src/engine/advisor";
 import { compareToTarget, familiesForBase, validateTarget, type Target } from "../src/engine/target";
 import type { EngineData, ItemMod, ItemState } from "../src/engine/types";
 
@@ -207,6 +207,13 @@ describe("putrefaction recipe flow", () => {
     const a = advise(data, item("Rare", []), putre());
     expect(a.steps[0]!.omens).toContain("Omen of Putrefaction");
   });
+  it("skips the quality step when the player has no Armourer's Scrap", () => {
+    const low = item("Rare", []);
+    low.quality = 5;
+    const a = advise(data, low, putre(), null, { avoid: ["Armourer's Scrap"] });
+    expect(a.steps[0]!.key).not.toBe("scrap");
+    expect(a.steps[0]!.omens).toContain("Omen of Putrefaction");
+  });
   it("guides reveals on the corrupted item instead of refusing it", () => {
     const it2 = item("Rare", []);
     it2.corrupted = true;
@@ -367,5 +374,21 @@ describe("QA fixes (PR #3)", () => {
     const r = RECIPES.find((x) => x.id === "AR-putrefaction-es-helmet")!;
     const res = simulateRoute(data, recipeToTarget(data, r).target!, null, { name: "best", options: {} }, { runs: 3 });
     expect(res.notModelled).toBe(true);
+  });
+});
+
+describe("I don't have this item", () => {
+  it("normalises catalyst counts", () => {
+    expect(skipName("20× Flesh Catalyst")).toBe("Flesh Catalyst");
+    expect(skipName("Omen of Light")).toBe("Omen of Light");
+  });
+  it("never suggests a skipped item", () => {
+    const t = target([topMod("prefix", "maximum Life"), topMod("suffix", "Fire Resistance")]);
+    const a = advise(data, item("Rare", []), t);
+    const used = a.steps.flatMap((s) => s.omens);
+    for (const name of used) {
+      const b = advise(data, item("Rare", []), t, null, { avoid: [skipName(name)] });
+      expect([...b.steps, ...b.alternatives.flatMap((x) => x.steps)].flatMap((s) => s.omens).map(skipName)).not.toContain(skipName(name));
+    }
   });
 });

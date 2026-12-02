@@ -5,6 +5,7 @@ import { autoCheck, marketKey, useMarket } from "./marketStore";
 import { usePrices } from "./priceStore";
 import { useTarget } from "./targetStore";
 import { recordEvent, useJournal } from "./journalStore";
+import { useSkipped } from "./skipStore";
 
 /** Everything the guide needs for one copied item: parsed item, advice, prices, sell-vs-continue. */
 export function useGuide(text: string, opts: { learn?: boolean } = {}) {
@@ -13,7 +14,11 @@ export function useGuide(text: string, opts: { learn?: boolean } = {}) {
   const target = useTarget();
   const prices = usePrices();
   const { learned } = useJournal(); // re-advise when learned odds change
-  const advice = useMemo(() => (item && target ? advise(gameData, item, target, prices) : null), [item, target, prices, learned]);
+  const skipped = useSkipped(); // "I don't have this" items: advise another way
+  const advice = useMemo(
+    () => (item && target ? advise(gameData, item, target, prices, { avoid: skipped }) : null),
+    [item, target, prices, learned, skipped],
+  );
 
   // Learning: compare this copy with the previous one; if the advised action was used, log the result.
   const prevRef = useRef<{ item: ItemState; advice: typeof advice } | null>(null);

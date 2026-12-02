@@ -1,4 +1,4 @@
-import { boneFor as boneForClass, orbVariants, RULES, sideOmen } from "./rules";
+import { boneFor as boneForClass, itemNameOfStep, orbVariants, RULES, sideOmen } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -30,11 +30,22 @@ export interface AdviseOptions {
   noRemoval?: boolean;
   /** Simulator only: Fracturing Orb once a rare has 4+ mods and half of them are wanted. */
   fracture?: boolean;
+  /** Items the player doesn't have and wants to skip (English names, e.g. "Flesh Catalyst"). */
+  avoid?: string[];
 }
 let activeOpts: AdviseOptions = {};
 
+/** Name used for "I don't have this": "20× Flesh Catalyst" -> "Flesh Catalyst". */
+export function skipName(name: string): string {
+  return name.replace(/^\d+× /, "");
+}
+
 function allowed(steps: StepItem[]): boolean {
   for (const s of steps) {
+    if (activeOpts.avoid?.length) {
+      const names = [itemNameOfStep(s.key), ...s.omens].filter((n): n is string => !!n).map(skipName);
+      if (names.some((n) => activeOpts.avoid!.includes(n))) return false;
+    }
     if (activeOpts.omens === false && s.omens.length) return false;
     if (activeOpts.crafts === false && s.key.startsWith("item:")) return false;
     if (activeOpts.desecration === false && s.key.startsWith("bone_")) return false;
@@ -589,7 +600,7 @@ function putrefactionGuide(data: GameData, base: BaseItem, item: ItemState, targ
     if (item.explicits.some((m) => m.desecrated)) return make("restart", "putrefaction_has_desecrated");
     if (itemLevelBlocks(data, base, item.itemLevel ?? 0, target)) return make("restart", "item_level_too_low");
     if (item.rarity !== "Rare") return make("go", "putrefaction_prepare_rare", [{ key: "alch", omens: [] }]);
-    if ((item.quality ?? 0) < 20) return make("go", "putrefaction_prepare_quality", [{ key: "scrap", omens: [] }]);
+    if ((item.quality ?? 0) < 20 && allowed([{ key: "scrap", omens: [] }])) return make("go", "putrefaction_prepare_quality", [{ key: "scrap", omens: [] }]);
     return make("go", "putrefaction_apply", [{ key: boneFor(base), omens: [RULES.omens.putrefaction] }], target.mods);
   }
   if (unrevealed.length > 0) {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { formatPrice } from "../../engine";
 import { useI18n } from "../i18n/i18n";
 import { usePrices } from "../priceStore";
-import { setWalletItem, useWallet, walletValue } from "../walletStore";
+import { clearWallet, setWalletItem, useWallet, walletValue } from "../walletStore";
 import { CurrencyIcon } from "./Icons";
 
 /** Common crafting currencies offered as quick rows; anything else can be added by Ctrl+D. */
@@ -46,9 +46,16 @@ export function Wallet() {
           </li>
         ))}
       </ul>
-      <button className="linkish small" onClick={() => setShowAll((v) => !v)}>
-        {showAll ? t("wallet.less") : t("wallet.more")}
-      </button>
+      <div className="row-actions">
+        <button className="linkish small" onClick={() => setShowAll((v) => !v)}>
+          {showAll ? t("wallet.less") : t("wallet.more")}
+        </button>
+        {Object.keys(wallet).length > 0 && (
+          <button className="small" onClick={() => confirm(t("wallet.clearAsk")) && clearWallet()}>
+            {t("wallet.clear")}
+          </button>
+        )}
+      </div>
     </section>
   );
 }

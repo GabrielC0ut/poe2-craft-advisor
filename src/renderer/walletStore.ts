@@ -50,3 +50,13 @@ export function walletValue(w: Wallet, prices: PriceSnapshot | null): number {
 }
 
 export { parseCurrencyStack } from "../engine/currencyStack";
+
+/** Empties My currency (e.g. when switching leagues). */
+export function clearWallet() {
+  try {
+    localStorage.setItem(KEY, "{}");
+  } catch {
+    /* keep in memory only */
+  }
+  window.dispatchEvent(new Event(EVENT));
+}

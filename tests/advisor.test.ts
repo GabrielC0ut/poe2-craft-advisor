@@ -222,13 +222,39 @@ describe("putrefaction recipe flow", () => {
   });
 });
 
-import { simulateRoute, applyStep, rng } from "../src/engine/simulate";
+import { simulateRoute, compareRoutes, startItem, applyStep, rng } from "../src/engine/simulate";
 describe("route simulator", () => {
   it("simulates a simple target to completion most of the time", () => {
     const life = topMod("prefix", "maximum Life");
     const res = simulateRoute(data, target([life]), null, { name: "best", options: {} }, { runs: 20, maxActions: 40 });
     expect(res.successRate).toBeGreaterThan(0.5);
     expect(res.unsupported).toBe(0);
+    expect([res.costPerItem, res.meanCost, res.p50, res.p90]).toEqual([null, null, null, null]);
+  });
+  it("starts two purchased prefixes on a rare and a prefix/suffix pair on magic", () => {
+    const life = topMod("prefix", "maximum Life");
+    const mana = topMod("prefix", "maximum Mana");
+    const fire = topMod("suffix", "Fire Resistance");
+    for (const [second, rarity] of [[mana, "Rare"], [fire, "Magic"]] as const) {
+      const t = target([life, second]);
+      t.mods.forEach((m) => { m.start = "bought"; });
+      expect(startItem(data, t).rarity).toBe(rarity);
+    }
+  });
+  it("includes the retained fracture in the four Alchemy affixes", () => {
+    const life = topMod("prefix", "maximum Life");
+    const magic = item("Magic", [life], { fractured: true });
+    const upgraded = applyStep(data, data.findBase(BASE)!, magic, { key: "alch", omens: [] }, target([]), rng(1))!;
+    expect(upgraded.explicits).toHaveLength(4);
+    expect(upgraded.explicits).toContain(magic.explicits[0]);
+  });
+
+  it("ranks by all spending per finished item, including failed attempts", () => {
+    const life = topMod("prefix", "maximum Life");
+    const route = simulateRoute(data, target([life]), null, { name: "test", options: {} }, { runs: 1 });
+    const expensiveFailures = { ...route, successRate: 0.6, meanCost: 1, costPerItem: 10 };
+    const cheaperOverall = { ...route, successRate: 0.7, meanCost: 3, costPerItem: 5 };
+    expect(compareRoutes(cheaperOverall, expensiveFailures)).toBeLessThan(0);
   });
   it("an exalt with a suffix omen adds a suffix", () => {
     const base = data.findBase(BASE)!;

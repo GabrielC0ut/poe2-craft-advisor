@@ -73,13 +73,15 @@ export function RoutePlanner({ target }: { target: Target }) {
           {progress ? `${t("route.running")} ${progress}` : t("route.run")}
         </button>
       </div>
-      {results && (
+      {results?.length && results.every((r) => r.notModelled) ? (
+        <p className="small muted">{t("route.notModelled")}</p>
+      ) : results && (
         <div className="routes">
           {results.map((r, i) => (
-            <article key={r.name} className={`route-card${i === 0 ? " best" : ""}`}>
+            <article key={r.name} className={`route-card${i === 0 && r.successRate > 0 ? " best" : ""}`}>
               <div className="route-head">
                 <b>{t((r.name === "best" ? "route.best_name" : `route.${r.name}`) as StringKey)}</b>
-                {i === 0 && <span className="pill luck-low">{t("route.best")}</span>}
+                {i === 0 && r.successRate > 0 && <span className="pill luck-low">{t("route.best")}</span>}
                 <span className={`pill luck-${r.luck}`}>{t(`luck.${r.luck}` as StringKey)}</span>
                 <button className="ghost small-btn" onClick={() => save(r)} disabled={r.successRate === 0}>
                   {saved === r.name ? "✓" : t("route.save")}
@@ -88,7 +90,7 @@ export function RoutePlanner({ target }: { target: Target }) {
               {r.notModelled && <p className="small bad">{t("route.notModelled")}</p>}
               {r.missingPrices?.length > 0 && <p className="small muted">{t("route.missingPrices").replace("{n}", r.missingPrices.join(", "))}</p>}
               <div className="route-stats small">
-                <span>{t("route.success")} <b>{Math.round(r.successRate * 100)}%</b></span>
+                <span>{t("route.success")} <b>{r.notModelled ? "—" : Math.round(r.successRate * 100) + "%"}</b></span>
                 <span>{t("route.avg")} <b>{r.meanCost !== null && prices ? formatPrice(r.meanCost, prices) : "—"}</b></span>
                 <span>{t("route.bad")} <b>{r.p90 !== null && prices ? formatPrice(r.p90, prices) : "—"}</b></span>
               </div>

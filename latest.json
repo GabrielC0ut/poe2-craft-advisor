@@ -1,7 +1,7 @@
 {
   "league": "Forbidden Rites",
   "unit": "divine",
-  "checked": "2026-12-02T13:00:28.159Z",
+  "checked": "2026-12-02T13:15:23.734Z",
   "rows": [
     {
       "name": "greater-regal-orb → 3 × regal-orb",
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-02T13:00:28.159Z",
+    "observedAt": "2026-12-02T13:15:23.734Z",
     "status": "unavailable"
   },
   "candidates": []

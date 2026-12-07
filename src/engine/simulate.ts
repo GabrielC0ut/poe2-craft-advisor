@@ -1,4 +1,4 @@
-import { minModLevelOf, RULES, sideOfOmens } from "./rules";
+import { canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
 /**
  * Route optimizer: simulates crafting a target many times, following the guide's advice
@@ -272,7 +272,7 @@ export function simulateRoute(
       }
       // Fracture strategy: lock a wanted mod as soon as fracturing is likely to hit one
       // (rare, 4+ mods, at least half of the visible ones wanted). A wrong lock ruins the base.
-      if (strategy.options.fracture && item.rarity === "Rare" && !item.explicits.some((m) => m.fractured) && item.explicits.length >= RULES.limits.fractureMinMods) {
+      if (strategy.options.fracture && canFracture(item)) {
         // Eligible for the fracture draw: revealed normal or crafted mods. Desecrated (bone) and
         // unrevealed mods count toward the 4-mod minimum but are never chosen (reported, §1 of the audit).
         const wantedMods = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && !p.itemMod.desecrated && !p.itemMod.unrevealed).map((p) => p.itemMod!);

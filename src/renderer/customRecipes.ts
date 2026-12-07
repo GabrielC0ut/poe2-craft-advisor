@@ -33,7 +33,7 @@ export function deleteCustomRecipe(id: string): void {
 export const CUSTOM_RECIPES_EVENT = EVENT;
 
 import { useEffect, useState } from "react";
-import { RECIPES } from "../engine";
+import { activeRecipes } from "../engine";
 
 /** Built-in recipes plus the player's saved optimizer routes. */
 export function useAllRecipes(): Recipe[] {
@@ -43,5 +43,5 @@ export function useAllRecipes(): Recipe[] {
     window.addEventListener(EVENT, on);
     return () => window.removeEventListener(EVENT, on);
   }, []);
-  return [...custom, ...RECIPES];
+  return [...custom, ...activeRecipes()];
 }

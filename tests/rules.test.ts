@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { PATCH_0_5_5, RULE_SETS, RULES, allStepNames, boneFor, itemNameOfStep, minModLevelOf, orbVariants, sideOmen, type RuleSet } from "../src/engine/rules";
+import { PATCH_0_5_5, PATCH_1_0_0, RULE_SETS, RULES, canFracture, useRules, allStepNames, boneFor, itemNameOfStep, minModLevelOf, orbVariants, sideOmen, type RuleSet } from "../src/engine/rules";
 import { GameData } from "../src/engine/data";
 import type { EngineData } from "../src/engine/types";
 
@@ -19,9 +19,11 @@ function checkRuleSet(r: RuleSet) {
   // Catalysts point at tags that exist on real mods.
   const tags = new Set(data.raw.mods.flatMap((m) => m.tags));
   for (const [cat, ts] of Object.entries(r.catalysts.tags)) for (const t of ts) expect(tags.has(t), `${cat}: ${t}`).toBe(true);
-  // Bone classes are real item classes.
-  const classes = new Set(data.raw.bases.map((b) => b.itemClass));
-  for (const cls of Object.values(r.bones).flat()) expect(classes.has(cls), cls).toBe(true);
+  // Bone classes are real item classes (only checkable for the patch the game data is from).
+  if (r.patch === RULES.patch) {
+    const classes = new Set(data.raw.bases.map((b) => b.itemClass));
+    for (const cls of Object.values(r.bones).flat()) expect(classes.has(cls), cls).toBe(true);
+  }
   // Limits are sane.
   expect(r.limits.crafted).toBeLessThanOrEqual(r.limits.craftedWithExtraSocket);
   expect(r.limits.fractureMinMods).toBeGreaterThan(0);
@@ -41,5 +43,29 @@ describe("game rule sets", () => {
     expect(sideOmen("exalt", "suffix")).toBe("Omen of Dextral Exaltation");
     expect(boneFor("Helmet")).toBe("bone_rib");
     expect(boneFor("Bow")).toBe("bone_jawbone");
+  });
+});
+
+describe("1.0.0 rules (leaked notes, confirm on release)", () => {
+  const mod = (desecrated: boolean) => ({ modId: null, side: "prefix" as const, name: null, tier: null, tags: [], lines: [], values: [], fractured: false, desecrated, crafted: false, unrevealed: false });
+  const rare = (n: number, desecrated: number) => ({ rarity: "Rare", explicits: [...Array(n - desecrated)].map(() => mod(false)).concat([...Array(desecrated)].map(() => mod(true))) }) as never;
+  it("fracture needs 4 splittable mods in 1.0, any 4 mods in 0.5.5", () => {
+    try {
+      useRules(PATCH_0_5_5);
+      expect(canFracture(rare(4, 1))).toBe(true);
+      useRules(PATCH_1_0_0);
+      expect(canFracture(rare(4, 1))).toBe(false);
+      expect(canFracture(rare(5, 1))).toBe(true);
+    } finally {
+      useRules(PATCH_0_5_5);
+    }
+  });
+  it("Preserved Rib covers the new shield classes", () => {
+    try {
+      useRules(PATCH_1_0_0);
+      for (const c of ["Tower Shield", "Crest Shield", "Round Shield", "Buckler"]) expect(boneFor(c)).toBe("bone_rib");
+    } finally {
+      useRules(PATCH_0_5_5);
+    }
   });
 });

@@ -1,3 +1,4 @@
+import { RULES } from "./rules";
 /**
  * Recipe library: proven crafts from docs/reports/*recipes* encoded as targets + steps.
  * Targets are matched to the game data by stat shape, so they survive tier renumbering.
@@ -48,6 +49,8 @@ export interface Recipe {
   audience?: Audience;
   /** Recipes made by the route optimizer keep their exact target. */
   customTarget?: Target;
+  /** Game patches where this recipe no longer works (hidden there), with the reason. */
+  retired?: { patch: string; why: { en: string; pt: string } }[];
 }
 
 export const RECIPES: Recipe[] = [
@@ -178,6 +181,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "JL-crit-jewel",
+    retired: [{ patch: "1.0.0", why: { en: "1.0: Critical Hit Chance mods no longer roll on jewels.", pt: "1.0: mods de chance de crítico não aparecem mais em joias." } }],
     idea: { en: "Expert jewel craft using Liquid Contempt to allow an extra suffix, then desecration for attack speed. Several 50/50 steps: high value when it lands, expensive when it doesn't.", pt: "Craft avançado de joia: Liquid Contempt permite um sufixo extra, depois profanação para velocidade de ataque. Vários passos 50/50: vale muito quando acerta, caro quando não." },
     audience: "attack",
     ...watchRecipes["JL-crit-jewel"],
@@ -443,6 +447,11 @@ export const RECIPES: Recipe[] = [
     ],
   },
 ];
+
+/** Recipes that still work on the current game patch. */
+export function activeRecipes(list: Recipe[] = RECIPES): Recipe[] {
+  return list.filter((r) => !r.retired?.some((x) => x.patch === RULES.patch));
+}
 
 /** Builds a target from a recipe; specs that match nothing on the base are skipped. */
 export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target | null; unmatched: string[] } {

@@ -1,4 +1,4 @@
-import { boneFor as boneForClass, itemNameOfStep, orbVariants, RULES, sideOmen } from "./rules";
+import { boneFor as boneForClass, canFracture, itemNameOfStep, orbVariants, RULES, sideOmen } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -622,9 +622,8 @@ function fractureOption(item: ItemState, adv: Advice): { chance: number } | unde
   if (adv.verdict !== "go" || item.rarity !== "Rare") return undefined;
   const risky = adv.steps.some((s) => RISKY.has(s.key) || s.key.startsWith("chaos") || s.key.startsWith("item:Perfect") || s.key.includes("Alloy"));
   if (!risky) return undefined;
-  // All explicits (unrevealed included) count toward the 4-mod minimum; only revealed
-  // non-desecrated mods can be chosen (audit §1, reported).
-  if (item.explicits.length < RULES.limits.fractureMinMods || item.explicits.filter((m) => m.fractured).length >= RULES.limits.fracturedPerItem) return undefined;
+  // Mod-count rule is patch dependent (rules.canFracture); only revealed non-desecrated mods can be chosen.
+  if (!canFracture(item)) return undefined;
   const eligible = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
   const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && eligible.includes(p.itemMod)).length;
   if (!hits || !eligible.length) return undefined;

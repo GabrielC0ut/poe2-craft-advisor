@@ -392,3 +392,18 @@ describe("I don't have this item", () => {
     }
   });
 });
+
+import { activeRecipes } from "../src/engine/recipes";
+import { useRules as setRules, PATCH_0_5_5 as P055, PATCH_1_0_0 as P100 } from "../src/engine/rules";
+describe("recipes per patch", () => {
+  it("hides recipes retired in 1.0", () => {
+    try {
+      setRules(P100);
+      expect(activeRecipes().some((r) => r.id === "JL-crit-jewel")).toBe(false);
+      setRules(P055);
+      expect(activeRecipes().some((r) => r.id === "JL-crit-jewel")).toBe(true);
+    } finally {
+      setRules(P055);
+    }
+  });
+});

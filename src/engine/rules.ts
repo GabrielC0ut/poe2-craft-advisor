@@ -8,7 +8,7 @@
  *      to RULE_SETS (see docs/UPDATING_FOR_A_PATCH.md);
  *   3. run the tests: tests/rules.test.ts checks the rule set is complete and consistent.
  */
-import type { Side } from "./types";
+import type { ItemState, Side } from "./types";
 
 /** One tier of an orb family, e.g. Greater Exalted Orb. */
 export interface OrbTier {
@@ -67,6 +67,8 @@ export interface RuleSet {
     /** Explicit mods needed before a Fracturing Orb can be used; fractured mods per item. */
     fractureMinMods: number;
     fracturedPerItem: number;
+    /** 1.0: only mods that can be Split (not desecrated/unrevealed) count toward fractureMinMods. */
+    fractureCountsSplittableOnly: boolean;
   };
   /** Price assumed for an item the price feed doesn't list (shown to the player). */
   unknownItemDivine: number;
@@ -162,15 +164,41 @@ export const PATCH_0_5_5: RuleSet = {
     desecrated: 1,
     fractureMinMods: 4,
     fracturedPerItem: 1,
+    fractureCountsSplittableOnly: false,
   },
   unknownItemDivine: 0.1,
 };
 
-/** Known rule sets, newest last. Add the next patch here. */
-export const RULE_SETS: RuleSet[] = [PATCH_0_5_5];
+/**
+ * Path of Exile 2, 1.0.0 (full release, Conquerors of Wraeclast).
+ * Source: Tencent (China) patch notes as translated on poe2db.tw/Version_1.0.0 (leaked early;
+ * confirm against GGG's official notes). Mod values/tiers come from `npm run data`, not here.
+ * Changes that touch these rules:
+ *  - Fracturing Orb: Rare with at least 4 modifiers that can be Split (desecrated cannot).
+ *  - Shields split into Tower / Crest / Round Shields (Bucklers stay): Preserved Rib still applies.
+ * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
+ */
+export const PATCH_1_0_0: RuleSet = {
+  ...PATCH_0_5_5,
+  patch: "1.0.0",
+  bones: {
+    ...PATCH_0_5_5.bones,
+    bone_rib: [...PATCH_0_5_5.bones.bone_rib, "Tower Shield", "Crest Shield", "Round Shield"],
+  },
+  limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
+};
 
-/** The rule set the engine uses (newest by default). */
-export let RULES: RuleSet = RULE_SETS[RULE_SETS.length - 1]!;
+/** Known rule sets, oldest first. Add the next patch here. */
+export const RULE_SETS: RuleSet[] = [PATCH_0_5_5, PATCH_1_0_0];
+
+/**
+ * Patch the engine uses. Must match the game data in data/generated (refreshed with `npm run data`).
+ * Switch to "1.0.0" on release day, after the data refresh (docs/UPDATING_FOR_A_PATCH.md).
+ */
+export const GAME_PATCH = "0.5.5";
+
+/** The rule set the engine uses. */
+export let RULES: RuleSet = RULE_SETS.find((r) => r.patch === GAME_PATCH)!;
 
 /** Switch rule sets (e.g. to compare patches in tests). */
 export function useRules(r: RuleSet): void {
@@ -224,4 +252,14 @@ export function sideOfOmens(omens: string[]): Side | undefined {
 export function boneFor(itemClass: string): BoneKey {
   for (const [bone, classes] of Object.entries(RULES.bones)) if (classes.includes(itemClass)) return bone as BoneKey;
   return RULES.boneDefault;
+}
+
+/** Can a Fracturing Orb be used on this item (rarity, mod count, no fractured mod yet)? */
+export function canFracture(item: ItemState): boolean {
+  if (item.rarity !== "Rare") return false;
+  if (item.explicits.filter((m) => m.fractured).length >= RULES.limits.fracturedPerItem) return false;
+  const counted = RULES.limits.fractureCountsSplittableOnly
+    ? item.explicits.filter((m) => !m.desecrated && !m.unrevealed)
+    : item.explicits;
+  return counted.length >= RULES.limits.fractureMinMods;
 }

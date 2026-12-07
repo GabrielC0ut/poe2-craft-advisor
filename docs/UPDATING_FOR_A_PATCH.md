@@ -1,5 +1,7 @@
 # Updating the app for a new patch (e.g. 1.0)
 
+> 1.0.0 is already prepared: see `docs/research/PATCH_1_0_0_CHANGES.md` (release-day checklist).
+
 The crafting engine is split so a patch changes data and one rules file, not code.
 
 | Layer | Where | What a patch changes |

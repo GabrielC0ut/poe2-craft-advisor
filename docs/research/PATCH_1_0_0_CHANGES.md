@@ -11,6 +11,14 @@ Source: https://poe2db.tw/Version_1.0.0 (translated from the Chinese notes; new 
 | Shields split into Tower / Crest / Round Shields (+ Bucklers) | `PATCH_1_0_0.bones.bone_rib` |
 | Crit chance mods no longer roll on jewels | recipe `JL-crit-jewel` retired in 1.0 (`retired`, `activeRecipes()`) |
 
+## Impact: the desecrate-to-fracture trick dies in 1.0
+
+0.5.5: 3 good mods + 1 desecrated mod (left unrevealed) = 4 mods, and the desecrated one can't be chosen,
+so the Fracturing Orb always locks one of the 3 good mods. 1.0 needs 4 *splittable* mods, so the 4th mod
+must be a normal one and can be the one locked. Fracture-based crafts get riskier and more expensive.
+Code: `desecrateToFracture()` (advisor; guide's fracture tip says "desecrate with … first") and the simulator's
+fracture strategy use it under 0.5.5 only.
+
 ## Handled by the data refresh (`npm run data`), nothing to edit
 
 - Martial weapon crit mods become local "% increased Critical Hit Chance" (T1 57–66%).

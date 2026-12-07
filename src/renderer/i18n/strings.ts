@@ -531,6 +531,7 @@ const en = {
   "overlay.tabCraft": "Crafting",
   "tab.price": "Price check",
   "pc.onlyRare": "Price check works on magic and rare items.",
+  "guide.protectDesecrate": "Desecrate with {bone} first (leave it unrevealed: it fills the 4th slot and can't be locked), then",
 };
 
 
@@ -1063,6 +1064,7 @@ const ptBR: Record<StringKey, string> = {
   "overlay.tabCraft": "Craft",
   "tab.price": "Preço",
   "pc.onlyRare": "A checagem de preço funciona em itens mágicos e raros.",
+  "guide.protectDesecrate": "Profane antes com {bone} (não revele: ocupa o 4º slot e não pode ser travado), depois",
 };
 
 

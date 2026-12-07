@@ -108,7 +108,7 @@ export interface Advice {
    * mod forever; `chance` = chance the locked mod is one you want. Needs a rare with ≥4 mods
    * and no fractured mod (docs/CRAFTING_RULES.md §2).
    */
-  protect?: { chance: number };
+  protect?: { chance: number; viaDesecrate?: string };
 }
 
 // Orb tiers and side omens come from the patch rule set (src/engine/rules.ts).
@@ -280,7 +280,7 @@ export function advise(
   activeOpts = opts;
   try {
     const adv = adviseInner(data, item, target);
-    adv.protect = fractureOption(item, adv);
+    adv.protect = fractureOption(data, item, adv);
     return adv;
   } finally {
     activePrices = null;
@@ -618,16 +618,35 @@ function putrefactionGuide(data: GameData, base: BaseItem, item: ItemState, targ
 
 const RISKY = new Set(["annul", "chaos"]);
 
-function fractureOption(item: ItemState, adv: Advice): { chance: number } | undefined {
+/**
+ * 0.5.5 trick: a rare with 3 good mods and an open slot is desecrated (bone, left unrevealed) to
+ * reach the 4-mod minimum; desecrated/unrevealed mods are never chosen, so the fracture lands on
+ * one of the 3. In 1.0 only splittable mods count (rules.canFracture), so this returns undefined.
+ * Returns the bone step key to use, or undefined when not needed / not allowed.
+ */
+export function desecrateToFracture(base: BaseItem, item: ItemState): string | undefined {
+  if (item.rarity !== "Rare" || canFracture(item)) return undefined;
+  if (item.explicits.filter((m) => m.desecrated).length >= RULES.limits.desecrated) return undefined;
+  const count = (side: Side) => item.explicits.filter((m) => m.side === side).length;
+  const side: Side | undefined = count("prefix") < base.maxPrefixes ? "prefix" : count("suffix") < base.maxSuffixes ? "suffix" : undefined;
+  if (!side) return undefined;
+  const filler: ItemMod = { modId: null, side, name: null, tier: null, tags: [], lines: [], values: [], fractured: false, desecrated: true, crafted: false, unrevealed: true };
+  if (!canFracture({ ...item, explicits: [...item.explicits, filler] })) return undefined;
+  return boneForClass(base.itemClass);
+}
+
+function fractureOption(data: GameData, item: ItemState, adv: Advice): Advice["protect"] {
   if (adv.verdict !== "go" || item.rarity !== "Rare") return undefined;
   const risky = adv.steps.some((s) => RISKY.has(s.key) || s.key.startsWith("chaos") || s.key.startsWith("item:Perfect") || s.key.includes("Alloy"));
   if (!risky) return undefined;
   // Mod-count rule is patch dependent (rules.canFracture); only revealed non-desecrated mods can be chosen.
-  if (!canFracture(item)) return undefined;
+  const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
+  const bone = base ? desecrateToFracture(base, item) : undefined;
+  if (!canFracture(item) && !bone) return undefined;
   const eligible = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
   const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && eligible.includes(p.itemMod)).length;
   if (!hits || !eligible.length) return undefined;
-  return { chance: hits / eligible.length };
+  return { chance: hits / eligible.length, ...(bone ? { viaDesecrate: bone } : {}) };
 }
 
 export { tierOfItemMod };

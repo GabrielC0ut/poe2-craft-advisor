@@ -407,3 +407,23 @@ describe("recipes per patch", () => {
     }
   });
 });
+
+import { desecrateToFracture } from "../src/engine/advisor";
+describe("desecrate-to-fracture trick", () => {
+  it("0.5.5: 3 good mods + desecrated filler can fracture at 1/3; 1.0: not offered", () => {
+    const base = data.findBase(BASE)!;
+    const it3 = item("Rare", [topMod("prefix", "maximum Life"), topMod("suffix", "Fire Resistance"), topMod("suffix", "Cold Resistance")]);
+    const t = target([topMod("prefix", "maximum Life"), topMod("suffix", "Fire Resistance"), topMod("suffix", "Cold Resistance"), topMod("suffix", "Lightning Resistance")]);
+    try {
+      setRules(P055);
+      expect(desecrateToFracture(base, it3)).toBe("bone_rib");
+      const a = advise(data, it3, t);
+      if (a.protect) expect(a.protect.chance).toBeCloseTo(1, 5); // all 3 eligible mods are wanted
+      setRules(P100);
+      expect(desecrateToFracture(base, it3)).toBeUndefined();
+      expect(advise(data, it3, t).protect?.viaDesecrate).toBeUndefined();
+    } finally {
+      setRules(P055);
+    }
+  });
+});

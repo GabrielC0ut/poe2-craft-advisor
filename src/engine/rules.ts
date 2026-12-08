@@ -171,8 +171,7 @@ export const PATCH_0_5_5: RuleSet = {
 
 /**
  * Path of Exile 2, 1.0.0 (full release, Conquerors of Wraeclast).
- * Source: official notes https://pathofexile2.com/community/post/683 (checked against the
- * earlier leak). Mod values/tiers come from `npm run data`, not here.
+ * Source: official notes https://pathofexile2.com/community/post/683. Mod values/tiers come from `npm run data`, not here.
  * Changes that touch these rules:
  *  - Fracturing Orb: Rare with at least 4 modifiers that can be Split (desecrated cannot).
  *  - Shields split into Tower Shields / Crest Shields / Targes (Bucklers stay): Preserved Rib still applies.

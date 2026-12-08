@@ -46,7 +46,7 @@ describe("game rule sets", () => {
   });
 });
 
-describe("1.0.0 rules (leaked notes, confirm on release)", () => {
+describe("1.0.0 rules (official notes)", () => {
   const mod = (desecrated: boolean) => ({ modId: null, side: "prefix" as const, name: null, tier: null, tags: [], lines: [], values: [], fractured: false, desecrated, crafted: false, unrevealed: false });
   const rare = (n: number, desecrated: number) => ({ rarity: "Rare", explicits: [...Array(n - desecrated)].map(() => mod(false)).concat([...Array(desecrated)].map(() => mod(true))) }) as never;
   it("fracture needs 4 splittable mods in 1.0, any 4 mods in 0.5.5", () => {

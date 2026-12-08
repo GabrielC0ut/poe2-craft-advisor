@@ -1,6 +1,7 @@
-# 1.0.0 crafting changes (leaked Tencent notes, Dec 7 2026)
+# 1.0.0 crafting changes
 
-Source: https://poe2db.tw/Version_1.0.0 (translated from the Chinese notes; new names may differ in GGG's English).
+Source: official notes https://pathofexile2.com/community/post/683 (Dec 8 2026), checked against the earlier
+leak (https://poe2db.tw/Version_1.0.0). Where they differ, the official notes win (listed below).
 **Status: prepared, not active.** `GAME_PATCH` in `src/engine/rules.ts` is still `"0.5.5"`.
 
 ## Done in code (inactive until the switch)
@@ -8,8 +9,11 @@ Source: https://poe2db.tw/Version_1.0.0 (translated from the Chinese notes; new 
 | Change | Where |
 |---|---|
 | Fracturing Orb needs 4 mods that can be **Split**; desecrated mods can't be Split | `PATCH_1_0_0.limits.fractureCountsSplittableOnly`, `canFracture()` (guide + simulator) |
-| Shields split into Tower / Crest / Round Shields (+ Bucklers) | `PATCH_1_0_0.bones.bone_rib` |
+| Shields split into Tower Shields / Crest Shields / Targes (+ Bucklers) | `PATCH_1_0_0.bones.bone_rib` |
 | Crit chance mods no longer roll on jewels | recipe `JL-crit-jewel` retired in 1.0 (`retired`, `activeRecipes()`) |
+| Jewels lose crit chance and skill-type crit damage | `BT-spell-jewel` retired |
+| Wand/staff/focus +levels become **prefixes** (wand +3 all / +4 tag, staff +4 / +5, focus +1); spell damage prefixes become "more damage" (values not final) | `BT-plus-levels-wand`, `CW-wand-crit-cast` retired until values are final |
+| Essence of the Breach: +20% max quality is now a **Fractured** mod | `MB-caster-ring` retired until checked (ring already has fractured cast speed) |
 
 ## Impact: the desecrate-to-fracture trick dies in 1.0
 
@@ -18,6 +22,14 @@ so the Fracturing Orb always locks one of the 3 good mods. 1.0 needs 4 *splittab
 must be a normal one and can be the one locked. Fracture-based crafts get riskier and more expensive.
 Code: `desecrateToFracture()` (advisor; guide's fracture tip says "desecrate with … first") and the simulator's
 fracture strategy use it under 0.5.5 only.
+
+## Only in the official notes (not in the leak)
+
+- "Targe" (leak said Round Shield).
+- Caster weapon +levels move to prefixes, lower caps; spell damage prefixes → more damage; new caster suffixes coming.
+- Essence of the Breach quality is Fractured.
+- New belt prefix: flasks +0.56–0.62 charges per second (T1).
+- Jewels: crit damage bonus and crit ailment effect on all jewel types; most jewel ranges narrower.
 
 ## Handled by the data refresh (`npm run data`), nothing to edit
 
@@ -41,12 +53,12 @@ fracture strategy use it under 0.5.5 only.
   Wait for the item name and exact rules.
 - New classes Duelist / Shadow → new Swords, Daggers, Traps base types (40+ / 20+ / 20+).
   `scripts/build-engine-data.ts` and `scripts/fetch-weights.ts` list item classes and poe2db pages by name:
-  add the new classes/pages once poe2db publishes them (and the new shield pages instead of `Shields_str*`).
+  add the new classes/pages once poe2db publishes them (and the new pages Tower_Shields / Crest_Shields / Targes instead of `Shields_str*`).
 - 5-mod jewels: **not mentioned** in these notes, so unchanged.
 
 ## Release-day checklist
 
-1. Compare these notes with GGG's official English notes; fix names above if they differ.
+1. Official notes checked (done Dec 8). Wait for RePoE (`repoe-fork.github.io/poe2/version.txt`, still 0.5.5.1 on Dec 8) and poe2db to publish 1.0 data.
 2. Update item classes/pages in the two data scripts (swords, daggers, traps, 3 shield classes).
 3. `npm run data`.
 4. In `src/engine/rules.ts` set `GAME_PATCH = "1.0.0"`.

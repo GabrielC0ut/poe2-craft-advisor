@@ -107,6 +107,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "CW-wand-crit-cast",
+    retired: [{ patch: "1.0.0", why: { en: "1.0: wand spell damage prefixes became 'more damage' (values not final) and cast speed tiers are lower.", pt: "1.0: prefixos de dano de feitiço em varinhas viraram 'mais dano' (valores não finais) e velocidade de conjuração caiu." } }],
     idea: { en: "Build the wand from guaranteed mods: an essence for spell crit, Astrid's Creativity to allow a second crafted mod, an alloy for cast speed. Only the last Exalt is luck.", pt: "Monta a varinha com mods garantidos: essência para crítico de feitiço, Astrid's Creativity para permitir um segundo mod craftado, liga para velocidade de conjuração. Só o último Exalt depende de sorte." },
     audience: "caster",
     ...watchRecipes["CW-wand-crit-cast"],
@@ -233,6 +234,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MB-caster-ring",
+    retired: [{ patch: "1.0.0", why: { en: "1.0: Essence of the Breach quality is now a Fractured mod; re-check it on a ring that already has fractured cast speed.", pt: "1.0: a qualidade da Essence of the Breach agora é um mod fraturado; confira se funciona num anel que já tem velocidade de conjuração fraturada." } }],
     idea: { en: "Buy a ring with fractured cast speed, raise quality with Essence of the Breach and a mana catalyst, then Chaos for top mana mods. A long gamble for a very valuable ring: settle for T2 on a budget.", pt: "Compre um anel com velocidade de conjuração fraturada, suba qualidade com Essence of the Breach e catalisador de mana, depois Chaos por mods de mana top. Aposta longa por um anel muito valioso: aceite T2 se o orçamento for curto." },
     audience: "caster",
     name: "Caster mana ring (fractured cast speed)",
@@ -259,6 +261,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "BT-plus-levels-wand",
+    retired: [{ patch: "1.0.0", why: { en: "1.0: +levels on wands are now prefixes (max +3) and spell damage prefixes became 'more damage' (values not final).", pt: "1.0: +níveis em varinhas agora são prefixos (máx. +3) e os prefixos de dano de feitiço viraram 'mais dano' (valores não finais)." } }],
     idea: { en: "The expensive mod (+levels to spells) is bought on the base. Everything after is guaranteed or side-targeted: essence, Astrid's Creativity, an alloy, a side-omen Exalt and a desecration.", pt: "O mod caro (+níveis de feitiço) vem comprado na base. O resto é garantido ou direcionado: essência, Astrid's Creativity, liga, Exalt com omen de lado e profanação." },
     audience: "caster",
     name: "+levels spell wand under 100 div",
@@ -313,6 +316,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "BT-spell-jewel",
+    retired: [{ patch: "1.0.0", why: { en: "1.0: crit chance and skill-type crit damage mods no longer roll on jewels.", pt: "1.0: chance de crítico e dano crítico por tipo de skill não aparecem mais em joias." } }],
     idea: { en: "Lock crit damage with a fracture, then annul and side-Exalt until the other spell mods line up. Done in batches of 5–10 jewels so good and bad luck average out.", pt: "Trava dano crítico com fratura, depois annul e Exalt direcionado até alinhar os outros mods de feitiço. Feito em lotes de 5–10 joias para equilibrar sorte e azar." },
     audience: "caster",
     name: "Spell crit jewel (Sapphire)",

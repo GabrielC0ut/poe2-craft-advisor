@@ -63,7 +63,7 @@ describe("1.0.0 rules (leaked notes, confirm on release)", () => {
   it("Preserved Rib covers the new shield classes", () => {
     try {
       useRules(PATCH_1_0_0);
-      for (const c of ["Tower Shield", "Crest Shield", "Round Shield", "Buckler"]) expect(boneFor(c)).toBe("bone_rib");
+      for (const c of ["Tower Shield", "Crest Shield", "Targe", "Buckler"]) expect(boneFor(c)).toBe("bone_rib");
     } finally {
       useRules(PATCH_0_5_5);
     }

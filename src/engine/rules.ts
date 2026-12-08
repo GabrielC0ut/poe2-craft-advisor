@@ -171,11 +171,12 @@ export const PATCH_0_5_5: RuleSet = {
 
 /**
  * Path of Exile 2, 1.0.0 (full release, Conquerors of Wraeclast).
- * Source: Tencent (China) patch notes as translated on poe2db.tw/Version_1.0.0 (leaked early;
- * confirm against GGG's official notes). Mod values/tiers come from `npm run data`, not here.
+ * Source: official notes https://pathofexile2.com/community/post/683 (checked against the
+ * earlier leak). Mod values/tiers come from `npm run data`, not here.
  * Changes that touch these rules:
  *  - Fracturing Orb: Rare with at least 4 modifiers that can be Split (desecrated cannot).
- *  - Shields split into Tower / Crest / Round Shields (Bucklers stay): Preserved Rib still applies.
+ *  - Shields split into Tower Shields / Crest Shields / Targes (Bucklers stay): Preserved Rib still applies.
+ *  - Essence of the Breach: +20% maximum quality is now a Fractured modifier (data, not a rule here).
  * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
  */
 export const PATCH_1_0_0: RuleSet = {
@@ -183,7 +184,7 @@ export const PATCH_1_0_0: RuleSet = {
   patch: "1.0.0",
   bones: {
     ...PATCH_0_5_5.bones,
-    bone_rib: [...PATCH_0_5_5.bones.bone_rib, "Tower Shield", "Crest Shield", "Round Shield"],
+    bone_rib: [...PATCH_0_5_5.bones.bone_rib, "Tower Shield", "Crest Shield", "Targe"],
   },
   limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
 };

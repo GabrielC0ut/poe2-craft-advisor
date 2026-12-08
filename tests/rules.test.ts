@@ -20,7 +20,7 @@ function checkRuleSet(r: RuleSet) {
   const tags = new Set(data.raw.mods.flatMap((m) => m.tags));
   for (const [cat, ts] of Object.entries(r.catalysts.tags)) for (const t of ts) expect(tags.has(t), `${cat}: ${t}`).toBe(true);
   // Bone classes are real item classes (only checkable for the patch the game data is from).
-  if (r.patch === RULES.patch) {
+  if (data.raw.gameVersion.startsWith(r.patch)) {
     const classes = new Set(data.raw.bases.map((b) => b.itemClass));
     for (const cls of Object.values(r.bones).flat()) expect(classes.has(cls), cls).toBe(true);
   }
@@ -34,7 +34,7 @@ describe("game rule sets", () => {
     for (const r of RULE_SETS) checkRuleSet(r);
   });
   it("drive the engine helpers", () => {
-    expect(RULES.patch).toBe(PATCH_0_5_5.patch);
+    expect(RULES.patch).toBe(PATCH_1_0_0.patch);
     expect(orbVariants("exalt").map((v) => v.min)).toEqual([0, 35, 50]);
     expect(minModLevelOf("aug_perfect")).toBe(70);
     expect(itemNameOfStep("chaos_greater")).toBe("Greater Chaos Orb");
@@ -57,7 +57,7 @@ describe("1.0.0 rules (official notes)", () => {
       expect(canFracture(rare(4, 1))).toBe(false);
       expect(canFracture(rare(5, 1))).toBe(true);
     } finally {
-      useRules(PATCH_0_5_5);
+      useRules(PATCH_1_0_0);
     }
   });
   it("Preserved Rib covers the new shield classes", () => {
@@ -65,7 +65,30 @@ describe("1.0.0 rules (official notes)", () => {
       useRules(PATCH_1_0_0);
       for (const c of ["Tower Shield", "Crest Shield", "Targe", "Buckler"]) expect(boneFor(c)).toBe("bone_rib");
     } finally {
-      useRules(PATCH_0_5_5);
+      useRules(PATCH_1_0_0);
     }
+  });
+});
+
+import { applyInterim1_0 } from "../src/engine/interim1_0";
+describe("interim 1.0 data patch (until 1.0 game data is published)", () => {
+  const raw = JSON.parse(readFileSync("data/generated/engine-data.json", "utf8")) as EngineData;
+  const patched = new GameData(applyInterim1_0(raw));
+  const on = (cls: string, re: RegExp) => {
+    const base = patched.raw.bases.find((b) => b.itemClass === cls)!;
+    return patched.raw.mods.filter((m) => m.domain === "item" && re.test(m.text) && GameData.spawnsOn(m, base));
+  };
+  it("removes gloves crit damage and jewel crit chance", () => {
+    expect(on("Gloves", /Critical Damage Bonus/)).toHaveLength(0);
+    expect(on("Jewel", /increased \[Critical\|Critical Hit\] Chance$/)).toHaveLength(0);
+  });
+  it("moves wand +levels to prefixes, capped at +3 (all spells)", () => {
+    const lv = on("Wand", /Level of all \[Spell\|Spell\] Skills/);
+    expect(lv.length).toBeGreaterThan(0);
+    expect(lv.every((m) => m.side === "prefix")).toBe(true);
+    expect(Math.max(...lv.map((m) => m.stats[0]!.max))).toBe(3);
+  });
+  it("keeps amulet +levels as suffixes", () => {
+    expect(on("Amulet", /Level of all \[Spell\|Spell\] Skills/).every((m) => m.side === "suffix")).toBe(true);
   });
 });

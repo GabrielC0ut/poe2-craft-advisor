@@ -1,4 +1,6 @@
 import type { BaseItem, EngineData, GuaranteedCraft, ModDef, Side } from "./types";
+import { RULES } from "./rules";
+import { applyInterim1_0, needsInterim1_0 } from "./interim1_0";
 
 /** Indexed view over EngineData with cached per-base lookups. */
 export class GameData {
@@ -14,6 +16,8 @@ export class GameData {
   private weightAdjust = new Map<string, number>();
 
   constructor(raw: EngineData) {
+    // 1.0 rules on 0.5.5 data: apply the exact mod changes from the notes until 1.0 data is out.
+    if (RULES.patch === "1.0.0" && needsInterim1_0(raw)) raw = applyInterim1_0(raw);
     this.raw = raw;
     for (const m of raw.mods) this.modsById.set(m.id, m);
     for (const b of raw.bases) {

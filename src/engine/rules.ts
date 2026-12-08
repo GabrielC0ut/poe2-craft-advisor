@@ -183,6 +183,7 @@ export const PATCH_1_0_0: RuleSet = {
   patch: "1.0.0",
   bones: {
     ...PATCH_0_5_5.bones,
+    // "Shield" kept until the 1.0 data renames the class.
     bone_rib: [...PATCH_0_5_5.bones.bone_rib, "Tower Shield", "Crest Shield", "Targe"],
   },
   limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
@@ -192,10 +193,10 @@ export const PATCH_1_0_0: RuleSet = {
 export const RULE_SETS: RuleSet[] = [PATCH_0_5_5, PATCH_1_0_0];
 
 /**
- * Patch the engine uses. Must match the game data in data/generated (refreshed with `npm run data`).
- * Switch to "1.0.0" on release day, after the data refresh (docs/UPDATING_FOR_A_PATCH.md).
+ * Patch the engine uses. With older game data, src/engine/interim1_0.ts patches it until
+ * `npm run data` brings the real 1.0 data (docs/research/PATCH_1_0_0_CHANGES.md).
  */
-export const GAME_PATCH = "0.5.5";
+export const GAME_PATCH = "1.0.0";
 
 /** The rule set the engine uses. */
 export let RULES: RuleSet = RULE_SETS.find((r) => r.patch === GAME_PATCH)!;

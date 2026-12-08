@@ -170,10 +170,10 @@ describe("price-aware choices", () => {
   });
 });
 
-import { RECIPES, recipeToTarget } from "../src/engine/recipes";
+import { RECIPES, activeRecipes as liveRecipes, recipeToTarget } from "../src/engine/recipes";
 describe("recipe library", () => {
   it("every recipe resolves to a target on its base", () => {
-    for (const r of RECIPES) {
+    for (const r of liveRecipes()) {
       const { target, unmatched } = recipeToTarget(data, r);
       expect(target, r.id).not.toBeNull();
       expect(unmatched, `${r.id}: ${unmatched.join(", ")}`).toEqual([]);
@@ -334,7 +334,7 @@ describe("impossible targets", () => {
     const low = { ...target([life]), itemLevel: 10 };
     low.mods = low.mods.map((m) => ({ ...m, maxTier: 1 }));
     expect(validateTarget(data, base, low).some((p) => p.startsWith("ilvl_too_low"))).toBe(true);
-    for (const r of RECIPES) {
+    for (const r of liveRecipes()) {
       const rt = recipeToTarget(data, r).target!;
       expect(validateTarget(data, data.basesById.get(rt.baseId)!, rt), r.id).toEqual([]);
     }
@@ -403,7 +403,7 @@ describe("recipes per patch", () => {
       setRules(P055);
       expect(activeRecipes().some((r) => r.id === "JL-crit-jewel")).toBe(true);
     } finally {
-      setRules(P055);
+      setRules(P100);
     }
   });
 });

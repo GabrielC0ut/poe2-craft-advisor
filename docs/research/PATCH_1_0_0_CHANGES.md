@@ -1,7 +1,9 @@
 # 1.0.0 crafting changes
 
 Source: official patch notes, https://pathofexile2.com/community/post/683 (Dec 8 2026). Only this source is used.
-**Status: prepared, not active.** `GAME_PATCH` in `src/engine/rules.ts` stays `"0.5.5"` until 1.0 game data is out.
+**Status: active.** `GAME_PATCH = "1.0.0"`. Until RePoE/poe2db publish 1.0 data, `src/engine/interim1_0.ts` patches
+the 0.5.5 data with the exact changes from the notes (removed mods; caster +levels as prefixes with the new caps).
+Settings shows the game data as `0.5.5.10+1.0-interim` while this is in use.
 
 ## Done in code (turns on with the switch)
 
@@ -39,6 +41,6 @@ Source: official patch notes, https://pathofexile2.com/community/post/683 (Dec 8
 1. Wait for 1.0 data: RePoE (`repoe-fork.github.io/poe2/version.txt`, 0.5.5.1 on Dec 8) and poe2db.
 2. Data scripts: new weapon classes; Tower_Shields / Crest_Shields / Targes instead of `Shields_str*`.
 3. `npm run data`.
-4. `src/engine/rules.ts`: `GAME_PATCH = "1.0.0"`.
+4. Check Settings shows a 1.0 game version (the interim patch switches itself off on 1.0 data).
 5. `npm test`; full recipe simulation; re-check retired recipes once caster values are final.
 6. Settings → new league. Push → CI release.

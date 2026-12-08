@@ -7,7 +7,7 @@ Source: official patch notes, https://pathofexile2.com/community/post/683 (Dec 8
 
 | Change | Where |
 |---|---|
-| Fracturing Orb: Rare with at least 4 **Fracturable** mods (was 4 mods); desecrated mods can't be Fractured | `PATCH_1_0_0.limits.fractureCountsSplittableOnly`, `canFracture()`; the 0.5.5 desecrate-to-fracture trick is off in 1.0 |
+| Fracturing Orb: Rare with at least 4 **Fracturable** mods (was 4 mods); desecrated mods can't be Fractured | `PATCH_1_0_0.limits.fractureCountsSplittableOnly`, `canFracture()` |
 | Shields split into Tower Shields / Crest Shields / Targes (+ Bucklers) | `PATCH_1_0_0.bones.bone_rib` |
 | Crit Hit Chance mods no longer roll on jewels | `JL-crit-jewel` retired |
 | Weapon/skill-type crit damage bonus no longer on jewels | `BT-spell-jewel` retired |

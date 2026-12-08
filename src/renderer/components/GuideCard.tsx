@@ -147,8 +147,7 @@ export function GuideCard({ advice, target, prices, sell }: { advice: Advice; ta
 
       {advice.protect && (
         <p className="protect small">
-          <b>{t("guide.protect")}</b> {advice.protect.viaDesecrate && <>{t("guide.protectDesecrate").replace("{bone}", stepItemName(advice.protect.viaDesecrate) ?? "")} </>}
-          {t("guide.protectText").replace("{odds}", oneIn(advice.protect.chance))}
+          <b>{t("guide.protect")}</b> {t("guide.protectText").replace("{odds}", oneIn(advice.protect.chance))}
         </p>
       )}
 

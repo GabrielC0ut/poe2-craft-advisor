@@ -8,7 +8,7 @@ import { catalystOf } from "./prices";
  * the guide uses (docs/CRAFTING_RULES.md); unknown odds use the same assumptions, so
  * results are estimates.
  */
-import { advise, desecrateToFracture, type AdviseOptions, type StepItem } from "./advisor";
+import { advise, type AdviseOptions, type StepItem } from "./advisor";
 import { GameData } from "./data";
 import { buildPool, type AddAction } from "./pool";
 import { costOfSteps, type PriceSnapshot } from "./prices";
@@ -272,19 +272,6 @@ export function simulateRoute(
       }
       // Fracture strategy: lock a wanted mod as soon as fracturing is likely to hit one
       // (rare, 4+ mods, at least half of the visible ones wanted). A wrong lock ruins the base.
-      // 0.5.5 trick: 3 good mods + a desecrated (unrevealed) filler reach the 4-mod minimum and the
-      // filler is never chosen. Not possible in 1.0 (only splittable mods count).
-      if (strategy.options.fracture && !item.explicits.some((m) => m.fractured)) {
-        const visibleNow = item.explicits.filter((m) => !m.unrevealed && !m.desecrated);
-        const wantedNow = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && visibleNow.includes(p.itemMod)).length;
-        const bone = wantedNow >= RULES.limits.fractureMinMods - 1 && wantedNow === visibleNow.length ? desecrateToFracture(base, item) : undefined;
-        if (bone) {
-          const side = item.explicits.filter((m) => m.side === "prefix").length < base.maxPrefixes ? "prefix" : "suffix";
-          spent += stepCost([{ key: bone, omens: [] }]);
-          actions++;
-          item = { ...item, explicits: [...item.explicits, { modId: null, side, name: null, tier: null, tags: [], lines: [], values: [], fractured: false, desecrated: true, crafted: false, unrevealed: true }] };
-        }
-      }
       if (strategy.options.fracture && canFracture(item)) {
         // Eligible for the fracture draw: revealed normal or crafted mods. Desecrated (bone) and
         // unrevealed mods count toward the 4-mod minimum but are never chosen (reported, §1 of the audit).

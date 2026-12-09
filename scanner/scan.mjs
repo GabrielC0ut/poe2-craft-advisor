@@ -10,7 +10,15 @@ const headers = {"User-Agent": "PoE2CraftAdvisor/1.0 (+https://github.com/Gabrie
 const root = "https://poe.ninja/poe2/api/economy/";
 const leagueList = await fetch(root + "leagues", {headers, signal: AbortSignal.timeout(30000)});
 if (!leagueList.ok) throw Error("League discovery failed: " + leagueList.status);
-const league = currentTradeLeague(await leagueList.json());
+let league;
+try {
+  league = currentTradeLeague(await leagueList.json());
+} catch (error) {
+  // Between leagues (e.g. before 1.0 launches) poe.ninja lists only permanent leagues:
+  // keep the last snapshot and skip this run instead of failing every hour.
+  console.log("Skipped: " + error.message);
+  process.exit(0);
+}
 const slug = name => name.toLowerCase().replace(/['’]/g, "").replaceAll(" ", "-");
 const output = resolve(process.argv[2] || "snapshots");
 const prices = new Map();

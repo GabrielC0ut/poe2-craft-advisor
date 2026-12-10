@@ -270,6 +270,17 @@ describe("route simulator", () => {
     expect(out.explicits).toHaveLength(1);
     expect(out.explicits[0]!.side).toBe("suffix");
   });
+  it("a bone with Dextral Necromancy on a full item replaces a suffix (XTheFarmerX beginner guide)", () => {
+    const base = data.findBase(BASE)!;
+    const full = item("Rare", [topMod("prefix", "maximum Life"), topMod("prefix", "maximum Mana"), topMod("prefix", "to maximum [EnergyShield"),
+      topMod("suffix", "Fire Resistance"), topMod("suffix", "Cold Resistance"), topMod("suffix", "Lightning Resistance")]);
+    for (let seed = 1; seed <= 10; seed++) {
+      const out = applyStep(data, base, full, { key: "bone_rib", omens: ["Omen of Dextral Necromancy"] }, target([]), rng(seed))!;
+      expect(out.explicits.filter((m) => m.side === "prefix")).toHaveLength(3);
+      expect(out.explicits.filter((m) => m.side === "suffix")).toHaveLength(3);
+      expect(out.explicits.some((m) => m.desecrated && m.side === "suffix")).toBe(true);
+    }
+  });
 });
 
 import { observeStep, learnFrom } from "../src/engine/learn";

@@ -136,10 +136,14 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   if (key.startsWith("bone_")) {
     // Desecrate + reveal: three options from the desecrated pool on that side; pick a wanted one.
     // Abyssal Echoes rerolls the three options once. Option weights are unknown: equal draw.
-    const dSide = side ?? (r() < 0.5 ? "prefix" : "suffix");
+    // Lands on an open slot; on a full side it replaces a random mod of that side. A Necromancy
+    // omen picks the side (on a full item it replaces a mod of that side).
+    const count = (sd: string) => item.explicits.filter((m) => m.side === sd).length;
+    const open = (sd: "prefix" | "suffix") => count(sd) < (sd === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+    const dSide: "prefix" | "suffix" =
+      side ?? (open("prefix") && !open("suffix") ? "prefix" : open("suffix") && !open("prefix") ? "suffix" : r() < 0.5 ? "prefix" : "suffix");
     let it = item;
-    const full = it.explicits.length >= base.maxPrefixes + base.maxSuffixes;
-    if (full) it = removeRandom(it, r, () => true);
+    if (!open(dSide)) it = removeRandom(it, r, (m) => m.side === dSide);
     const wantedFamilies = new Set(target.mods.map((m) => m.family));
     const offer = () => {
       const opts: ModDef[] = [];

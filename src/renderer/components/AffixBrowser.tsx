@@ -29,7 +29,7 @@ export function AffixBrowser() {
       <p className="muted small">{t("browser.hint")}</p>
       <BasePicker idPrefix="browse" baseId={baseId} onBase={setBaseId} ilvl={ilvl} onIlvl={setIlvl} />
       <ActionPicker value={choice} onChange={setChoice} filter={(p) => p.needs === "Rare"} />
-      <PoolView pool={pool} />
+      <PoolView pool={pool} base={base} />
     </div>
   );
 }

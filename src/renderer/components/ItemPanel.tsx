@@ -155,7 +155,7 @@ export function ItemPanel({ mode = "craft" }: { mode?: "craft" | "price" }) {
         <section className="card">
           <h3>{t("pool.title")}</h3>
           <ActionPicker value={choice} onChange={setChoice} />
-          <PoolView pool={pool} />
+          <PoolView pool={pool} base={base} />
         </section>
       )}
       </div>

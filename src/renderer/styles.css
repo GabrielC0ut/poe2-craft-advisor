@@ -379,3 +379,18 @@ nav button { white-space: nowrap; flex: none; }
 .ov-tabs { display: flex; gap: 2px; padding: 4px 10px 0; border-bottom: 1px solid var(--edge); background: var(--panel-2); }
 .ov-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--dim); padding: 4px 10px; cursor: pointer; font-size: 13px; }
 .ov-tabs button.on { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* Pool view: side split, filters, tags (inspired by planner-style mod tables) */
+.pool-split { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.pool-split-bar { display: flex; height: 6px; border-radius: 99px; overflow: hidden; background: #2d2419; }
+.pool-split-bar .prefix { background: var(--magic); }
+.pool-split-bar .suffix { background: var(--desecrated); }
+.txt-prefix { color: var(--magic); }
+.txt-suffix { color: var(--desecrated); }
+.pool-filters { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.pool-filters input { flex: 1 1 160px; min-width: 0; }
+.family-meta { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.mod-tag { font-size: 10.5px; padding: 1px 5px; border-radius: 3px; background: #2d2419; color: var(--dim); }
+.mod-tag.craft { background: #3a2f17; color: var(--gold); }
+.tiers th { padding: 3px 9px; font-size: 11px; font-weight: 600; color: var(--dim); text-align: left; }
+.tiers th.num { text-align: right; }

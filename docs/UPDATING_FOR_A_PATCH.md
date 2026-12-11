@@ -20,3 +20,11 @@ The crafting engine is split so a patch changes data and one rules file, not cod
 3. `npm test`. `tests/rules.test.ts` checks every rule set (tiers rising, names unique, catalyst tags exist on real mods,
    bone classes exist). Recipe tests show which recipes broke.
 4. Update `docs/CRAFTING_RULES.md` with the patch-note links, then recipes and their `idea` text.
+
+## 1.0 bridge (poe2db first, RePoE later)
+
+On launch day poe2db had the 1.0 mod lists before RePoE had 1.0 game data. `npm run data:build && npm run data:poe2db-1.0`
+rebuilds the 0.5.5 engine data and makes every poe2db page's pool match 1.0 (removed mods off, new tiers and
+values in, 1.0 weights). The raw rows are saved in `data/weights/poe2db-1_0.json` (`-- --offline` re-applies them).
+Not covered yet: new 1.0 bases (they come from RePoE) and the new shield classes (no poe2db mod table yet).
+When RePoE publishes 1.0, add the new classes to the scripts and run `npm run data`: the bridge switches itself off.

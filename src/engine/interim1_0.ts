@@ -29,7 +29,8 @@ const DESECRATED_REMOVED = new Set(["BleedChanceIncrease", "IncisionChance", "Hy
 const LEVEL_CAP: Record<string, [number, number]> = { wand: [3, 4], staff: [4, 5], focus: [1, 1] };
 
 export function needsInterim1_0(raw: EngineData): boolean {
-  return raw.gameVersion.startsWith("0.");
+  // "+poe2db-1.0": data already bridged to the 1.0 mod lists by scripts/apply-poe2db-1_0.ts.
+  return raw.gameVersion.startsWith("0.") && !raw.gameVersion.includes("+poe2db-1.0");
 }
 
 export function applyInterim1_0(raw: EngineData): EngineData {

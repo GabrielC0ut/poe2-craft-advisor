@@ -10,6 +10,7 @@
     "data:repoe": "tsx scripts/fetch-repoe.ts",
     "data:weights": "tsx scripts/fetch-weights.ts",
     "data:build": "tsx scripts/build-engine-data.ts",
+    "data:poe2db-1.0": "tsx scripts/apply-poe2db-1_0.ts",
     "data": "npm run data:repoe && npm run data:weights && npm run data:build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

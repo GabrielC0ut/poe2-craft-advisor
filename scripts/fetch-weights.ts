@@ -8,13 +8,14 @@
  *
  * Output: data/weights/poe2db.json
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const ARMOUR_SUBTYPES = ["str", "dex", "int", "str_dex", "str_int", "dex_int", "str_dex_int"];
 const ARMOUR_CLASSES = ["Body_Armours", "Helmets", "Gloves", "Boots"];
 const SHIELD_SUBTYPES = ["str", "str_dex", "str_int"];
 const PLAIN_PAGES = [
   "Amulets", "Rings", "Belts", "Quivers", "Foci", "Bucklers", "Charms", "Life_Flasks", "Mana_Flasks",
+  "Tower_Shields", "Crest_Shields", "Targes", // 1.0 shield classes (old Shields_* pages are skipped when gone)
   "Bows", "Crossbows", "Wands", "Staves", "Quarterstaves", "Sceptres", "Spears", "Talismans", "Flails",
   "Claws", "Daggers", "One_Hand_Maces", "Two_Hand_Maces", "One_Hand_Swords", "Two_Hand_Swords",
   "One_Hand_Axes", "Two_Hand_Axes",
@@ -28,7 +29,7 @@ export const POE2DB_PAGES: string[] = [
 ];
 
 const SECTIONS = ["normal", "desecrated", "corrupted"] as const;
-const UA = "poe2-craft-advisor/0.1 (non-commercial fan tool; github.com/GabrielC0ut/poe2-craft-advisor)";
+export const UA = "poe2-craft-advisor/0.1 (non-commercial fan tool; github.com/GabrielC0ut/poe2-craft-advisor)";
 
 interface GuaranteedCraft {
   item: string; // e.g. "Greater Essence of Sorcery", "Celestial Alloy", "Potent Liquid Contempt"
@@ -47,7 +48,7 @@ interface PageWeights {
   crafts: GuaranteedCraft[];
 }
 
-function extractModsView(html: string): any | null {
+export function extractModsView(html: string): any | null {
   const marker = "new ModsView(";
   const i = html.indexOf(marker);
   if (i < 0) return null;
@@ -80,10 +81,63 @@ function modIdFromHover(hover: unknown): string | null {
   return m ? decodeURIComponent(m[1]!) : null;
 }
 
+/**
+ * Since the 1.0 update poe2db hides mod ids (hover links are encrypted and essence rows lost
+ * their Code), so rows are matched to RePoE mods by side + required level + text (+ affix name).
+ */
+export function normText(t: string): string {
+  return t
+    .replace(/<br\s*\/?>|\n/gi, " / ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\[([^\]|]+)\|([^\]]+)\]/g, "$2")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .replace(/[—–]/g, "-")
+    .replace(/[+-]?\(?\d+(\.\d+)?(\s*-\s*\d+(\.\d+)?)?\)?/g, "#")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+export class RepoeIndex {
+  private byKey = new Map<string, string[]>();
+  constructor(mods: Record<string, any>) {
+    for (const [id, m] of Object.entries(mods)) {
+      if (m.generation_type !== "prefix" && m.generation_type !== "suffix") continue;
+      const k = `${m.generation_type}|${m.required_level}|${normText(String(m.text ?? ""))}`;
+      const list = this.byKey.get(k) ?? [];
+      list.push(id);
+      this.byKey.set(k, list);
+      const kn = `${k}|${m.name ?? ""}`;
+      this.byKey.set(kn, [...(this.byKey.get(kn) ?? []), id]);
+    }
+  }
+  /** Best RePoE id for a poe2db row, or null when it can't be told apart. */
+  find(side: "prefix" | "suffix", level: number, text: string, name?: string, domain?: string, mods?: Record<string, any>): string | null {
+    return this.findAll(side, level, text, name, domain, mods)[0] ?? null;
+  }
+
+  /** All candidate RePoE ids, best first (e.g. local and global Attack Speed share their text). */
+  findAll(side: "prefix" | "suffix", level: number, text: string, name?: string, domain?: string, mods?: Record<string, any>): string[] {
+    const k = `${side}|${level}|${normText(text)}`;
+    let ids = (name && this.byKey.get(`${k}|${name}`)) || this.byKey.get(k) || [];
+    if (ids.length > 1 && domain && mods) {
+      const d = ids.filter((id) => mods[id]?.domain === domain);
+      if (d.length) ids = d;
+    }
+    return ids;
+  }
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   const out: Record<string, PageWeights> = {};
+  const repoeMods: Record<string, any> = existsSync("data/repoe/mods.min.json")
+    ? JSON.parse(readFileSync("data/repoe/mods.min.json", "utf8"))
+    : {};
+  const index = new RepoeIndex(repoeMods);
+  let matched = 0;
+  let unmatched = 0;
   for (const page of POE2DB_PAGES) {
     const res = await fetch(`https://poe2db.tw/us/${page}`, { headers: { "User-Agent": UA } });
     if (!res.ok) {
@@ -102,11 +156,13 @@ async function main() {
       const rows: any[] = Array.isArray(view[section]) ? view[section] : [];
       for (const row of rows) {
         const item = String(row.Name ?? "").replace(/<[^>]+>/g, "").trim();
-        if (!item || !row.Code) continue;
+        const sideName = String(row.ModGenerationTypeID) === "1" ? "prefix" : "suffix";
+        const code = row.Code ? String(row.Code) : index.find(sideName, Number(row.Level) || 1, String(row.str ?? ""), undefined, "item", repoeMods);
+        if (!item || !code) continue;
         const kind = row.IsAlloy ? "alloy" : section === "liquid" ? "liquid" : section === "perfect_essence" ? "perfect_essence" : "essence";
         pw.crafts.push({
           item,
-          modId: String(row.Code),
+          modId: code,
           side: String(row.ModGenerationTypeID) === "1" ? "prefix" : "suffix",
           level: Number(row.Level) || 1,
           removes: !!row.Removes || kind !== "essence",
@@ -118,7 +174,14 @@ async function main() {
       const rows: any[] = Array.isArray(view[section]) ? view[section] : [];
       pw.sections[section] = rows.length;
       for (const row of rows) {
-        const id = modIdFromHover(row.hover);
+        const side = String(row.ModGenerationTypeID) === "1" ? "prefix" : "suffix";
+        const domain = section === "desecrated" ? "desecrated" : "item";
+        let id = modIdFromHover(row.hover);
+        if (!id) {
+          id = index.find(side, Number(row.Level) || 1, String(row.str ?? ""), String(row.Name ?? ""), domain, repoeMods);
+          if (id) matched++;
+          else unmatched++;
+        }
         const w = Number(row.DropChance);
         if (id && Number.isFinite(w)) pw.weights[id] = w;
       }
@@ -127,6 +190,7 @@ async function main() {
     console.log(`${page}: ${Object.keys(pw.weights).length} weights, ${pw.crafts.length} guaranteed crafts`);
     await sleep(1000); // be polite
   }
+  if (matched || unmatched) console.log(`matched ${matched} rows by text, ${unmatched} not found in RePoE`);
   mkdirSync("data/weights", { recursive: true });
   writeFileSync(
     "data/weights/poe2db.json",

@@ -1,9 +1,9 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "unknown",
-  "checked": "2026-12-11T22:00:22.004Z",
+  "checked": "2026-12-11T23:00:22.592Z",
   "rows": [],
-  "previousCheck": "2026-12-11T21:00:24.532Z",
+  "previousCheck": "2026-12-11T22:00:22.004Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -131,7 +131,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-11T22:00:22.004Z",
+    "observedAt": "2026-12-11T23:00:22.592Z",
     "status": "unavailable"
   },
   "candidates": []

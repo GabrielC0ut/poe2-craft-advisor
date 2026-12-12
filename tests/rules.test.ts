@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { PATCH_0_5_5, PATCH_1_0_0, RULE_SETS, RULES, canFracture, useRules, allStepNames, boneFor, itemNameOfStep, minModLevelOf, orbVariants, sideOmen, type RuleSet } from "../src/engine/rules";
+import { PATCH_0_5_5, PATCH_1_0_0, RULE_SETS, RULES, canFracture, canForgemark, forgemarkItem, forgemarkTierOf, useRules, allStepNames, boneFor, itemNameOfStep, minModLevelOf, orbVariants, sideOmen, type RuleSet } from "../src/engine/rules";
 import { GameData } from "../src/engine/data";
 import type { EngineData } from "../src/engine/types";
 
@@ -64,6 +64,30 @@ describe("1.0.0 rules (official notes)", () => {
     try {
       useRules(PATCH_1_0_0);
       for (const c of ["TowerShield", "CrestShield", "Targe", "Buckler"]) expect(boneFor(c)).toBe("bone_rib");
+    } finally {
+      useRules(PATCH_1_0_0);
+    }
+  });
+  it("Forgemarks: item per slot group and tier, blocked by a fractured mod, absent in 0.5.5", () => {
+    try {
+      useRules(PATCH_1_0_0);
+      expect(forgemarkItem("Bow", "perfect")).toBe("Sovereign Iron");
+      expect(forgemarkItem("Quiver", "normal")).toBe("Crimson Iron");
+      expect(forgemarkItem("Belt", "greater")).toBe("Incurable Hide");
+      expect(forgemarkItem("Targe", "normal")).toBe("Scarlet Hide");
+      expect(forgemarkItem("Ring", "perfect")).toBe("Eternal Gold");
+      expect(forgemarkItem("Jewel", "normal")).toBeNull();
+      expect(forgemarkTierOf("mark:Auric Gold")).toBe("greater");
+      expect(minModLevelOf("mark:Undying Hide")).toBe(50);
+      expect(minModLevelOf("mark:Scarlet Hide")).toBeUndefined();
+      expect(itemNameOfStep("mark:Sanguine Iron")).toBe("Sanguine Iron");
+      const it = rare(4, 0) as { explicits: ReturnType<typeof mod>[] };
+      expect(canForgemark(it as never)).toBe(true);
+      it.explicits[0] = { ...it.explicits[0]!, fractured: true };
+      expect(canForgemark(it as never)).toBe(false);
+      useRules(PATCH_0_5_5);
+      expect(forgemarkItem("Bow", "normal")).toBeNull();
+      expect(canForgemark(rare(4, 0))).toBe(false);
     } finally {
       useRules(PATCH_1_0_0);
     }

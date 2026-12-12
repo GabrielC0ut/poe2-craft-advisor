@@ -23,7 +23,7 @@ const slug = name => name.toLowerCase().replace(/['’]/g, "").replaceAll(" ", "
 const output = resolve(process.argv[2] || "snapshots");
 const prices = new Map();
 let unit;
-for (const type of ["Currency", "Abyss", "Ritual", "Essences", "Runes", "Verisium", "Expedition", "Delirium", "Breach"]) {
+for (const type of ["Currency", "Abyss", "Ritual", "Essences", "Runes", "Verisium", "Expedition", "Delirium", "Breach", "Conquerors"]) {
   const url = new URL("exchange/current/overview", root);
   url.search = new URLSearchParams({league, type}).toString();
   const response = await fetch(url, {headers, signal: AbortSignal.timeout(30000)});

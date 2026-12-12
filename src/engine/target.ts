@@ -168,7 +168,7 @@ export function validateTarget(data: GameData, base: BaseItem, target: Target): 
   // Crafted-only mods (essences, alloys...): 1 per item, 2 with Astrid's Creativity.
   const craftedOnly = target.mods.filter((m) => !m.family.startsWith("desecrated|") && !ladders.has(m.family)).length;
   if (craftedOnly > RULES.limits.craftedWithExtraSocket) problems.push("too_many_crafted");
-  // An item can carry only one fractured mod.
-  if (target.mods.filter((m) => m.start === "fractured").length > RULES.limits.fracturedPerItem) problems.push("one_fracture");
+  // A Fracturing Orb makes one fractured mod; 1.0 Forgemarks can make several (any number per item).
+  if (!RULES.forgemark && target.mods.filter((m) => m.start === "fractured").length > RULES.limits.fracturedPerItem) problems.push("one_fracture");
   return problems;
 }

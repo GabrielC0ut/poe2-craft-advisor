@@ -17,6 +17,8 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 | Weapon/skill-type crit damage bonus no longer on jewels | `BT-spell-jewel` retired |
 | Staff/wand/focus +levels become **prefixes** (staff +4 all / +5 tag, wand +3 / +4, focus +1); spell damage prefixes become "more damage" (values not final); more caster suffixes coming | `BT-plus-levels-wand`, `CW-wand-crit-cast` retired until values are final |
 | Essence of the Breach: +20% max quality is now a **Fractured** mod | `MB-caster-ring` retired until checked (ring already has fractured cast speed) |
+| League crafting: **Forgemarks** replace a mod of your choice; Reforging turns every mark into a random **Fractured** mod of that side (Greater min level 35, Perfect 50). Any number per item, not on an item that already has a Fractured mod | `PATCH_1_0_0.forgemark`, `forgemarkItem()`, `canForgemark()`; advisor option in `bestRemoval` (miss priced as losing the base); simulator steps `mark:<item>` + `reforge`; target check allows several fractured mods |
+| Forgemark prices: poe.ninja category "Conquerors" | `src/main/priceFetch.ts`, `scanner/scan.mjs` (empty on Dec 12: counted at the unknown-item estimate) |
 
 ## Handled by the data refresh (`npm run data`)
 
@@ -35,7 +37,11 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 
 - Fluxes (Chilling / Blazing / Crackling / Void) transform 1 random mod.
 - Ancient (Potent) Liquid Contempt +1 prefix/suffix on jewels now count as Fractured.
-- League: castle treasuries drop a material that reforges gear, replacing unwanted mods with random Fractured mods.
+- Forgemark items: weapon/quiver Crimson Iron / Sanguine Iron / Sovereign Iron; armour/belt Scarlet Hide / Incurable Hide /
+  Undying Hide; amulet/ring Vermilion Gold / Auric Gold / Eternal Gold. Not modelled: jewels (Raw Bloodstone),
+  **Bloodmarks** (Bloodvials: one per item, replace a suffix, reveal into exclusive "Bloodforged" mods),
+  **Upgrading Forgemarks** (Crimson Copper / Leather / Silver: tier +1, item level ≤ 35).
+- Quality cap 50% (was 40%): the engine only plans 20% quality, unaffected.
 - New classes (Duelist, Shadow): add their weapon classes/pages to the data scripts when the data is out.
 
 ## Release-day checklist

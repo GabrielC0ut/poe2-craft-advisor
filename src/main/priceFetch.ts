@@ -1,7 +1,7 @@
 /** Pure fetch helpers for poe.ninja PoE2 prices (no Electron imports, testable in Node). */
 import type { PriceSnapshot } from "../engine/prices";
 
-const TYPES = ["Currency", "Essences", "Ritual", "Abyss", "Breach", "Fragments", "Verisium", "Delirium", "Runes"];
+const TYPES = ["Currency", "Essences", "Ritual", "Abyss", "Breach", "Fragments", "Verisium", "Delirium", "Runes", "Conquerors"];
 const UA = "poe2-craft-advisor/0.1 (fan tool; github.com/GabrielC0ut/poe2-craft-advisor)";
 export async function fetchLeagues(): Promise<string[]> {
   const res = await fetch("https://poe.ninja/poe2/api/economy/leagues", { headers: { "User-Agent": UA } });

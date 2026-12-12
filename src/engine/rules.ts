@@ -72,6 +72,24 @@ export interface RuleSet {
   };
   /** Price assumed for an item the price feed doesn't list (shown to the player). */
   unknownItemDivine: number;
+  /**
+   * 1.0 Forgemarks (Conquerors of Wraeclast), null before 1.0. A Forgemark replaces a modifier of
+   * your choice; Reforging the item at the Reforging Bench turns every Forgemark into a new
+   * Fractured modifier from the item's normal pool (same side). Any number per item, but not on
+   * an item that already has a Fractured modifier.
+   */
+  forgemark: ForgemarkRules | null;
+}
+
+export type ForgemarkTier = "normal" | "greater" | "perfect";
+
+export interface ForgemarkRules {
+  /** Minimum modifier level of the revealed mod per tier. */
+  minModLevel: Record<ForgemarkTier, number>;
+  /** Item names per item-class group; `classes` null = every class not listed elsewhere (weapons). */
+  items: Array<{ classes: string[] | null; names: Record<ForgemarkTier, string> }>;
+  /** Item classes Forgemarks don't apply to (no Forgemark item for them yet). */
+  excludedClasses: string[];
 }
 
 /** Path of Exile 2, patch 0.5.5 (Forbidden Rites). Sources: docs/CRAFTING_RULES.md, docs/research/gpt/. */
@@ -106,6 +124,7 @@ export const PATCH_0_5_5: RuleSet = {
   },
   steps: {
     fracture: "Fracturing Orb",
+    reforge: null,
     annul: "Orb of Annulment",
     alch: "Orb of Alchemy",
     scrap: "Armourer's Scrap",
@@ -167,6 +186,7 @@ export const PATCH_0_5_5: RuleSet = {
     fractureCountsSplittableOnly: false,
   },
   unknownItemDivine: 0.1,
+  forgemark: null,
 };
 
 /**
@@ -176,7 +196,14 @@ export const PATCH_0_5_5: RuleSet = {
  *  - Fracturing Orb: Rare with at least 4 modifiers that can be Split (desecrated cannot).
  *  - Shields split into Tower Shields / Crest Shields / Targes (Bucklers stay): Preserved Rib still applies.
  *  - Essence of the Breach: +20% maximum quality is now a Fractured modifier (data, not a rule here).
+ *  - Quality cap 50% (was 40%); the engine only uses 20% (Armourer's Scrap / catalysts), so no rule here.
+ *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random mod: not modelled (the advisor never suggests them).
+ *  - Ancient Liquid Contempt's +1 prefix/suffix jewel mods count as Fractured (data side).
+ *  - League mechanic: Forgemarks (see `forgemark`). Bloodmarks (one per item, replace a suffix, reveal into
+ *    exclusive "Bloodforged" mods) and Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
  * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
+ * Sources for Forgemarks: poe2db Keywords + item pages (Crimson Iron: "Applies a Forgemark in place of a
+ * modifier of your choice on a Weapon or Quiver"), RePoE 1.0 ReforgedPrefix/ReforgedSuffix placeholder mods.
  */
 export const PATCH_1_0_0: RuleSet = {
   ...PATCH_0_5_5,
@@ -187,6 +214,20 @@ export const PATCH_1_0_0: RuleSet = {
     bone_rib: [...PATCH_0_5_5.bones.bone_rib.filter((c) => c !== "Shield"), "TowerShield", "CrestShield", "Targe"],
   },
   limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
+  forgemark: {
+    minModLevel: { normal: 0, greater: 35, perfect: 50 },
+    items: [
+      {
+        classes: ["Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Focus", "Belt"],
+        names: { normal: "Scarlet Hide", greater: "Incurable Hide", perfect: "Undying Hide" },
+      },
+      { classes: ["Amulet", "Ring"], names: { normal: "Vermilion Gold", greater: "Auric Gold", perfect: "Eternal Gold" } },
+      // "Weapon or Quiver": every other craftable class.
+      { classes: null, names: { normal: "Crimson Iron", greater: "Sanguine Iron", perfect: "Sovereign Iron" } },
+    ],
+    // Jewels use Raw Bloodstone (its exact behaviour is not documented yet).
+    excludedClasses: ["Jewel", "LifeFlask", "ManaFlask", "UtilityFlask"],
+  },
 };
 
 /** Known rule sets, oldest first. Add the next patch here. */
@@ -215,6 +256,10 @@ export function orbVariants(family: OrbFamily): Array<{ key: string; min: number
 
 /** Minimum modifier level for a step key (Greater/Perfect orbs), or undefined. */
 export function minModLevelOf(key: string): number | undefined {
+  if (key.startsWith("mark:")) {
+    const tier = forgemarkTierOf(key);
+    return (tier && RULES.forgemark?.minModLevel[tier]) || undefined;
+  }
   for (const tiers of Object.values(RULES.orbs)) {
     const t = tiers.find((x) => x.key === key);
     if (t) return t.minModLevel || undefined;
@@ -224,7 +269,7 @@ export function minModLevelOf(key: string): number | undefined {
 
 /** English item name for a step key, or null for actions such as "reveal". */
 export function itemNameOfStep(key: string): string | null {
-  if (key.startsWith("item:")) return key.slice(5);
+  if (key.startsWith("item:") || key.startsWith("mark:")) return key.slice(5);
   for (const tiers of Object.values(RULES.orbs)) {
     const t = tiers.find((x) => x.key === key);
     if (t) return t.name;
@@ -263,4 +308,37 @@ export function canFracture(item: ItemState): boolean {
     ? item.explicits.filter((m) => !m.desecrated && !m.unrevealed)
     : item.explicits;
   return counted.length >= RULES.limits.fractureMinMods;
+}
+
+// ---- Forgemarks (1.0) -------------------------------------------------------------------
+
+/** Forgemark item for an item class and tier, or null (no Forgemarks in this patch / class). */
+export function forgemarkItem(itemClass: string, tier: ForgemarkTier): string | null {
+  const f = RULES.forgemark;
+  if (!f || f.excludedClasses.includes(itemClass)) return null;
+  const g = f.items.find((x) => x.classes?.includes(itemClass)) ?? f.items.find((x) => x.classes === null);
+  return g?.names[tier] ?? null;
+}
+
+/** Step key for a Forgemark ("mark:<item name>"), or null. */
+export function forgemarkStep(itemClass: string, tier: ForgemarkTier): string | null {
+  const n = forgemarkItem(itemClass, tier);
+  return n ? `mark:${n}` : null;
+}
+
+/** Tier of a "mark:" step key. */
+export function forgemarkTierOf(key: string): ForgemarkTier | null {
+  const name = key.startsWith("mark:") ? key.slice(5) : key;
+  for (const g of RULES.forgemark?.items ?? []) {
+    for (const [tier, n] of Object.entries(g.names)) if (n === name) return tier as ForgemarkTier;
+  }
+  return null;
+}
+
+/** Can a Forgemark be applied (rarity magic/rare, no Fractured modifier yet)? */
+export function canForgemark(item: ItemState): boolean {
+  if (!RULES.forgemark || item.corrupted) return false;
+  if (item.rarity !== "Rare" && item.rarity !== "Magic") return false;
+  if (item.itemClass && RULES.forgemark.excludedClasses.includes(item.itemClass)) return false;
+  return !item.explicits.some((m) => m.fractured);
 }

@@ -93,9 +93,31 @@ describe("advisor", () => {
     const base = data.findBase(BASE)!;
     const wanted = ["maximum Life", "maximum Mana", "Rarity"].map((t) => topMod("prefix", t));
     const junk = familiesForBase(data, base, 82).filter((f) => f.side === "prefix" && f.label.includes("Accuracy"))[0]!.tiers[0]!.id;
-    const a = advise(data, item("Rare", [wanted[0]!, wanted[1]!, junk]), target(wanted));
+    const a = advise(data, item("Rare", [wanted[0]!, wanted[1]!, junk]), target(wanted), null, { forgemark: false });
     expect(a.why).toBe("remove_bad");
     expect(["annul", "chaos"]).toContain(a.steps[0]!.key);
+  });
+
+  it("1.0: Forgemarks the chosen junk mod, then Reforges it into a fractured mod of that side", () => {
+    const base = data.findBase(BASE)!;
+    const wanted = ["maximum Life", "maximum Mana", "Rarity"].map((t) => topMod("prefix", t));
+    const junk = familiesForBase(data, base, 82).filter((f) => f.side === "prefix" && f.label.includes("Accuracy"))[0]!.tiers[0]!.id;
+    const it = item("Rare", [wanted[0]!, wanted[1]!, junk]);
+    const a = advise(data, it, target(wanted));
+    expect(a.why).toBe("forgemark");
+    expect(a.steps[0]!.key).toMatch(/^mark:/);
+    expect(a.steps[0]!.on?.modId).toBe(junk);
+    expect(a.steps[1]!.key).toBe("reforge");
+    // Simulate: the junk mod is gone, a fractured prefix took its place, the wanted mods stay.
+    const r = rng(7);
+    let s = applyStep(data, base, it, a.steps[0]!, target(wanted), r)!;
+    expect(s.explicits.some((m) => m.unrevealed && m.side === "prefix")).toBe(true);
+    s = applyStep(data, base, s, a.steps[1]!, target(wanted), r)!;
+    expect(s.explicits.some((m) => m.modId === junk && !m.fractured)).toBe(false);
+    expect(s.explicits.filter((m) => m.fractured && m.side === "prefix")).toHaveLength(1);
+    expect(s.explicits.filter((m) => m.modId === wanted[0] || m.modId === wanted[1])).toHaveLength(2);
+    // No second Forgemark once the item has a fractured mod; none under 0.5.5 rules.
+    expect(advise(data, s, target(wanted)).steps.some((x) => x.key.startsWith("mark:"))).toBe(false);
   });
 
   it("replaces a low-tier target mod with a path whose chance is the real chance to hit", () => {
@@ -341,7 +363,10 @@ describe("impossible targets", () => {
     const fire = topMod("suffix", "Fire Resistance");
     const t = target([life, fire]);
     t.mods = t.mods.map((m) => ({ ...m, start: "fractured" as const }));
+    setRules(P055);
     expect(validateTarget(data, base, t)).toContain("one_fracture");
+    setRules(P100); // 1.0: Forgemarks reveal any number of fractured mods
+    expect(validateTarget(data, base, t)).not.toContain("one_fracture");
     const low = { ...target([life]), itemLevel: 10 };
     low.mods = low.mods.map((m) => ({ ...m, maxTier: 1 }));
     expect(validateTarget(data, base, low).some((p) => p.startsWith("ilvl_too_low"))).toBe(true);

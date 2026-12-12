@@ -488,6 +488,8 @@ function boneFor(base: BaseItem): string {
 /**
  * Divine counted for a Forgemark that reveals a wrong mod: the junk mod is Fractured (permanent), so the
  * base is lost. Without a base price this is a modest default so Forgemarks don't look free.
+ * Tested with live prices (Dec 12): pricing the miss as rebuilding the item's progress made the bow and
+ * ring routes 2-3× more expensive in the simulator (Forgemarks were dropped), so the small default stays.
  */
 const FORGEMARK_MISS_DIVINE = 0.5;
 

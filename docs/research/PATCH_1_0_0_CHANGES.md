@@ -20,7 +20,7 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 | League crafting: **Forgemarks** replace a mod of your choice; Reforging turns every mark into a random **Fractured** mod of that side (Greater min level 35, Perfect 50). Any number per item, not on an item that already has a Fractured mod | `PATCH_1_0_0.forgemark`, `forgemarkItem()`, `canForgemark()`; advisor option in `bestRemoval` (miss priced as losing the base); simulator steps `mark:<item>` + `reforge`; target check allows several fractured mods |
 | Forgemarks are **Rare-only**; jewels use **Raw Bloodstone** (normal Forgemark only) | `canForgemark()`, `PATCH_1_0_0.forgemark.items` |
 | Fluxes (Blazing / Chilling / Crackling / Void) transform **one random** fire/cold/lightning resistance mod into the equivalent tier of their element (before 1.0: every matching mod) | `src/engine/flux.ts`, `fluxTransformsAll`; advisor `fluxCandidates`, simulator steps `flux_*` |
-| Forgemark prices: poe.ninja category "Conquerors" | `src/main/priceFetch.ts`, `scanner/scan.mjs` (empty on Dec 12: counted at the unknown-item estimate) |
+| Forgemark prices: poe.ninja category "Forgemarks"; Fluxes are under "Expedition" | `src/main/priceFetch.ts`, `scanner/scan.mjs` (priced since Dec 12 evening) |
 
 ## Handled by the data refresh (`npm run data`)
 

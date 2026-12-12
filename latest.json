@@ -1,25 +1,30 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "exalted",
-  "checked": "2026-12-12T03:00:21.371Z",
+  "checked": "2026-12-12T04:00:21.345Z",
   "rows": [
     {
-      "name": "greater-regal-orb → 3 × regal-orb",
-      "cost": 1,
-      "margin": 0.3403999999999998
+      "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
+      "cost": 0.8462,
+      "margin": -0.7007599999999999
     },
     {
-      "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
-      "cost": 0.7778,
-      "margin": -0.61334
+      "name": "greater-regal-orb → 3 × regal-orb",
+      "cost": 2,
+      "margin": -0.7891999999999999
     },
     {
       "name": "greater-orb-of-augmentation → 3 × orb-of-augmentation",
-      "cost": 1.19,
-      "margin": -1.09589
+      "cost": 0.9493,
+      "margin": -0.86614
+    },
+    {
+      "name": "greater-exalted-orb → 3 × exalted-orb",
+      "cost": 8.67,
+      "margin": -5.67
     }
   ],
-  "previousCheck": "2026-12-12T02:00:25.250Z",
+  "previousCheck": "2026-12-12T03:00:21.371Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -52,8 +57,8 @@
         "regal-orb",
         "exalted-orb"
       ],
-      "cost": 1.4468,
-      "change": -0.01309999999999989,
+      "cost": 1.4036,
+      "change": -0.04320000000000013,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -147,7 +152,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-12T03:00:21.371Z",
+    "observedAt": "2026-12-12T04:00:21.345Z",
     "status": "unavailable"
   },
   "candidates": []

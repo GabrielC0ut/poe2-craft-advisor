@@ -1,9 +1,11 @@
 # 1.0.0 crafting changes
 
 Source: official patch notes, https://pathofexile2.com/community/post/683 (Dec 8 2026). Only this source is used.
-**Status: active.** `GAME_PATCH = "1.0.0"`. Until RePoE/poe2db publish 1.0 data, `src/engine/interim1_0.ts` patches
-the 0.5.5 data with the exact changes from the notes (removed mods; caster +levels as prefixes with the new caps).
-Settings shows the game data as `0.5.5.10+1.0-interim` while this is in use.
+**Status: on 1.0 game data.** RePoE 1.0.0.2.4 (Dec 12) + poe2db 1.0 weights. The interim patch and the poe2db bridge
+switch themselves off on 1.0 data. Settings shows the game data as `1.0.0.2.4`.
+Gaps: poe2db has no mod table yet for Tower Shields / Crest Shields / Targes (their odds use equal weights), and no
+str_dex_int armour pages (Grand / Golden bases). poe2db's gloves/armour/jewellery pages wrongly list the wand/staff
+ignite/freeze/shock suffixes; RePoE (game data) is followed.
 
 ## Done in code (turns on with the switch)
 

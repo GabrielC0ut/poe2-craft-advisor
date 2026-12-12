@@ -183,8 +183,8 @@ export const PATCH_1_0_0: RuleSet = {
   patch: "1.0.0",
   bones: {
     ...PATCH_0_5_5.bones,
-    // "Shield" kept until the 1.0 data renames the class.
-    bone_rib: [...PATCH_0_5_5.bones.bone_rib, "Tower Shield", "Crest Shield", "Targe"],
+    // 1.0 splits "Shield" into three item classes (RePoE names).
+    bone_rib: [...PATCH_0_5_5.bones.bone_rib.filter((c) => c !== "Shield"), "TowerShield", "CrestShield", "Targe"],
   },
   limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
 };

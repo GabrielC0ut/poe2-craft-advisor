@@ -1,50 +1,60 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "exalted",
-  "checked": "2026-12-12T07:00:32.458Z",
+  "checked": "2026-12-12T08:00:20.459Z",
   "rows": [
     {
       "name": "greater-chaos-orb → 3 × chaos-orb",
-      "cost": 4.68,
-      "margin": 1.9800000000000004
-    },
-    {
-      "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
-      "cost": 0.5873,
-      "margin": -0.4733900000000001
+      "cost": 4.85,
+      "margin": 1.9000000000000004
     },
     {
       "name": "greater-orb-of-augmentation → 3 × orb-of-augmentation",
-      "cost": 0.5698,
-      "margin": -0.50146
+      "cost": 0.4744,
+      "margin": -0.40542999999999996
+    },
+    {
+      "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
+      "cost": 0.5194,
+      "margin": -0.41011
     },
     {
       "name": "greater-regal-orb → 3 × regal-orb",
-      "cost": 2.24,
-      "margin": -1.2305000000000001
+      "cost": 1.99,
+      "margin": -1.063
     },
     {
       "name": "perfect-orb-of-transmutation → 3 × greater-orb-of-transmutation",
-      "cost": 3.5,
-      "margin": -1.7380999999999998
-    },
-    {
-      "name": "perfect-orb-of-augmentation → 3 × greater-orb-of-augmentation",
-      "cost": 5.74,
-      "margin": -4.0306
+      "cost": 2.87,
+      "margin": -1.3118000000000003
     },
     {
       "name": "greater-exalted-orb → 3 × exalted-orb",
-      "cost": 7.32,
-      "margin": -4.32
+      "cost": 6.54,
+      "margin": -3.54
+    },
+    {
+      "name": "perfect-orb-of-augmentation → 3 × greater-orb-of-augmentation",
+      "cost": 5.04,
+      "margin": -3.6168
+    },
+    {
+      "name": "perfect-regal-orb → 3 × greater-regal-orb",
+      "cost": 19,
+      "margin": -13.030000000000001
     },
     {
       "name": "perfect-exalted-orb → 3 × greater-exalted-orb",
-      "cost": 38.98,
-      "margin": -17.019999999999996
+      "cost": 41.02,
+      "margin": -21.400000000000002
+    },
+    {
+      "name": "perfect-chaos-orb → 3 × greater-chaos-orb",
+      "cost": 41.02,
+      "margin": -26.470000000000006
     }
   ],
-  "previousCheck": "2026-12-12T06:07:25.885Z",
+  "previousCheck": "2026-12-12T07:00:32.458Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -52,8 +62,8 @@
         "omen-of-putrefaction",
         "preserved-rib"
       ],
-      "cost": 26.68,
-      "change": -0.740000000000002,
+      "cost": 27.36,
+      "change": 0.6799999999999997,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -65,8 +75,8 @@
         "preserved-jawbone",
         "omen-of-the-liege"
       ],
-      "cost": 37.59,
-      "change": 3.6500000000000057,
+      "cost": 35.150000000000006,
+      "change": -2.4399999999999977,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -77,8 +87,8 @@
         "regal-orb",
         "exalted-orb"
       ],
-      "cost": 1.3365,
-      "change": -0.019400000000000084,
+      "cost": 1.309,
+      "change": -0.02750000000000008,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -93,8 +103,8 @@
         "greater-exalted-orb",
         "omen-of-greater-exaltation"
       ],
-      "cost": 69.36000000000001,
-      "change": 6.270000000000017,
+      "cost": 68.63,
+      "change": -0.7300000000000182,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -121,8 +131,8 @@
         "preserved-rib",
         "omen-of-abyssal-echoes"
       ],
-      "cost": 54.44,
-      "change": 10.019999999999996,
+      "cost": 57.69,
+      "change": 3.25,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -134,8 +144,8 @@
         "greater-exalted-orb",
         "omen-of-dextral-exaltation"
       ],
-      "cost": 22.05,
-      "change": -2.379999999999999,
+      "cost": 22.5,
+      "change": 0.4499999999999993,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -172,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-12T07:00:32.458Z",
+    "observedAt": "2026-12-12T08:00:20.459Z",
     "status": "unavailable"
   },
   "candidates": []

@@ -1,9 +1,15 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "exalted",
-  "checked": "2026-12-12T00:00:23.446Z",
-  "rows": [],
-  "previousCheck": null,
+  "checked": "2026-12-12T01:00:25.462Z",
+  "rows": [
+    {
+      "name": "greater-orb-of-augmentation → 3 × orb-of-augmentation",
+      "cost": 3,
+      "margin": -2.88
+    }
+  ],
+  "previousCheck": "2026-12-12T00:00:23.446Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -36,8 +42,8 @@
         "regal-orb",
         "exalted-orb"
       ],
-      "cost": 1.6522000000000001,
-      "change": null,
+      "cost": 1.4466,
+      "change": -0.2056,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -131,7 +137,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-12T00:00:23.446Z",
+    "observedAt": "2026-12-12T01:00:25.462Z",
     "status": "unavailable"
   },
   "candidates": []

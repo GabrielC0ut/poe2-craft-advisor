@@ -1,30 +1,35 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "exalted",
-  "checked": "2026-12-12T04:00:21.345Z",
+  "checked": "2026-12-12T05:00:20.303Z",
   "rows": [
     {
-      "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
-      "cost": 0.8462,
-      "margin": -0.7007599999999999
+      "name": "greater-chaos-orb → 3 × chaos-orb",
+      "cost": 3,
+      "margin": 3.42
     },
     {
-      "name": "greater-regal-orb → 3 × regal-orb",
-      "cost": 2,
-      "margin": -0.7891999999999999
+      "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
+      "cost": 0.6667,
+      "margin": -0.5317299999999999
     },
     {
       "name": "greater-orb-of-augmentation → 3 × orb-of-augmentation",
-      "cost": 0.9493,
-      "margin": -0.86614
+      "cost": 0.7243,
+      "margin": -0.64927
+    },
+    {
+      "name": "greater-regal-orb → 3 × regal-orb",
+      "cost": 3.07,
+      "margin": -1.9425999999999997
     },
     {
       "name": "greater-exalted-orb → 3 × exalted-orb",
-      "cost": 8.67,
-      "margin": -5.67
+      "cost": 8.59,
+      "margin": -5.59
     }
   ],
-  "previousCheck": "2026-12-12T03:00:21.371Z",
+  "previousCheck": "2026-12-12T04:00:21.345Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -32,7 +37,7 @@
         "omen-of-putrefaction",
         "preserved-rib"
       ],
-      "cost": null,
+      "cost": 14.31,
       "change": null,
       "attempts": 0,
       "profit": null,
@@ -57,8 +62,8 @@
         "regal-orb",
         "exalted-orb"
       ],
-      "cost": 1.4036,
-      "change": -0.04320000000000013,
+      "cost": 1.3758,
+      "change": -0.027800000000000047,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -101,7 +106,7 @@
         "preserved-rib",
         "omen-of-abyssal-echoes"
       ],
-      "cost": null,
+      "cost": 32.64,
       "change": null,
       "attempts": 0,
       "profit": null,
@@ -114,7 +119,7 @@
         "greater-exalted-orb",
         "omen-of-dextral-exaltation"
       ],
-      "cost": null,
+      "cost": 23.240000000000002,
       "change": null,
       "attempts": 0,
       "profit": null,
@@ -152,7 +157,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-12T04:00:21.345Z",
+    "observedAt": "2026-12-12T05:00:20.303Z",
     "status": "unavailable"
   },
   "candidates": []

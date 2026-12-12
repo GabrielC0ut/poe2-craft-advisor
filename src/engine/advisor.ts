@@ -9,7 +9,7 @@ import { boneFor as boneForClass, canForgemark, canFracture, forgemarkStep, forg
  */
 import { GameData, ladderKey } from "./data";
 import { buildPool, type AddAction, type PoolResult } from "./pool";
-import { itemLevelBlocks, compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
+import { itemLevelBlocks, compareToTarget, craftedHybridTier, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
 import type { BaseItem, ItemMod, ItemState, Side } from "./types";
 import { costOfSteps, type PriceSnapshot } from "./prices";
 import { FLUXES, canFlux, fluxResult, fluxSources, type FluxKey } from "./flux";
@@ -173,9 +173,12 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
   for (const c of data.craftsForBase(base)) {
     if (c.mod.level > ilvl) continue;
     const key = ladderKey({ ...c.mod, side: c.side });
-    const w = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
+    const direct = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
+    // A crafted hybrid can also carry a wanted stat (Transcendent Alloy: cast speed + extra cold).
+    const hybrid = direct ? undefined : wanted.find((x) => craftedHybridTier(data, base, c.mod, x) !== null);
+    const w = direct ?? hybrid;
     if (!w) continue;
-    const tier = data.tierOf(c.mod, base) ?? 1;
+    const tier = hybrid ? craftedHybridTier(data, base, c.mod, hybrid)! : (data.tierOf(c.mod, base) ?? 1);
     if (tier > w.maxTier) continue;
 
     let cand: Candidate | null = null;
@@ -422,7 +425,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const wantedHere = [...missing.prefix, ...missing.suffix, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)];
     // Mods the player bought on the base must never be put at risk by a random removal.
     const protect = cmp.progress.filter((p) => p.status === "hit" && p.mod.start && p.itemMod).map((p) => p.itemMod!);
-    const removal = bestRemoval(data, base, item, bad, side, wantedHere, protect, target.basePrice);
+    const removal = bestRemoval(data, base, item, bad, side, wantedHere, protect, target.basePrice, hitModValues(data, base, item, cmp));
     if (removal) candidates.push({ ...removal, why: removal.why ?? "remove_bad" });
   }
   const crafts = craftCandidates(data, base, item, cmp, [...wantedAll, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)]);
@@ -493,6 +496,30 @@ function boneFor(base: BaseItem): string {
  */
 const FORGEMARK_MISS_DIVINE = 0.5;
 
+/**
+ * Divine to get back each wanted mod already on the item (prices only): a crafted mod costs its craft item,
+ * a rolled one a side-omen Exalt divided by its chance (capped). Bought mods are priced separately.
+ */
+function hitModValues(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget): Map<ItemMod, number> | undefined {
+  if (!activePrices) return undefined;
+  const out = new Map<ItemMod, number>();
+  for (const p of cmp.progress) {
+    if (p.status !== "hit" || p.mod.start || !p.itemMod || p.itemMod.fractured) continue;
+    const m = p.itemMod;
+    const craft = m.crafted ? data.craftsForBase(base).find((c) => c.mod.id === m.modId) : undefined;
+    let v: number | null = null;
+    if (craft) v = costOfSteps([{ key: `item:${craft.item}`, omens: [] }], activePrices).divine;
+    else {
+      const without: ItemState = { ...item, explicits: item.explicits.filter((x) => x !== m) };
+      const chance = hitChance(buildPool(data, base, without, { domain: "item", side: p.mod.side }), [p.mod]);
+      const step = costOfSteps([{ key: "exalt", omens: [sideOmen("exalt", p.mod.side)] }], activePrices).divine;
+      if (step !== null && chance > 0) v = Math.min(step / chance, 20);
+    }
+    if (v !== null && v > 0) out.set(m, v);
+  }
+  return out;
+}
+
 function bestRemoval(
   data: GameData,
   base: BaseItem,
@@ -502,6 +529,8 @@ function bestRemoval(
   wanted: TargetMod[],
   protect: ItemMod[] = [],
   protectValue?: number,
+  /** Divine to get back each wanted mod the item already has (not bought ones: see `protect`). */
+  values?: Map<ItemMod, number>,
 ): Candidate | null {
   const onSide = item.explicits.filter((m) => m.side === side && !m.fractured);
   const badOnSide = bad.filter((m) => m.side === side && !m.fractured);
@@ -604,6 +633,7 @@ function bestRemoval(
         estimated,
         aim: wantHere,
         why: "forgemark",
+        // A miss also makes the wanted mods already on the item worthless (the base is dropped).
         missCost: Math.max(protectValue ?? 0, FORGEMARK_MISS_DIVINE),
       });
     }
@@ -626,6 +656,9 @@ function bestRemoval(
     const pool = canRemove(o.steps[0]!);
     const p = pool.length ? pool.filter((m) => protect.includes(m)).length / pool.length : 0;
     if (p > 0) o.missCost = (o.missCost ?? 0) + (p / Math.max(1 - o.chance, 0.01)) * (protectValue ?? 0.5);
+    // Removing a wanted mod you crafted or rolled also costs: what it takes to get it back.
+    const loss = pool.length && values ? pool.reduce((sum, m) => sum + (protect.includes(m) ? 0 : (values.get(m) ?? 0)), 0) / pool.length : 0;
+    if (loss > 0) o.missCost = (o.missCost ?? 0) + loss / Math.max(1 - o.chance, 0.01);
   }
   return options.filter((o) => allowed(o.steps)).sort((a, b) => score(a) - score(b))[0] ?? null;
 }

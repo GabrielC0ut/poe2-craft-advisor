@@ -132,7 +132,12 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
       const rmSide = full ? craft.side : side;
       it = removeRandom(it, r, (m) => !rmSide || m.side === rmSide);
     } else it = { ...it, rarity: "Rare" };
-    return { ...it, explicits: [...it.explicits, toItemMod(data, base, craft.mod, { side: craft.side, crafted: true })] };
+    const fractured = RULES.fracturedCrafts.includes(craft.mod.id);
+    return {
+      ...it,
+      ...(fractured ? { fracturedItem: true } : {}),
+      explicits: [...it.explicits, toItemMod(data, base, craft.mod, { side: craft.side, crafted: true, fractured })],
+    };
   }
   if (key.startsWith("bone_")) {
     // Desecrate + reveal: three options from the desecrated pool on that side; pick a wanted one.
@@ -254,7 +259,7 @@ export function startItem(data: GameData, target: Target): ItemState {
     itemClass: base.itemClass, rarity: explicits.length === 0 ? "Normal" : needsRare ? "Rare" : "Magic",
     name: null, baseName: base.name, baseId: base.id, itemLevel: target.itemLevel,
     quality: 20, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: fractured,
-    unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [],
+    unidentified: false, implicits: [], enchants: [], runeLines: [...(target.runeLines ?? [])], explicits, advanced: true, warnings: [],
   };
 }
 

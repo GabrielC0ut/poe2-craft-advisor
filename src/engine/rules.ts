@@ -81,6 +81,8 @@ export interface RuleSet {
   forgemark: ForgemarkRules | null;
   /** Fluxes transform every matching resistance mod (0.5) or one random one (1.0). */
   fluxTransformsAll: boolean;
+  /** Crafted mods (essence/emotion) that land as Fractured: they can never be removed afterwards. */
+  fracturedCrafts: string[];
 }
 
 export type ForgemarkTier = "normal" | "greater" | "perfect";
@@ -194,6 +196,7 @@ export const PATCH_0_5_5: RuleSet = {
   unknownItemDivine: 0.1,
   forgemark: null,
   fluxTransformsAll: true,
+  fracturedCrafts: [],
 };
 
 /**
@@ -202,10 +205,9 @@ export const PATCH_0_5_5: RuleSet = {
  * Changes that touch these rules:
  *  - Fracturing Orb: Rare with at least 4 modifiers that can be Split (desecrated cannot).
  *  - Shields split into Tower Shields / Crest Shields / Targes (Bucklers stay): Preserved Rib still applies.
- *  - Essence of the Breach: +20% maximum quality is now a Fractured modifier (data, not a rule here).
  *  - Quality cap 50% (was 40%); the engine only uses 20% (Armourer's Scrap / catalysts), so no rule here.
  *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random resistance mod (was: all): `fluxTransformsAll`, src/engine/flux.ts.
- *  - Ancient Liquid Contempt's +1 prefix/suffix jewel mods count as Fractured (data side).
+ *  - Essence of the Breach (+20% max quality) and Ancient Liquid Contempt (+1 prefix/suffix, jewels) land as Fractured: `fracturedCrafts`.
  *  - League mechanic: Forgemarks (see `forgemark`). Bloodmarks (one per item, replace a suffix, reveal into
  *    exclusive "Bloodforged" mods) and Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
  * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
@@ -223,6 +225,9 @@ export const PATCH_1_0_0: RuleSet = {
   limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
   // "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier" (1.0 notes).
   fluxTransformsAll: false,
+  // 1.0 notes: Essence of the Breach's +20% maximum quality and Ancient Liquid Contempt's +1 prefix/suffix
+  // (jewels) are now Fractured modifiers.
+  fracturedCrafts: ["EssenceBreach", "CraftedJewelAdditionalSuffixAllowed", "CraftedJewelAdditionalPrefixAllowed"],
   forgemark: {
     minModLevel: { normal: 0, greater: 35, perfect: 50 },
     items: [

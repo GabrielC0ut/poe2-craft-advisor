@@ -98,6 +98,35 @@ describe("advisor", () => {
     expect(["annul", "chaos"]).toContain(a.steps[0]!.key);
   });
 
+  it("1.0: Essence of the Breach lands as a Fractured mod (0.5.5: a plain crafted mod)", () => {
+    const ring = data.findBase("Gold Ring")!;
+    const t = { ...target([]), baseId: ring.id };
+    const rare: ItemState = { ...item("Rare", []), itemClass: ring.itemClass, baseId: ring.id, baseName: ring.name };
+    const step = { key: "item:Essence of the Breach", omens: [] };
+    const out = applyStep(data, ring, rare, step, t, rng(1))!;
+    const breach = out.explicits.find((m) => m.modId === "EssenceBreach")!;
+    expect(breach.fractured).toBe(true);
+    expect(breach.crafted).toBe(true);
+    setRules(P055);
+    try {
+      expect(applyStep(data, ring, rare, step, t, rng(1))!.explicits.find((m) => m.modId === "EssenceBreach")!.fractured).toBe(false);
+    } finally {
+      setRules(P100);
+    }
+  });
+
+  it("1.0: the wand and caster ring recipes are live again and match 1.0 mods", () => {
+    const live = liveRecipes().map((r) => r.id);
+    for (const id of ["CW-wand-crit-cast", "BT-plus-levels-wand", "MB-caster-ring"]) {
+      expect(live, id).toContain(id);
+      const { target: rt, unmatched } = recipeToTarget(data, RECIPES.find((r) => r.id === id)!);
+      expect(unmatched, id).toEqual([]);
+      expect(rt, id).toBeTruthy();
+    }
+    const bt = recipeToTarget(data, RECIPES.find((r) => r.id === "BT-plus-levels-wand")!).target!;
+    expect(bt.mods.find((m) => m.start === "bought")!.side).toBe("prefix");
+  });
+
   it("1.0: a Flux turns the unwanted fire resistance into the missing cold resistance, same tier", () => {
     const base = data.findBase(BASE)!;
     const life = topMod("prefix", "maximum Life");
@@ -474,5 +503,25 @@ describe("recipes per patch", () => {
     } finally {
       setRules(P100);
     }
+  });
+});
+
+import { craftedHybridTier } from "../src/engine/target";
+describe("crafted hybrids and Astrid's rune", () => {
+  it("Transcendent Alloy counts as a cast speed tier on the CW wand", () => {
+    const { target } = recipeToTarget(data, RECIPES.find((r) => r.id === "CW-wand-crit-cast")!);
+    const base = data.basesById.get(target!.baseId)!;
+    const cast = target!.mods.find((m) => /cast speed/i.test(m.label ?? ""))!;
+    const alloy = data.craftsForBase(base).find((c) => c.item === "Transcendent Alloy");
+    expect(alloy).toBeTruthy();
+    expect(craftedHybridTier(data, base, alloy!.mod, cast)).toBeGreaterThan(0);
+    // An unrelated craft never matches.
+    const other = target!.mods.find((m) => m !== cast && m.side === cast.side)!;
+    expect(craftedHybridTier(data, base, alloy!.mod, other)).toBeNull();
+  });
+
+  it("recipes that use Astrid's Creativity add its rune line", () => {
+    const { target } = recipeToTarget(data, RECIPES.find((r) => r.id === "CW-wand-crit-cast")!);
+    expect(target!.runeLines).toContain("Allows an additional Crafted Modifier");
   });
 });

@@ -1,5 +1,6 @@
 import { canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
+import { applyFlux, canFlux, isFlux } from "./flux";
 /**
  * Route optimizer: simulates crafting a target many times, following the guide's advice
  * under different strategies, and ranks the strategies by cost and luck.
@@ -158,6 +159,10 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     if (!fits(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
     const chosen = fits(options) ?? options[0];
     return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
+  }
+  if (isFlux(key)) {
+    if (!canFlux(data, item, key)) return null;
+    return applyFlux(data, base, item, key, r, (m, from) => toItemMod(data, base, m, { crafted: from.crafted }));
   }
   if (key.startsWith("mark:")) {
     // Forgemark: replaces the chosen mod with an unfinished mod (revealed by "reforge").

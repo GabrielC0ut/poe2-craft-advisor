@@ -98,6 +98,39 @@ describe("advisor", () => {
     expect(["annul", "chaos"]).toContain(a.steps[0]!.key);
   });
 
+  it("1.0: a Flux turns the unwanted fire resistance into the missing cold resistance, same tier", () => {
+    const base = data.findBase(BASE)!;
+    const life = topMod("prefix", "maximum Life");
+    const fire = data.modsById.get("FireResist8")!.id;
+    const cold = data.modsById.get("ColdResist8")!.id;
+    const light = data.modsById.get("LightningResist8")!.id;
+    const t = target([life, cold, light]);
+    const it = item("Rare", [life, fire, light]);
+    const a = advise(data, it, t);
+    const all = [a.steps, ...a.alternatives.map((x) => x.steps)];
+    const flux = all.find((st) => st[0]?.key === "flux_cold");
+    expect(flux).toBeTruthy();
+    // One random source of fire + lightning: half the time it hits the junk fire res.
+    const c = a.steps[0]!.key === "flux_cold" ? a.chance : a.alternatives.find((x) => x.steps[0]!.key === "flux_cold")!.chance;
+    expect(c).toBeCloseTo(0.5, 5);
+    let hit = 0;
+    for (let i = 0; i < 40; i++) {
+      const out = applyStep(data, base, it, { key: "flux_cold", omens: [] }, t, rng(i))!;
+      expect(out.explicits.filter((m) => m.modId === cold)).toHaveLength(1);
+      if (out.explicits.some((m) => m.modId === light)) hit++;
+    }
+    expect(hit).toBeGreaterThan(5);
+    expect(hit).toBeLessThan(35);
+    // Before 1.0 a flux transformed every matching mod.
+    setRules(P055);
+    try {
+      const out = applyStep(data, base, it, { key: "flux_cold", omens: [] }, t, rng(1))!;
+      expect(out.explicits.filter((m) => m.modId === cold)).toHaveLength(2);
+    } finally {
+      setRules(P100);
+    }
+  });
+
   it("1.0: Forgemarks the chosen junk mod, then Reforges it into a fractured mod of that side", () => {
     const base = data.findBase(BASE)!;
     const wanted = ["maximum Life", "maximum Mana", "Rarity"].map((t) => topMod("prefix", t));

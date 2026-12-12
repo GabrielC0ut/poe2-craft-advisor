@@ -12,6 +12,7 @@ import { buildPool, type AddAction, type PoolResult } from "./pool";
 import { itemLevelBlocks, compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
 import type { BaseItem, ItemMod, ItemState, Side } from "./types";
 import { costOfSteps, type PriceSnapshot } from "./prices";
+import { FLUXES, canFlux, fluxResult, fluxSources, type FluxKey } from "./flux";
 
 /** Prices for the current advise() call; null = rank by chance only. */
 let activePrices: PriceSnapshot | null = null;
@@ -242,6 +243,31 @@ function bestAddVariant(
  * Catalysing Exaltation: catalyst quality (rings/amulets; refined catalysts on jewels) makes mods
  * of the catalyst's type more likely on the next Exalt. Stacks with the side omens.
  */
+/**
+ * Resistance Fluxes: turn an unwanted fire/cold/lightning resistance mod into a missing target resistance
+ * (src/engine/flux.ts). 1.0: one random source mod is transformed, so the chance is the share of source
+ * mods that are unwanted and land an accepted tier. Converting a wanted resistance counts as a miss.
+ */
+function fluxCandidates(data: GameData, base: BaseItem, item: ItemState, missing: Record<Side, TargetMod[]>, bad: ItemMod[]): Candidate[] {
+  const out: Candidate[] = [];
+  for (const key of Object.keys(FLUXES) as FluxKey[]) {
+    const want = [...missing.prefix, ...missing.suffix].find((w) => w.family.endsWith(`|${FLUXES[key].to}`) && w.family.startsWith("item|"));
+    if (!want || !canFlux(data, item, key)) continue;
+    const sources = fluxSources(data, item, key);
+    const ok = (m: ItemMod) => {
+      if (!bad.includes(m)) return false;
+      const res = fluxResult(data, base, m, key);
+      const tier = res ? data.tierOf(res, base) : null;
+      return tier !== null && tier <= want.maxTier;
+    };
+    const chance = RULES.fluxTransformsAll
+      ? sources.every((m) => bad.includes(m)) && sources.some(ok) ? 1 : 0
+      : sources.filter(ok).length / sources.length;
+    if (chance > 0) out.push({ steps: [{ key, omens: [] }], chance, estimated: false, aim: [want], why: "flux" });
+  }
+  return out;
+}
+
 function catalystCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget, missing: Record<Side, TargetMod[]>): Candidate[] {
   const jewel = RULES.catalysts.refinedClasses.includes(base.itemClass);
   if (!jewel && !RULES.catalysts.ordinaryClasses.includes(base.itemClass)) return [];
@@ -383,6 +409,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
       }
       if (c) candidates.push(c);
     }
+    candidates.push(...fluxCandidates(data, base, item, missing, bad));
     return pick(candidates, cmp, "add_target");
   }
 
@@ -419,6 +446,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     if (c) candidates.push(c);
   }
   candidates.push(...catalystCandidates(data, base, item, cmp, missing));
+  candidates.push(...fluxCandidates(data, base, item, missing, bad));
 
   // ---- Desecrated targets: bone + Necromancy (+ Abyssal Echoes)
   if (desecratedMissing.length && !item.explicits.some((m) => m.desecrated)) {

@@ -76,7 +76,9 @@ describe("1.0.0 rules (official notes)", () => {
       expect(forgemarkItem("Belt", "greater")).toBe("Incurable Hide");
       expect(forgemarkItem("Targe", "normal")).toBe("Scarlet Hide");
       expect(forgemarkItem("Ring", "perfect")).toBe("Eternal Gold");
-      expect(forgemarkItem("Jewel", "normal")).toBeNull();
+      expect(forgemarkItem("Jewel", "normal")).toBe("Raw Bloodstone");
+      expect(forgemarkItem("Jewel", "greater")).toBeNull();
+      expect(forgemarkItem("LifeFlask", "normal")).toBeNull();
       expect(forgemarkTierOf("mark:Auric Gold")).toBe("greater");
       expect(minModLevelOf("mark:Undying Hide")).toBe(50);
       expect(minModLevelOf("mark:Scarlet Hide")).toBeUndefined();

@@ -18,6 +18,8 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 | Staff/wand/focus +levels become **prefixes** (staff +4 all / +5 tag, wand +3 / +4, focus +1); spell damage prefixes become "more damage" (values not final); more caster suffixes coming | `BT-plus-levels-wand`, `CW-wand-crit-cast` retired until values are final |
 | Essence of the Breach: +20% max quality is now a **Fractured** mod | `MB-caster-ring` retired until checked (ring already has fractured cast speed) |
 | League crafting: **Forgemarks** replace a mod of your choice; Reforging turns every mark into a random **Fractured** mod of that side (Greater min level 35, Perfect 50). Any number per item, not on an item that already has a Fractured mod | `PATCH_1_0_0.forgemark`, `forgemarkItem()`, `canForgemark()`; advisor option in `bestRemoval` (miss priced as losing the base); simulator steps `mark:<item>` + `reforge`; target check allows several fractured mods |
+| Forgemarks are **Rare-only**; jewels use **Raw Bloodstone** (normal Forgemark only) | `canForgemark()`, `PATCH_1_0_0.forgemark.items` |
+| Fluxes (Blazing / Chilling / Crackling / Void) transform **one random** fire/cold/lightning resistance mod into the equivalent tier of their element (before 1.0: every matching mod) | `src/engine/flux.ts`, `fluxTransformsAll`; advisor `fluxCandidates`, simulator steps `flux_*` |
 | Forgemark prices: poe.ninja category "Conquerors" | `src/main/priceFetch.ts`, `scanner/scan.mjs` (empty on Dec 12: counted at the unknown-item estimate) |
 
 ## Handled by the data refresh (`npm run data`)
@@ -33,12 +35,26 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Desecration: no bleed chance, no incision; wand desecrated "Magnitude of Bleeding" → "74–89% increased Damage over Time".
 - Alloys: Celestial on martial weapons → 5–8% crit chance; Swift on belts loses flask charges.
 
+## Sources checked for the league crafting (Dec 12)
+
+- poe2db item pages (game text): Crimson/Sanguine/Sovereign Iron, Undying Hide, Raw Bloodstone, Crimson Copper,
+  Bloodvials, the four Fluxes; poe2db Keywords (Forgemark, Bloodmark, Upgrading Forgemark).
+- poe2wiki.net (Forgemark, Bloodvial of Komaki): "Fractured items cannot gain Forgemarks or Bloodmarks"; Bloodvials go on
+  Rare items, Minimum Modifier Level 65, drop from the Sanguar boss.
+- Fextralife Reforging Bench: rare items, mark several mods then reforge once; the item can't be reforged again.
+  Its "max ilvl 64" for normal Forgemarks is not in the game text and is ignored.
+- maxroll Conquerors overview: "replace one chosen modifier with a new random Fractured one … you can Reforge multiple";
+  Bloodvials replace a chosen mod with a specific mod (e.g. Rithva: ring/amulet storm resistance mod).
+- Official 1.0 notes: "Fluxes now transform a single random modifier … can no longer create multiple modifiers of the same type".
+- RePoE 1.0: 70 "of Blood" (domain `conquerors`, level 65, suffix) Bloodforged mods with per-class spawn tags.
+- Open: equivalent tier for Void Flux (chaos has 6 tiers, elemental 8): relative position is an estimate.
+  Bloodvial of Sevira's text says "Amulet or Belt" but its usage line says "amulet or ring".
+
 ## Not modelled
 
-- Fluxes (Chilling / Blazing / Crackling / Void) transform 1 random mod.
 - Ancient (Potent) Liquid Contempt +1 prefix/suffix on jewels now count as Fractured.
 - Forgemark items: weapon/quiver Crimson Iron / Sanguine Iron / Sovereign Iron; armour/belt Scarlet Hide / Incurable Hide /
-  Undying Hide; amulet/ring Vermilion Gold / Auric Gold / Eternal Gold. Not modelled: jewels (Raw Bloodstone),
+  Undying Hide; amulet/ring Vermilion Gold / Auric Gold / Eternal Gold; jewel Raw Bloodstone. Not modelled:
   **Bloodmarks** (Bloodvials: one per item, replace a suffix, reveal into exclusive "Bloodforged" mods),
   **Upgrading Forgemarks** (Crimson Copper / Leather / Silver: tier +1, item level ≤ 35).
 - Quality cap 50% (was 40%): the engine only plans 20% quality, unaffected.

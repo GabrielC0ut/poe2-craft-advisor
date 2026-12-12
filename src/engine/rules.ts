@@ -79,6 +79,8 @@ export interface RuleSet {
    * an item that already has a Fractured modifier.
    */
   forgemark: ForgemarkRules | null;
+  /** Fluxes transform every matching resistance mod (0.5) or one random one (1.0). */
+  fluxTransformsAll: boolean;
 }
 
 export type ForgemarkTier = "normal" | "greater" | "perfect";
@@ -87,7 +89,7 @@ export interface ForgemarkRules {
   /** Minimum modifier level of the revealed mod per tier. */
   minModLevel: Record<ForgemarkTier, number>;
   /** Item names per item-class group; `classes` null = every class not listed elsewhere (weapons). */
-  items: Array<{ classes: string[] | null; names: Record<ForgemarkTier, string> }>;
+  items: Array<{ classes: string[] | null; names: Partial<Record<ForgemarkTier, string>> }>;
   /** Item classes Forgemarks don't apply to (no Forgemark item for them yet). */
   excludedClasses: string[];
 }
@@ -125,6 +127,10 @@ export const PATCH_0_5_5: RuleSet = {
   steps: {
     fracture: "Fracturing Orb",
     reforge: null,
+    flux_fire: "Blazing Flux",
+    flux_cold: "Chilling Flux",
+    flux_lightning: "Crackling Flux",
+    flux_chaos: "Void Flux",
     annul: "Orb of Annulment",
     alch: "Orb of Alchemy",
     scrap: "Armourer's Scrap",
@@ -187,6 +193,7 @@ export const PATCH_0_5_5: RuleSet = {
   },
   unknownItemDivine: 0.1,
   forgemark: null,
+  fluxTransformsAll: true,
 };
 
 /**
@@ -197,7 +204,7 @@ export const PATCH_0_5_5: RuleSet = {
  *  - Shields split into Tower Shields / Crest Shields / Targes (Bucklers stay): Preserved Rib still applies.
  *  - Essence of the Breach: +20% maximum quality is now a Fractured modifier (data, not a rule here).
  *  - Quality cap 50% (was 40%); the engine only uses 20% (Armourer's Scrap / catalysts), so no rule here.
- *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random mod: not modelled (the advisor never suggests them).
+ *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random resistance mod (was: all): `fluxTransformsAll`, src/engine/flux.ts.
  *  - Ancient Liquid Contempt's +1 prefix/suffix jewel mods count as Fractured (data side).
  *  - League mechanic: Forgemarks (see `forgemark`). Bloodmarks (one per item, replace a suffix, reveal into
  *    exclusive "Bloodforged" mods) and Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
@@ -214,6 +221,8 @@ export const PATCH_1_0_0: RuleSet = {
     bone_rib: [...PATCH_0_5_5.bones.bone_rib.filter((c) => c !== "Shield"), "TowerShield", "CrestShield", "Targe"],
   },
   limits: { ...PATCH_0_5_5.limits, fractureCountsSplittableOnly: true },
+  // "Chilling, Blazing, Crackling and Void Fluxes now transform a single random modifier" (1.0 notes).
+  fluxTransformsAll: false,
   forgemark: {
     minModLevel: { normal: 0, greater: 35, perfect: 50 },
     items: [
@@ -222,11 +231,12 @@ export const PATCH_1_0_0: RuleSet = {
         names: { normal: "Scarlet Hide", greater: "Incurable Hide", perfect: "Undying Hide" },
       },
       { classes: ["Amulet", "Ring"], names: { normal: "Vermilion Gold", greater: "Auric Gold", perfect: "Eternal Gold" } },
+      // Raw Bloodstone: "Applies a Forgemark in place of a modifier of your choice on a Jewel" (rare jewel).
+      { classes: ["Jewel"], names: { normal: "Raw Bloodstone" } },
       // "Weapon or Quiver": every other craftable class.
       { classes: null, names: { normal: "Crimson Iron", greater: "Sanguine Iron", perfect: "Sovereign Iron" } },
     ],
-    // Jewels use Raw Bloodstone (its exact behaviour is not documented yet).
-    excludedClasses: ["Jewel", "LifeFlask", "ManaFlask", "UtilityFlask"],
+    excludedClasses: ["LifeFlask", "ManaFlask", "UtilityFlask"],
   },
 };
 
@@ -335,10 +345,11 @@ export function forgemarkTierOf(key: string): ForgemarkTier | null {
   return null;
 }
 
-/** Can a Forgemark be applied (rarity magic/rare, no Fractured modifier yet)? */
+/** Can a Forgemark be applied (Rare item, no Fractured modifier yet)? */
 export function canForgemark(item: ItemState): boolean {
   if (!RULES.forgemark || item.corrupted) return false;
-  if (item.rarity !== "Rare" && item.rarity !== "Magic") return false;
+  // Rare only: "left click on a rare weapon / rare jewel" (item texts), poe2wiki, Fextralife.
+  if (item.rarity !== "Rare") return false;
   if (item.itemClass && RULES.forgemark.excludedClasses.includes(item.itemClass)) return false;
   return !item.explicits.some((m) => m.fractured);
 }

@@ -50,6 +50,14 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Open: equivalent tier for Void Flux (chaos has 6 tiers, elemental 8): relative position is an estimate.
   Bloodvial of Sevira's text says "Amulet or Belt" but its usage line says "amulet or ring".
 
+## Hotfixes checked (Dec 13)
+
+- 1.0.0 Hotfix 1–5 (posts 1956, 2301, 2591, 2895, 2941): no crafting changes.
+- Hotfix 6 (post 4349): Breach, Atlas UI, login and crash fixes only.
+- Hotfix 7 (post 4505): Gemling Mage Lightning Slam nerf; higher tier mods on Prospero's Coin (Assassin item,
+  not gear the app crafts) can now generate. No change for the app.
+- RePoE still 1.0.0.2.8; poe2db still has no shield mod tables.
+
 ## Not modelled
 
 - Ancient (Potent) Liquid Contempt +1 prefix/suffix on jewels now count as Fractured.

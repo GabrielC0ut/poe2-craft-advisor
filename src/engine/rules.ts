@@ -105,8 +105,13 @@ export interface ForgemarkRules {
 export interface BloodmarkRules {
   /** "Minimum Modifier Level: 65" (Bloodvial item text); every Bloodforged mod is level 65. */
   minModLevel: number;
-  /** Bloodvial per item-class group (first match wins). */
-  items: Array<{ classes: string[] | null; name: string }>;
+  /**
+   * Bloodvials: item classes each fits (null = every class not listed elsewhere: weapons) and the mod tag
+   * of the Bloodforged mods it can reveal (poe2db `fossil_no`: conquerors_karui_mod, ...).
+   */
+  vials: Array<{ name: string; tag: string; classes: string[] | null }>;
+  /** Classes no Bloodvial fits (or with no Bloodforged mods). */
+  excludedClasses: string[];
 }
 
 /** Path of Exile 2, patch 0.5.5 (Forbidden Rites). Sources: docs/CRAFTING_RULES.md, docs/research/gpt/. */
@@ -223,7 +228,7 @@ export const PATCH_0_5_5: RuleSet = {
  *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random resistance mod (was: all): `fluxTransformsAll`, src/engine/flux.ts.
  *  - Essence of the Breach (+20% max quality) and Ancient Liquid Contempt (+1 prefix/suffix, jewels) land as Fractured: `fracturedCrafts`.
  *  - League mechanic: Forgemarks (see `forgemark`) and Bloodmarks (see `bloodmark`: one per item, replace a suffix,
- *    reveal into exclusive "Bloodforged" mods). Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
+ *    reveal into the Bloodvial's own "Bloodforged" mods). Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
  * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
  * Sources for Forgemarks: poe2db Keywords + item pages (Crimson Iron: "Applies a Forgemark in place of a
  * modifier of your choice on a Weapon or Quiver"), RePoE 1.0 ReforgedPrefix/ReforgedSuffix placeholder mods.
@@ -263,19 +268,19 @@ export const PATCH_1_0_0: RuleSet = {
     excludedClasses: ["LifeFlask", "ManaFlask", "UtilityFlask"],
   },
   // Bloodvial item texts (RePoE 1.0): Komaki "on a Weapon", Eldra "on an Armour Item", Rithva "on an
-  // Amulet or Ring", Sevira "on an Amulet or Belt". Which Bloodforged mods each vial can reveal is not in
-  // the game text; the item's own Bloodforged pool (spawn tags) is used. Amulets take Sevira only: the
-  // amulet Bloodforged mods have no faction in their ids, like the belt ones (Sevira), while the Rithva
-  // (Maraketh) mods are ring-only, so Rithva on an amulet is left out rather than guessed.
+  // Amulet or Ring", Sevira "on an Amulet or Belt". Which Bloodforged mods each vial reveals: poe2db mod
+  // tables list them per mod (`fossil_no` = the vial's tag, also in RePoE implicit tags): ring mods are
+  // Rithva (Maraketh) only, belt mods Sevira (Vampire) only, and amulets split: Rithva 6, Sevira 5
+  // (Unleash and Impurity both). Quivers, foci and shields have no Bloodforged mods.
   bloodmark: {
     minModLevel: 65,
-    items: [
-      { classes: ["Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Focus"], name: "Bloodvial of Eldra" },
-      { classes: ["Ring"], name: "Bloodvial of Rithva" },
-      { classes: ["Amulet", "Belt"], name: "Bloodvial of Sevira" },
-      { classes: ["Jewel", "Quiver", "LifeFlask", "ManaFlask", "UtilityFlask"], name: "" },
-      { classes: null, name: "Bloodvial of Komaki" },
+    vials: [
+      { name: "Bloodvial of Eldra", tag: "conquerors_ezomyte_mod", classes: ["Body Armour", "Helmet", "Gloves", "Boots"] },
+      { name: "Bloodvial of Rithva", tag: "conquerors_maraketh_mod", classes: ["Amulet", "Ring"] },
+      { name: "Bloodvial of Sevira", tag: "conquerors_vampire_mod", classes: ["Amulet", "Belt"] },
+      { name: "Bloodvial of Komaki", tag: "conquerors_karui_mod", classes: null },
     ],
+    excludedClasses: ["Jewel", "Quiver", "Focus", "TowerShield", "CrestShield", "Targe", "Buckler", "LifeFlask", "ManaFlask", "UtilityFlask", "Charm"],
   },
 };
 
@@ -412,18 +417,29 @@ export function canForgemark(item: ItemState): boolean {
 
 // ---- Bloodmarks (1.0) -------------------------------------------------------------------
 
-/** Bloodvial for an item class, or null (no Bloodmarks in this patch / class). */
-export function bloodvialFor(itemClass: string): string | null {
+/** Bloodvials that fit an item class (none in this patch / class). */
+export function bloodvialsFor(itemClass: string): Array<{ name: string; tag: string }> {
   const b = RULES.bloodmark;
-  if (!b) return null;
-  const g = b.items.find((x) => x.classes?.includes(itemClass)) ?? b.items.find((x) => x.classes === null);
-  return g?.name || null;
+  if (!b || b.excludedClasses.includes(itemClass)) return [];
+  const listed = b.vials.filter((v) => v.classes?.includes(itemClass));
+  return listed.length ? listed : b.vials.filter((v) => v.classes === null);
+}
+
+/** First Bloodvial for an item class, or null. */
+export function bloodvialFor(itemClass: string): string | null {
+  return bloodvialsFor(itemClass)[0]?.name ?? null;
 }
 
 /** Step key for a Bloodmark ("blood:<item name>"), or null. */
-export function bloodmarkStep(itemClass: string): string | null {
-  const n = bloodvialFor(itemClass);
-  return n ? `blood:${n}` : null;
+export function bloodmarkStep(itemClass: string, vial?: string): string | null {
+  const n = vial ?? bloodvialFor(itemClass);
+  return n && bloodvialsFor(itemClass).some((v) => v.name === n) ? `blood:${n}` : null;
+}
+
+/** Mod tag of the Bloodforged mods a Bloodvial reveals ("blood:<name>" or the name). */
+export function bloodvialTag(keyOrName: string): string | null {
+  const name = keyOrName.startsWith("blood:") ? keyOrName.slice(6) : keyOrName;
+  return RULES.bloodmark?.vials.find((v) => v.name === name)?.tag ?? null;
 }
 
 /** Can a Bloodmark be applied (Rare, no Fractured mod, no Bloodmark yet, a Bloodvial for the class)? */

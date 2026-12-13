@@ -1,5 +1,5 @@
 import { craftOptions } from "./advisor";
-import { forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
+import { bloodmarkStep, bloodvialTag, forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
 import { applyFlux, canFlux, isFlux } from "./flux";
 /**
@@ -187,12 +187,13 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   }
   if (key.startsWith("blood:")) {
     // Bloodmark: replaces the chosen suffix; Reforging turns it into a Bloodforged mod (one per item).
-    if (!canBloodmark(item) || !step.on || step.on.side !== "suffix") return null;
+    const vialTag = bloodvialTag(key);
+    if (!canBloodmark(item) || !step.on || step.on.side !== "suffix" || !vialTag || !bloodmarkStep(base.itemClass, key.slice(6))) return null;
     const cands = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.side === "suffix");
     const pick = cands.find((m) => m.modId === step.on!.modId) ?? cands[0];
     if (!pick) return null;
     const mark: ItemMod = {
-      modId: null, side: "suffix", name: "Bloodmark", tier: null, tags: ["bloodmark"], lines: [], values: [],
+      modId: null, side: "suffix", name: "Bloodmark", tier: null, tags: ["bloodmark", `vial:${vialTag}`], lines: [], values: [],
       fractured: false, desecrated: false, crafted: false, unrevealed: true,
     };
     return { ...item, explicits: item.explicits.map((m) => (m === pick ? mark : m)) };
@@ -202,7 +203,9 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     let it = item;
     for (const mark of item.explicits.filter((m) => m.tags.includes("bloodmark"))) {
       it = { ...it, explicits: it.explicits.filter((m) => m !== mark) };
-      const m = draw(data, base, it, { domain: "conquerors", side: "suffix" }, r);
+      // Only the Bloodforged mods of the Bloodvial used (its tag).
+      const tag = mark.tags.find((t) => t.startsWith("vial:"))?.slice(5);
+      const m = draw(data, base, it, { domain: "conquerors", side: "suffix", ...(tag ? { lordTag: tag } : {}) }, r);
       if (m) it = { ...it, fracturedItem: true, explicits: [...it.explicits, toItemMod(data, base, m, { fractured: true })] };
     }
     for (const mark of item.explicits.filter((m) => m.tags.some((t) => t.startsWith("forgemark:")))) {

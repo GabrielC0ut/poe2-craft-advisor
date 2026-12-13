@@ -1,4 +1,4 @@
-import { bloodmarkStep, boneFor as boneForClass, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
+import { bloodvialsFor, boneFor as boneForClass, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -817,13 +817,15 @@ function leagueMarkCandidates(
   const missCost = FORGEMARK_MISS_DIVINE;
 
   if (blood.length && canBloodmark(item) && activeOpts.bloodmark !== false) {
-    const key = bloodmarkStep(base.itemClass)!;
     const suffixBad = bad.filter((m) => m.side === "suffix" && !m.fractured && !m.unrevealed);
+    // Amulets take two Bloodvials (Rithva, Sevira), each with its own Bloodforged mods.
+    for (const vial of bloodvialsFor(base.itemClass))
     for (const target of suffixBad) {
+      const key = `blood:${vial.name}`;
       const rest: ItemState = { ...item, explicits: item.explicits.filter((x) => x !== target) };
-      const pool = buildPool(data, base, rest, { domain: "conquerors", side: "suffix" });
+      const pool = buildPool(data, base, rest, { domain: "conquerors", side: "suffix", lordTag: vial.tag });
       const p = pool.check.legal ? hitChance(pool, blood) : 0;
-      if (p <= 0) continue;
+      if (p <= 0) break;
       const bloodStep: StepItem = { key, omens: [], on: markOn(target, "suffix") };
       out.push({ steps: [bloodStep, { key: "reforge", omens: [] }], chance: p, estimated: false, aim: blood, why: "bloodmark", missCost });
       // The same Reforge can also reveal Forgemarks on the other bad mods (the only chance: no marks after it).

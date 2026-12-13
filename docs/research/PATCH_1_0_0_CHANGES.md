@@ -81,6 +81,17 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
   gloves 14.8 → 6.3); worse on the CW wand and the quiver (the route planner then picks "no league").
   Bloodmark first is cheaper with Rithva (ring, 0.25 div); Bloodmark last is cheaper with Sevira (2.33 div).
 
+## Bloodvial pools (Dec 13, evening)
+
+- poe2db mod tables list, per Bloodforged mod, the Bloodvials that can reveal it (`fossil_no`, same as the
+  RePoE tags): conquerors_karui_mod = Komaki (weapons), conquerors_ezomyte_mod = Eldra (body armour,
+  helmet, gloves, boots), conquerors_maraketh_mod = Rithva, conquerors_vampire_mod = Sevira.
+- Rings: Rithva only (5 mods). Belts: Sevira only (8). Amulets: Rithva 6 mods, Sevira 5 (Unleash and
+  Impurity from both). Quivers, foci and shields: none.
+- The engine now reveals only the vial's own mods and picks the vial per target mod. Warcry-levels amulet:
+  Rithva (0.25 div, 1/6) instead of Sevira (2.33 div, 1/9): 195 -> 17 div per finished item (40 runs).
+- Calibration check: the advisor's shown chance matches the simulator within ~2 points for every step type.
+
 ## Engine fixes from the invariant fuzz (Dec 13)
 
 - Guaranteed crafts never add a mod whose group the item already has (the simulator added a second
@@ -95,7 +106,6 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Forgemark items: weapon/quiver Crimson Iron / Sanguine Iron / Sovereign Iron; armour/belt Scarlet Hide / Incurable Hide /
   Undying Hide; amulet/ring Vermilion Gold / Auric Gold / Eternal Gold; jewel Raw Bloodstone. Not modelled:
   **Upgrading Forgemarks** (Crimson Copper / Leather / Silver: tier +1, item level ≤ 35, campaign only).
-- Rithva's Bloodvial on amulets: its amulet pool is unknown, so amulets use Sevira's only.
 - Quality cap 50% (was 40%): the engine only plans 20% quality, unaffected.
 - New classes (Duelist, Shadow): add their weapon classes/pages to the data scripts when the data is out.
 

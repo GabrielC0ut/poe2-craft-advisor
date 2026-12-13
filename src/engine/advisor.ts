@@ -172,6 +172,18 @@ export function craftedAllowance(item: ItemState): number {
 }
 
 /**
+ * Outcomes a guaranteed craft (by item name) can give this item: its mods whose group the item doesn't
+ * already hold (the game never doubles a family) and, for crafts that only add, whose side has room.
+ */
+export function craftOptions(data: GameData, base: BaseItem, item: ItemState, name: string): ReturnType<GameData["craftsForBase"]> {
+  const held = new Set(item.explicits.flatMap((m) => (m.modId ? (data.modsById.get(m.modId)?.groups ?? []) : [])));
+  const room = (side: Side) => item.explicits.filter((m) => m.side === side).length < (side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+  return data
+    .craftsForBase(base)
+    .filter((c) => c.item === name && c.mod.level <= (item.itemLevel ?? 0) && !c.mod.groups.some((g) => held.has(g)) && (c.removes || room(c.side)));
+}
+
+/**
  * Essences (magic -> rare + guaranteed mod) and removing crafts (Perfect/corrupted essences,
  * alloys, liquid emotions: remove a random mod, then add a guaranteed one).
  * Chance = chance the guaranteed mod arrives without destroying a mod you want.
@@ -195,12 +207,17 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
     const tier = hybrid ? craftedHybridTier(data, base, c.mod, hybrid)! : (data.tierOf(c.mod, base) ?? 1);
     if (tier > w.maxTier) continue;
 
+    // Outcomes of this craft that fit the item; with several ("Strength, Dexterity or Intelligence"),
+    // each is equally likely. None fit -> the currency can't be used.
+    const outcomes = craftOptions(data, base, item, c.item);
+    if (!outcomes.some((o) => o.mod.id === c.mod.id && o.side === c.side)) continue;
+    const share = 1 / outcomes.length;
     let cand: Candidate | null = null;
     if (!c.removes) {
       if (item.rarity !== "Magic") continue;
       const onSide = item.explicits.filter((m) => m.side === c.side).length;
       if (onSide >= (c.side === "prefix" ? base.maxPrefixes : base.maxSuffixes)) continue;
-      cand = { steps: [{ key: `item:${c.item}`, omens: [] }], chance: 1, estimated: false, aim: [w], why: "use_essence" };
+      cand = { steps: [{ key: `item:${c.item}`, omens: [] }], chance: share, estimated: false, aim: [w], why: "use_essence" };
     } else {
       if (item.rarity !== "Rare") continue;
       const sideFull = item.explicits.filter((m) => m.side === c.side).length >= (c.side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
@@ -215,7 +232,7 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
       }
       const o = options.sort((a, b) => b.p - a.p)[0];
       if (!o || o.p <= 0) continue;
-      cand = { steps: [{ key: `item:${c.item}`, omens: o.omens }], chance: o.p, estimated: c.kind === "alloy" && o.omens.length > 0, aim: [w], why: "use_essence" };
+      cand = { steps: [{ key: `item:${c.item}`, omens: o.omens }], chance: o.p * share, estimated: c.kind === "alloy" && o.omens.length > 0, aim: [w], why: "use_essence" };
     }
     // Prefer the cheapest craft that does the job (lowest level), unless a better chance exists.
     // With prices: the lowest expected cost wins. Without: best chance, then the lowest-level craft.
@@ -636,9 +653,9 @@ function bestRemoval(
   if (canForgemark(item) && !bloodforgedPending(item, wanted)) {
     const wantHere = wanted.filter((w) => w.side === side);
     for (const tier of ["normal", "greater", "perfect"] as ForgemarkTier[]) {
-      const key = forgemarkStep(base.itemClass, tier);
+      const key = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0);
       const min = RULES.forgemark!.minModLevel[tier];
-      if (!key || (item.itemLevel ?? 0) < min || !wantHere.length) continue;
+      if (!key || !wantHere.length) continue;
       let best: { m: ItemMod; p: number } | null = null;
       for (const m of badOnSide) {
         if (m.unrevealed) continue;
@@ -795,8 +812,7 @@ function leagueMarkCandidates(
   const blood = wanted.filter(isBloodforged);
   const normal = { prefix: missing.prefix.filter((w) => !isBloodforged(w)), suffix: missing.suffix.filter((w) => !isBloodforged(w)) };
   const tiers = (["normal", "greater", "perfect"] as ForgemarkTier[]).filter((t) => {
-    const key = forgemarkStep(base.itemClass, t);
-    return key && (item.itemLevel ?? 0) >= RULES.forgemark!.minModLevel[t];
+    return !!forgemarkStep(base.itemClass, t, item.itemLevel ?? 0);
   });
   const missCost = FORGEMARK_MISS_DIVINE;
 
@@ -813,7 +829,7 @@ function leagueMarkCandidates(
       // The same Reforge can also reveal Forgemarks on the other bad mods (the only chance: no marks after it).
       if (canForgemark(item)) {
         for (const tier of tiers) {
-          const fk = forgemarkStep(base.itemClass, tier)!;
+          const fk = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0)!;
           const min = RULES.forgemark!.minModLevel[tier];
           const extra: StepItem[] = [];
           let chance = p;
@@ -838,7 +854,7 @@ function leagueMarkCandidates(
   // Forgemarks on a bad prefix AND a bad suffix, one Reforge (no Bloodforged target pending).
   if (activeOpts.multiMark !== false && canForgemark(item) && !bloodforgedPending(item, wanted) && normal.prefix.length && normal.suffix.length) {
     for (const tier of tiers) {
-      const fk = forgemarkStep(base.itemClass, tier)!;
+      const fk = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0)!;
       const min = RULES.forgemark!.minModLevel[tier];
       const bp = bestMark(data, base, item, bad, "prefix", min, normal.prefix);
       const bs = bp && bestMark(data, base, { ...item, explicits: item.explicits.filter((x) => x !== bp.m) }, bad, "suffix", min, normal.suffix);

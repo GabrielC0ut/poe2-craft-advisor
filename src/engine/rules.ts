@@ -97,7 +97,7 @@ export interface ForgemarkRules {
   /** Minimum modifier level of the revealed mod per tier. */
   minModLevel: Record<ForgemarkTier, number>;
   /** Item names per item-class group; `classes` null = every class not listed elsewhere (weapons). */
-  items: Array<{ classes: string[] | null; names: Partial<Record<ForgemarkTier, string>> }>;
+  items: Array<{ classes: string[] | null; names: Partial<Record<ForgemarkTier, string>>; maxItemLevel?: Partial<Record<ForgemarkTier, number>> }>;
   /** Item classes Forgemarks don't apply to (no Forgemark item for them yet). */
   excludedClasses: string[];
 }
@@ -244,16 +244,21 @@ export const PATCH_1_0_0: RuleSet = {
   fracturedCrafts: ["EssenceBreach", "CraftedJewelAdditionalSuffixAllowed", "CraftedJewelAdditionalPrefixAllowed"],
   forgemark: {
     minModLevel: { normal: 0, greater: 35, perfect: 50 },
+    // Normal Forgemarks carry "Maximum Item Level: 64" ("You cannot use this currency on items above this
+    // level", poe2db Keywords): seen on Vermilion Gold and Scarlet Hide tooltips in 1.0 gameplay videos
+    // (Exile Desk "So I Just Bricked Everything", Dec 13). Crimson Iron is the same tier and assumed equal.
+    // Raw Bloodstone (drop level 65, jewels) has no cap seen yet.
     items: [
       {
         classes: ["Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Focus", "Belt"],
         names: { normal: "Scarlet Hide", greater: "Incurable Hide", perfect: "Undying Hide" },
+        maxItemLevel: { normal: 64 },
       },
-      { classes: ["Amulet", "Ring"], names: { normal: "Vermilion Gold", greater: "Auric Gold", perfect: "Eternal Gold" } },
+      { classes: ["Amulet", "Ring"], names: { normal: "Vermilion Gold", greater: "Auric Gold", perfect: "Eternal Gold" }, maxItemLevel: { normal: 64 } },
       // Raw Bloodstone: "Applies a Forgemark in place of a modifier of your choice on a Jewel" (rare jewel).
       { classes: ["Jewel"], names: { normal: "Raw Bloodstone" } },
       // "Weapon or Quiver": every other craftable class.
-      { classes: null, names: { normal: "Crimson Iron", greater: "Sanguine Iron", perfect: "Sovereign Iron" } },
+      { classes: null, names: { normal: "Crimson Iron", greater: "Sanguine Iron", perfect: "Sovereign Iron" }, maxItemLevel: { normal: 64 } },
     ],
     excludedClasses: ["LifeFlask", "ManaFlask", "UtilityFlask"],
   },
@@ -358,18 +363,33 @@ export function canFracture(item: ItemState): boolean {
 
 // ---- Forgemarks (1.0) -------------------------------------------------------------------
 
-/** Forgemark item for an item class and tier, or null (no Forgemarks in this patch / class). */
-export function forgemarkItem(itemClass: string, tier: ForgemarkTier): string | null {
+/**
+ * Forgemark item for an item class and tier, or null (no Forgemarks in this patch / class). With an item
+ * level, also null when the currency can't be used on it ("Maximum Item Level", or an item level below
+ * the "Minimum Modifier Level").
+ */
+export function forgemarkItem(itemClass: string, tier: ForgemarkTier, itemLevel?: number | null): string | null {
   const f = RULES.forgemark;
   if (!f || f.excludedClasses.includes(itemClass)) return null;
   const g = f.items.find((x) => x.classes?.includes(itemClass)) ?? f.items.find((x) => x.classes === null);
-  return g?.names[tier] ?? null;
+  const name = g?.names[tier] ?? null;
+  if (!name || itemLevel == null) return name;
+  const max = g?.maxItemLevel?.[tier];
+  if (max !== undefined && itemLevel > max) return null;
+  if (itemLevel < f.minModLevel[tier]) return null;
+  return name;
 }
 
-/** Step key for a Forgemark ("mark:<item name>"), or null. */
-export function forgemarkStep(itemClass: string, tier: ForgemarkTier): string | null {
-  const n = forgemarkItem(itemClass, tier);
+/** Step key for a Forgemark ("mark:<item name>"), or null (see `forgemarkItem`). */
+export function forgemarkStep(itemClass: string, tier: ForgemarkTier, itemLevel?: number | null): string | null {
+  const n = forgemarkItem(itemClass, tier, itemLevel);
   return n ? `mark:${n}` : null;
+}
+
+/** Can this "mark:" step be used on an item of this class and level? */
+export function forgemarkUsable(key: string, itemClass: string, itemLevel: number | null): boolean {
+  const tier = forgemarkTierOf(key);
+  return !!tier && forgemarkStep(itemClass, tier, itemLevel ?? 0) === key;
 }
 
 /** Tier of a "mark:" step key. */
@@ -410,6 +430,8 @@ export function bloodmarkStep(itemClass: string): string | null {
 export function canBloodmark(item: ItemState): boolean {
   if (!RULES.bloodmark || item.corrupted || item.rarity !== "Rare") return false;
   if (!item.itemClass || !bloodvialFor(item.itemClass)) return false;
+  // "Currency with a Minimum Modifier Level cannot be used on items with an item level below" it.
+  if ((item.itemLevel ?? 0) < RULES.bloodmark.minModLevel) return false;
   if (item.explicits.some((m) => m.fractured)) return false;
   return !item.explicits.some((m) => m.tags.includes("bloodmark"));
 }

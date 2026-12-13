@@ -71,9 +71,23 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
   (a fractured mod would lock the Bloodmark out). Multi-mark (prefix + suffix Forgemarks, one Reforge) is offered too.
 - Route planner strategies: no league mechanic, cheap (normal) Forgemarks only, Bloodmark last. Bloodforged
   targets get 400 actions per run.
-- Simulation (24–80 runs, live prices): normal-tier Forgemarks beat Greater/Perfect on most recipes
-  (bow 5.6 → 1.2 div vs no league, BT wand 6.2 → 2.8, boots 2.5 → 1.1, ring 6.1 → 3.7, gloves 12.2 → 5.0).
+- **Normal Forgemarks have "Maximum Item Level: 64"** (keyword: "You cannot use this currency on items
+  above this level"). Read from Vermilion Gold and Scarlet Hide tooltips in Exile Desk's Dec 13 video
+  ("So I Just Bricked Everything", via Gemini at high resolution, 3 reads agree); Crimson Iron assumed equal.
+  So endgame (ilvl 65+) items need Greater (min ilvl 35) or Perfect (min ilvl 50). Bloodvials need ilvl 65.
+  Upgrading Forgemarks: "Maximum Item Level: 35" (tooltips, "Item level is too high" on ilvl 38).
+- Simulation (40 runs, live prices, Dec 13), with the cap: Greater Forgemarks lower the cost on most
+  recipes (bow 4.2 → 2.6 div vs no league, boots 3.9 → 2.3, ring 6.9 → 3.8, belt 7.0 → 5.5,
+  gloves 14.8 → 6.3); worse on the CW wand and the quiver (the route planner then picks "no league").
   Bloodmark first is cheaper with Rithva (ring, 0.25 div); Bloodmark last is cheaper with Sevira (2.33 div).
+
+## Engine fixes from the invariant fuzz (Dec 13)
+
+- Guaranteed crafts never add a mod whose group the item already has (the simulator added a second
+  Strength mod with Essence of the Infinite).
+- Essence of the Infinite gives "+ to Strength, Dexterity or Intelligence" (poe2db) at random, and
+  Essence of the Abyss a prefix or a suffix: the simulator draws among the outcomes that fit, and the
+  advisor's chance is 1 / number of fitting outcomes (was: always the first, chance 1).
 
 ## Not modelled
 

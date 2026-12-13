@@ -5,7 +5,7 @@ import { advise } from "../src/engine/advisor";
 import { compareToTarget, familiesForBase, validateTarget, type Target } from "../src/engine/target";
 import { applyStep, rng, strategiesFor, maxActionsFor } from "../src/engine/simulate";
 import { buildPool } from "../src/engine/pool";
-import { useRules, PATCH_0_5_5, PATCH_1_0_0, bloodvialFor, bloodmarkStep, canBloodmark } from "../src/engine/rules";
+import { useRules, PATCH_0_5_5, PATCH_1_0_0, bloodvialFor, bloodmarkStep, canBloodmark, forgemarkStep } from "../src/engine/rules";
 import type { EngineData, ItemState } from "../src/engine/types";
 
 // 1.0 league crafting: Bloodmarks (one per item, revealed as an exclusive Bloodforged suffix on Reforge)
@@ -135,12 +135,48 @@ describe("Bloodmarks (1.0)", () => {
     const life = top("prefix", "maximum Life");
     const names = strategiesFor(target([life])).map((s) => s.name);
     expect(names).toContain("no_league");
-    expect(names).toContain("cheap_forgemarks");
+    expect(names).toContain("greater_forgemarks"); // ilvl 82: normal Forgemarks can't be used
+    expect(names).not.toContain("cheap_forgemarks");
+    expect(strategiesFor({ ...target([life]), itemLevel: 60 }).map((s) => s.name)).toContain("cheap_forgemarks");
     expect(names).not.toContain("blood_last");
     const withBlood = target([life, blood()]);
     expect(strategiesFor(withBlood).map((s) => s.name)).toContain("blood_last");
     expect(maxActionsFor(withBlood)).toBeGreaterThanOrEqual(400);
     expect(maxActionsFor(target([life]))).toBe(150);
+  });
+});
+
+describe("Forgemark item levels (1.0)", () => {
+  it("normal Forgemarks stop at item level 64; Greater/Perfect need the minimum modifier level", () => {
+    expect(forgemarkStep("Ring", "normal", 64)).toBe("mark:Vermilion Gold");
+    expect(forgemarkStep("Ring", "normal", 65)).toBeNull();
+    expect(forgemarkStep("Body Armour", "normal", 82)).toBeNull();
+    expect(forgemarkStep("Bow", "normal", 82)).toBeNull();
+    expect(forgemarkStep("Jewel", "normal", 82)).toBe("mark:Raw Bloodstone");
+    expect(forgemarkStep("Ring", "greater", 34)).toBeNull();
+    expect(forgemarkStep("Ring", "greater", 82)).toBe("mark:Auric Gold");
+    expect(forgemarkStep("Ring", "perfect", 49)).toBeNull();
+  });
+
+  it("never advises a normal Forgemark on an item level 82 item, and the simulator refuses one", () => {
+    const life = top("prefix", "maximum Life");
+    const res = top("suffix", "Fire Resistance");
+    const junk = junkSuffix();
+    const t = target([life, res]);
+    const it = item([life, junk]);
+    for (const opts of [{}, { bloodmark: false }]) {
+      const a = advise(data, it, t, null, opts);
+      expect(a.steps.some((x) => x.key === "mark:Vermilion Gold")).toBe(false);
+    }
+    expect(applyStep(data, ring(), it, { key: "mark:Vermilion Gold", omens: [], on: { side: "suffix", modId: junk, label: "" } }, t, rng(1))).toBeNull();
+    const low = { ...it, itemLevel: 60 };
+    expect(applyStep(data, ring(), low, { key: "mark:Vermilion Gold", omens: [], on: { side: "suffix", modId: junk, label: "" } }, t, rng(1))).not.toBeNull();
+  });
+
+  it("Bloodvials need item level 65 (their minimum modifier level)", () => {
+    const life = top("prefix", "maximum Life");
+    expect(canBloodmark(item([life], { itemLevel: 64 }))).toBe(false);
+    expect(canBloodmark(item([life], { itemLevel: 65 }))).toBe(true);
   });
 });
 
@@ -161,5 +197,41 @@ describe("multi-mark (1.0)", () => {
     const r = rng(11);
     for (const st of a.steps) s = applyStep(data, ring(), s, st, t, r)!;
     expect(s.explicits.filter((m) => m.fractured)).toHaveLength(marks.length);
+  });
+});
+
+describe("guaranteed crafts", () => {
+  const groupsOf = (it: ItemState) => it.explicits.flatMap((m) => data.modsById.get(m.modId!)!.groups);
+
+  it("never adds a mod whose group the item already has (found by the invariant fuzz)", () => {
+    let checked = 0;
+    for (const c of data.craftsForBase(ring()).filter((x) => !x.removes)) {
+      const same = familiesForBase(data, ring(), 82).find((f) => f.tiers.some((t) => t.groups.some((g) => c.mod.groups.includes(g))));
+      if (!same) continue;
+      const magic = item([same.tiers.at(-1)!.id], { rarity: "Magic" });
+      for (let seed = 1; seed <= 12; seed++) {
+        const out = applyStep(data, ring(), magic, { key: `item:${c.item}`, omens: [] }, target([same.tiers.at(-1)!.id]), rng(seed));
+        if (out) expect(new Set(groupsOf(out)).size, c.item).toBe(groupsOf(out).length);
+      }
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it("Essence of the Infinite gives Strength, Dexterity or Intelligence at random", () => {
+    const name = "Greater Essence of the Infinite";
+    const dex = data.craftsForBase(ring()).find((c) => c.item === name && c.mod.groups.includes("Dexterity"))!;
+    const magic = item([], { rarity: "Magic" });
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 30; seed++) {
+      const out = applyStep(data, ring(), magic, { key: `item:${name}`, omens: [] }, target([dex.mod.id]), rng(seed))!;
+      seen.add(data.modsById.get(out.explicits.at(-1)!.modId!)!.groups[0]!);
+    }
+    expect([...seen].sort()).toEqual(["Dexterity", "Intelligence", "Strength"]);
+    // With Strength already on the item only Dexterity or Intelligence can come: 1 in 2 for Dexterity.
+    const str = familiesForBase(data, ring(), 82).find((f) => f.tiers[0]!.groups.includes("Strength"))!.tiers.at(-1)!.id;
+    const a = advise(data, item([str], { rarity: "Magic" }), target([str, dex.mod.id]));
+    const step = a.steps.find((x) => x.key.includes("Essence of the Infinite"));
+    if (step) expect(a.chance!).toBeCloseTo(0.5, 5);
   });
 });

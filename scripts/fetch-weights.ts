@@ -52,6 +52,8 @@ export function extractModsView(html: string): any | null {
   if (i < 0) return null;
   // Walk a balanced JSON object starting at the first "{".
   const start = i + marker.length;
+  // Pages without a table (e.g. Crest_Shields in 1.0) hold "new ModsView([])".
+  if (html[start] !== "{") return null;
   let depth = 0;
   let inStr = false;
   let esc = false;

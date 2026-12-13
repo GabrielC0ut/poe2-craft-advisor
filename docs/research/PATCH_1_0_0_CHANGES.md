@@ -56,7 +56,9 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Hotfix 6 (post 4349): Breach, Atlas UI, login and crash fixes only.
 - Hotfix 7 (post 4505): Gemling Mage Lightning Slam nerf; higher tier mods on Prospero's Coin (Assassin item,
   not gear the app crafts) can now generate. No change for the app.
-- RePoE still 1.0.0.2.8; poe2db still has no shield mod tables.
+- RePoE still 1.0.0.2.8.
+- Dec 13: poe2db added 1.0 mod tables for Tower_Shields and Targes (weights + essence crafts) and more Trap
+  mods (67 -> 167). Crest_Shields still has an empty table.
 
 ## Not modelled
 

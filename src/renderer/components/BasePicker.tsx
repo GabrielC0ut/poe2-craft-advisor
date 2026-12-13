@@ -11,17 +11,24 @@ export const GROUPS: Array<{ key: string; classes: string[] }> = [
   { key: "body", classes: ["Body Armour"] },
   { key: "gloves", classes: ["Gloves"] },
   { key: "boots", classes: ["Boots"] },
-  { key: "offhand", classes: ["Shield", "Buckler", "Focus", "Quiver"] },
+  { key: "offhand", classes: ["TowerShield", "CrestShield", "Targe", "Shield", "Buckler", "Focus", "Quiver"] },
   { key: "amulet", classes: ["Amulet"] },
   { key: "ring", classes: ["Ring"] },
   { key: "belt", classes: ["Belt"] },
   { key: "caster", classes: ["Wand", "Staff", "Sceptre"] },
   { key: "ranged", classes: ["Bow", "Crossbow"] },
-  { key: "melee", classes: ["Warstaff", "Spear", "Talisman", "One Hand Mace", "Two Hand Mace", "Flail", "Claw", "Dagger", "One Hand Sword", "Two Hand Sword", "One Hand Axe", "Two Hand Axe"] },
+  { key: "melee", classes: ["Warstaff", "Spear", "Talisman", "One Hand Mace", "Two Hand Mace", "Flail", "Claw", "Dagger", "TrapTool", "One Hand Sword", "Two Hand Sword", "One Hand Axe", "Two Hand Axe"] },
   { key: "jewel", classes: ["Jewel"] },
   { key: "flask", classes: ["LifeFlask", "ManaFlask", "UtilityFlask"] },
 ];
 const ORDER = GROUPS.flatMap((g) => g.classes);
+
+/** Game data class ids that read badly as labels. */
+const CLASS_LABEL: Record<string, string> = {
+  TowerShield: "Tower Shield", CrestShield: "Crest Shield", TrapTool: "Trap", Warstaff: "Quarterstaff",
+  LifeFlask: "Life Flask", ManaFlask: "Mana Flask", UtilityFlask: "Charm",
+};
+export const classLabel = (c: string | undefined) => (c ? (CLASS_LABEL[c] ?? c) : "");
 
 /** Attribute requirement of armour and shield bases, from their tags (e.g. str_int_armour). */
 const ATTRS = ["str", "dex", "int", "str_dex", "str_int", "dex_int", "str_dex_int"] as const;
@@ -87,7 +94,7 @@ export function BasePicker({
             <span className="muted small">{t("browser.base")}</span>
             <b>{selected?.name ?? "—"}</b>
             <span className="muted small">
-              {selected?.itemClass} · {t("bp.level")} {selected?.dropLevel}
+              {classLabel(selected?.itemClass)} · {t("bp.level")} {selected?.dropLevel}
             </span>
           </span>
           <span className="bp-change">{open ? t("bp.close") : t("bp.change")}</span>
@@ -146,7 +153,7 @@ export function BasePicker({
                   <BaseIcon id={b.id} size={44} />
                   <span className="bp-name">{b.name}</span>
                   <span className="muted small">
-                    {b.itemClass} · {b.dropLevel}
+                    {classLabel(b.itemClass)} · {b.dropLevel}
                   </span>
                 </button>
               </li>

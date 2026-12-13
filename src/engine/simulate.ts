@@ -1,5 +1,6 @@
-import { canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
+import { canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
+import { applyFlux, canFlux, isFlux } from "./flux";
 /**
  * Route optimizer: simulates crafting a target many times, following the guide's advice
  * under different strategies, and ranks the strategies by cost and luck.
@@ -131,7 +132,12 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
       const rmSide = full ? craft.side : side;
       it = removeRandom(it, r, (m) => !rmSide || m.side === rmSide);
     } else it = { ...it, rarity: "Rare" };
-    return { ...it, explicits: [...it.explicits, toItemMod(data, base, craft.mod, { side: craft.side, crafted: true })] };
+    const fractured = RULES.fracturedCrafts.includes(craft.mod.id);
+    return {
+      ...it,
+      ...(fractured ? { fracturedItem: true } : {}),
+      explicits: [...it.explicits, toItemMod(data, base, craft.mod, { side: craft.side, crafted: true, fractured })],
+    };
   }
   if (key.startsWith("bone_")) {
     // Desecrate + reveal: three options from the desecrated pool on that side; pick a wanted one.
@@ -158,6 +164,33 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     if (!fits(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
     const chosen = fits(options) ?? options[0];
     return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
+  }
+  if (isFlux(key)) {
+    if (!canFlux(data, item, key)) return null;
+    return applyFlux(data, base, item, key, r, (m, from) => toItemMod(data, base, m, { crafted: from.crafted }));
+  }
+  if (key.startsWith("mark:")) {
+    // Forgemark: replaces the chosen mod with an unfinished mod (revealed by "reforge").
+    if (!canForgemark(item) || !step.on) return null;
+    const cands = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.side === step.on!.side);
+    const pick = cands.find((m) => m.modId === step.on!.modId) ?? cands[0];
+    if (!pick) return null;
+    const mark: ItemMod = {
+      modId: null, side: pick.side, name: "Forgemark", tier: null, tags: [`forgemark:${min ?? 0}`], lines: [], values: [],
+      fractured: false, desecrated: false, crafted: false, unrevealed: true,
+    };
+    return { ...item, explicits: item.explicits.map((m) => (m === pick ? mark : m)) };
+  }
+  if (key === "reforge") {
+    // Reforging Bench: every Forgemark becomes a Fractured mod from the item's pool (its side, its min level).
+    let it = item;
+    for (const mark of item.explicits.filter((m) => m.tags.some((t) => t.startsWith("forgemark:")))) {
+      const lvl = Number(mark.tags.find((t) => t.startsWith("forgemark:"))!.slice(10));
+      it = { ...it, explicits: it.explicits.filter((m) => m !== mark) };
+      const m = draw(data, base, it, { domain: "item", side: mark.side!, ...(lvl ? { minModLevel: lvl } : {}) }, r);
+      if (m) it = { ...it, fracturedItem: true, explicits: [...it.explicits, toItemMod(data, base, m, { fractured: true })] };
+    }
+    return it;
   }
   if (key === "reveal") return item; // handled together with the bone
   return null;
@@ -226,7 +259,7 @@ export function startItem(data: GameData, target: Target): ItemState {
     itemClass: base.itemClass, rarity: explicits.length === 0 ? "Normal" : needsRare ? "Rare" : "Magic",
     name: null, baseName: base.name, baseId: base.id, itemLevel: target.itemLevel,
     quality: 20, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: fractured,
-    unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [],
+    unidentified: false, implicits: [], enchants: [], runeLines: [...(target.runeLines ?? [])], explicits, advanced: true, warnings: [],
   };
 }
 

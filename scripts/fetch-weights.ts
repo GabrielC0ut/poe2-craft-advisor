@@ -12,10 +12,9 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const ARMOUR_SUBTYPES = ["str", "dex", "int", "str_dex", "str_int", "dex_int", "str_dex_int"];
 const ARMOUR_CLASSES = ["Body_Armours", "Helmets", "Gloves", "Boots"];
-const SHIELD_SUBTYPES = ["str", "str_dex", "str_int"];
 const PLAIN_PAGES = [
   "Amulets", "Rings", "Belts", "Quivers", "Foci", "Bucklers", "Charms", "Life_Flasks", "Mana_Flasks",
-  "Tower_Shields", "Crest_Shields", "Targes", // 1.0 shield classes (old Shields_* pages are skipped when gone)
+  "Tower_Shields", "Crest_Shields", "Targes", "Traps",
   "Bows", "Crossbows", "Wands", "Staves", "Quarterstaves", "Sceptres", "Spears", "Talismans", "Flails",
   "Claws", "Daggers", "One_Hand_Maces", "Two_Hand_Maces", "One_Hand_Swords", "Two_Hand_Swords",
   "One_Hand_Axes", "Two_Hand_Axes",
@@ -24,7 +23,6 @@ const PLAIN_PAGES = [
 
 export const POE2DB_PAGES: string[] = [
   ...ARMOUR_CLASSES.flatMap((c) => ARMOUR_SUBTYPES.map((s) => `${c}_${s}`)),
-  ...SHIELD_SUBTYPES.map((s) => `Shields_${s}`),
   ...PLAIN_PAGES,
 ];
 
@@ -95,7 +93,11 @@ export function normText(t: string): string {
     .replace(/[+-]?\(?\d+(\.\d+)?(\s*-\s*\d+(\.\d+)?)?\)?/g, "#")
     .replace(/\s+/g, " ")
     .trim()
-    .toLowerCase();
+    .toLowerCase()
+    .split(" / ")
+    .map((l) => l.trim())
+    .sort() // hybrid mods: poe2db and RePoE list the lines in different orders
+    .join(" / ");
 }
 
 export class RepoeIndex {
@@ -109,6 +111,10 @@ export class RepoeIndex {
       this.byKey.set(k, list);
       const kn = `${k}|${m.name ?? ""}`;
       this.byKey.set(kn, [...(this.byKey.get(kn) ?? []), id]);
+      if (m.name) {
+        const nk = `name|${m.generation_type}|${m.required_level}|${m.name}`;
+        this.byKey.set(nk, [...(this.byKey.get(nk) ?? []), id]);
+      }
     }
   }
   /** Best RePoE id for a poe2db row, or null when it can't be told apart. */
@@ -120,6 +126,8 @@ export class RepoeIndex {
   findAll(side: "prefix" | "suffix", level: number, text: string, name?: string, domain?: string, mods?: Record<string, any>): string[] {
     const k = `${side}|${level}|${normText(text)}`;
     let ids = (name && this.byKey.get(`${k}|${name}`)) || this.byKey.get(k) || [];
+    // Last resort: same affix name, side and level (text differs only in formatting).
+    if (!ids.length && name) ids = this.byKey.get(`name|${side}|${level}|${name}`) ?? [];
     if (ids.length > 1 && domain && mods) {
       const d = ids.filter((id) => mods[id]?.domain === domain);
       if (d.length) ids = d;

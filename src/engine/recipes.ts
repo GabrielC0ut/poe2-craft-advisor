@@ -107,8 +107,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "CW-wand-crit-cast",
-    retired: [{ patch: "1.0.0", why: { en: "1.0: wand spell damage prefixes became 'more damage' (values not final) and cast speed tiers are lower.", pt: "1.0: prefixos de dano de feitiço em varinhas viraram 'mais dano' (valores não finais) e velocidade de conjuração caiu." } }],
-    idea: { en: "Build the wand from guaranteed mods: an essence for spell crit, Astrid's Creativity to allow a second crafted mod, an alloy for cast speed. Only the last Exalt is luck.", pt: "Monta a varinha com mods garantidos: essência para crítico de feitiço, Astrid's Creativity para permitir um segundo mod craftado, liga para velocidade de conjuração. Só o último Exalt depende de sorte." },
+    idea: { en: "Build the wand from guaranteed mods: an essence for spell crit, Astrid's Creativity to allow a second crafted mod, an alloy for cast speed. Only the last Exalt is luck. 1.0: the damage prefix is now '% more Spell Damage' (T1 52–57%).", pt: "Monta a varinha com mods garantidos: essência para crítico de feitiço, Astrid's Creativity para permitir um segundo mod craftado, liga para velocidade de conjuração. Só o último Exalt depende de sorte. 1.0: o prefixo de dano agora é '% more Spell Damage' (T1 52–57%)." },
     audience: "caster",
     ...watchRecipes["CW-wand-crit-cast"],
     itemLevel: 82,
@@ -119,7 +118,8 @@ export const RECIPES: Recipe[] = [
       "Greater Essence of Seeking → guaranteed spell crit suffix.",
       "Socket Astrid's Creativity (second crafted mod).",
       "Omen of Sinistral Crystallisation + Transcendent Alloy (cast speed; blocks flat mana).",
-      "Perfect Exalted Orb for spell damage / gain as extra.",
+      "Perfect Exalted Orb (Sinistral Exaltation) for % more spell damage / gain as extra.",
+      "1.0 update by the app: same route, damage prefix renamed; not re-tested by the creator.",
     ],
     sell: "Budget ~30 div → 300–400 div; two-socket high end 600–800 div (creator figures).",
     source: "XTheFarmerX",
@@ -128,7 +128,7 @@ export const RECIPES: Recipe[] = [
     targets: [
       { side: "suffix", shape: "#% increased critical hit chance for spells", maxTier: 3, required: true },
       { side: "suffix", shape: "#% increased cast speed", maxTier: 3, required: true },
-      { side: "prefix", shape: "#% increased spell damage", maxTier: 3, required: true },
+      { side: "prefix", shape: "#% more spell damage", maxTier: 3, required: true },
     ],
   },
   {
@@ -234,7 +234,6 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "MB-caster-ring",
-    retired: [{ patch: "1.0.0", why: { en: "1.0: Essence of the Breach quality is now a Fractured mod; re-check it on a ring that already has fractured cast speed.", pt: "1.0: a qualidade da Essence of the Breach agora é um mod fraturado; confira se funciona num anel que já tem velocidade de conjuração fraturada." } }],
     idea: { en: "Buy a ring with fractured cast speed, raise quality with Essence of the Breach and a mana catalyst, then Chaos for top mana mods. A long gamble for a very valuable ring: settle for T2 on a budget.", pt: "Compre um anel com velocidade de conjuração fraturada, suba qualidade com Essence of the Breach e catalisador de mana, depois Chaos por mods de mana top. Aposta longa por um anel muito valioso: aceite T2 se o orçamento for curto." },
     audience: "caster",
     name: "Caster mana ring (fractured cast speed)",
@@ -245,7 +244,7 @@ export const RECIPES: Recipe[] = [
     materials: ["Chaos Orb", "Greater Exalted Orb", "Essence of the Breach", "Omen of Sinistral Crystallisation"],
     steps: [
       "Buy a ring with fractured cast speed (MazBro failed 16 fractures doing it himself).",
-      "Exalt the open slot, then Essence of the Breach for +20% quality.",
+      "Exalt the open slot, then Essence of the Breach for +20% quality (1.0: it lands as a Fractured prefix, so it stays for good).",
       "Mana catalyst to 40% quality, then Chaos spam for T1 flat mana / T1 mana regeneration.",
       "Greater Exalt the last prefix; Sinistral Crystallisation + essence to fix a bad prefix.",
     ],
@@ -261,29 +260,29 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "BT-plus-levels-wand",
-    retired: [{ patch: "1.0.0", why: { en: "1.0: +levels on wands are now prefixes (max +3) and spell damage prefixes became 'more damage' (values not final).", pt: "1.0: +níveis em varinhas agora são prefixos (máx. +3) e os prefixos de dano de feitiço viraram 'mais dano' (valores não finais)." } }],
-    idea: { en: "The expensive mod (+levels to spells) is bought on the base. Everything after is guaranteed or side-targeted: essence, Astrid's Creativity, an alloy, a side-omen Exalt and a desecration.", pt: "O mod caro (+níveis de feitiço) vem comprado na base. O resto é garantido ou direcionado: essência, Astrid's Creativity, liga, Exalt com omen de lado e profanação." },
+    idea: { en: "The expensive mod (+levels to spells, a prefix since 1.0) is bought on the base. Everything after is guaranteed or side-targeted: essence, Astrid's Creativity, an alloy, a side-omen Exalt and a desecration.", pt: "O mod caro (+níveis de feitiço, prefixo desde a 1.0) vem comprado na base. O resto é garantido ou direcionado: essência, Astrid's Creativity, liga, Exalt com omen de lado e profanação." },
     audience: "caster",
     name: "+levels spell wand under 100 div",
     base: "Dueling Wand",
     itemLevel: 80,
     luck: "medium",
     technique: "advanced",
-    materials: ["Greater Essence of Sorcery", "Astrid's Creativity", "Transcendent Alloy", "Omen of Sinistral Exaltation", "Preserved Jawbone"],
+    materials: ["Greater Essence of Sorcery", "Astrid's Creativity", "Transcendent Alloy", "Omen of Dextral Exaltation", "Preserved Jawbone"],
     steps: [
-      "Buy an ilvl 80 wand with +4 to all spell skills and no prefix (ilvl 80 keeps bad top tiers out).",
-      "Greater Essence of Sorcery → rare with spell damage.",
+      "1.0: +levels are prefixes now. Buy an ilvl 80 magic wand with +3 to all spell skills (prefix) and no suffix.",
+      "Greater Essence of Sorcery → rare with % more spell damage (prefix, 42–46%).",
       "Socket Astrid's Creativity (second crafted mod).",
-      "Transcendent Alloy for cast speed; Sinistral Exaltation + Exalt for a prefix.",
+      "Transcendent Alloy for cast speed (suffix); Dextral Exaltation + Exalt for a suffix.",
       "Preserved Jawbone desecration for the last suffix.",
+      "1.0 update by the app (the creator's 0.5 route used +4 as a suffix); not re-tested by the creator.",
     ],
     sell: "Creator: base ~61 div, finished wand well above cost early league.",
     source: "Belton",
     sourceUrl: "https://www.youtube.com/watch?v=j0FeuX0NZQI",
     confidence: "medium",
     targets: [
-      { side: "suffix", shape: "+# to level of all spell skills", maxTier: 1, required: true, start: "bought" },
-      { side: "prefix", shape: "#% increased spell damage", maxTier: 3, required: true },
+      { side: "prefix", shape: "+# to level of all spell skills", maxTier: 1, required: true, start: "bought" },
+      { side: "prefix", shape: "#% more spell damage", maxTier: 3, required: true },
       { side: "suffix", shape: "#% increased cast speed", maxTier: 3, required: true },
     ],
   },
@@ -458,6 +457,10 @@ export function activeRecipes(list: Recipe[] = RECIPES): Recipe[] {
 }
 
 /** Builds a target from a recipe; specs that match nothing on the base are skipped. */
+const ASTRID = "Astrid's Creativity";
+/** Rune text the advisor reads to allow a second crafted mod (craftedAllowance). */
+const ASTRID_LINE = "Allows an additional Crafted Modifier";
+
 export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target | null; unmatched: string[] } {
   if (recipe.customTarget) return { target: { ...recipe.customTarget, recipeId: recipe.id }, unmatched: [] };
   const base = data.findBase(recipe.base);
@@ -491,7 +494,12 @@ export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target
   }
   return {
     target: mods.length
-      ? { name: recipe.name, baseId: base.id, itemLevel: recipe.itemLevel, mods, recipeId: recipe.id, ...(recipe.mode ? { mode: recipe.mode } : {}) }
+      ? {
+          name: recipe.name, baseId: base.id, itemLevel: recipe.itemLevel, mods, recipeId: recipe.id,
+          ...(recipe.mode ? { mode: recipe.mode } : {}),
+          // Recipes that socket Astrid's Creativity plan for a second crafted mod.
+          ...(recipe.materials?.includes(ASTRID) || recipe.steps.some((x) => x.includes(ASTRID)) ? { runeLines: [ASTRID_LINE] } : {}),
+        }
       : null,
     unmatched,
   };

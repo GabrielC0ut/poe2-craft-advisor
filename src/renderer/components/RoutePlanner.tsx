@@ -10,7 +10,7 @@ import { usePrices } from "../priceStore";
 import { saveCustomRecipe } from "../customRecipes";
 
 function stepLabel(t: (k: StringKey) => string, s: { key: string; omens: string[] }): string {
-  const main = s.key.startsWith("item:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey);
+  const main = s.key.startsWith("item:") || s.key.startsWith("mark:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey);
   return s.omens.length ? `${s.omens.join(" + ")} + ${main}` : main;
 }
 

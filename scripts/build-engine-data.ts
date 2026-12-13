@@ -6,13 +6,14 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import type { BaseItem, EngineData, ModDef, ModDomain } from "../src/engine/types.ts";
 
 const CRAFTABLE_CLASSES = new Set([
-  "Amulet", "Ring", "Belt", "Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Buckler", "Focus", "Quiver",
+  "Amulet", "Ring", "Belt", "Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Focus", "Quiver",
   "Bow", "Crossbow", "Wand", "Staff", "Warstaff", "Sceptre", "Spear", "Talisman", "Flail", "Claw", "Dagger",
-  "One Hand Mace", "Two Hand Mace", "One Hand Sword", "Two Hand Sword", "One Hand Axe", "Two Hand Axe",
+  "TrapTool", "One Hand Mace", "Two Hand Mace", "One Hand Sword", "Two Hand Sword", "One Hand Axe", "Two Hand Axe",
   "Jewel", "LifeFlask", "ManaFlask", "UtilityFlask",
 ]);
 
 const CLASS_PAGE: Record<string, string> = {
+  TowerShield: "Tower_Shields", CrestShield: "Crest_Shields", Targe: "Targes", TrapTool: "Traps",
   Amulet: "Amulets", Ring: "Rings", Belt: "Belts", Quiver: "Quivers", Focus: "Foci", Buckler: "Bucklers",
   Bow: "Bows", Crossbow: "Crossbows", Wand: "Wands", Staff: "Staves", Warstaff: "Quarterstaves",
   Sceptre: "Sceptres", Spear: "Spears", Talisman: "Talismans", Flail: "Flails", Claw: "Claws", Dagger: "Daggers",
@@ -21,7 +22,7 @@ const CLASS_PAGE: Record<string, string> = {
   LifeFlask: "Life_Flasks", ManaFlask: "Mana_Flasks", UtilityFlask: "Charms",
 };
 const ARMOUR_PAGE: Record<string, string> = {
-  "Body Armour": "Body_Armours", Helmet: "Helmets", Gloves: "Gloves", Boots: "Boots", Shield: "Shields",
+  "Body Armour": "Body_Armours", Helmet: "Helmets", Gloves: "Gloves", Boots: "Boots",
 };
 const ATTR_TAGS = ["str_dex_int", "str_dex", "str_int", "dex_int", "str", "dex", "int"];
 const DOMAINS: ModDomain[] = ["item", "desecrated", "misc", "flask"];

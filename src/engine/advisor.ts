@@ -1,4 +1,4 @@
-import { boneFor as boneForClass, canFracture, itemNameOfStep, orbVariants, RULES, sideOmen } from "./rules";
+import { boneFor as boneForClass, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -9,9 +9,10 @@ import { boneFor as boneForClass, canFracture, itemNameOfStep, orbVariants, RULE
  */
 import { GameData, ladderKey } from "./data";
 import { buildPool, type AddAction, type PoolResult } from "./pool";
-import { itemLevelBlocks, compareToTarget, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
+import { itemLevelBlocks, compareToTarget, craftedHybridTier, tierOfItemMod, type ItemVsTarget, type Target, type TargetMod } from "./target";
 import type { BaseItem, ItemMod, ItemState, Side } from "./types";
 import { costOfSteps, type PriceSnapshot } from "./prices";
+import { FLUXES, canFlux, fluxResult, fluxSources, type FluxKey } from "./flux";
 
 /** Prices for the current advise() call; null = rank by chance only. */
 let activePrices: PriceSnapshot | null = null;
@@ -32,6 +33,8 @@ export interface AdviseOptions {
   fracture?: boolean;
   /** Items the player doesn't have and wants to skip (English names, e.g. "Flesh Catalyst"). */
   avoid?: string[];
+  /** Allow Forgemarks (1.0 league crafting). Default true when the patch has them. */
+  forgemark?: boolean;
 }
 let activeOpts: AdviseOptions = {};
 
@@ -51,7 +54,11 @@ function allowed(steps: StepItem[]): boolean {
     if (activeOpts.desecration === false && s.key.startsWith("bone_")) return false;
     if (activeOpts.orbs === "plain" && /_(greater|perfect)$/.test(s.key)) return false;
     if (activeOpts.orbs === "no_perfect" && /_perfect$/.test(s.key)) return false;
-    if (activeOpts.noRemoval && (s.key.startsWith("chaos") || s.key === "annul")) return false;
+    if (activeOpts.noRemoval && (s.key.startsWith("chaos") || s.key === "annul" || s.key.startsWith("mark:"))) return false;
+    if (activeOpts.forgemark === false && s.key.startsWith("mark:")) return false;
+    const markTier = s.key.startsWith("mark:") ? forgemarkTierOf(s.key) : null;
+    if (activeOpts.orbs === "plain" && markTier && markTier !== "normal") return false;
+    if (activeOpts.orbs === "no_perfect" && markTier === "perfect") return false;
   }
   return true;
 }
@@ -76,7 +83,9 @@ function score(c: { steps: StepItem[]; chance: number; missCost?: number }): num
   const e = expectedCost(c);
   if (e !== null) return e;
   // With prices loaded, an option we can't price ranks after every priced one (it used to win).
-  return activePrices ? 1e9 - c.chance : -c.chance;
+  if (activePrices) return 1e9 - c.chance;
+  // Unpriced: a Forgemark miss is permanent (Fractured junk), so its chance counts for half.
+  return c.steps.some((s) => s.key.startsWith("mark:")) ? -c.chance / 2 : -c.chance;
 }
 
 export type Verdict = "go" | "done" | "restart" | "check";
@@ -86,6 +95,8 @@ export interface StepItem {
   key: string;
   /** Omens to activate first (English item names, as in game). */
   omens: string[];
+  /** Forgemark steps: the mod to replace (its side and display name). */
+  on?: { side: Side; modId: string | null; label: string };
 }
 
 export interface Advice {
@@ -162,9 +173,12 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
   for (const c of data.craftsForBase(base)) {
     if (c.mod.level > ilvl) continue;
     const key = ladderKey({ ...c.mod, side: c.side });
-    const w = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
+    const direct = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
+    // A crafted hybrid can also carry a wanted stat (Transcendent Alloy: cast speed + extra cold).
+    const hybrid = direct ? undefined : wanted.find((x) => craftedHybridTier(data, base, c.mod, x) !== null);
+    const w = direct ?? hybrid;
     if (!w) continue;
-    const tier = data.tierOf(c.mod, base) ?? 1;
+    const tier = hybrid ? craftedHybridTier(data, base, c.mod, hybrid)! : (data.tierOf(c.mod, base) ?? 1);
     if (tier > w.maxTier) continue;
 
     let cand: Candidate | null = null;
@@ -232,6 +246,31 @@ function bestAddVariant(
  * Catalysing Exaltation: catalyst quality (rings/amulets; refined catalysts on jewels) makes mods
  * of the catalyst's type more likely on the next Exalt. Stacks with the side omens.
  */
+/**
+ * Resistance Fluxes: turn an unwanted fire/cold/lightning resistance mod into a missing target resistance
+ * (src/engine/flux.ts). 1.0: one random source mod is transformed, so the chance is the share of source
+ * mods that are unwanted and land an accepted tier. Converting a wanted resistance counts as a miss.
+ */
+function fluxCandidates(data: GameData, base: BaseItem, item: ItemState, missing: Record<Side, TargetMod[]>, bad: ItemMod[]): Candidate[] {
+  const out: Candidate[] = [];
+  for (const key of Object.keys(FLUXES) as FluxKey[]) {
+    const want = [...missing.prefix, ...missing.suffix].find((w) => w.family.endsWith(`|${FLUXES[key].to}`) && w.family.startsWith("item|"));
+    if (!want || !canFlux(data, item, key)) continue;
+    const sources = fluxSources(data, item, key);
+    const ok = (m: ItemMod) => {
+      if (!bad.includes(m)) return false;
+      const res = fluxResult(data, base, m, key);
+      const tier = res ? data.tierOf(res, base) : null;
+      return tier !== null && tier <= want.maxTier;
+    };
+    const chance = RULES.fluxTransformsAll
+      ? sources.every((m) => bad.includes(m)) && sources.some(ok) ? 1 : 0
+      : sources.filter(ok).length / sources.length;
+    if (chance > 0) out.push({ steps: [{ key, omens: [] }], chance, estimated: false, aim: [want], why: "flux" });
+  }
+  return out;
+}
+
 function catalystCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget, missing: Record<Side, TargetMod[]>): Candidate[] {
   const jewel = RULES.catalysts.refinedClasses.includes(base.itemClass);
   if (!jewel && !RULES.catalysts.ordinaryClasses.includes(base.itemClass)) return [];
@@ -373,6 +412,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
       }
       if (c) candidates.push(c);
     }
+    candidates.push(...fluxCandidates(data, base, item, missing, bad));
     return pick(candidates, cmp, "add_target");
   }
 
@@ -385,7 +425,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     const wantedHere = [...missing.prefix, ...missing.suffix, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)];
     // Mods the player bought on the base must never be put at risk by a random removal.
     const protect = cmp.progress.filter((p) => p.status === "hit" && p.mod.start && p.itemMod).map((p) => p.itemMod!);
-    const removal = bestRemoval(data, base, item, bad, side, wantedHere, protect, target.basePrice);
+    const removal = bestRemoval(data, base, item, bad, side, wantedHere, protect, target.basePrice, hitModValues(data, base, item, cmp));
     if (removal) candidates.push({ ...removal, why: removal.why ?? "remove_bad" });
   }
   const crafts = craftCandidates(data, base, item, cmp, [...wantedAll, ...cmp.progress.filter((p) => p.status === "low_tier").map((p) => p.mod)]);
@@ -409,6 +449,7 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     if (c) candidates.push(c);
   }
   candidates.push(...catalystCandidates(data, base, item, cmp, missing));
+  candidates.push(...fluxCandidates(data, base, item, missing, bad));
 
   // ---- Desecrated targets: bone + Necromancy (+ Abyssal Echoes)
   if (desecratedMissing.length && !item.explicits.some((m) => m.desecrated)) {
@@ -447,6 +488,38 @@ function boneFor(base: BaseItem): string {
  *  - Sinistral/Dextral Erasure + Chaos removes a random mod on that side, then adds one.
  *  - Sinistral/Dextral Annulment + Annul removes a random mod on that side; then Exalt with a side omen.
  */
+/**
+ * Divine counted for a Forgemark that reveals a wrong mod: the junk mod is Fractured (permanent), so the
+ * base is lost. Without a base price this is a modest default so Forgemarks don't look free.
+ * Tested with live prices (Dec 12): pricing the miss as rebuilding the item's progress made the bow and
+ * ring routes 2-3× more expensive in the simulator (Forgemarks were dropped), so the small default stays.
+ */
+const FORGEMARK_MISS_DIVINE = 0.5;
+
+/**
+ * Divine to get back each wanted mod already on the item (prices only): a crafted mod costs its craft item,
+ * a rolled one a side-omen Exalt divided by its chance (capped). Bought mods are priced separately.
+ */
+function hitModValues(data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget): Map<ItemMod, number> | undefined {
+  if (!activePrices) return undefined;
+  const out = new Map<ItemMod, number>();
+  for (const p of cmp.progress) {
+    if (p.status !== "hit" || p.mod.start || !p.itemMod || p.itemMod.fractured) continue;
+    const m = p.itemMod;
+    const craft = m.crafted ? data.craftsForBase(base).find((c) => c.mod.id === m.modId) : undefined;
+    let v: number | null = null;
+    if (craft) v = costOfSteps([{ key: `item:${craft.item}`, omens: [] }], activePrices).divine;
+    else {
+      const without: ItemState = { ...item, explicits: item.explicits.filter((x) => x !== m) };
+      const chance = hitChance(buildPool(data, base, without, { domain: "item", side: p.mod.side }), [p.mod]);
+      const step = costOfSteps([{ key: "exalt", omens: [sideOmen("exalt", p.mod.side)] }], activePrices).divine;
+      if (step !== null && chance > 0) v = Math.min(step / chance, 20);
+    }
+    if (v !== null && v > 0) out.set(m, v);
+  }
+  return out;
+}
+
 function bestRemoval(
   data: GameData,
   base: BaseItem,
@@ -456,6 +529,8 @@ function bestRemoval(
   wanted: TargetMod[],
   protect: ItemMod[] = [],
   protectValue?: number,
+  /** Divine to get back each wanted mod the item already has (not bought ones: see `protect`). */
+  values?: Map<ItemMod, number>,
 ): Candidate | null {
   const onSide = item.explicits.filter((m) => m.side === side && !m.fractured);
   const badOnSide = bad.filter((m) => m.side === side && !m.fractured);
@@ -537,6 +612,32 @@ function bestRemoval(
       options.push({ steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, ...steps], chance, estimated, aim: wanted.filter((w) => w.side === side) });
     }
   }
+  // Forgemark (1.0): replaces the chosen bad mod; Reforging turns it into a random Fractured mod of that
+  // side (min level by tier). A miss leaves a junk mod that can never be removed: priced as losing the base.
+  if (canForgemark(item)) {
+    const wantHere = wanted.filter((w) => w.side === side);
+    for (const tier of ["normal", "greater", "perfect"] as ForgemarkTier[]) {
+      const key = forgemarkStep(base.itemClass, tier);
+      const min = RULES.forgemark!.minModLevel[tier];
+      if (!key || (item.itemLevel ?? 0) < min || !wantHere.length) continue;
+      let best: { m: ItemMod; p: number } | null = null;
+      for (const m of badOnSide) {
+        if (m.unrevealed) continue;
+        const p = hitChance(buildPool(data, base, without(m), { domain: "item", side, ...(min ? { minModLevel: min } : {}) }), wantHere);
+        if (!best || p > best.p) best = { m, p };
+      }
+      if (!best || best.p <= 0) continue;
+      options.push({
+        steps: [{ key, omens: [], on: { side, modId: best.m.modId, label: best.m.name ?? best.m.lines[0] ?? "?" } }, { key: "reforge", omens: [] }],
+        chance: best.p,
+        estimated,
+        aim: wantHere,
+        why: "forgemark",
+        // A miss also makes the wanted mods already on the item worthless (the base is dropped).
+        missCost: Math.max(protectValue ?? 0, FORGEMARK_MISS_DIVINE),
+      });
+    }
+  }
   // Which mods the first (removal) step can take away; drop options that could hit a protected mod.
   const lowestMods = (() => {
     const lv = item.explicits.filter((m) => !m.fractured && m.modId).map((m) => ({ m, level: data.modsById.get(m.modId!)!.level }));
@@ -544,6 +645,7 @@ function bestRemoval(
     return lv.filter((l) => l.level === min).map((l) => l.m);
   })();
   const canRemove = (st: StepItem): ItemMod[] => {
+    if (st.on) return []; // Forgemark: the player chooses the mod
     if (st.omens.includes(RULES.omens.light)) return item.explicits.filter((m) => m.desecrated);
     if (st.omens.includes(RULES.omens.whittling)) return lowestMods;
     if (st.omens.some((o) => /Erasure|Annulment/.test(o))) return onSide;
@@ -554,6 +656,9 @@ function bestRemoval(
     const pool = canRemove(o.steps[0]!);
     const p = pool.length ? pool.filter((m) => protect.includes(m)).length / pool.length : 0;
     if (p > 0) o.missCost = (o.missCost ?? 0) + (p / Math.max(1 - o.chance, 0.01)) * (protectValue ?? 0.5);
+    // Removing a wanted mod you crafted or rolled also costs: what it takes to get it back.
+    const loss = pool.length && values ? pool.reduce((sum, m) => sum + (protect.includes(m) ? 0 : (values.get(m) ?? 0)), 0) / pool.length : 0;
+    if (loss > 0) o.missCost = (o.missCost ?? 0) + loss / Math.max(1 - o.chance, 0.01);
   }
   return options.filter((o) => allowed(o.steps)).sort((a, b) => score(a) - score(b))[0] ?? null;
 }

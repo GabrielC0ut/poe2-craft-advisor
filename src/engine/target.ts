@@ -28,6 +28,8 @@ export interface Target {
   recipeId?: string;
   /** What the player pays for the starting base (Divine), when mods are bought on it. */
   basePrice?: number;
+  /** Rune lines socketed on the base before crafting (e.g. Astrid's Creativity: one more crafted mod). */
+  runeLines?: string[];
 }
 
 export type TargetStatus = "hit" | "low_tier" | "missing";
@@ -105,11 +107,12 @@ export function compareToTarget(data: GameData, base: BaseItem, item: ItemState,
     const found = item.explicits.find((m) => {
       if (used.has(m) || !m.modId) return false;
       const def = data.modsById.get(m.modId);
-      return !!def && familyOf(def, tm);
+      return !!def && (familyOf(def, tm) || craftedHybridTier(data, base, def, tm) !== null);
     });
     if (!found) return { mod: tm, status: "missing", itemMod: null };
     used.add(found);
-    const tier = tierOfItemMod(data, base, found);
+    const def = data.modsById.get(found.modId!)!;
+    const tier = familyOf(def, tm) ? tierOfItemMod(data, base, found) : craftedHybridTier(data, base, def, tm);
     return { mod: tm, status: tier !== null && tier <= tm.maxTier ? "hit" : "low_tier", itemMod: found };
   });
 
@@ -136,6 +139,34 @@ export function compareToTarget(data: GameData, base: BaseItem, item: ItemState,
     allDone,
     blockers,
   };
+}
+
+/** First stat line with numbers as "#" (e.g. "#% increased cast speed"), and its lowest roll. */
+function firstLine(text: string): { shape: string; low: number | null } {
+  const line = (text.split("\n")[0] ?? "").replace(/\[([^|\]]*\|)?([^\]]*)\]/g, "$2");
+  const m = /[+-]?\(?(-?\d+(?:\.\d+)?)/.exec(line);
+  return { shape: line.replace(/[+-]?\(?-?\d+(\.\d+)?(-\d+(\.\d+)?\))?/g, "#").toLowerCase().trim(), low: m ? Number(m[1]) : null };
+}
+
+/**
+ * A crafted hybrid (alloy, essence) that carries the target's stat as its first line, e.g. Transcendent
+ * Alloy "(26-31)% increased Cast Speed / Gain …% as Extra Cold" for a cast speed target. It shares the
+ * mod group, so the plain mod can't roll next to it. Returns the ladder tier its lowest roll reaches.
+ */
+export function craftedHybridTier(data: GameData, base: BaseItem, def: ModDef, tm: TargetMod): number | null {
+  const [, side] = tm.family.split("|");
+  if (def.side !== side || !data.craftsForBase(base).some((c) => c.mod.id === def.id)) return null;
+  const ladder = data.ladders(base).get(tm.family);
+  if (!ladder?.length || ladder.some((m) => m.id === def.id)) return null;
+  if (!ladder[0]!.groups.some((g) => def.groups.includes(g))) return null;
+  const mine = firstLine(def.text);
+  if (mine.low === null) return null;
+  for (let i = 0; i < ladder.length; i++) {
+    const l = firstLine(ladder[i]!.text);
+    if (l.shape !== mine.shape) return null;
+    if (l.low !== null && mine.low >= l.low) return i + 1;
+  }
+  return null;
 }
 
 function familyOf(def: ModDef, tm: TargetMod): boolean {
@@ -168,7 +199,7 @@ export function validateTarget(data: GameData, base: BaseItem, target: Target): 
   // Crafted-only mods (essences, alloys...): 1 per item, 2 with Astrid's Creativity.
   const craftedOnly = target.mods.filter((m) => !m.family.startsWith("desecrated|") && !ladders.has(m.family)).length;
   if (craftedOnly > RULES.limits.craftedWithExtraSocket) problems.push("too_many_crafted");
-  // An item can carry only one fractured mod.
-  if (target.mods.filter((m) => m.start === "fractured").length > RULES.limits.fracturedPerItem) problems.push("one_fracture");
+  // A Fracturing Orb makes one fractured mod; 1.0 Forgemarks can make several (any number per item).
+  if (!RULES.forgemark && target.mods.filter((m) => m.start === "fractured").length > RULES.limits.fracturedPerItem) problems.push("one_fracture");
   return problems;
 }

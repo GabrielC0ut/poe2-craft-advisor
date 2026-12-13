@@ -93,9 +93,93 @@ describe("advisor", () => {
     const base = data.findBase(BASE)!;
     const wanted = ["maximum Life", "maximum Mana", "Rarity"].map((t) => topMod("prefix", t));
     const junk = familiesForBase(data, base, 82).filter((f) => f.side === "prefix" && f.label.includes("Accuracy"))[0]!.tiers[0]!.id;
-    const a = advise(data, item("Rare", [wanted[0]!, wanted[1]!, junk]), target(wanted));
+    const a = advise(data, item("Rare", [wanted[0]!, wanted[1]!, junk]), target(wanted), null, { forgemark: false });
     expect(a.why).toBe("remove_bad");
     expect(["annul", "chaos"]).toContain(a.steps[0]!.key);
+  });
+
+  it("1.0: Essence of the Breach lands as a Fractured mod (0.5.5: a plain crafted mod)", () => {
+    const ring = data.findBase("Gold Ring")!;
+    const t = { ...target([]), baseId: ring.id };
+    const rare: ItemState = { ...item("Rare", []), itemClass: ring.itemClass, baseId: ring.id, baseName: ring.name };
+    const step = { key: "item:Essence of the Breach", omens: [] };
+    const out = applyStep(data, ring, rare, step, t, rng(1))!;
+    const breach = out.explicits.find((m) => m.modId === "EssenceBreach")!;
+    expect(breach.fractured).toBe(true);
+    expect(breach.crafted).toBe(true);
+    setRules(P055);
+    try {
+      expect(applyStep(data, ring, rare, step, t, rng(1))!.explicits.find((m) => m.modId === "EssenceBreach")!.fractured).toBe(false);
+    } finally {
+      setRules(P100);
+    }
+  });
+
+  it("1.0: the wand and caster ring recipes are live again and match 1.0 mods", () => {
+    const live = liveRecipes().map((r) => r.id);
+    for (const id of ["CW-wand-crit-cast", "BT-plus-levels-wand", "MB-caster-ring"]) {
+      expect(live, id).toContain(id);
+      const { target: rt, unmatched } = recipeToTarget(data, RECIPES.find((r) => r.id === id)!);
+      expect(unmatched, id).toEqual([]);
+      expect(rt, id).toBeTruthy();
+    }
+    const bt = recipeToTarget(data, RECIPES.find((r) => r.id === "BT-plus-levels-wand")!).target!;
+    expect(bt.mods.find((m) => m.start === "bought")!.side).toBe("prefix");
+  });
+
+  it("1.0: a Flux turns the unwanted fire resistance into the missing cold resistance, same tier", () => {
+    const base = data.findBase(BASE)!;
+    const life = topMod("prefix", "maximum Life");
+    const fire = data.modsById.get("FireResist8")!.id;
+    const cold = data.modsById.get("ColdResist8")!.id;
+    const light = data.modsById.get("LightningResist8")!.id;
+    const t = target([life, cold, light]);
+    const it = item("Rare", [life, fire, light]);
+    const a = advise(data, it, t);
+    const all = [a.steps, ...a.alternatives.map((x) => x.steps)];
+    const flux = all.find((st) => st[0]?.key === "flux_cold");
+    expect(flux).toBeTruthy();
+    // One random source of fire + lightning: half the time it hits the junk fire res.
+    const c = a.steps[0]!.key === "flux_cold" ? a.chance : a.alternatives.find((x) => x.steps[0]!.key === "flux_cold")!.chance;
+    expect(c).toBeCloseTo(0.5, 5);
+    let hit = 0;
+    for (let i = 0; i < 40; i++) {
+      const out = applyStep(data, base, it, { key: "flux_cold", omens: [] }, t, rng(i))!;
+      expect(out.explicits.filter((m) => m.modId === cold)).toHaveLength(1);
+      if (out.explicits.some((m) => m.modId === light)) hit++;
+    }
+    expect(hit).toBeGreaterThan(5);
+    expect(hit).toBeLessThan(35);
+    // Before 1.0 a flux transformed every matching mod.
+    setRules(P055);
+    try {
+      const out = applyStep(data, base, it, { key: "flux_cold", omens: [] }, t, rng(1))!;
+      expect(out.explicits.filter((m) => m.modId === cold)).toHaveLength(2);
+    } finally {
+      setRules(P100);
+    }
+  });
+
+  it("1.0: Forgemarks the chosen junk mod, then Reforges it into a fractured mod of that side", () => {
+    const base = data.findBase(BASE)!;
+    const wanted = ["maximum Life", "maximum Mana", "Rarity"].map((t) => topMod("prefix", t));
+    const junk = familiesForBase(data, base, 82).filter((f) => f.side === "prefix" && f.label.includes("Accuracy"))[0]!.tiers[0]!.id;
+    const it = item("Rare", [wanted[0]!, wanted[1]!, junk]);
+    const a = advise(data, it, target(wanted));
+    expect(a.why).toBe("forgemark");
+    expect(a.steps[0]!.key).toMatch(/^mark:/);
+    expect(a.steps[0]!.on?.modId).toBe(junk);
+    expect(a.steps[1]!.key).toBe("reforge");
+    // Simulate: the junk mod is gone, a fractured prefix took its place, the wanted mods stay.
+    const r = rng(7);
+    let s = applyStep(data, base, it, a.steps[0]!, target(wanted), r)!;
+    expect(s.explicits.some((m) => m.unrevealed && m.side === "prefix")).toBe(true);
+    s = applyStep(data, base, s, a.steps[1]!, target(wanted), r)!;
+    expect(s.explicits.some((m) => m.modId === junk && !m.fractured)).toBe(false);
+    expect(s.explicits.filter((m) => m.fractured && m.side === "prefix")).toHaveLength(1);
+    expect(s.explicits.filter((m) => m.modId === wanted[0] || m.modId === wanted[1])).toHaveLength(2);
+    // No second Forgemark once the item has a fractured mod; none under 0.5.5 rules.
+    expect(advise(data, s, target(wanted)).steps.some((x) => x.key.startsWith("mark:"))).toBe(false);
   });
 
   it("replaces a low-tier target mod with a path whose chance is the real chance to hit", () => {
@@ -341,7 +425,10 @@ describe("impossible targets", () => {
     const fire = topMod("suffix", "Fire Resistance");
     const t = target([life, fire]);
     t.mods = t.mods.map((m) => ({ ...m, start: "fractured" as const }));
+    setRules(P055);
     expect(validateTarget(data, base, t)).toContain("one_fracture");
+    setRules(P100); // 1.0: Forgemarks reveal any number of fractured mods
+    expect(validateTarget(data, base, t)).not.toContain("one_fracture");
     const low = { ...target([life]), itemLevel: 10 };
     low.mods = low.mods.map((m) => ({ ...m, maxTier: 1 }));
     expect(validateTarget(data, base, low).some((p) => p.startsWith("ilvl_too_low"))).toBe(true);
@@ -416,5 +503,25 @@ describe("recipes per patch", () => {
     } finally {
       setRules(P100);
     }
+  });
+});
+
+import { craftedHybridTier } from "../src/engine/target";
+describe("crafted hybrids and Astrid's rune", () => {
+  it("Transcendent Alloy counts as a cast speed tier on the CW wand", () => {
+    const { target } = recipeToTarget(data, RECIPES.find((r) => r.id === "CW-wand-crit-cast")!);
+    const base = data.basesById.get(target!.baseId)!;
+    const cast = target!.mods.find((m) => /cast speed/i.test(m.label ?? ""))!;
+    const alloy = data.craftsForBase(base).find((c) => c.item === "Transcendent Alloy");
+    expect(alloy).toBeTruthy();
+    expect(craftedHybridTier(data, base, alloy!.mod, cast)).toBeGreaterThan(0);
+    // An unrelated craft never matches.
+    const other = target!.mods.find((m) => m !== cast && m.side === cast.side)!;
+    expect(craftedHybridTier(data, base, alloy!.mod, other)).toBeNull();
+  });
+
+  it("recipes that use Astrid's Creativity add its rune line", () => {
+    const { target } = recipeToTarget(data, RECIPES.find((r) => r.id === "CW-wand-crit-cast")!);
+    expect(target!.runeLines).toContain("Allows an additional Crafted Modifier");
   });
 });

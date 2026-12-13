@@ -1,7 +1,8 @@
 /** Core engine types. The engine is pure TypeScript: no DOM, no network, no Electron. */
 
 export type Side = "prefix" | "suffix";
-export type ModDomain = "item" | "desecrated" | "misc" | "flask";
+/** "conquerors" = 1.0 Bloodforged suffixes, only made by Bloodmarks (Bloodvials) + Reforging. */
+export type ModDomain = "item" | "desecrated" | "misc" | "flask" | "conquerors";
 export type Rarity = "Normal" | "Magic" | "Rare" | "Unique";
 
 /** Confidence of a number or rule, mirrors the status tags in docs/CRAFTING_RULES.md. */

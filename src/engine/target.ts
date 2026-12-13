@@ -55,7 +55,7 @@ export interface ItemVsTarget {
 }
 
 /** Families a base can roll, for the target builder. "crafted" = only from essences/alloys/emotions. */
-export function familiesForBase(data: GameData, base: BaseItem, itemLevel: number, domain: "item" | "desecrated" | "crafted" = "item") {
+export function familiesForBase(data: GameData, base: BaseItem, itemLevel: number, domain: "item" | "desecrated" | "conquerors" | "crafted" = "item") {
   const out: Array<{ family: string; side: Side; tiers: ModDef[]; label: string; groups: string[]; source?: string }> = [];
   if (domain === "crafted") {
     for (const c of data.craftsForBase(base)) {
@@ -68,7 +68,9 @@ export function familiesForBase(data: GameData, base: BaseItem, itemLevel: numbe
   }
   for (const [key, ladder] of data.ladders(base)) {
     const first = ladder[0];
-    if (!first || (domain === "desecrated") !== (first.domain === "desecrated")) continue;
+    if (!first) continue;
+    const special = first.domain === "desecrated" || first.domain === "conquerors";
+    if (domain === "item" ? special : first.domain !== domain) continue;
     const tiers = ladder.filter((m) => m.level <= itemLevel);
     if (!tiers.length) continue;
     out.push({ family: key, side: first.side, tiers, label: first.text, groups: first.groups });
@@ -120,6 +122,11 @@ export function compareToTarget(data: GameData, base: BaseItem, item: ItemState,
   const lowTier = progress.filter((p) => p.status === "low_tier").map((p) => p.itemMod!);
   // A fractured mod that is not wanted can never be removed.
   if (unwanted.some((m) => m.fractured)) blockers.push("unwanted_fractured");
+  // Bloodforged mods only come from a Bloodmark, which a Fractured item can't take (1.0).
+  const bloodMissing = progress.some((p) => p.status !== "hit" && p.mod.family.startsWith("conquerors|"));
+  if (bloodMissing && item.explicits.some((m) => m.fractured) && !item.explicits.some((m) => m.tags.includes("bloodmark"))) {
+    blockers.push("bloodmark_blocked");
+  }
 
   const isMagic = item.rarity === "Magic" || item.rarity === "Normal";
   const maxP = isMagic && target.mods.length <= 2 ? 1 : base.maxPrefixes;
@@ -196,6 +203,8 @@ export function validateTarget(data: GameData, base: BaseItem, target: Target): 
   }
   // Only one desecrated mod per item (Putrefaction is the exception).
   if (target.mode !== "putrefaction" && target.mods.filter((m) => m.family.startsWith("desecrated|")).length > RULES.limits.desecrated) problems.push("too_many_desecrated");
+  // Bloodforged mods: one Bloodmark per item, on a suffix (1.0).
+  if (target.mods.filter((m) => m.family.startsWith("conquerors|")).length > 1) problems.push("too_many_bloodforged");
   // Crafted-only mods (essences, alloys...): 1 per item, 2 with Astrid's Creativity.
   const craftedOnly = target.mods.filter((m) => !m.family.startsWith("desecrated|") && !ladders.has(m.family)).length;
   if (craftedOnly > RULES.limits.craftedWithExtraSocket) problems.push("too_many_crafted");

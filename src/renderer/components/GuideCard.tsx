@@ -39,7 +39,7 @@ function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapsho
           {s.omens.length > 0 && <span className="muted">+</span>}
           <span className="chip currency">
             <Icon name={stepItemName(s.key)} prices={prices} />
-            {s.key.startsWith("item:") || s.key.startsWith("mark:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey)}
+            {s.key.startsWith("item:") || s.key.startsWith("mark:") ? s.key.slice(5) : s.key.startsWith("blood:") ? s.key.slice(6) : t(`act.${s.key}` as StringKey)}
             {s.on && <span className="small muted"> {t("guide.markOn").replace("{mod}", s.on.label)}</span>}
             {owned(stepItemName(s.key))}
             {skip(stepItemName(s.key))}

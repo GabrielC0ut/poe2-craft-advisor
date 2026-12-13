@@ -7,7 +7,7 @@ import { loadTarget, saveTarget } from "../targetStore";
 import { BasePicker } from "./BasePicker";
 import { RoutePlanner } from "./RoutePlanner";
 
-type Origin = "natural" | "essence" | "desecrated";
+type Origin = "natural" | "essence" | "desecrated" | "bloodforged";
 const CATS = ["life", "defences", "resistance", "attack", "caster", "critical", "speed", "attribute", "minion", "other"] as const;
 type Cat = (typeof CATS)[number];
 /** Rough category of a mod family from its game tags, for the filter chips. */
@@ -43,6 +43,7 @@ export function TargetBuilder() {
     const all = [
       ...familiesForBase(gameData, base, ilvl, "item"),
       ...familiesForBase(gameData, base, ilvl, "desecrated"),
+      ...familiesForBase(gameData, base, ilvl, "conquerors"),
       ...familiesForBase(gameData, base, ilvl, "crafted").map((f) => ({ ...f, family: f.family, crafted: true as const })),
     ];
     const q = filter.trim().toLowerCase();
@@ -73,7 +74,13 @@ export function TargetBuilder() {
   }, [base]);
   const rows = families
     .map((f) => {
-      const origin: Origin = f.family.startsWith("desecrated|") ? "desecrated" : "crafted" in f ? "essence" : "natural";
+      const origin: Origin = f.family.startsWith("desecrated|")
+        ? "desecrated"
+        : f.family.startsWith("conquerors|")
+          ? "bloodforged"
+          : "crafted" in f
+            ? "essence"
+            : "natural";
       const cat = categoryOf(f.tiers[0]?.tags ?? []);
       const alsoEssence = origin === "natural" && essenceFams.has(`${f.side}|${f.family.split("|")[2]}`);
       return { f, origin, cat, alsoEssence };
@@ -180,7 +187,7 @@ export function TargetBuilder() {
             </button>
           ))}
           <span className="chip-sep" />
-          {(["natural", "essence", "desecrated"] as const).map((v) => (
+          {(["natural", "essence", "desecrated", "bloodforged"] as const).filter((v) => v !== "bloodforged" || families.some((f) => f.family.startsWith("conquerors|"))).map((v) => (
             <button key={v} type="button" className={`bp-chip origin-${v}${originF === v ? " on" : ""}`} onClick={() => setOriginF(originF === v ? null : v)}>
               {t(`build.origin.${v}` as StringKey)}
             </button>

@@ -1,4 +1,5 @@
-import { canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
+import { craftOptions } from "./advisor";
+import { forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
 import { applyFlux, canFlux, isFlux } from "./flux";
 /**
@@ -124,8 +125,11 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   }
   if (key.startsWith("item:")) {
     const name = key.slice(5);
-    const craft = data.craftsForBase(base).find((c) => c.item === name);
-    if (!craft) return null;
+    // Some crafts have several outcomes ("+ to Strength, Dexterity or Intelligence", Abyss prefix or
+    // suffix): one of the ones that fit is chosen at random.
+    const options = craftOptions(data, base, item, name);
+    if (!options.length) return null;
+    const craft = options[Math.floor(r() * options.length)]!;
     let it = item;
     if (craft.removes) {
       const full = it.explicits.filter((m) => m.side === craft.side).length >= (craft.side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
@@ -171,7 +175,7 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   }
   if (key.startsWith("mark:")) {
     // Forgemark: replaces the chosen mod with an unfinished mod (revealed by "reforge").
-    if (!canForgemark(item) || !step.on) return null;
+    if (!canForgemark(item) || !step.on || !forgemarkUsable(key, base.itemClass, item.itemLevel)) return null;
     const cands = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.side === step.on!.side);
     const pick = cands.find((m) => m.modId === step.on!.modId) ?? cands[0];
     if (!pick) return null;
@@ -181,9 +185,26 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     };
     return { ...item, explicits: item.explicits.map((m) => (m === pick ? mark : m)) };
   }
+  if (key.startsWith("blood:")) {
+    // Bloodmark: replaces the chosen suffix; Reforging turns it into a Bloodforged mod (one per item).
+    if (!canBloodmark(item) || !step.on || step.on.side !== "suffix") return null;
+    const cands = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.side === "suffix");
+    const pick = cands.find((m) => m.modId === step.on!.modId) ?? cands[0];
+    if (!pick) return null;
+    const mark: ItemMod = {
+      modId: null, side: "suffix", name: "Bloodmark", tier: null, tags: ["bloodmark"], lines: [], values: [],
+      fractured: false, desecrated: false, crafted: false, unrevealed: true,
+    };
+    return { ...item, explicits: item.explicits.map((m) => (m === pick ? mark : m)) };
+  }
   if (key === "reforge") {
     // Reforging Bench: every Forgemark becomes a Fractured mod from the item's pool (its side, its min level).
     let it = item;
+    for (const mark of item.explicits.filter((m) => m.tags.includes("bloodmark"))) {
+      it = { ...it, explicits: it.explicits.filter((m) => m !== mark) };
+      const m = draw(data, base, it, { domain: "conquerors", side: "suffix" }, r);
+      if (m) it = { ...it, fracturedItem: true, explicits: [...it.explicits, toItemMod(data, base, m, { fractured: true })] };
+    }
     for (const mark of item.explicits.filter((m) => m.tags.some((t) => t.startsWith("forgemark:")))) {
       const lvl = Number(mark.tags.find((t) => t.startsWith("forgemark:"))!.slice(10));
       it = { ...it, explicits: it.explicits.filter((m) => m !== mark) };
@@ -230,6 +251,32 @@ export const STRATEGIES: Array<{ name: string; options: AdviseOptions }> = [
   { name: "budget", options: { noRemoval: true, orbs: "no_perfect" } },
   { name: "fracture", options: { fracture: true } },
 ];
+
+/** 1.0 league strategies (Forgemarks / Bloodmarks), added when the patch has them. */
+/** League strategies: normal Forgemarks only fit items up to item level 64 ("Maximum Item Level"). */
+function leagueStrategies(target: Target): Array<{ name: string; options: AdviseOptions }> {
+  const lowLevel = target.itemLevel <= 64;
+  return [
+    { name: "no_league", options: { forgemark: false, bloodmark: false } },
+    lowLevel ? { name: "cheap_forgemarks", options: { forgemarkTiers: ["normal"] } } : { name: "greater_forgemarks", options: { forgemarkTiers: ["greater"] } },
+  ];
+}
+
+const hasBloodforged = (target: Target) => target.mods.some((m) => m.family.startsWith("conquerors|"));
+
+/** Strategies worth comparing for a target (league ones only when the patch and target use them). */
+export function strategiesFor(target: Target): Array<{ name: string; options: AdviseOptions }> {
+  if (!RULES.forgemark) return STRATEGIES;
+  const out = [...STRATEGIES, ...(hasBloodforged(target) ? [] : leagueStrategies(target))];
+  // The Bloodmark gamble first (default) or last: which is cheaper depends on what it burns per try.
+  if (hasBloodforged(target)) out.push({ name: "blood_last", options: { bloodmarkFirst: false } });
+  return out;
+}
+
+/** Actions per run: Bloodforged targets restart often (one Bloodmark try per base). */
+export function maxActionsFor(target: Target, fallback = 150): number {
+  return hasBloodforged(target) ? Math.max(fallback, 400) : fallback;
+}
 
 function quantile(sorted: number[], q: number): number | null {
   if (!sorted.length) return null;
@@ -392,7 +439,7 @@ export function simulateRoute(
 
 /** Runs every strategy and ranks them: successful first, then by mean cost. */
 export function optimizeRoute(data: GameData, target: Target, prices: PriceSnapshot | null, opts: { runs?: number; baseCost?: number } = {}): RouteResult[] {
-  const results = STRATEGIES.map((s, i) => simulateRoute(data, target, prices, s, { ...opts, seed: 1 + i }));
+  const results = strategiesFor(target).map((s, i) => simulateRoute(data, target, prices, s, { maxActions: maxActionsFor(target), ...opts, seed: 1 + i }));
   return results.sort(compareRoutes);
 }
 

@@ -1,4 +1,4 @@
-import { boneFor as boneForClass, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
+import { bloodmarkStep, boneFor as boneForClass, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -35,6 +35,17 @@ export interface AdviseOptions {
   avoid?: string[];
   /** Allow Forgemarks (1.0 league crafting). Default true when the patch has them. */
   forgemark?: boolean;
+  /** Forgemark tiers allowed (default all): e.g. ["normal"] for only Crimson Iron / Scarlet Hide / Vermilion Gold. */
+  forgemarkTiers?: ForgemarkTier[];
+  /** Allow marking a bad prefix and a bad suffix together, revealed by one Reforge. Default true. */
+  multiMark?: boolean;
+  /** Allow Bloodmarks (Bloodvials) for Bloodforged targets. Default true when the patch has them. */
+  bloodmark?: boolean;
+  /**
+   * Bloodmark as soon as the item is Rare with a bad suffix (default true): a wrong Bloodforged mod is
+   * permanent, so the gamble is cheapest before anything else is invested. false = let it compete.
+   */
+  bloodmarkFirst?: boolean;
 }
 let activeOpts: AdviseOptions = {};
 
@@ -56,7 +67,10 @@ function allowed(steps: StepItem[]): boolean {
     if (activeOpts.orbs === "no_perfect" && /_perfect$/.test(s.key)) return false;
     if (activeOpts.noRemoval && (s.key.startsWith("chaos") || s.key === "annul" || s.key.startsWith("mark:"))) return false;
     if (activeOpts.forgemark === false && s.key.startsWith("mark:")) return false;
+    if (activeOpts.bloodmark === false && s.key.startsWith("blood:")) return false;
+    if (activeOpts.noRemoval && s.key.startsWith("blood:")) return false;
     const markTier = s.key.startsWith("mark:") ? forgemarkTierOf(s.key) : null;
+    if (markTier && activeOpts.forgemarkTiers && !activeOpts.forgemarkTiers.includes(markTier)) return false;
     if (activeOpts.orbs === "plain" && markTier && markTier !== "normal") return false;
     if (activeOpts.orbs === "no_perfect" && markTier === "perfect") return false;
   }
@@ -85,7 +99,7 @@ function score(c: { steps: StepItem[]; chance: number; missCost?: number }): num
   // With prices loaded, an option we can't price ranks after every priced one (it used to win).
   if (activePrices) return 1e9 - c.chance;
   // Unpriced: a Forgemark miss is permanent (Fractured junk), so its chance counts for half.
-  return c.steps.some((s) => s.key.startsWith("mark:")) ? -c.chance / 2 : -c.chance;
+  return c.steps.some((s) => s.key.startsWith("mark:") || s.key.startsWith("blood:")) ? -c.chance / 2 : -c.chance;
 }
 
 export type Verdict = "go" | "done" | "restart" | "check";
@@ -95,7 +109,7 @@ export interface StepItem {
   key: string;
   /** Omens to activate first (English item names, as in game). */
   omens: string[];
-  /** Forgemark steps: the mod to replace (its side and display name). */
+  /** Forgemark / Bloodmark steps: the mod to replace (its side and display name). */
   on?: { side: Side; modId: string | null; label: string };
 }
 
@@ -158,6 +172,18 @@ export function craftedAllowance(item: ItemState): number {
 }
 
 /**
+ * Outcomes a guaranteed craft (by item name) can give this item: its mods whose group the item doesn't
+ * already hold (the game never doubles a family) and, for crafts that only add, whose side has room.
+ */
+export function craftOptions(data: GameData, base: BaseItem, item: ItemState, name: string): ReturnType<GameData["craftsForBase"]> {
+  const held = new Set(item.explicits.flatMap((m) => (m.modId ? (data.modsById.get(m.modId)?.groups ?? []) : [])));
+  const room = (side: Side) => item.explicits.filter((m) => m.side === side).length < (side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+  return data
+    .craftsForBase(base)
+    .filter((c) => c.item === name && c.mod.level <= (item.itemLevel ?? 0) && !c.mod.groups.some((g) => held.has(g)) && (c.removes || room(c.side)));
+}
+
+/**
  * Essences (magic -> rare + guaranteed mod) and removing crafts (Perfect/corrupted essences,
  * alloys, liquid emotions: remove a random mod, then add a guaranteed one).
  * Chance = chance the guaranteed mod arrives without destroying a mod you want.
@@ -181,12 +207,17 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
     const tier = hybrid ? craftedHybridTier(data, base, c.mod, hybrid)! : (data.tierOf(c.mod, base) ?? 1);
     if (tier > w.maxTier) continue;
 
+    // Outcomes of this craft that fit the item; with several ("Strength, Dexterity or Intelligence"),
+    // each is equally likely. None fit -> the currency can't be used.
+    const outcomes = craftOptions(data, base, item, c.item);
+    if (!outcomes.some((o) => o.mod.id === c.mod.id && o.side === c.side)) continue;
+    const share = 1 / outcomes.length;
     let cand: Candidate | null = null;
     if (!c.removes) {
       if (item.rarity !== "Magic") continue;
       const onSide = item.explicits.filter((m) => m.side === c.side).length;
       if (onSide >= (c.side === "prefix" ? base.maxPrefixes : base.maxSuffixes)) continue;
-      cand = { steps: [{ key: `item:${c.item}`, omens: [] }], chance: 1, estimated: false, aim: [w], why: "use_essence" };
+      cand = { steps: [{ key: `item:${c.item}`, omens: [] }], chance: share, estimated: false, aim: [w], why: "use_essence" };
     } else {
       if (item.rarity !== "Rare") continue;
       const sideFull = item.explicits.filter((m) => m.side === c.side).length >= (c.side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
@@ -201,7 +232,7 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
       }
       const o = options.sort((a, b) => b.p - a.p)[0];
       if (!o || o.p <= 0) continue;
-      cand = { steps: [{ key: `item:${c.item}`, omens: o.omens }], chance: o.p, estimated: c.kind === "alloy" && o.omens.length > 0, aim: [w], why: "use_essence" };
+      cand = { steps: [{ key: `item:${c.item}`, omens: o.omens }], chance: o.p * share, estimated: c.kind === "alloy" && o.omens.length > 0, aim: [w], why: "use_essence" };
     }
     // Prefer the cheapest craft that does the job (lowest level), unless a better chance exists.
     // With prices: the lowest expected cost wins. Without: best chance, then the lowest-level craft.
@@ -465,6 +496,11 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     }
   }
 
+  const league = leagueMarkCandidates(data, base, item, cmp, missing, bad);
+  const bloodNow = league.filter((c) => c.why === "bloodmark" && c.steps.length === 2);
+  if (bloodNow.length && activeOpts.bloodmarkFirst !== false) return pick(bloodNow, cmp, "bloodmark");
+  candidates.push(...league);
+
   if (!candidates.length) {
     if (cmp.requiredDone) return empty("done", "done", cmp);
     return empty("check", "no_action", cmp);
@@ -614,12 +650,12 @@ function bestRemoval(
   }
   // Forgemark (1.0): replaces the chosen bad mod; Reforging turns it into a random Fractured mod of that
   // side (min level by tier). A miss leaves a junk mod that can never be removed: priced as losing the base.
-  if (canForgemark(item)) {
+  if (canForgemark(item) && !bloodforgedPending(item, wanted)) {
     const wantHere = wanted.filter((w) => w.side === side);
     for (const tier of ["normal", "greater", "perfect"] as ForgemarkTier[]) {
-      const key = forgemarkStep(base.itemClass, tier);
+      const key = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0);
       const min = RULES.forgemark!.minModLevel[tier];
-      if (!key || (item.itemLevel ?? 0) < min || !wantHere.length) continue;
+      if (!key || !wantHere.length) continue;
       let best: { m: ItemMod; p: number } | null = null;
       for (const m of badOnSide) {
         if (m.unrevealed) continue;
@@ -736,3 +772,99 @@ function fractureOption(item: ItemState, adv: Advice): { chance: number } | unde
 }
 
 export { tierOfItemMod };
+
+// ---- 1.0 league crafting: Bloodmarks and several marks in one Reforge ---------------------
+
+const isBloodforged = (tm: TargetMod) => tm.family.startsWith("conquerors|");
+
+/**
+ * True while a Bloodforged target is still to do and a Bloodmark is still possible: a Reforge of
+ * Forgemarks alone would make the item Fractured, and Fractured items can't take a Bloodmark.
+ */
+function bloodforgedPending(item: ItemState, wanted: TargetMod[]): boolean {
+  return canBloodmark(item) && wanted.some(isBloodforged) && activeOpts.bloodmark !== false;
+}
+
+/** Best mod to Forgemark on a side and the chance its reveal is wanted (per tier's min level). */
+function bestMark(data: GameData, base: BaseItem, item: ItemState, bad: ItemMod[], side: Side, min: number, want: TargetMod[]): { m: ItemMod; p: number } | null {
+  let best: { m: ItemMod; p: number } | null = null;
+  for (const m of bad) {
+    if (m.side !== side || m.fractured || m.unrevealed) continue;
+    const rest: ItemState = { ...item, explicits: item.explicits.filter((x) => x !== m) };
+    const p = hitChance(buildPool(data, base, rest, { domain: "item", side, ...(min ? { minModLevel: min } : {}) }), want);
+    if (!best || p > best.p) best = { m, p };
+  }
+  return best && best.p > 0 ? best : null;
+}
+
+const markOn = (m: ItemMod, side: Side) => ({ side, modId: m.modId, label: m.name ?? m.lines[0] ?? "?" });
+
+/**
+ * Bloodforged targets: Bloodmark a bad suffix (Bloodvial), optionally with Forgemarks on bad mods,
+ * then one Reforge reveals them all (Fractured). And, without Bloodforged targets, a Forgemark on a bad
+ * prefix and a bad suffix together (one Reforge): both must hit, a miss leaves Fractured junk.
+ */
+function leagueMarkCandidates(
+  data: GameData, base: BaseItem, item: ItemState, cmp: ItemVsTarget, missing: Record<Side, TargetMod[]>, bad: ItemMod[],
+): Candidate[] {
+  const out: Candidate[] = [];
+  const wanted = [...missing.prefix, ...missing.suffix];
+  const blood = wanted.filter(isBloodforged);
+  const normal = { prefix: missing.prefix.filter((w) => !isBloodforged(w)), suffix: missing.suffix.filter((w) => !isBloodforged(w)) };
+  const tiers = (["normal", "greater", "perfect"] as ForgemarkTier[]).filter((t) => {
+    return !!forgemarkStep(base.itemClass, t, item.itemLevel ?? 0);
+  });
+  const missCost = FORGEMARK_MISS_DIVINE;
+
+  if (blood.length && canBloodmark(item) && activeOpts.bloodmark !== false) {
+    const key = bloodmarkStep(base.itemClass)!;
+    const suffixBad = bad.filter((m) => m.side === "suffix" && !m.fractured && !m.unrevealed);
+    for (const target of suffixBad) {
+      const rest: ItemState = { ...item, explicits: item.explicits.filter((x) => x !== target) };
+      const pool = buildPool(data, base, rest, { domain: "conquerors", side: "suffix" });
+      const p = pool.check.legal ? hitChance(pool, blood) : 0;
+      if (p <= 0) continue;
+      const bloodStep: StepItem = { key, omens: [], on: markOn(target, "suffix") };
+      out.push({ steps: [bloodStep, { key: "reforge", omens: [] }], chance: p, estimated: false, aim: blood, why: "bloodmark", missCost });
+      // The same Reforge can also reveal Forgemarks on the other bad mods (the only chance: no marks after it).
+      if (canForgemark(item)) {
+        for (const tier of tiers) {
+          const fk = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0)!;
+          const min = RULES.forgemark!.minModLevel[tier];
+          const extra: StepItem[] = [];
+          let chance = p;
+          const aim = [...blood];
+          for (const side of ["prefix", "suffix"] as Side[]) {
+            const others = bad.filter((m) => m !== target);
+            const best = bestMark(data, base, rest, others, side, min, normal[side]);
+            if (!best) continue;
+            extra.push({ key: fk, omens: [], on: markOn(best.m, side) });
+            chance *= best.p;
+            aim.push(...normal[side]);
+          }
+          if (extra.length) {
+            out.push({ steps: [...extra, bloodStep, { key: "reforge", omens: [] }], chance, estimated: false, aim, why: "bloodmark", missCost });
+          }
+        }
+      }
+      break; // one Bloodmark per item: the first bad suffix is as good as another for the reveal
+    }
+  }
+
+  // Forgemarks on a bad prefix AND a bad suffix, one Reforge (no Bloodforged target pending).
+  if (activeOpts.multiMark !== false && canForgemark(item) && !bloodforgedPending(item, wanted) && normal.prefix.length && normal.suffix.length) {
+    for (const tier of tiers) {
+      const fk = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0)!;
+      const min = RULES.forgemark!.minModLevel[tier];
+      const bp = bestMark(data, base, item, bad, "prefix", min, normal.prefix);
+      const bs = bp && bestMark(data, base, { ...item, explicits: item.explicits.filter((x) => x !== bp.m) }, bad, "suffix", min, normal.suffix);
+      if (!bp || !bs) continue;
+      out.push({
+        steps: [{ key: fk, omens: [], on: markOn(bp.m, "prefix") }, { key: fk, omens: [], on: markOn(bs.m, "suffix") }, { key: "reforge", omens: [] }],
+        chance: bp.p * bs.p, estimated: false, aim: [...normal.prefix, ...normal.suffix], why: "forgemark", missCost,
+      });
+    }
+  }
+  void cmp;
+  return out.filter((c) => allowed(c.steps));
+}

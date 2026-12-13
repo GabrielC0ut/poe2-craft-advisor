@@ -25,7 +25,7 @@ const ARMOUR_PAGE: Record<string, string> = {
   "Body Armour": "Body_Armours", Helmet: "Helmets", Gloves: "Gloves", Boots: "Boots",
 };
 const ATTR_TAGS = ["str_dex_int", "str_dex", "str_int", "dex_int", "str", "dex", "int"];
-const DOMAINS: ModDomain[] = ["item", "desecrated", "misc", "flask"];
+const DOMAINS: ModDomain[] = ["item", "desecrated", "misc", "flask", "conquerors"];
 
 function weightPageFor(name: string, itemClass: string, tags: string[], pages: Set<string>): string | null {
   if (itemClass === "Jewel") {

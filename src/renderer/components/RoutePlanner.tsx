@@ -2,7 +2,7 @@ import { useWallet, walletValue } from "../walletStore";
 import { CurrencyIcon } from "./Icons";
 import { useRef, useState } from "react";
 import { formatPrice, stepItemName, type Recipe, type Target } from "../../engine";
-import { STRATEGIES, type RouteResult } from "../../engine/simulate";
+import { strategiesFor, type RouteResult } from "../../engine/simulate";
 import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
@@ -10,7 +10,7 @@ import { usePrices } from "../priceStore";
 import { saveCustomRecipe } from "../customRecipes";
 
 function stepLabel(t: (k: StringKey) => string, s: { key: string; omens: string[] }): string {
-  const main = s.key.startsWith("item:") || s.key.startsWith("mark:") ? s.key.slice(5) : t(`act.${s.key}` as StringKey);
+  const main = s.key.startsWith("item:") || s.key.startsWith("mark:") ? s.key.slice(5) : s.key.startsWith("blood:") ? s.key.slice(6) : t(`act.${s.key}` as StringKey);
   return s.omens.length ? `${s.omens.join(" + ")} + ${main}` : main;
 }
 
@@ -30,7 +30,7 @@ export function RoutePlanner({ target }: { target: Target }) {
     worker.current = w;
     setResults(null);
     setSaved(null);
-    setProgress(`0/${STRATEGIES.length}`);
+    setProgress(`0/${strategiesFor(target).length}`);
     w.onmessage = (e) => {
       if (e.data.type === "progress") setProgress(`${e.data.done}/${e.data.total}`);
       if (e.data.type === "done") {

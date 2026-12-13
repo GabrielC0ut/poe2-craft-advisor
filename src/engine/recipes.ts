@@ -20,6 +20,8 @@ export interface RecipeTargetSpec {
   maxTier: number;
   required: boolean;
   desecrated?: boolean;
+  /** 1.0 Bloodforged suffix (Bloodmark + Reforging). */
+  bloodforged?: boolean;
   /** Buy the base with this mod already on it (fractured or not). */
   start?: "bought" | "fractured";
 }
@@ -474,6 +476,7 @@ export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target
       const top = ladder.find((m) => m.level <= recipe.itemLevel);
       if (!top || top.side !== spec.side) continue;
       if ((top.domain === "desecrated") !== !!spec.desecrated) continue;
+      if ((top.domain === "conquerors") !== !!spec.bloodforged) continue;
       const firstLine = displayModText(top.text).split("\n")[0] ?? "";
       const lines = displayModText(top.text).split("\n").length;
       if (lines === 1 && statShape(firstLine) === spec.shape) {

@@ -9,8 +9,8 @@ import { GameData, ladderKey } from "./data";
 import type { BaseItem, ItemState, ModDef, Side } from "./types";
 
 export interface AddAction {
-  /** Which pool: regular affixes or desecrated (bones). */
-  domain: "item" | "desecrated";
+  /** Which pool: regular affixes, desecrated (bones) or Bloodforged (Bloodmark + Reforging, 1.0). */
+  domain: "item" | "desecrated" | "conquerors";
   /** Side restriction from omens (Sinistral = prefix, Dextral = suffix). */
   side?: Side;
   /** Minimum Modifier Level of Greater/Perfect currency or Ancient bones (§2). */
@@ -133,7 +133,8 @@ function buildPoolUncached(data: GameData, base: BaseItem, item: ItemState, acti
 
   const entries: PoolEntry[] = [];
   for (const mod of data.modsForBase(base)) {
-    if (action.domain === "desecrated" ? mod.domain !== "desecrated" : mod.domain === "desecrated") continue;
+    // Desecrated and Bloodforged mods only come from their own actions; regular actions never roll them.
+    if (action.domain === "item" ? mod.domain === "desecrated" || mod.domain === "conquerors" : mod.domain !== action.domain) continue;
     const tier = data.tierOf(mod, base) ?? 0;
     let excluded: ExclusionReason | null = null;
     if (action.side && mod.side !== action.side) excluded = "wrong_side";

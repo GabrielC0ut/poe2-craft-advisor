@@ -60,13 +60,28 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Dec 13: poe2db added 1.0 mod tables for Tower_Shields and Targes (weights + essence crafts) and more Trap
   mods (67 -> 167). Crest_Shields still has an empty table.
 
+## Bloodmarks (modelled Dec 13)
+
+- Bloodvials replace a suffix of your choice on a Rare item (min mod level 65); one Bloodmark per item, none on an
+  item with a Fractured mod. The Reforge reveals it as a fractured **Bloodforged** suffix (RePoE domain
+  `conquerors`, 67 spawnable mods, equal weights). Komaki: weapons/quivers; Eldra: armour pieces, shields, foci;
+  Rithva: rings; Sevira: amulets and belts.
+- Target builder: "Bloodforged" origin; at most one per target. Bloodforged mods never come from orbs.
+- Advisor: Bloodmark + Reforge on the worst suffix; Forgemarks are held back while a Bloodforged target is pending
+  (a fractured mod would lock the Bloodmark out). Multi-mark (prefix + suffix Forgemarks, one Reforge) is offered too.
+- Route planner strategies: no league mechanic, cheap (normal) Forgemarks only, Bloodmark last. Bloodforged
+  targets get 400 actions per run.
+- Simulation (24–80 runs, live prices): normal-tier Forgemarks beat Greater/Perfect on most recipes
+  (bow 5.6 → 1.2 div vs no league, BT wand 6.2 → 2.8, boots 2.5 → 1.1, ring 6.1 → 3.7, gloves 12.2 → 5.0).
+  Bloodmark first is cheaper with Rithva (ring, 0.25 div); Bloodmark last is cheaper with Sevira (2.33 div).
+
 ## Not modelled
 
 - Ancient (Potent) Liquid Contempt +1 prefix/suffix on jewels now count as Fractured.
 - Forgemark items: weapon/quiver Crimson Iron / Sanguine Iron / Sovereign Iron; armour/belt Scarlet Hide / Incurable Hide /
   Undying Hide; amulet/ring Vermilion Gold / Auric Gold / Eternal Gold; jewel Raw Bloodstone. Not modelled:
-  **Bloodmarks** (Bloodvials: one per item, replace a suffix, reveal into exclusive "Bloodforged" mods),
-  **Upgrading Forgemarks** (Crimson Copper / Leather / Silver: tier +1, item level ≤ 35).
+  **Upgrading Forgemarks** (Crimson Copper / Leather / Silver: tier +1, item level ≤ 35, campaign only).
+- Rithva's Bloodvial on amulets: its amulet pool is unknown, so amulets use Sevira's only.
 - Quality cap 50% (was 40%): the engine only plans 20% quality, unaffected.
 - New classes (Duelist, Shadow): add their weapon classes/pages to the data scripts when the data is out.
 

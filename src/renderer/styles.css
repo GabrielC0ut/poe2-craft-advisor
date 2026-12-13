@@ -365,6 +365,8 @@ nav button { white-space: nowrap; flex: none; }
 .saved-actions input { width: 70px; margin-left: 4px; background: var(--panel); border: 1px solid var(--edge); border-radius: 5px; padding: 2px 5px; }
 .mod-tags { display: inline-flex; gap: 4px; align-items: center; flex: none; flex-wrap: wrap; justify-content: flex-end; }
 .tag.origin-essence { background: rgba(159, 214, 232, 0.12); color: var(--crafted); }
+.tag.origin-bloodforged { background: rgba(220, 70, 70, 0.12); color: #e06666; }
+.bp-chip.origin-bloodforged.on { border-color: #e06666; }
 .tag.origin-desecrated { background: rgba(201, 160, 240, 0.12); color: var(--desecrated); }
 .bp-chip.origin-essence.on { border-color: var(--crafted); }
 .bp-chip.origin-desecrated.on { border-color: var(--desecrated); }

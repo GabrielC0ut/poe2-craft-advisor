@@ -79,6 +79,12 @@ export interface RuleSet {
    * an item that already has a Fractured modifier.
    */
   forgemark: ForgemarkRules | null;
+  /**
+   * 1.0 Bloodmarks (Bloodvials), null before 1.0. "Bloodmarks behave identically to Forgemarks, but
+   * transform into exclusive Bloodforged Modifiers when the item is Reforged. An item may only have a
+   * single Bloodmark" (keyword text). Bloodvials replace a suffix of your choice on a Rare item.
+   */
+  bloodmark: BloodmarkRules | null;
   /** Fluxes transform every matching resistance mod (0.5) or one random one (1.0). */
   fluxTransformsAll: boolean;
   /** Crafted mods (essence/emotion) that land as Fractured: they can never be removed afterwards. */
@@ -94,6 +100,13 @@ export interface ForgemarkRules {
   items: Array<{ classes: string[] | null; names: Partial<Record<ForgemarkTier, string>> }>;
   /** Item classes Forgemarks don't apply to (no Forgemark item for them yet). */
   excludedClasses: string[];
+}
+
+export interface BloodmarkRules {
+  /** "Minimum Modifier Level: 65" (Bloodvial item text); every Bloodforged mod is level 65. */
+  minModLevel: number;
+  /** Bloodvial per item-class group (first match wins). */
+  items: Array<{ classes: string[] | null; name: string }>;
 }
 
 /** Path of Exile 2, patch 0.5.5 (Forbidden Rites). Sources: docs/CRAFTING_RULES.md, docs/research/gpt/. */
@@ -195,6 +208,7 @@ export const PATCH_0_5_5: RuleSet = {
   },
   unknownItemDivine: 0.1,
   forgemark: null,
+  bloodmark: null,
   fluxTransformsAll: true,
   fracturedCrafts: [],
 };
@@ -208,8 +222,8 @@ export const PATCH_0_5_5: RuleSet = {
  *  - Quality cap 50% (was 40%); the engine only uses 20% (Armourer's Scrap / catalysts), so no rule here.
  *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random resistance mod (was: all): `fluxTransformsAll`, src/engine/flux.ts.
  *  - Essence of the Breach (+20% max quality) and Ancient Liquid Contempt (+1 prefix/suffix, jewels) land as Fractured: `fracturedCrafts`.
- *  - League mechanic: Forgemarks (see `forgemark`). Bloodmarks (one per item, replace a suffix, reveal into
- *    exclusive "Bloodforged" mods) and Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
+ *  - League mechanic: Forgemarks (see `forgemark`) and Bloodmarks (see `bloodmark`: one per item, replace a suffix,
+ *    reveal into exclusive "Bloodforged" mods). Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
  * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
  * Sources for Forgemarks: poe2db Keywords + item pages (Crimson Iron: "Applies a Forgemark in place of a
  * modifier of your choice on a Weapon or Quiver"), RePoE 1.0 ReforgedPrefix/ReforgedSuffix placeholder mods.
@@ -243,6 +257,21 @@ export const PATCH_1_0_0: RuleSet = {
     ],
     excludedClasses: ["LifeFlask", "ManaFlask", "UtilityFlask"],
   },
+  // Bloodvial item texts (RePoE 1.0): Komaki "on a Weapon", Eldra "on an Armour Item", Rithva "on an
+  // Amulet or Ring", Sevira "on an Amulet or Belt". Which Bloodforged mods each vial can reveal is not in
+  // the game text; the item's own Bloodforged pool (spawn tags) is used. Amulets take Sevira only: the
+  // amulet Bloodforged mods have no faction in their ids, like the belt ones (Sevira), while the Rithva
+  // (Maraketh) mods are ring-only, so Rithva on an amulet is left out rather than guessed.
+  bloodmark: {
+    minModLevel: 65,
+    items: [
+      { classes: ["Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Focus"], name: "Bloodvial of Eldra" },
+      { classes: ["Ring"], name: "Bloodvial of Rithva" },
+      { classes: ["Amulet", "Belt"], name: "Bloodvial of Sevira" },
+      { classes: ["Jewel", "Quiver", "LifeFlask", "ManaFlask", "UtilityFlask"], name: "" },
+      { classes: null, name: "Bloodvial of Komaki" },
+    ],
+  },
 };
 
 /** Known rule sets, oldest first. Add the next patch here. */
@@ -271,6 +300,7 @@ export function orbVariants(family: OrbFamily): Array<{ key: string; min: number
 
 /** Minimum modifier level for a step key (Greater/Perfect orbs), or undefined. */
 export function minModLevelOf(key: string): number | undefined {
+  if (key.startsWith("blood:")) return RULES.bloodmark?.minModLevel;
   if (key.startsWith("mark:")) {
     const tier = forgemarkTierOf(key);
     return (tier && RULES.forgemark?.minModLevel[tier]) || undefined;
@@ -285,6 +315,7 @@ export function minModLevelOf(key: string): number | undefined {
 /** English item name for a step key, or null for actions such as "reveal". */
 export function itemNameOfStep(key: string): string | null {
   if (key.startsWith("item:") || key.startsWith("mark:")) return key.slice(5);
+  if (key.startsWith("blood:")) return key.slice(6);
   for (const tiers of Object.values(RULES.orbs)) {
     const t = tiers.find((x) => x.key === key);
     if (t) return t.name;
@@ -357,4 +388,28 @@ export function canForgemark(item: ItemState): boolean {
   if (item.rarity !== "Rare") return false;
   if (item.itemClass && RULES.forgemark.excludedClasses.includes(item.itemClass)) return false;
   return !item.explicits.some((m) => m.fractured);
+}
+
+// ---- Bloodmarks (1.0) -------------------------------------------------------------------
+
+/** Bloodvial for an item class, or null (no Bloodmarks in this patch / class). */
+export function bloodvialFor(itemClass: string): string | null {
+  const b = RULES.bloodmark;
+  if (!b) return null;
+  const g = b.items.find((x) => x.classes?.includes(itemClass)) ?? b.items.find((x) => x.classes === null);
+  return g?.name || null;
+}
+
+/** Step key for a Bloodmark ("blood:<item name>"), or null. */
+export function bloodmarkStep(itemClass: string): string | null {
+  const n = bloodvialFor(itemClass);
+  return n ? `blood:${n}` : null;
+}
+
+/** Can a Bloodmark be applied (Rare, no Fractured mod, no Bloodmark yet, a Bloodvial for the class)? */
+export function canBloodmark(item: ItemState): boolean {
+  if (!RULES.bloodmark || item.corrupted || item.rarity !== "Rare") return false;
+  if (!item.itemClass || !bloodvialFor(item.itemClass)) return false;
+  if (item.explicits.some((m) => m.fractured)) return false;
+  return !item.explicits.some((m) => m.tags.includes("bloodmark"));
 }

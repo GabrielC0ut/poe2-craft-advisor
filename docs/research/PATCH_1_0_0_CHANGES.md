@@ -117,3 +117,30 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 4. Check Settings shows a 1.0 game version (the interim patch switches itself off on 1.0 data).
 5. `npm test`; full recipe simulation; re-check retired recipes once caster values are final.
 6. Settings → new league. Push → CI release.
+
+## Meta update from poe.ninja (Dec 14)
+
+Source: poe.ninja builds, Conquerors of Wraeclast, about 122k characters.
+
+- **Classes:** Master at Arms 19%, Infiltrator 12%, Acolyte of Chayula 10%, Infernalist 7%, Deadeye 7%, Assassin 7%, Knight 4%.
+- **Weapon setups:** Bow/Quiver 15%, Dual Dagger 13%, Two Handed Sword 13%, Staff 10%, Trap 8%, Crossbow 7%.
+- **Rare items worn:** ring 98%, amulet 90%, gloves 85%, helmet 84%, belt 82%, body 82%, boots 81%, jewel 47%, dagger 25%.
+- **Main skills:** Shroud, Charged Slash, Ice Shot, Snipe, Bloodied Blade, Dart Traps, Cyclone, Freezing Mark, Shrapnel Trap.
+
+Changes in the app:
+
+- **Demand fix.** `audienceShare` did not count the new 1.0 ascendancies (Master at Arms, Infiltrator, Assassin, Knight: about 42% of the ladder), so attack items looked far less wanted than they are. Every class not listed as a caster now counts as an attack user. Abyssal Lich counts as a caster.
+- **New meta recipes,** simulated with 30 runs and live prices:
+
+  | Recipe | Cost (no league) | Cost (best league) |
+  |---|---|---|
+  | MT-phys-crit-dagger (Crescent Dagger, bought with % phys) | about 10 div, 57% within the action cap | league routes are worse here |
+  | MT-phys-2h-sword (Balanced Longsword) | about 7 div | |
+  | MT-phys-crossbow (Siege Crossbow, bought with +projectile levels) | | about 8 div with Sanguine Iron |
+
+  The first version with T3 tiers and no bought mod cost 30–90 div per item, so the recipes now use T4 tiers and a bought mod.
+
+Not modelled yet:
+
+- **Influence runes.** These unlock extra mods while socketed. Katla's Gloom unlocks Decay mods on gloves, including Damaging Ailments deal damage 8–20% faster. Kolr's Hunt, Vorana's Carnage, Thrud's Might, Medved's Tending and Uhtred's Sidereus work the same way.
+- **Why not.** RePoE has these mods with the spawn tags `decay`, `marksman`, `berserking`, `destruction`, `soul` and `chronomancy`, but poe2db shows every weight as 1, so the real weights are unknown. Adding them with guessed weights would give wrong odds.

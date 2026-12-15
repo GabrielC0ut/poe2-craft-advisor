@@ -16,6 +16,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   return (
     <div className="improve">
       {rep.verdict === "good" && <p className="notice small">{t("imp.good")}</p>}
+      {rep.verdict !== "good" && rep.checkPrice && <p className="notice small">{t("imp.checkPrice").replace("{n}", String(rep.strong))}</p>}
       {bad.length > 0 && (
         <div className="small">
           <b>{t("imp.badMods")}</b>
@@ -34,16 +35,30 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
         <div key={i} className="imp-option">
           <div className="imp-head">
             <b>{t(`imp.kind.${o.kind}` as StringKey)}</b>
-            <span className="small">
+            {o.cost !== null && prices && (
+              <span className="small" title={o.costEstimated ? t("imp.costEstimated") : undefined}>
+                {o.costEstimated ? "~" : ""}
+                {formatPrice(o.cost, prices)}
+              </span>
+            )}
+          </div>
+          <div className="small imp-stats">
+            <span title={t("imp.betterHint")}>
               {t("imp.better")} <b className="go">{pct(o.pBetter)}</b>
-              {o.pWorse > 0.005 && (
-                <>
-                  {" · "}
-                  {t("imp.worse")} <b className="stop">{pct(o.pWorse)}</b>
-                </>
-              )}
-              {o.cost !== null && prices && <> · {formatPrice(o.cost, prices)}</>}
             </span>
+            {o.pWorse > 0.005 && (
+              <span title={t("imp.worseHint")}>
+                {t("imp.worse")} <b className="stop">{pct(o.pWorse)}</b>
+              </span>
+            )}
+            <span title={t("imp.goodModHint")}>
+              {t("imp.goodMod")} <b>{pct(o.pGood)}</b>
+            </span>
+            {o.expTier !== null && (
+              <span className="muted" title={t("imp.expTierHint")}>
+                ~T{o.expTier.toFixed(1)}
+              </span>
+            )}
           </div>
           <Steps steps={o.steps} prices={prices} />
           {o.replaces.length > 0 && (
@@ -51,12 +66,12 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
               {t("imp.replaces")}: {o.replaces.join(" / ")}
             </div>
           )}
-          {o.permanent && <div className="small warn-text">{t("imp.permanent")}</div>}
           {o.outcomes.length > 0 && (
             <div className="small muted">
               {t("imp.outcomes")}: {o.outcomes.map((x) => `${x.label} ${pct(x.share)}`).join(" · ")}
             </div>
           )}
+          {o.permanent && <div className="small warn-text">{t("imp.permanent")}</div>}
         </div>
       ))}
     </div>

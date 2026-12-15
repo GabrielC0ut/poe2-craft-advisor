@@ -401,5 +401,6 @@ nav button { white-space: nowrap; flex: none; }
 .imp-bad { margin: 4px 0 0; padding-left: 18px; color: var(--dim); }
 .imp-option { background: var(--panel); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
 .imp-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.imp-stats { display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .improve b.go { color: var(--go); } .improve b.stop { color: var(--bad); }
 .warn-text { color: #f0b35a; }

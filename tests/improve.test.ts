@@ -2,13 +2,86 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { GameData } from "../src/engine/data";
 import { parseItemText } from "../src/engine/parser";
-import { improveItem } from "../src/engine/improve";
-import type { EngineData } from "../src/engine/types";
-import { RareItem, RareWithImplicit, HighDamageRareItem } from "./fixtures/ee2-items";
+import { familyWeight, improveItem, itemGroup, type ImproveOption } from "../src/engine/improve";
+import { itemNameOfStep } from "../src/engine/rules";
+import type { EngineData, ModDef } from "../src/engine/types";
+import { RareItem, RareWithImplicit, HighDamageRareItem, MagicItem } from "./fixtures/ee2-items";
 
 let data: GameData;
 beforeAll(() => {
   data = new GameData(JSON.parse(readFileSync("data/generated/engine-data.json", "utf8")) as EngineData);
+});
+
+/** Rare boots, item level 60 (normal Forgemarks allowed): fast prefix, several weak mods, a desecrated suffix. */
+const Boots = `Item Class: Boots
+Rarity: Rare
+Grim Track
+Rough Greaves
+--------
+Item Level: 60
+--------
+{ Prefix Modifier "Fleet" (Tier: 3) — Speed }
+20% increased Movement Speed
+{ Prefix Modifier "Healthy" (Tier: 5) — Life }
++52(50-59) to maximum Life
+{ Prefix Modifier "Reinforced" (Tier: 7) — Defences }
++20(18-29) to Armour
+{ Suffix Modifier "of the Wrestler" (Tier: 7) — Attribute }
++10(9-12) to Strength
+{ Desecrated Suffix Modifier "of Amanamu" — Elemental, Fire, Ailment }
+37% reduced Ignite Duration on you
+{ Suffix Modifier "of the Whelpling" (Tier: 5) — Elemental, Fire, Resistance }
++22(21-25)% to Fire Resistance
+`;
+
+const top = (type: string, itemClass: string): ModDef => {
+  const base = [...data.basesById.values()].find((b) => b.itemClass === itemClass && b.allowedRarities.includes("Rare"))!;
+  for (const [key, ladder] of data.ladders(base)) if (key.endsWith(`|${type}`)) return ladder[0]!;
+  throw new Error(`${type} not on ${itemClass}`);
+};
+
+function checkStats(o: ImproveOption) {
+  expect(o.pBetter).toBeGreaterThanOrEqual(0);
+  expect(o.pWorse).toBeGreaterThanOrEqual(0);
+  expect(o.pBetter + o.pWorse).toBeLessThanOrEqual(1.0001);
+  expect(o.pGood).toBeGreaterThanOrEqual(0);
+  expect(o.pGood).toBeLessThanOrEqual(1);
+  if (o.expTier !== null) expect(o.expTier).toBeGreaterThanOrEqual(1);
+  // Every step is a real item (or a bench action) the price feed and guide know.
+  for (const s of o.steps) if (s.key !== "reforge" && s.key !== "reveal") expect(itemNameOfStep(s.key)).toBeTruthy();
+  // Forgemark/Bloodmark results are fractured: must be flagged permanent.
+  if (o.steps.some((s) => s.key.startsWith("mark:") || s.key.startsWith("blood:"))) expect(o.permanent).toBe(true);
+}
+
+describe("improve: value model", () => {
+  it("knows the item groups", () => {
+    expect(itemGroup("Bow")).toBe("attack");
+    expect(itemGroup("Wand")).toBe("caster");
+    expect(itemGroup("Boots")).toBe("armour");
+    expect(itemGroup("Ring")).toBe("jewellery");
+  });
+
+  it("weights families by item class", () => {
+    const none = new Set<string>();
+    // Movement speed is a boots mod.
+    expect(familyWeight(top("MovementVelocity", "Boots"), none, "Boots")).toBe(1);
+    // Flat armour on armour is a defence, not "damage" (PhysicalDamageReductionRating).
+    expect(familyWeight(top("LocalPhysicalDamageReductionRating", "Boots"), none, "Boots")).toBeGreaterThanOrEqual(0.9);
+    // Caster weapons: spell damage and cast speed count fully; weapons: crit and attack speed.
+    expect(familyWeight(top("WandMoreSpellDamage", "Wand"), none, "Wand")).toBe(1);
+    expect(familyWeight(top("IncreasedCastSpeed", "Wand"), none, "Wand")).toBe(1);
+    expect(familyWeight(top("LocalCriticalStrikeChance", "Bow"), none, "Bow")).toBe(1);
+    expect(familyWeight(top("LocalIncreasedAttackSpeed", "Bow"), none, "Bow")).toBe(1);
+    // Jewellery: life, resistances, spirit on amulets.
+    expect(familyWeight(top("IncreasedLife", "Ring"), none, "Ring")).toBe(1);
+    expect(familyWeight(top("AllResistances", "Amulet"), none, "Amulet")).toBe(1);
+    expect(familyWeight(top("BaseSpirit", "Amulet"), none, "Amulet")).toBe(1);
+    // Filler stays filler.
+    expect(familyWeight(top("LifeGainedFromEnemyDeath", "Bow"), none, "Bow")).toBeLessThan(0.3);
+    expect(familyWeight(top("LocalLightRadiusAndAccuracy", "Bow"), none, "Bow")).toBeLessThan(0.3);
+    // Crossbow ammo is a real mod, not filler.
+    expect(familyWeight(top("AdditionalAmmo", "Crossbow"), none, "Crossbow")).toBeGreaterThanOrEqual(0.7);
+  });
 });
 
 describe("improve mode (no goal)", () => {
@@ -17,28 +90,85 @@ describe("improve mode (no goal)", () => {
     const bad = rep.ratings.filter((r) => r.bad).map((r) => r.mod.lines.join(" "));
     expect(bad.some((l) => /Light Radius/.test(l))).toBe(true); // accuracy + light radius suffix
     expect(bad.some((l) => /Cold Damage/.test(l))).toBe(true); // T8 flat cold
+    expect(bad.some((l) => /Lightning/.test(l))).toBe(false); // T4 flat lightning is the good one
     expect(rep.verdict).toBe("craft");
     expect(rep.options.length).toBeGreaterThan(0);
     for (const o of rep.options) {
       expect(o.meanGain).toBeGreaterThan(0);
-      expect(o.pBetter).toBeGreaterThanOrEqual(0);
-      expect(o.pBetter + o.pWorse).toBeLessThanOrEqual(1.0001);
-      // Forgemark/Bloodmark results are fractured: must be flagged permanent.
-      if (o.steps.some((s) => s.key.startsWith("mark:") || s.key.startsWith("blood:"))) expect(o.permanent).toBe(true);
+      checkStats(o);
     }
     // The Forgemark option targets the weak mod, never the best one.
-    const fm = rep.options.find((o) => o.kind === "forgemark_prefix");
+    const all = improveItem(data, parseItemText(RareItem, data), null, 60, { top: 99 });
+    const fm = all.options.find((o) => o.kind === "forgemark_prefix");
     if (fm) expect(fm.replaces.join(" ")).not.toMatch(/Lightning/);
+  });
+
+  it("rerolls and annulments can make the item worse", () => {
+    const rep = improveItem(data, parseItemText(Boots, data), null, 120, { top: 99 });
+    const rerolls = rep.options.filter((o) => ["chaos", "chaos_erasure", "annul_exalt"].includes(o.kind));
+    expect(rerolls.length).toBeGreaterThan(0);
+    // A random removal on an item with a good mod (movement speed) must sometimes hit it.
+    expect(rerolls.some((o) => o.pWorse > 0)).toBe(true);
+    for (const o of rep.options) checkStats(o);
+    // Forgemarks on the weak mods (armour pieces use Hides).
+    expect(rep.options.some((o) => o.steps.some((s) => s.key.startsWith("mark:") && s.key.endsWith("Hide")))).toBe(true);
+  });
+
+  it("offers Omen of Light + Exalt only for a weak desecrated mod", () => {
+    const boots = parseItemText(Boots, data);
+    const plain = improveItem(data, boots, null, 40, { top: 99 });
+    expect(plain.options.some((o) => o.kind === "light_exalt")).toBe(false);
+    // Mark the weak Strength suffix as the desecrated one (and drop the other desecrated mod).
+    const item = {
+      ...boots,
+      explicits: boots.explicits
+        .filter((m) => !m.desecrated)
+        .map((m) => (/Strength/.test(m.lines.join(" ")) ? { ...m, desecrated: true } : m)),
+    };
+    const rep = improveItem(data, item, null, 40, { top: 99 });
+    const light = rep.options.find((o) => o.kind === "light_exalt");
+    expect(light).toBeDefined();
+    expect(light!.steps[0]!.omens).toContain("Omen of Light");
+    expect(light!.replaces.join(" ")).toMatch(/Strength/);
+  });
+
+  it("magic items: essences and orbs the item level allows", () => {
+    const item = parseItemText(MagicItem, data); // item level 32
+    const rep = improveItem(data, item, null, 40, { top: 99 });
+    expect(rep.options.some((o) => o.kind === "essence")).toBe(true);
+    // Perfect Regal (min mod level 50) cannot be used on item level 32.
+    expect(rep.options.some((o) => o.steps.some((s) => s.key === "regal_perfect"))).toBe(false);
+    for (const o of rep.options) checkStats(o);
+  });
+
+  it("rates a jewellery item with its class weights", () => {
+    const rep = improveItem(data, parseItemText(RareWithImplicit, data), null, 60);
+    const res = rep.ratings.find((r) => /Cold Resistance/.test(r.mod.lines.join(" ")))!;
+    expect(res.weight).toBe(1); // resistances matter on rings (low tier here)
+    expect(res.reason).toBe("low_tier");
+    const filler = rep.ratings.find((r) => /Light Radius/.test(r.mod.lines.join(" ")))!;
+    expect(filler.reason).toBe("filler");
+    expect(rep.options.length).toBeGreaterThan(0);
   });
 
   it("leaves a strong item alone", () => {
     const rep = improveItem(data, parseItemText(HighDamageRareItem, data), null, 60);
     expect(rep.verdict).toBe("good");
     expect(rep.options).toHaveLength(0);
+    // Crossbow "Loads 2 additional bolts" is not a bad mod.
+    expect(rep.ratings.filter((r) => r.bad)).toHaveLength(0);
   });
 
   it("refuses corrupted items", () => {
     const item = { ...parseItemText(RareWithImplicit, data), corrupted: true };
     expect(improveItem(data, item, null, 20).verdict).toBe("not_craftable");
+  });
+
+  it("stays fast enough for the overlay", () => {
+    const item = parseItemText(RareItem, data);
+    improveItem(data, item, null); // warm caches
+    const t0 = performance.now();
+    improveItem(data, item, null);
+    expect(performance.now() - t0).toBeLessThan(1000); // ~100 ms here; generous for slow CI
   });
 });

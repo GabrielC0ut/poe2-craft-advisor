@@ -12,7 +12,7 @@ function Icon({ name, prices }: { name: string | null; prices: PriceSnapshot | n
   return url ? <img src={url} alt="" width={18} height={18} /> : <i aria-hidden="true" />;
 }
 
-function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapshot | null }) {
+export function Steps({ steps, prices }: { steps: Advice["steps"]; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
   const wallet = useWallet();
   const owned = (n: string | null) =>

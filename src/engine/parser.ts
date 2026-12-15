@@ -165,6 +165,9 @@ export function resolveAgainstData(item: ItemState, data: GameData): void {
     if (base) {
       item.baseId = base.id;
       item.baseName = base.name;
+      // The game text says "Rings", "Body Armours", "Bows"; the rules use the data's class names
+      // ("Ring", "Body Armour", "Bow"), as simulated items do.
+      item.itemClass = base.itemClass;
     } else item.warnings.push("unknown_base");
   }
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;

@@ -10,13 +10,26 @@ import { useI18n } from "../i18n/i18n";
 import { useLayout } from "../layoutStore";
 import { useGuide } from "../useGuide";
 import { GuideCard } from "./GuideCard";
+import { ImproveCard } from "./ImproveCard";
+import { refreshTarget } from "../targetStore";
+import { gameData } from "../gameData";
 
 /** In-game overlay: shown next to the cursor on Ctrl+D. Esc or clicking the game hides it. */
 export function Overlay() {
   const { t } = useI18n();
-  const [text, setText] = useState("");
+  // Every Ctrl+D is a new event, even on the same item: the tab and goal must be re-checked
+  // (the goal may have changed in the app since the last copy).
+  const [evt, setEvt] = useState({ text: "", n: 0 });
+  const text = evt.text;
   const layout = useLayout();
-  useEffect(() => window.advisor?.onItemText(setText), []);
+  useEffect(
+    () =>
+      window.advisor?.onItemText((t) => {
+        refreshTarget();
+        setEvt((e) => ({ text: t, n: e.n + 1 }));
+      }),
+    [],
+  );
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") void window.advisor?.hideOverlay?.();
@@ -29,13 +42,23 @@ export function Overlay() {
   useEffect(() => {
     if (stack) setWalletItem(stack.name, stack.qty);
   }, [stack]);
-  const { item, target, prices, advice, sell } = useGuide(stack ? "" : text, { learn: true });
+  const { item, base, target, prices, advice, sell } = useGuide(stack ? "" : text, { learn: true });
   const close = () => void window.advisor?.hideOverlay?.();
   // Crafting guide and price check on separate tabs; each new item opens the useful one.
   const canPrice = !!item && item.rarity !== "Unique" && item.rarity !== "Normal";
-  const [tab, setTab] = useState<"craft" | "price">("craft");
-  useEffect(() => setTab(target || !canPrice ? "craft" : "price"), [text]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Items found on the ground (magic/rare, no goal): open "Improve" first.
+  const canImprove = canPrice && !item?.corrupted;
+  // A goal for another item class (helmet recipe, bow copied) does not apply: improve instead.
+  const targetFits = !!target && !!base && gameData.basesById.get(target.baseId)?.itemClass === base.itemClass;
+  const targetKey = target ? JSON.stringify(target) : "";
+  const [tab, setTab] = useState<"craft" | "price" | "improve">("craft");
+  useEffect(
+    () => setTab(targetFits ? "craft" : canImprove ? "improve" : target || !canPrice ? "craft" : "price"),
+    [evt.n, targetKey], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const showPrice = canPrice && tab === "price";
+  const showImprove = canImprove && tab === "improve";
+  const showCraft = !showPrice && !showImprove;
   const mods = (side: "prefix" | "suffix") => item?.explicits.filter((m: ItemMod) => m.side === side) ?? [];
 
   if (stack) return <CurrencyToast name={stack.name} qty={stack.qty} />;
@@ -54,9 +77,14 @@ export function Overlay() {
       </div>
       {canPrice && (
         <div className="ov-tabs" role="tablist">
-          <button role="tab" aria-selected={!showPrice} className={!showPrice ? "on" : ""} onClick={() => setTab("craft")}>
+          <button role="tab" aria-selected={showCraft} className={showCraft ? "on" : ""} onClick={() => setTab("craft")}>
             {t("overlay.tabCraft")}
           </button>
+          {canImprove && (
+            <button role="tab" aria-selected={showImprove} className={showImprove ? "on" : ""} onClick={() => setTab("improve")}>
+              {t("overlay.tabImprove")}
+            </button>
+          )}
           <button role="tab" aria-selected={showPrice} className={showPrice ? "on" : ""} onClick={() => setTab("price")}>
             {t("pc.title")}
           </button>
@@ -65,7 +93,8 @@ export function Overlay() {
       <div className="ov-body">
         {!item && <p className="muted small">{t("overlay.empty")}</p>}
         {showPrice && item && <PriceCheck item={item} compact />}
-        {!showPrice && item && !target && (
+        {showImprove && item && <ImproveCard item={item} prices={prices} />}
+        {showCraft && item && !target && (
           <p className="notice small">
             {t("guide.noTarget")}{" "}
             <button className="linkish" onClick={() => void window.advisor?.openApp?.("build")}>
@@ -73,7 +102,7 @@ export function Overlay() {
             </button>
           </p>
         )}
-        {!showPrice && advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
+        {showCraft && advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
         {!showPrice && item && (
           <div className="ov-mods">
             {(["prefix", "suffix"] as const).map((side) => (

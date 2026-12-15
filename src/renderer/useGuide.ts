@@ -21,15 +21,16 @@ export function useGuide(text: string, opts: { learn?: boolean } = {}) {
   );
 
   // Learning: compare this copy with the previous one; if the advised action was used, log the result.
-  const prevRef = useRef<{ item: ItemState; advice: typeof advice } | null>(null);
+  const prevRef = useRef<{ item: ItemState; advice: typeof advice; target: typeof target } | null>(null);
   useEffect(() => {
     if (!item) return;
     const prev = prevRef.current;
-    if (opts.learn && prev && prev.item !== item && prev.advice?.verdict === "go" && prev.advice.steps[0]) {
+    // Only when the goal is unchanged: advice made for another goal says nothing about this one.
+    if (opts.learn && prev && prev.item !== item && prev.target === target && prev.advice?.verdict === "go" && prev.advice.steps[0]) {
       const ev = observeStep(gameData, prev.item, item, prev.advice.steps[0], target, prev.advice.chance, prices);
       if (ev) recordEvent(ev, prev.item, target?.name || item.baseName || "");
     }
-    prevRef.current = { item, advice };
+    prevRef.current = { item, advice, target };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item, advice]);
 

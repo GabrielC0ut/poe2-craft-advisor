@@ -1,0 +1,545 @@
+/**
+ * "Improve this item": no target needed. For an item found on the ground, rate each mod, find the bad
+ * ones and simulate what league currency (Forgemarks, Bloodmarks), rerolls (Chaos, Annulment + Exalt,
+ * Perfect Essences) and open-slot crafts (Exalt, bones, essences) do to it, from the real item. Each
+ * option reports the chance the item gets better or worse, the chance of a good new mod, the average
+ * tier of new mods, the average change in item score and the cost.
+ *
+ * Item score: sum over mods of weight(family, item class) x tier quality, plus a little for each open
+ * affix slot (a slot is worth something until a filler mod blocks it) and minus a little for a Fractured
+ * weak mod (it can never be removed). Weights are a "does a buyer want it on this item class" guess:
+ * families used by the app's recipes count fully, then per class (weapons: damage, speed, crit, skill
+ * levels; armour and jewellery: life, resistances, defences, movement speed on boots, spirit...).
+ * It is a guide, not a price: the Price check tab gives the market value.
+ *
+ * Only steps the simulator models (src/engine/simulate.ts applyStep) are offered, with the omens it models.
+ */
+import { GameData, ladderKey } from "./data";
+import type { BaseItem, ItemMod, ItemState, ModDef, Side } from "./types";
+import { craftedAllowance, craftOptions, type StepItem } from "./advisor";
+import type { Target, TargetMod } from "./target";
+import { activeRecipes, recipeToTarget } from "./recipes";
+import { applyStep, rng } from "./simulate";
+import { costOfSteps, type PriceSnapshot } from "./prices";
+import { RULES, bloodvialsFor, boneVariants, canBloodmark, canForgemark, forgemarkStep, orbVariants, sideOmen, type ForgemarkTier } from "./rules";
+import { displayModText } from "./text";
+import { KEY_MODS, sourcedValue } from "./modValue";
+
+export interface ModRating {
+  mod: ItemMod;
+  /** 0..1: weight x tier quality. */
+  score: number;
+  weight: number;
+  bad: boolean;
+  /** Why it counts as bad: "filler" (nobody pays for it), "minor" (good tier of a low-value mod) or "low_tier". */
+  reason: "filler" | "minor" | "low_tier" | null;
+}
+
+export type ImproveKind =
+  | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "bloodmark" | "bloodmark_forgemark"
+  | "exalt" | "exalt_two" | "bone" | "regal" | "aug" | "essence"
+  | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence";
+
+export interface ImproveOption {
+  /** i18n key under "imp.kind.*". */
+  kind: ImproveKind;
+  steps: StepItem[];
+  /** Mods this option replaces (labels). Empty for random removals (Chaos, Annul) and open-slot crafts. */
+  replaces: string[];
+  /** Chance the item ends clearly better (score +0.2 or more). */
+  pBetter: number;
+  /** Chance the item ends worse (score -0.1 or less): a good mod removed, a slot blocked by filler, junk Fractured. */
+  pWorse: number;
+  /** Chance at least one new mod is good (mod score >= 0.7). */
+  pGood: number;
+  /** Mean change in item score. */
+  meanGain: number;
+  /** Average tier of the new mods (1 = best), null when unknown. */
+  expTier: number | null;
+  /** Divine per try, null without prices. */
+  cost: number | null;
+  /** Some item had no price: counted at RULES.unknownItemDivine each. */
+  costEstimated: boolean;
+  /** Result is Fractured (permanent) and no further Forgemark/Bloodmark: Forgemark and Bloodmark reveals. */
+  permanent: boolean;
+  /** Most common new mods, with their share of runs. */
+  outcomes: Array<{ label: string; share: number }>;
+}
+
+export interface ImproveReport {
+  ratings: ModRating[];
+  score: number;
+  /** Mods with score >= 0.7. */
+  strong: number;
+  /** "good": several strong mods, check the price before risking it; "craft": options below; "none". */
+  verdict: "good" | "craft" | "none" | "not_craftable";
+  /** Already worth a price check before crafting (3+ strong mods): risky options can lose value. */
+  checkPrice: boolean;
+  /** A mod this class needs to sell (Boots: Movement Speed) is missing: label, else null. */
+  missingKey: string | null;
+  options: ImproveOption[];
+}
+
+/** Score of a mod that counts as good (for pGood and "strong"). */
+export const GOOD_MOD = 0.7;
+/** Below this a mod is weak (filler or low tier). */
+const BAD_MOD = 0.4;
+/** Value of an empty affix slot (rare capacity): a filler mod in it blocks a better one. */
+const OPEN_SLOT = 0.2;
+/** Extra cost of a weak Fractured mod: it can never be removed or rerolled. */
+const FRACTURED_JUNK = 0.15;
+/** Bonus for having the class's key mod (Boots: Movement Speed): without it the item barely sells. */
+const KEY_BONUS = 1;
+
+// ---- Value model -------------------------------------------------------------------------
+
+export type ItemGroup = "attack" | "caster" | "sceptre" | "armour" | "jewellery" | "quiver" | "jewel" | "other";
+
+const ATTACK = new Set([
+  "One Hand Sword", "Two Hand Sword", "One Hand Axe", "Two Hand Axe", "One Hand Mace", "Two Hand Mace",
+  "Dagger", "Spear", "Claw", "Warstaff", "Flail", "Bow", "Crossbow", "Talisman", "TrapTool",
+]);
+const ARMOUR = new Set(["Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Shield"]);
+
+export function itemGroup(itemClass: string): ItemGroup {
+  if (ATTACK.has(itemClass)) return "attack";
+  if (itemClass === "Wand" || itemClass === "Staff" || itemClass === "Focus") return "caster";
+  if (itemClass === "Sceptre") return "sceptre";
+  if (ARMOUR.has(itemClass)) return "armour";
+  if (itemClass === "Ring" || itemClass === "Amulet" || itemClass === "Belt") return "jewellery";
+  if (itemClass === "Quiver") return "quiver";
+  if (itemClass === "Jewel") return "jewel";
+  return "other";
+}
+
+const FILLER = /EnemyDeath|PerTarget|LightRadius|AttributeRequirements|Glory|Rage|AdditionalFrenzyChargeChance|Knockback|Decay|AbyssTargetMod|LocalMaximumQuality/;
+
+/** Class-aware weight of a mod family before recipe/league overrides. */
+function classWeight(def: ModDef, itemClass: string): number {
+  const g = itemGroup(itemClass);
+  const ty = def.type;
+  const tags = new Set(def.tags);
+  const has = (...x: string[]) => x.some((y) => tags.has(y));
+  const by = (w: Partial<Record<ItemGroup, number>>, d: number) => w[g] ?? d;
+  const cls = (c: string) => itemClass === c;
+
+  if (def.domain === "flask" || FILLER.test(ty)) return 0.15;
+  if (has("flask")) return g === "jewellery" ? 0.35 : 0.15;
+  if (/GemQuality/.test(ty)) return 0.5;
+  if (/SkillGemLevel|SkillLevel|GemLevel/.test(ty) || has("gem")) return 1;
+  if (/Spirit/.test(ty) && !/Reservation/.test(ty)) return 1;
+  if (/Reservation|AuraMagnitude/.test(ty)) return 0.6;
+  if (ty === "MovementVelocity") return cls("Boots") ? 1 : 0.6;
+  if (/SkillSpeed/.test(ty)) return 0.9;
+  if (/Penetrat/.test(ty)) return by({ attack: 1, caster: 1, jewel: 0.8 }, 0.6);
+  if (has("resistance") || /Resist/.test(ty)) {
+    if (/AlliesInPresence/.test(ty)) return 0.6;
+    return by({ armour: 1, jewellery: 1, caster: cls("Focus") ? 1 : 0.5, jewel: 0.8 }, 0.5);
+  }
+  if (has("minion") || /Minion|Companion|AlliesInPresence/.test(ty)) {
+    if (g === "sceptre") return 0.85;
+    return cls("Helmet") || cls("Amulet") ? 0.7 : 0.45;
+  }
+  if (/^IncreasedLife$|MaximumLife|ArmourAndLife/.test(ty)) return by({ armour: 1, jewellery: 1, jewel: 0.8 }, 0.6);
+  if (/Leech/.test(ty)) return by({ attack: 0.6, jewellery: 0.5 }, cls("Gloves") ? 0.5 : 0.4);
+  if (/LifeRegeneration|LifeRecovery|EnergyShieldRegeneration/.test(ty)) return 0.55;
+  if (/Thorns/.test(ty)) return 0.3;
+  // Before damage: "PhysicalDamageReductionRating" is armour, not damage.
+  if (has("defences") || /Armour|Evasion|EnergyShield|Deflection|AllDefences/.test(ty)) {
+    if (/ArmourBreak/.test(ty)) return 0.3;
+    if (g === "armour" || cls("Focus")) return 0.9;
+    return cls("Amulet") ? 0.8 : by({ jewellery: 0.55, jewel: 0.6 }, 0.4);
+  }
+  if (/AttackSpeed/.test(ty) || (has("attack") && has("speed"))) return by({ attack: 1, quiver: 1, jewellery: 0.7, jewel: 0.8 }, cls("Gloves") ? 1 : 0.5);
+  if (/CastSpeed/.test(ty) || has("caster_speed")) return by({ caster: 1, jewel: 0.8 }, cls("Ring") || cls("Amulet") ? 1 : 0.6);
+  if (/Critical/.test(ty) || has("critical", "caster_critical")) return by({ attack: 1, caster: 1, quiver: 1, jewel: 0.8 }, cls("Amulet") || cls("Gloves") ? 0.8 : 0.4);
+  if (has("damage") || /Damage/.test(ty)) {
+    switch (g) {
+      case "attack":
+        return /^Local|WeaponElemental|DamageasExtra|DamageGainedAs/.test(ty) ? 1 : has("attack", "elemental_damage", "physical_damage") ? 0.7 : 0.5;
+      case "caster":
+        return has("caster_damage") || /Spell|DamageGainedAs|DamageasExtra|CasterElemental/.test(ty) ? 1 : has("elemental_damage", "chaos_damage") ? 0.8 : 0.45;
+      case "jewellery":
+        return /SpellDamage/.test(ty) ? 1 : cls("Belt") ? 0.4 : 0.7;
+      case "armour":
+        return cls("Gloves") ? 0.7 : 0.4;
+      case "quiver":
+        return 0.9;
+      case "jewel":
+        return 0.8;
+      default:
+        return 0.6;
+    }
+  }
+  if (/ProjectileSpeed/.test(ty)) return g === "quiver" ? 0.7 : 0.5;
+  if (/AdditionalAmmo|InstantReload/.test(ty)) return 0.8;
+  if (/Fissure|Aftershock|Exert|Totem|Grenade|Infusion|Archon|Exposure|Puppeteer|ShapeshiftEffect/.test(ty)) return 0.5;
+  if (/ChargeChance/.test(ty)) return 0.3;
+  if (/AdditionalArrow|Pierce|AdditionalProjectile|TwoAdditional|Chain/.test(ty)) return cls("Bow") || g === "quiver" || g === "caster" ? 0.8 : 0.5;
+  if (has("speed")) return 0.6;
+  if (/ItemFoundRarity/.test(ty)) return g === "jewellery" || cls("Helmet") || cls("Gloves") || cls("Boots") ? 0.5 : 0.2;
+  if (ty === "AllAttributes") return g === "jewellery" ? 0.8 : 0.5;
+  if (has("attribute")) return by({ jewellery: 0.6, armour: 0.45 }, 0.35);
+  if (/IncreasedMana|MaximumMana/.test(ty)) return by({ caster: 0.6, sceptre: 0.6 }, 0.35);
+  if (/ManaRegeneration/.test(ty)) return by({ caster: 0.5, sceptre: 0.5 }, 0.3);
+  if (/Accuracy/.test(ty)) return by({ attack: 0.45, quiver: 0.45 }, cls("Gloves") || cls("Ring") ? 0.4 : 0.3);
+  if (/StunThreshold/.test(ty)) return by({ armour: 0.35, jewellery: 0.35 }, 0.2);
+  if (/Stun/.test(ty)) return 0.2;
+  if (has("life")) return 0.5;
+  if (has("mana")) return 0.35;
+  if (has("ailment", "curse", "aura", "charm", "block")) return 0.4;
+  // Unknown family: often a build-enabling mod; never call it filler without a rule above.
+  return 0.45;
+}
+
+/**
+ * How much a buyer cares about a mod family on this item class (0.15 filler .. 1 wanted). Without an item
+ * class, only the class-independent rules apply.
+ */
+export function familyWeight(def: ModDef, valued: Set<string>, itemClass = ""): number {
+  // Guide-sourced values per item class first (modValue.ts), then the class-group heuristics.
+  let w = (itemClass ? sourcedValue(itemClass, def.type) : null) ?? classWeight(def, itemClass);
+  // A family the app's recipes aim for on this class is wanted by someone: at least "good".
+  if (valued.has(ladderKey(def))) w = Math.max(w, 0.8);
+  // Bloodforged mods are the league's chase mods (build-specific, so not all are 1).
+  if (def.domain === "conquerors") return Math.max(GOOD_MOD, w);
+  return w;
+}
+
+/** Families the app's recipes target on bases of this item class. */
+const valuedCache = new Map<string, Set<string>>();
+function valuedFamilies(data: GameData, itemClass: string): Set<string> {
+  const hit = valuedCache.get(itemClass);
+  if (hit) return hit;
+  const out = new Set<string>();
+  for (const r of activeRecipes()) {
+    const b = data.findBase(r.base);
+    if (!b || b.itemClass !== itemClass) continue;
+    for (const m of recipeToTarget(data, r).target?.mods ?? []) out.add(m.family);
+  }
+  valuedCache.set(itemClass, out);
+  return out;
+}
+
+/** 0..1, 1 = best tier this item level can roll (desecrated mods use their own ladder). */
+function tierQuality(data: GameData, base: BaseItem, def: ModDef, ilvl: number): number {
+  if (def.essenceOnly || (def.domain !== "item" && def.domain !== "desecrated")) return 1;
+  const ladder = (data.ladders(base).get(ladderKey(def)) ?? []).filter((m) => m.level <= Math.max(ilvl, def.level));
+  const t = data.tierOf(def, base);
+  if (!t || !ladder.length) return def.domain === "desecrated" ? 1 : 0.5;
+  const rank = ladder.findIndex((m) => m.id === def.id);
+  const pos = rank < 0 ? t - 1 : rank;
+  return ((ladder.length - pos) / ladder.length) ** 1.5;
+}
+
+interface Scorer {
+  /** Score of one mod definition on this item (memoized). */
+  def(def: ModDef): { score: number; weight: number };
+  /** Score of a mod on an item. */
+  mod(m: ItemMod): { score: number; weight: number };
+  /** Comparison score of a whole item: mods + open slots - Fractured junk + key mod. */
+  item(it: ItemState): number;
+  /** Label of the class's key mod when the item lacks it. */
+  missingKey(it: ItemState): string | null;
+}
+
+function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<string>): Scorer {
+  const memo = new Map<string, { score: number; weight: number }>();
+  const capacity = base.maxPrefixes + base.maxSuffixes;
+  const key = KEY_MODS[base.itemClass];
+  const hasKey = (it: ItemState) =>
+    it.explicits.some((m) => {
+      const d = m.modId ? data.modsById.get(m.modId) : undefined;
+      return !!d && !m.unrevealed && key!.type.test(d.type);
+    });
+  const def = (d: ModDef) => {
+    let r = memo.get(d.id);
+    if (!r) {
+      const weight = familyWeight(d, valued, base.itemClass);
+      r = { weight, score: weight * tierQuality(data, base, d, ilvl) };
+      memo.set(d.id, r);
+    }
+    return r;
+  };
+  const mod = (m: ItemMod) => {
+    const d = m.modId ? data.modsById.get(m.modId) : undefined;
+    return !d || m.unrevealed ? { score: 0.5, weight: 0.5 } : def(d);
+  };
+  return {
+    def,
+    mod,
+    missingKey: (it) => (key && !hasKey(it) ? key.label : null),
+    item(it) {
+      let s = OPEN_SLOT * Math.max(0, capacity - it.explicits.length);
+      if (key && hasKey(it)) s += KEY_BONUS;
+      for (const m of it.explicits) {
+        const r = mod(m).score;
+        s += r;
+        if (m.fractured && r < BAD_MOD) s -= FRACTURED_JUNK;
+      }
+      return s;
+    },
+  };
+}
+
+function rate(sc: Scorer, m: ItemMod): ModRating {
+  if (!m.modId || m.unrevealed) return { mod: m, score: 0.5, weight: 0.5, bad: false, reason: null };
+  const { score, weight } = sc.mod(m);
+  const bad = score < BAD_MOD;
+  const reason = !bad ? null : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
+  return { mod: m, score, weight, bad, reason };
+}
+
+const label = (m: ItemMod) => m.lines.join(" · ") || m.name || "?";
+const markOn = (m: ItemMod, side: Side) => ({ side, modId: m.modId, label: label(m) });
+
+interface Plan {
+  kind: ImproveKind;
+  steps: StepItem[];
+  replaces: ItemMod[];
+  permanent: boolean;
+  /** Extra grouping key (e.g. the essence's family) so different essences can all be shown. */
+  group?: string;
+}
+
+/**
+ * Rates the item's mods and simulates the options. `runs` per option (the overlay uses 200); `top` options
+ * are returned (best per kind, ranked by expected gain per Divine).
+ */
+export function improveItem(data: GameData, item: ItemState, prices: PriceSnapshot | null, runs = 200, { top = 5 } = {}): ImproveReport {
+  const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
+  if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, options: [] };
+  }
+  const ilvl = item.itemLevel ?? 0;
+  const valued = valuedFamilies(data, base.itemClass);
+  const sc = makeScorer(data, base, ilvl, valued);
+  const ratings = item.explicits.map((m) => rate(sc, m));
+  const score = ratings.reduce((s, r) => s + r.score, 0);
+  const strong = ratings.filter((r) => r.score >= GOOD_MOD).length;
+
+  // Synthetic target: every family worth having, any tier. The simulated bone reveal keeps the best of it.
+  const wanted: TargetMod[] = [];
+  for (const [key, ladder] of data.ladders(base)) {
+    const top = ladder[0]!;
+    if ((top.domain === "item" || top.domain === "desecrated") && familyWeight(top, valued, base.itemClass) >= 0.5) {
+      wanted.push({ family: key, side: top.side, maxTier: ladder.length, required: false, label: top.text });
+    }
+  }
+  const target: Target = { name: "improve", baseId: base.id, itemLevel: ilvl, mods: wanted };
+
+  const sides = (side: Side) => item.explicits.filter((m) => m.side === side).length;
+  const cap = (side: Side) => (side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+  const open = (side: Side) => sides(side) < (item.rarity === "Magic" ? RULES.limits.magicPerSide : cap(side));
+  const openCount = (side: Side) => (item.rarity === "Magic" ? RULES.limits.magicPerSide : cap(side)) - sides(side);
+  const removable = (m: ItemMod) => !m.fractured && !m.unrevealed;
+  const badOn = (side: Side) => ratings.filter((r) => r.bad && r.mod.side === side && removable(r.mod)).sort((a, b) => a.score - b.score);
+  const worst = (side: Side) => badOn(side)[0]?.mod;
+  const usable = (v: { min: number }) => ilvl >= v.min;
+  const other = (side: Side): Side => (side === "prefix" ? "suffix" : "prefix");
+
+  const plans: Plan[] = [];
+  if (item.rarity === "Rare") {
+    const wp = worst("prefix");
+    const ws = worst("suffix");
+    // Forgemarks / Bloodmarks: replace the chosen weak mod with a Fractured reveal.
+    if (canForgemark(item)) {
+      for (const tier of ["normal", "greater", "perfect"] as ForgemarkTier[]) {
+        const fk = forgemarkStep(base.itemClass, tier, ilvl);
+        if (!fk) continue;
+        if (wp) plans.push({ kind: "forgemark_prefix", steps: [{ key: fk, omens: [], on: markOn(wp, "prefix") }, { key: "reforge", omens: [] }], replaces: [wp], permanent: true });
+        if (ws) plans.push({ kind: "forgemark_suffix", steps: [{ key: fk, omens: [], on: markOn(ws, "suffix") }, { key: "reforge", omens: [] }], replaces: [ws], permanent: true });
+        if (wp && ws) {
+          plans.push({
+            kind: "forgemark_both",
+            steps: [{ key: fk, omens: [], on: markOn(wp, "prefix") }, { key: fk, omens: [], on: markOn(ws, "suffix") }, { key: "reforge", omens: [] }],
+            replaces: [wp, ws], permanent: true,
+          });
+        }
+      }
+    }
+    if (canBloodmark(item) && ws) {
+      for (const vial of bloodvialsFor(base.itemClass)) {
+        const blood: StepItem = { key: `blood:${vial.name}`, omens: [], on: markOn(ws, "suffix") };
+        plans.push({ kind: "bloodmark", steps: [blood, { key: "reforge", omens: [] }], replaces: [ws], permanent: true });
+        const fk = forgemarkStep(base.itemClass, "greater", ilvl) ?? forgemarkStep(base.itemClass, "normal", ilvl);
+        if (wp && fk && canForgemark(item)) {
+          plans.push({ kind: "bloodmark_forgemark", steps: [{ key: fk, omens: [], on: markOn(wp, "prefix") }, blood, { key: "reforge", omens: [] }], replaces: [wp, ws], permanent: true });
+        }
+      }
+    }
+    // Open slots: Exalt (side omen when both sides are open), Greater Exaltation (two mods), bones.
+    const exalts = orbVariants("exalt").filter(usable);
+    const hasDesecrated = item.explicits.some((m) => m.desecrated);
+    for (const side of ["prefix", "suffix"] as Side[]) {
+      if (!open(side)) continue;
+      const omen = open(other(side)) ? [sideOmen("exalt", side)] : [];
+      for (const v of exalts) {
+        plans.push({ kind: "exalt", steps: [{ key: v.key, omens: omen }], replaces: [], permanent: false });
+        if (openCount(side) >= 2) {
+          plans.push({ kind: "exalt_two", steps: [{ key: v.key, omens: [...omen, RULES.omens.greaterExaltation] }], replaces: [], permanent: false });
+        }
+      }
+      if (!hasDesecrated) {
+        for (const b of boneVariants(base.itemClass)) {
+          if (b.maxItemLevel !== undefined && ilvl > b.maxItemLevel) continue;
+          if (ilvl < b.minModLevel) continue;
+          plans.push({ kind: "bone", steps: [{ key: b.key, omens: [sideOmen("necro", side)] }, { key: "reveal", omens: [] }], replaces: [], permanent: false });
+        }
+      }
+    }
+    // Rerolls of a weak mod (all modelled in applyStep): random outcomes, can remove a good mod.
+    const chaos = orbVariants("chaos").filter(usable);
+    const live = item.explicits.filter((m) => removable(m) && m.modId);
+    if (live.length) {
+      // Omen of Whittling: Chaos removes the lowest-level mod (ties at random).
+      const lvl = (m: ItemMod) => data.modsById.get(m.modId!)?.level ?? 0;
+      const minLvl = Math.min(...live.map(lvl));
+      const lowest = live.filter((m) => lvl(m) === minLvl);
+      const lowBad = lowest.filter((m) => ratings.find((r) => r.mod === m)?.bad);
+      if (lowBad.length) {
+        for (const v of chaos) plans.push({ kind: "chaos_whittling", steps: [{ key: v.key, omens: [RULES.omens.whittling] }], replaces: lowest.length === 1 ? lowBad : [], permanent: false });
+      }
+      // Plain Chaos when at least half the removable mods are weak.
+      const badLive = live.filter((m) => ratings.find((r) => r.mod === m)?.bad);
+      if (badLive.length * 2 >= live.length) for (const v of chaos) plans.push({ kind: "chaos", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+    }
+    for (const side of ["prefix", "suffix"] as Side[]) {
+      const bad = badOn(side);
+      if (!bad.length) continue;
+      const onSide = item.explicits.filter((m) => m.side === side && removable(m));
+      const only = onSide.length === 1 ? [onSide[0]!] : [];
+      // Sinistral/Dextral Erasure + Chaos: removes a random mod of that side, adds a random mod (any side).
+      for (const v of chaos) plans.push({ kind: "chaos_erasure", steps: [{ key: v.key, omens: [sideOmen("erasure", side)] }], replaces: only, permanent: false });
+      // Side Annulment, then a side Exalt: only when the side is full (else Exalt alone is better).
+      if (!open(side)) {
+        for (const v of exalts) {
+          plans.push({ kind: "annul_exalt", steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, { key: v.key, omens: [sideOmen("exalt", side)] }], replaces: only, permanent: false });
+        }
+      }
+      // Omen of Light: Annulment removes only the desecrated mod (deterministic with one), then Exalt that side.
+      const desecBad = bad.find((r) => r.mod.desecrated)?.mod;
+      if (desecBad && item.explicits.filter((m) => m.desecrated && removable(m)).length === 1) {
+        for (const v of exalts) {
+          plans.push({ kind: "light_exalt", steps: [{ key: "annul", omens: [RULES.omens.light] }, { key: v.key, omens: [sideOmen("exalt", side)] }], replaces: [desecBad], permanent: false });
+        }
+      }
+    }
+    // Perfect Essences: remove a random mod (Crystallisation picks the side), then add a guaranteed mod.
+    if (item.explicits.filter((m) => m.crafted).length < craftedAllowance(item)) {
+      for (const c of bestCrafts(data, base, item, sc, true)) {
+        const full = sides(c.side) >= cap(c.side);
+        // Crystallisation is documented for Perfect Essences only; other removing essences go without it.
+        const steer = c.item.startsWith("Perfect Essence");
+        const omenSides: Array<Side | null> = full ? [steer ? c.side : null] : [null, ...(steer ? (["prefix", "suffix"] as Side[]).filter((s) => badOn(s).length) : [])];
+        for (const s of omenSides) {
+          plans.push({ kind: "perfect_essence", steps: [{ key: `item:${c.item}`, omens: s ? [sideOmen("crystal", s)] : [] }], replaces: [], permanent: false, group: ladderKey(c.mod) });
+        }
+      }
+    }
+  } else {
+    // Magic: Regal (side omen picks the new mod's side), Augment an open slot, or an Essence (rare + guaranteed mod).
+    for (const v of orbVariants("regal").filter(usable)) {
+      plans.push({ kind: "regal", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+      for (const s of ["prefix", "suffix"] as Side[]) plans.push({ kind: "regal", steps: [{ key: v.key, omens: [sideOmen("regal", s)] }], replaces: [], permanent: false });
+    }
+    if (open("prefix") || open("suffix")) for (const v of orbVariants("aug").filter(usable)) plans.push({ kind: "aug", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+    for (const c of bestCrafts(data, base, item, sc, false)) {
+      plans.push({ kind: "essence", steps: [{ key: `item:${c.item}`, omens: [] }], replaces: [], permanent: false, group: ladderKey(c.mod) });
+    }
+  }
+
+  const before = new Set(item.explicits.map((m) => m.modId));
+  const baseCmp = sc.item(item);
+  const options: Array<ImproveOption & { group: string }> = [];
+  for (const p of plans) {
+    let better = 0, worse = 0, good = 0, gain = 0, done = 0, tierSum = 0, tierN = 0;
+    const seen = new Map<string, number>();
+    for (let i = 0; i < runs; i++) {
+      const r = rng(1000 + i);
+      let it: ItemState | null = item;
+      for (const st of p.steps) {
+        if (!it) break;
+        it = applyStep(data, base, it, st, target, r);
+      }
+      if (!it) break; // the simulator refuses this step on this item
+      done++;
+      const d = sc.item(it) - baseCmp;
+      gain += d;
+      if (d >= 0.2) better++;
+      else if (d <= -0.1) worse++;
+      let gotGood = false;
+      for (const m of it.explicits) {
+        if (!m.modId || before.has(m.modId)) continue;
+        const def = data.modsById.get(m.modId)!;
+        const tier = data.tierOf(def, base);
+        if (tier) {
+          tierSum += tier;
+          tierN++;
+        }
+        if (sc.def(def).score >= GOOD_MOD) gotGood = true;
+        const key = `${displayModText(def.text).split("\n")[0]} (T${tier ?? "?"})`;
+        seen.set(key, (seen.get(key) ?? 0) + 1);
+      }
+      if (gotGood) good++;
+    }
+    if (!done) continue;
+    const cost = priceOf(p.steps, prices);
+    options.push({
+      kind: p.kind, steps: p.steps, replaces: p.replaces.map(label),
+      pBetter: better / done, pWorse: worse / done, pGood: good / done, meanGain: gain / done,
+      expTier: tierN ? tierSum / tierN : null,
+      cost: cost.divine, costEstimated: cost.estimated, permanent: p.permanent,
+      outcomes: [...seen.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l, n]) => ({ label: l, share: n / done })),
+      group: p.group ?? "",
+    });
+  }
+
+  // Keep the best of each kind (most expected gain per Divine), then rank. A small fixed cost per try
+  // stops near-free options with tiny gains from always winning.
+  const value = (o: ImproveOption) => (o.meanGain <= 0 ? -1 : o.meanGain / ((o.cost ?? 0) + 0.05));
+  const bestByKind = new Map<string, (typeof options)[number]>();
+  for (const o of options) {
+    const k = `${o.kind}|${o.replaces.join("|")}|${o.group}`;
+    const prev = bestByKind.get(k);
+    if (!prev || value(o) > value(prev)) bestByKind.set(k, o);
+  }
+  const ranked = [...bestByKind.values()]
+    .filter((o) => o.meanGain > 0.02 && o.pBetter > 0)
+    .sort((a, b) => value(b) - value(a))
+    .slice(0, top)
+    .map(({ group: _group, ...o }): ImproveOption => o);
+  const weak = ratings.filter((r) => r.bad).length;
+  const missingKey = sc.missingKey(item);
+  const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, options: verdict === "good" ? [] : ranked };
+}
+
+/** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */
+function priceOf(steps: StepItem[], prices: PriceSnapshot | null): { divine: number | null; estimated: boolean } {
+  if (!prices) return { divine: null, estimated: false };
+  const c = costOfSteps(steps, prices);
+  if (c.divine !== null) return { divine: c.divine, estimated: false };
+  const filled = { ...prices, items: { ...prices.items, ...Object.fromEntries(c.missing.map((n) => [n, { divine: RULES.unknownItemDivine, image: null }])) } };
+  return { divine: costOfSteps(steps, filled).divine, estimated: true };
+}
+
+/**
+ * Guaranteed crafts worth trying: removing ones (Perfect/corrupted essences) on a rare, adding ones
+ * (essences: magic -> rare) on a magic item. Per family, the highest tier this item level allows; the
+ * four best families whose mod counts as good on this class.
+ */
+function bestCrafts(data: GameData, base: BaseItem, item: ItemState, sc: Scorer, removing: boolean) {
+  const byFamily = new Map<string, ReturnType<GameData["craftsForBase"]>[number]>();
+  for (const c of data.craftsForBase(base)) {
+    if (c.removes !== removing) continue;
+    if (removing && c.kind !== "perfect_essence") continue; // alloys / liquid emotions: steering unverified
+    if (!removing && c.kind !== "essence") continue;
+    if (sc.def(c.mod).score < 0.6) continue;
+    if (!craftOptions(data, base, item, c.item).some((o) => o.mod.id === c.mod.id && o.side === c.side)) continue;
+    const k = ladderKey({ ...c.mod, side: c.side });
+    const prev = byFamily.get(k);
+    if (!prev || c.level > prev.level) byFamily.set(k, c);
+  }
+  return [...byFamily.values()].sort((a, b) => sc.def(b.mod).score - sc.def(a.mod).score).slice(0, 4);
+}

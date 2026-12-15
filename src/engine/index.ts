@@ -19,3 +19,5 @@ export { filtersForItem, filtersForTarget } from "./tradeQuery";
 export type { StatFilterSpec } from "./tradeQuery";
 export { observeStep, learnFrom, sameItem } from "./learn";
 export type { CraftEvent, Learned } from "./learn";
+export { improveItem, familyWeight } from "./improve";
+export type { ImproveReport, ImproveOption, ModRating } from "./improve";

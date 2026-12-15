@@ -31,13 +31,29 @@ window.addEventListener("storage", (e) => {
   if (e.key === KEY) window.dispatchEvent(new Event(EVENT));
 });
 
+/**
+ * Re-reads the saved goal. The overlay calls this on every Ctrl+D so a goal changed in the app
+ * is used even if the cross-window "storage" event was missed (hidden/throttled window).
+ */
+export function refreshTarget(): void {
+  window.dispatchEvent(new Event(EVENT));
+}
+
 /** Current target, shared between tabs. */
 export function useTarget(): Target | null {
   const [t, setT] = useState<Target | null>(() => loadTarget() ?? memory);
   useEffect(() => {
-    const on = () => setT(loadTarget() ?? memory);
+    const on = () =>
+      setT((cur) => {
+        const next = loadTarget() ?? memory;
+        return JSON.stringify(next) === JSON.stringify(cur) ? cur : next;
+      });
     window.addEventListener(EVENT, on);
-    return () => window.removeEventListener(EVENT, on);
+    window.addEventListener("focus", on);
+    return () => {
+      window.removeEventListener(EVENT, on);
+      window.removeEventListener("focus", on);
+    };
   }, []);
   return t;
 }

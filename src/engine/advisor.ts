@@ -1,4 +1,4 @@
-import { bloodmarkStep, boneFor as boneForClass, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
+import { bloodvialsFor, boneFor as boneForClass, boneVariants, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -195,9 +195,18 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
   const bad = new Set([...cmp.unwanted, ...cmp.lowTier]);
   const removable = (side?: Side) => item.explicits.filter((m) => !m.fractured && !m.unrevealed && (!side || m.side === side));
   const best = new Map<string, Candidate & { level: number }>();
+  // Target mods that only a craft can give (e.g. Perfect Essence of Battle's +3 attack skills): keep the
+  // last crafted slot for them instead of spending it on a mod regular currency can also roll.
+  const craftOnly = new Set(data.craftOnlyModsForBase(base).map((m) => ladderKey(m)));
+  const reserved = cmp.progress.filter((p) => p.status !== "hit" && craftOnly.has(p.mod.family)).map((p) => p.mod.family);
+  const lastSlot = crafted + 1 >= craftedAllowance(item);
+  const regularMissing = cmp.progress.some((p) => p.mod.required && p.status !== "hit" && !craftOnly.has(p.mod.family));
 
   for (const c of data.craftsForBase(base)) {
     if (c.mod.level > ilvl) continue;
+    if (lastSlot && reserved.length && !reserved.includes(ladderKey(c.mod))) continue;
+    // A removing craft for a craft-only target goes last: later rerolls (Chaos) would remove it again.
+    if (c.removes && reserved.includes(ladderKey(c.mod)) && regularMissing) continue;
     const key = ladderKey({ ...c.mod, side: c.side });
     const direct = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
     // A crafted hybrid can also carry a wanted stat (Transcendent Alloy: cast speed + extra cold).
@@ -482,16 +491,46 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   candidates.push(...catalystCandidates(data, base, item, cmp, missing));
   candidates.push(...fluxCandidates(data, base, item, missing, bad));
 
-  // ---- Desecrated targets: bone + Necromancy (+ Abyssal Echoes)
+  // ---- Bones: Preserved, Gnawed (item level 64 or lower) and Ancient (mod level 40+). Without prices
+  // only Preserved: unpriced ranking is by chance alone and would always pick the dearer grade.
+  const bones = boneVariants(base.itemClass).filter(
+    (b) => (activePrices || b.grade === "preserved") && (b.maxItemLevel === undefined || (item.itemLevel ?? 0) <= b.maxItemLevel),
+  );
+  const boneSteps = (key: string, side: Side, echoes: boolean): StepItem[] => [
+    { key, omens: [sideOmen("necro", side), ...(echoes ? [RULES.omens.abyssalEchoes] : [])] },
+    { key: "reveal", omens: [] },
+  ];
+  const bonePool = (b: (typeof bones)[number], side: Side) =>
+    buildPool(data, base, item, { domain: "desecrated", side, ...(b.minModLevel ? { minModLevel: b.minModLevel } : {}) });
+
+  // Desecrated targets: bone + Necromancy (+ Abyssal Echoes).
   if (desecratedMissing.length && !item.explicits.some((m) => m.desecrated)) {
     for (const side of ["prefix", "suffix"] as Side[]) {
       const want = desecratedMissing.filter((w) => w.side === side);
       if (!want.length) continue;
-      const pool = buildPool(data, base, item, { domain: "desecrated", side });
-      const p1 = hitChance(pool, want);
-      if (pool.check.legal && p1 > 0) {
-        const offers = 1 - (1 - p1) ** 6; // 3 options, rerolled once with Echoes (assumed equal draw)
-        candidates.push({ steps: [{ key: boneFor(base), omens: [sideOmen("necro", side), RULES.omens.abyssalEchoes] }, { key: "reveal", omens: [] }], chance: offers, estimated: true, aim: want });
+      for (const b of bones) {
+        const pool = bonePool(b, side);
+        const p1 = hitChance(pool, want);
+        if (!pool.check.legal || p1 <= 0) continue;
+        // 3 options, rerolled once with Echoes (assumed equal draw).
+        candidates.push({ steps: boneSteps(b.key, side, true), chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
+      }
+    }
+  }
+
+  // Regular targets from a bone: the reveal also offers the base's regular mods (1 of 3 per reveal,
+  // Echoes rerolls once). Only on a side with room: on a full side the bone replaces a mod.
+  // Only with prices: a bone (+ omens) costs far more than an Exalt.
+  if (activePrices && RULES.desecratedIncludesBase && item.rarity === "Rare" && !item.explicits.some((m) => m.desecrated)) {
+    for (const side of ["prefix", "suffix"] as Side[]) {
+      const want = missing[side];
+      if (!want.length || (side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes) <= 0) continue;
+      for (const b of bones) {
+        const pool = bonePool(b, side);
+        const p1 = hitChance(pool, want);
+        if (!pool.check.legal || p1 <= 0) continue;
+        candidates.push({ steps: boneSteps(b.key, side, false), chance: 1 - (1 - p1) ** 3, estimated: true, aim: want });
+        candidates.push({ steps: boneSteps(b.key, side, true), chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
       }
     }
   }
@@ -817,13 +856,15 @@ function leagueMarkCandidates(
   const missCost = FORGEMARK_MISS_DIVINE;
 
   if (blood.length && canBloodmark(item) && activeOpts.bloodmark !== false) {
-    const key = bloodmarkStep(base.itemClass)!;
     const suffixBad = bad.filter((m) => m.side === "suffix" && !m.fractured && !m.unrevealed);
+    // Amulets take two Bloodvials (Rithva, Sevira), each with its own Bloodforged mods.
+    for (const vial of bloodvialsFor(base.itemClass))
     for (const target of suffixBad) {
+      const key = `blood:${vial.name}`;
       const rest: ItemState = { ...item, explicits: item.explicits.filter((x) => x !== target) };
-      const pool = buildPool(data, base, rest, { domain: "conquerors", side: "suffix" });
+      const pool = buildPool(data, base, rest, { domain: "conquerors", side: "suffix", lordTag: vial.tag });
       const p = pool.check.legal ? hitChance(pool, blood) : 0;
-      if (p <= 0) continue;
+      if (p <= 0) break;
       const bloodStep: StepItem = { key, omens: [], on: markOn(target, "suffix") };
       out.push({ steps: [bloodStep, { key: "reforge", omens: [] }], chance: p, estimated: false, aim: blood, why: "bloodmark", missCost });
       // The same Reforge can also reveal Forgemarks on the other bad mods (the only chance: no marks after it).

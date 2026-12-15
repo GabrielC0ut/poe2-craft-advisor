@@ -96,6 +96,16 @@ export function checkAction(base: BaseItem, item: ItemState, action: AddAction):
   return { legal: reasons.length === 0, reasons };
 }
 
+/**
+ * Which mods an action can roll: regular actions never roll desecrated or Bloodforged mods; bones
+ * (desecrated) also offer the base's regular mods when the rules say so (RULES.desecratedIncludesBase).
+ */
+function domainMatches(action: AddAction["domain"], mod: string): boolean {
+  if (action === "item") return mod !== "desecrated" && mod !== "conquerors";
+  if (action === "desecrated") return mod === "desecrated" || (RULES.desecratedIncludesBase && mod === "item");
+  return mod === action;
+}
+
 export function buildPool(data: GameData, base: BaseItem, item: ItemState, action: AddAction): PoolResult {
   // Same item + same action always gives the same pool: memoise (big speed-up for the simulator).
   const key = `pool|${base.id}|${item.itemLevel}|${item.rarity}|${item.corrupted}|${item.sanctified}|${item.mirrored}|${item.explicits
@@ -134,7 +144,7 @@ function buildPoolUncached(data: GameData, base: BaseItem, item: ItemState, acti
   const entries: PoolEntry[] = [];
   for (const mod of data.modsForBase(base)) {
     // Desecrated and Bloodforged mods only come from their own actions; regular actions never roll them.
-    if (action.domain === "item" ? mod.domain === "desecrated" || mod.domain === "conquerors" : mod.domain !== action.domain) continue;
+    if (!domainMatches(action.domain, mod.domain)) continue;
     const tier = data.tierOf(mod, base) ?? 0;
     let excluded: ExclusionReason | null = null;
     if (action.side && mod.side !== action.side) excluded = "wrong_side";

@@ -56,6 +56,13 @@ export interface RuleSet {
   /** Which bone desecrates which item classes; anything else uses `boneDefault`. */
   bones: Record<Exclude<BoneKey, "bone_jawbone">, string[]>;
   boneDefault: BoneKey;
+  /**
+   * Revealing a desecrated mod at the Well of Souls can also offer the base's regular mods
+   * (poe2db Desecrated_Modifiers: "Reveal desecrated modifiers may include base modifiers"; Mobalytics
+   * Abyss guide; 1.0 ladder items carry desecrated regular mods such as flat cold or % physical + accuracy).
+   * Offer weights are unknown: the simulator draws every eligible tier equally.
+   */
+  desecratedIncludesBase: boolean;
   limits: {
     /** Affixes a magic item can hold per side. */
     magicPerSide: number;
@@ -105,8 +112,13 @@ export interface ForgemarkRules {
 export interface BloodmarkRules {
   /** "Minimum Modifier Level: 65" (Bloodvial item text); every Bloodforged mod is level 65. */
   minModLevel: number;
-  /** Bloodvial per item-class group (first match wins). */
-  items: Array<{ classes: string[] | null; name: string }>;
+  /**
+   * Bloodvials: item classes each fits (null = every class not listed elsewhere: weapons) and the mod tag
+   * of the Bloodforged mods it can reveal (poe2db `fossil_no`: conquerors_karui_mod, ...).
+   */
+  vials: Array<{ name: string; tag: string; classes: string[] | null }>;
+  /** Classes no Bloodvial fits (or with no Bloodforged mods). */
+  excludedClasses: string[];
 }
 
 /** Path of Exile 2, patch 0.5.5 (Forbidden Rites). Sources: docs/CRAFTING_RULES.md, docs/research/gpt/. */
@@ -154,6 +166,13 @@ export const PATCH_0_5_5: RuleSet = {
     bone_jawbone: "Preserved Jawbone",
     bone_collarbone: "Preserved Collarbone",
     bone_cranium: "Preserved Cranium",
+    // Gnawed: "Maximum Item Level: 64"; Ancient: "Minimum Modifier Level: 40" (poe2db item pages).
+    bone_rib_gnawed: "Gnawed Rib",
+    bone_jawbone_gnawed: "Gnawed Jawbone",
+    bone_collarbone_gnawed: "Gnawed Collarbone",
+    bone_rib_ancient: "Ancient Rib",
+    bone_jawbone_ancient: "Ancient Jawbone",
+    bone_collarbone_ancient: "Ancient Collarbone",
   },
   sideOmenWords: {
     exalt: "Exaltation",
@@ -191,6 +210,7 @@ export const PATCH_0_5_5: RuleSet = {
     ordinaryClasses: ["Ring", "Amulet"],
     refinedClasses: ["Jewel"],
   },
+  desecratedIncludesBase: true,
   bones: {
     bone_collarbone: ["Amulet", "Ring", "Belt"],
     bone_rib: ["Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Buckler", "Focus"],
@@ -223,7 +243,7 @@ export const PATCH_0_5_5: RuleSet = {
  *  - Fluxes (Chilling/Blazing/Crackling/Void) transform one random resistance mod (was: all): `fluxTransformsAll`, src/engine/flux.ts.
  *  - Essence of the Breach (+20% max quality) and Ancient Liquid Contempt (+1 prefix/suffix, jewels) land as Fractured: `fracturedCrafts`.
  *  - League mechanic: Forgemarks (see `forgemark`) and Bloodmarks (see `bloodmark`: one per item, replace a suffix,
- *    reveal into exclusive "Bloodforged" mods). Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
+ *    reveal into the Bloodvial's own "Bloodforged" mods). Upgrading Forgemarks (tier +1, item level ≤ 35) are not modelled.
  * Unchanged per the notes: orb tiers, omens, bones, catalysts, crafted/desecrated limits.
  * Sources for Forgemarks: poe2db Keywords + item pages (Crimson Iron: "Applies a Forgemark in place of a
  * modifier of your choice on a Weapon or Quiver"), RePoE 1.0 ReforgedPrefix/ReforgedSuffix placeholder mods.
@@ -263,19 +283,19 @@ export const PATCH_1_0_0: RuleSet = {
     excludedClasses: ["LifeFlask", "ManaFlask", "UtilityFlask"],
   },
   // Bloodvial item texts (RePoE 1.0): Komaki "on a Weapon", Eldra "on an Armour Item", Rithva "on an
-  // Amulet or Ring", Sevira "on an Amulet or Belt". Which Bloodforged mods each vial can reveal is not in
-  // the game text; the item's own Bloodforged pool (spawn tags) is used. Amulets take Sevira only: the
-  // amulet Bloodforged mods have no faction in their ids, like the belt ones (Sevira), while the Rithva
-  // (Maraketh) mods are ring-only, so Rithva on an amulet is left out rather than guessed.
+  // Amulet or Ring", Sevira "on an Amulet or Belt". Which Bloodforged mods each vial reveals: poe2db mod
+  // tables list them per mod (`fossil_no` = the vial's tag, also in RePoE implicit tags): ring mods are
+  // Rithva (Maraketh) only, belt mods Sevira (Vampire) only, and amulets split: Rithva 6, Sevira 5
+  // (Unleash and Impurity both). Quivers, foci and shields have no Bloodforged mods.
   bloodmark: {
     minModLevel: 65,
-    items: [
-      { classes: ["Body Armour", "Helmet", "Gloves", "Boots", "TowerShield", "CrestShield", "Targe", "Buckler", "Focus"], name: "Bloodvial of Eldra" },
-      { classes: ["Ring"], name: "Bloodvial of Rithva" },
-      { classes: ["Amulet", "Belt"], name: "Bloodvial of Sevira" },
-      { classes: ["Jewel", "Quiver", "LifeFlask", "ManaFlask", "UtilityFlask"], name: "" },
-      { classes: null, name: "Bloodvial of Komaki" },
+    vials: [
+      { name: "Bloodvial of Eldra", tag: "conquerors_ezomyte_mod", classes: ["Body Armour", "Helmet", "Gloves", "Boots"] },
+      { name: "Bloodvial of Rithva", tag: "conquerors_maraketh_mod", classes: ["Amulet", "Ring"] },
+      { name: "Bloodvial of Sevira", tag: "conquerors_vampire_mod", classes: ["Amulet", "Belt"] },
+      { name: "Bloodvial of Komaki", tag: "conquerors_karui_mod", classes: null },
     ],
+    excludedClasses: ["Jewel", "Quiver", "Focus", "TowerShield", "CrestShield", "Targe", "Buckler", "LifeFlask", "ManaFlask", "UtilityFlask", "Charm"],
   },
 };
 
@@ -306,6 +326,7 @@ export function orbVariants(family: OrbFamily): Array<{ key: string; min: number
 /** Minimum modifier level for a step key (Greater/Perfect orbs), or undefined. */
 export function minModLevelOf(key: string): number | undefined {
   if (key.startsWith("blood:")) return RULES.bloodmark?.minModLevel;
+  if (key.startsWith("bone_")) return BONE_GRADES[boneGradeOf(key)].minModLevel || undefined;
   if (key.startsWith("mark:")) {
     const tier = forgemarkTierOf(key);
     return (tier && RULES.forgemark?.minModLevel[tier]) || undefined;
@@ -349,6 +370,30 @@ export function sideOfOmens(omens: string[]): Side | undefined {
 export function boneFor(itemClass: string): BoneKey {
   for (const [bone, classes] of Object.entries(RULES.bones)) if (classes.includes(itemClass)) return bone as BoneKey;
   return RULES.boneDefault;
+}
+
+/** Bone grades: Preserved (no limit), Gnawed (item level 64 or lower), Ancient (mod level 40 or higher). */
+export const BONE_GRADES = {
+  preserved: { suffix: "", maxItemLevel: undefined as number | undefined, minModLevel: 0 },
+  gnawed: { suffix: "_gnawed", maxItemLevel: 64 as number | undefined, minModLevel: 0 },
+  ancient: { suffix: "_ancient", maxItemLevel: undefined as number | undefined, minModLevel: 40 },
+};
+export type BoneGrade = keyof typeof BONE_GRADES;
+
+/** Grade of a bone step key ("bone_jawbone_ancient" -> ancient). */
+export function boneGradeOf(key: string): BoneGrade {
+  if (key.endsWith("_ancient")) return "ancient";
+  if (key.endsWith("_gnawed")) return "gnawed";
+  return "preserved";
+}
+
+/** Bone step keys for an item class that exist as items (Cranium only comes Preserved), with their limits. */
+export function boneVariants(itemClass: string): Array<{ key: string; grade: BoneGrade; maxItemLevel?: number; minModLevel: number }> {
+  const bone = boneFor(itemClass);
+  return (Object.keys(BONE_GRADES) as BoneGrade[])
+    .map((grade) => ({ key: bone + BONE_GRADES[grade].suffix, grade, ...BONE_GRADES[grade] }))
+    .filter((v) => itemNameOfStep(v.key) !== null)
+    .map(({ key, grade, maxItemLevel, minModLevel }) => ({ key, grade, minModLevel, ...(maxItemLevel ? { maxItemLevel } : {}) }));
 }
 
 /** Can a Fracturing Orb be used on this item (rarity, mod count, no fractured mod yet)? */
@@ -412,18 +457,29 @@ export function canForgemark(item: ItemState): boolean {
 
 // ---- Bloodmarks (1.0) -------------------------------------------------------------------
 
-/** Bloodvial for an item class, or null (no Bloodmarks in this patch / class). */
-export function bloodvialFor(itemClass: string): string | null {
+/** Bloodvials that fit an item class (none in this patch / class). */
+export function bloodvialsFor(itemClass: string): Array<{ name: string; tag: string }> {
   const b = RULES.bloodmark;
-  if (!b) return null;
-  const g = b.items.find((x) => x.classes?.includes(itemClass)) ?? b.items.find((x) => x.classes === null);
-  return g?.name || null;
+  if (!b || b.excludedClasses.includes(itemClass)) return [];
+  const listed = b.vials.filter((v) => v.classes?.includes(itemClass));
+  return listed.length ? listed : b.vials.filter((v) => v.classes === null);
+}
+
+/** First Bloodvial for an item class, or null. */
+export function bloodvialFor(itemClass: string): string | null {
+  return bloodvialsFor(itemClass)[0]?.name ?? null;
 }
 
 /** Step key for a Bloodmark ("blood:<item name>"), or null. */
-export function bloodmarkStep(itemClass: string): string | null {
-  const n = bloodvialFor(itemClass);
-  return n ? `blood:${n}` : null;
+export function bloodmarkStep(itemClass: string, vial?: string): string | null {
+  const n = vial ?? bloodvialFor(itemClass);
+  return n && bloodvialsFor(itemClass).some((v) => v.name === n) ? `blood:${n}` : null;
+}
+
+/** Mod tag of the Bloodforged mods a Bloodvial reveals ("blood:<name>" or the name). */
+export function bloodvialTag(keyOrName: string): string | null {
+  const name = keyOrName.startsWith("blood:") ? keyOrName.slice(6) : keyOrName;
+  return RULES.bloodmark?.vials.find((v) => v.name === name)?.tag ?? null;
 }
 
 /** Can a Bloodmark be applied (Rare, no Fractured mod, no Bloodmark yet, a Bloodvial for the class)? */

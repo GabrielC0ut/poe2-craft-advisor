@@ -451,6 +451,101 @@ export const RECIPES: Recipe[] = [
       { side: "suffix", shape: "#% increased critical hit chance for attacks", maxTier: 3, required: false },
     ],
   },
+  {
+    id: "MT-phys-crit-dagger",
+    idea: { en: "1.0 meta: dual daggers are the second most used weapon setup (Infiltrator, Assassin), and players buy two. Aim for % and flat physical damage first, then attack speed and crit with side-targeted Exalts.", pt: "Meta 1.0: adagas duplas são a segunda configuração de arma mais usada (Infiltrator, Assassin), e cada jogador compra duas. Mire em dano físico % e fixo primeiro, depois velocidade de ataque e crítico com Exalts direcionados." },
+    audience: "attack",
+    name: "Physical crit dagger",
+    base: "Crescent Dagger",
+    itemLevel: 82,
+    luck: "medium",
+    technique: "moderate",
+    materials: ["Regal Orb", "Exalted Orb", "Omen of Sinistral Exaltation", "Omen of Dextral Exaltation"],
+    steps: ["Buy a magic Crescent Dagger with high % physical damage (prefix) and no suffix.", "Plan it in the Plan tab; the route optimizer picks the cheapest orbs and omens."],
+    sell: "Dual-dagger builds need two: steady demand all league (poe.ninja: rare dagger on 25% of characters).",
+    source: "poe.ninja meta (Conquerors of Wraeclast)",
+    sourceUrl: "https://poe.ninja/poe2/builds/conquerorsofwraeclast",
+    confidence: "low",
+    targets: [
+      { side: "prefix", shape: "#% increased physical damage", maxTier: 4, required: true, start: "bought" },
+      { side: "prefix", shape: "adds # to # physical damage", maxTier: 4, required: true },
+      { side: "suffix", shape: "#% increased attack speed", maxTier: 4, required: true },
+      { side: "suffix", shape: "#% increased critical hit chance", maxTier: 3, required: false },
+    ],
+  },
+  {
+    id: "MT-phys-2h-sword",
+    idea: { en: "1.0 meta: Master at Arms is the most played class and two-handed swords are tied for the most used weapon (Charged Slash, Cyclone, Bloodied Blade). Physical damage prefixes plus attack speed sell; +melee levels is a bonus.", pt: "Meta 1.0: Master at Arms é a classe mais jogada e espadas de duas mãos empatam como a arma mais usada (Charged Slash, Cyclone, Bloodied Blade). Prefixos de dano físico mais velocidade de ataque vendem; +níveis corpo a corpo é bônus." },
+    audience: "attack",
+    name: "Physical two-handed sword",
+    base: "Balanced Longsword",
+    itemLevel: 82,
+    luck: "medium",
+    technique: "moderate",
+    materials: ["Regal Orb", "Exalted Orb", "Omen of Sinistral Exaltation", "Omen of Dextral Exaltation"],
+    steps: ["Plan it in the Plan tab; the route optimizer picks the cheapest orbs and omens."],
+    sell: "Master at Arms is about 19% of the ladder; good physical swords sell fast.",
+    source: "poe.ninja meta (Conquerors of Wraeclast)",
+    sourceUrl: "https://poe.ninja/poe2/builds/conquerorsofwraeclast",
+    confidence: "low",
+    targets: [
+      { side: "prefix", shape: "#% increased physical damage", maxTier: 4, required: true },
+      { side: "prefix", shape: "adds # to # physical damage", maxTier: 4, required: true },
+      { side: "suffix", shape: "#% increased attack speed", maxTier: 4, required: true },
+      { side: "suffix", shape: "+# to level of all melee skills", maxTier: 2, required: false },
+    ],
+  },
+  {
+    id: "MT-phys-greatsword",
+    idea: { en: "Greatsword has the highest base damage of any two-handed sword (81-190, 1.0 attacks per second, +25% melee strike range), so physical prefixes scale it the most; slow heavy hitters (Sunder, slams) want it. Route from a 1.0 video (700+ DPS for about 5 div on day 3): magic base with a good physical prefix, Perfect Regal, a Jawbone with Sinistral Necromancy for a physical prefix at the Well of Souls, Greater Exaltation for the rest, then Perfect Essence of Battle with Dextral Crystallisation for +3 attack skills.", pt: "A Greatsword tem o maior dano base das espadas de duas mãos (81-190, 1,0 ataque por segundo, +25% de alcance corpo a corpo), então prefixos físicos escalam ela mais que qualquer outra; golpes lentos e pesados (Sunder, slams) querem ela. Rota de um vídeo da 1.0 (mais de 700 DPS por cerca de 5 div no dia 3): base mágica com um bom prefixo físico, Perfect Regal, Jawbone com Sinistral Necromancy para um prefixo físico no Poço das Almas, Greater Exaltation para o resto, depois Perfect Essence of Battle com Dextral Crystallisation para +3 em skills de ataque." },
+    audience: "attack",
+    name: "Physical Greatsword with +3 attack skills",
+    base: "Greatsword",
+    itemLevel: 82,
+    luck: "medium",
+    technique: "moderate",
+    materials: ["Perfect Regal Orb", "Preserved Jawbone", "Omen of Sinistral Necromancy", "Omen of Greater Exaltation", "Greater Exalted Orb", "Perfect Essence of Battle", "Omen of Dextral Crystallisation"],
+    steps: [
+      "Buy or roll magic Greatswords of item level 82+ (T1 % physical needs 82); keep the ones with high % physical damage or flat physical damage.",
+      "Perfect Regal Orb the best one.",
+      "Preserved Jawbone with Omen of Sinistral Necromancy: the hidden mod is a prefix; at the Well of Souls pick the physical one of the 3 options (regular mods can show up).",
+      "Fill the rest with Greater Exalted Orbs and Omen of Greater Exaltation (two mods per click); side omens steer them.",
+      "Perfect Essence of Battle with Omen of Dextral Crystallisation: +3 to all attack skills, replacing a random suffix (it can hit attack speed).",
+      "Finish: 20% quality (Blacksmith's Whetstone), 2 sockets (Artificer's Orb), 2 Greater Iron Runes. Needs 114 Strength: keep 'reduced attribute requirements' if you are short.",
+    ],
+    sell: "Master at Arms is about 19% of the ladder and the Greatsword's 25% strike range suits heavy hitters; physical + attack speed + attack levels sells fast.",
+    source: "YouTube: PoE2 Patch 1.0 | How To Craft Endgame Sword 700 DPS",
+    sourceUrl: "https://www.youtube.com/watch?v=5FQFzJffOYE",
+    confidence: "medium",
+    targets: [
+      { side: "prefix", shape: "#% increased physical damage", maxTier: 3, required: true, start: "bought" },
+      { side: "prefix", shape: "adds # to # physical damage", maxTier: 3, required: true },
+      { side: "suffix", shape: "#% increased attack speed", maxTier: 3, required: true },
+      { side: "suffix", shape: "+# to level of all attack skills", maxTier: 1, required: true },
+    ],
+  },
+  {
+    id: "MT-phys-crossbow",
+    idea: { en: "1.0 meta: crossbows are on about 7% of characters. +projectile levels is the valuable suffix; add % and flat physical damage around it.", pt: "Meta 1.0: bestas estão em cerca de 7% dos personagens. +níveis de projétil é o sufixo valioso; adicione dano físico % e fixo em volta." },
+    audience: "attack",
+    name: "Physical crossbow with projectile levels",
+    base: "Siege Crossbow",
+    itemLevel: 82,
+    luck: "medium",
+    technique: "moderate",
+    materials: ["Regal Orb", "Exalted Orb", "Omen of Sinistral Exaltation", "Omen of Dextral Exaltation"],
+    steps: ["Buy a magic crossbow with +projectile levels (suffix) and no prefix.", "Plan it in the Plan tab; the route optimizer picks the cheapest orbs and omens."],
+    sell: "Crossbow builds pay for +projectile levels with physical damage.",
+    source: "poe.ninja meta (Conquerors of Wraeclast)",
+    sourceUrl: "https://poe.ninja/poe2/builds/conquerorsofwraeclast",
+    confidence: "low",
+    targets: [
+      { side: "prefix", shape: "#% increased physical damage", maxTier: 4, required: true },
+      { side: "prefix", shape: "adds # to # physical damage", maxTier: 4, required: true },
+      { side: "suffix", shape: "+# to level of all projectile skills", maxTier: 2, required: true, start: "bought" },
+      { side: "suffix", shape: "#% increased attack speed", maxTier: 3, required: false },
+    ],
+  },
 ];
 
 /** Recipes that still work on the current game patch. */
@@ -492,6 +587,13 @@ export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target
         break;
       }
     }
+    // Essence/alloy-only mods (e.g. Perfect Essence of Battle's +3 attack skills) have no ladder.
+    if (!found && !spec.desecrated && !spec.bloodforged) {
+      const craft = data.craftOnlyModsForBase(base).find(
+        (m) => m.side === spec.side && m.level <= recipe.itemLevel && displayModText(m.text).split("\n").length === 1 && statShape(displayModText(m.text)) === spec.shape,
+      );
+      if (craft) found = { family: ladderKey(craft), side: spec.side, maxTier: 1, required: spec.required, label: displayModText(craft.text) };
+    }
     if (found && !mods.some((m) => m.family === found!.family)) mods.push(found);
     else if (!found) unmatched.push(spec.shape);
   }
@@ -512,8 +614,9 @@ export { ladderKey };
 
 /** Which classes use which kind of item (rough, by ascendancy playstyle; unknown classes count as "attack"). */
 export const AUDIENCE_CLASSES: Record<Exclude<Audience, "all">, string[]> = {
-  caster: ["Oracle", "Disciple of Varashta", "Infernalist", "Stormweaver", "Blood Mage", "Chronomancer", "Lich", "Invoker", "Acolyte of Chayula", "Shaman"],
-  attack: ["Gemling Legionnaire", "Martial Artist", "Spirit Walker", "Deadeye", "Titan", "Warbringer", "Witchhunter", "Amazon", "Pathfinder", "Tactician", "Smith of Kitava", "Ritualist"],
+  caster: ["Oracle", "Disciple of Varashta", "Infernalist", "Stormweaver", "Blood Mage", "Chronomancer", "Lich", "Abyssal Lich", "Invoker", "Acolyte of Chayula", "Shaman", "Witch", "Sorceress", "Druid"],
+  // 1.0 added Master at Arms, Infiltrator, Assassin, Knight (about 42% of the ladder); any class not listed as a caster counts here too.
+  attack: ["Gemling Legionnaire", "Martial Artist", "Spirit Walker", "Deadeye", "Titan", "Warbringer", "Witchhunter", "Amazon", "Pathfinder", "Tactician", "Smith of Kitava", "Ritualist", "Master at Arms", "Infiltrator", "Assassin", "Knight", "Mercenary", "Duelist", "Shadow", "Warrior", "Ranger", "Huntress", "Monk"],
   bow: ["Deadeye", "Pathfinder"],
   monk: ["Martial Artist", "Invoker", "Acolyte of Chayula"],
 };
@@ -523,5 +626,7 @@ export function audienceShare(audience: Audience | undefined, classes: Array<{ c
   if (!audience || !classes.length) return null;
   if (audience === "all") return 100;
   const set = new Set(AUDIENCE_CLASSES[audience]);
-  return classes.filter((c) => set.has(c.class)).reduce((s, c) => s + c.percentage, 0);
+  const casters = new Set(AUDIENCE_CLASSES.caster);
+  const counts = (c: string) => set.has(c) || (audience === "attack" && !casters.has(c));
+  return classes.filter((c) => counts(c.class)).reduce((s, c) => s + c.percentage, 0);
 }

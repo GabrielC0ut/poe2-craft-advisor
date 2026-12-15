@@ -81,6 +81,17 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
   gloves 14.8 → 6.3); worse on the CW wand and the quiver (the route planner then picks "no league").
   Bloodmark first is cheaper with Rithva (ring, 0.25 div); Bloodmark last is cheaper with Sevira (2.33 div).
 
+## Bloodvial pools (Dec 13, evening)
+
+- poe2db mod tables list, per Bloodforged mod, the Bloodvials that can reveal it (`fossil_no`, same as the
+  RePoE tags): conquerors_karui_mod = Komaki (weapons), conquerors_ezomyte_mod = Eldra (body armour,
+  helmet, gloves, boots), conquerors_maraketh_mod = Rithva, conquerors_vampire_mod = Sevira.
+- Rings: Rithva only (5 mods). Belts: Sevira only (8). Amulets: Rithva 6 mods, Sevira 5 (Unleash and
+  Impurity from both). Quivers, foci and shields: none.
+- The engine now reveals only the vial's own mods and picks the vial per target mod. Warcry-levels amulet:
+  Rithva (0.25 div, 1/6) instead of Sevira (2.33 div, 1/9): 195 -> 17 div per finished item (40 runs).
+- Calibration check: the advisor's shown chance matches the simulator within ~2 points for every step type.
+
 ## Engine fixes from the invariant fuzz (Dec 13)
 
 - Guaranteed crafts never add a mod whose group the item already has (the simulator added a second
@@ -95,7 +106,6 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Forgemark items: weapon/quiver Crimson Iron / Sanguine Iron / Sovereign Iron; armour/belt Scarlet Hide / Incurable Hide /
   Undying Hide; amulet/ring Vermilion Gold / Auric Gold / Eternal Gold; jewel Raw Bloodstone. Not modelled:
   **Upgrading Forgemarks** (Crimson Copper / Leather / Silver: tier +1, item level ≤ 35, campaign only).
-- Rithva's Bloodvial on amulets: its amulet pool is unknown, so amulets use Sevira's only.
 - Quality cap 50% (was 40%): the engine only plans 20% quality, unaffected.
 - New classes (Duelist, Shadow): add their weapon classes/pages to the data scripts when the data is out.
 
@@ -107,3 +117,59 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 4. Check Settings shows a 1.0 game version (the interim patch switches itself off on 1.0 data).
 5. `npm test`; full recipe simulation; re-check retired recipes once caster values are final.
 6. Settings → new league. Push → CI release.
+
+## Meta update from poe.ninja (Dec 14)
+
+Source: poe.ninja builds, Conquerors of Wraeclast, about 122k characters.
+
+- **Classes:** Master at Arms 19%, Infiltrator 12%, Acolyte of Chayula 10%, Infernalist 7%, Deadeye 7%, Assassin 7%, Knight 4%.
+- **Weapon setups:** Bow/Quiver 15%, Dual Dagger 13%, Two Handed Sword 13%, Staff 10%, Trap 8%, Crossbow 7%.
+- **Rare items worn:** ring 98%, amulet 90%, gloves 85%, helmet 84%, belt 82%, body 82%, boots 81%, jewel 47%, dagger 25%.
+- **Main skills:** Shroud, Charged Slash, Ice Shot, Snipe, Bloodied Blade, Dart Traps, Cyclone, Freezing Mark, Shrapnel Trap.
+
+Changes in the app:
+
+- **Demand fix.** `audienceShare` did not count the new 1.0 ascendancies (Master at Arms, Infiltrator, Assassin, Knight: about 42% of the ladder), so attack items looked far less wanted than they are. Every class not listed as a caster now counts as an attack user. Abyssal Lich counts as a caster.
+- **New meta recipes,** simulated with 30 runs and live prices:
+
+  | Recipe | Cost (no league) | Cost (best league) |
+  |---|---|---|
+  | MT-phys-crit-dagger (Crescent Dagger, bought with % phys) | about 10 div, 57% within the action cap | league routes are worse here |
+  | MT-phys-2h-sword (Balanced Longsword) | about 7 div | |
+  | MT-phys-crossbow (Siege Crossbow, bought with +projectile levels) | | about 8 div with Sanguine Iron |
+
+  The first version with T3 tiers and no bought mod cost 30–90 div per item, so the recipes now use T4 tiers and a bought mod.
+
+Not modelled yet:
+
+- **Influence runes.** These unlock extra mods while socketed. Katla's Gloom unlocks Decay mods on gloves, including Damaging Ailments deal damage 8–20% faster. Kolr's Hunt, Vorana's Carnage, Thrud's Might, Medved's Tending and Uhtred's Sidereus work the same way.
+- **Why not.** RePoE has these mods with the spawn tags `decay`, `marksman`, `berserking`, `destruction`, `soul` and `chronomancy`, but poe2db shows every weight as 1, so the real weights are unknown. Adding them with guessed weights would give wrong odds.
+
+## Bone reveals offer regular mods; Greatsword recipe (Dec 15)
+
+- **Desecrated reveals include the base's regular mods.**
+  - Sources:
+    - poe2db Desecrated_Modifiers: "Reveal desecrated modifiers may include base modifiers".
+    - Mobalytics Abyss guide.
+    - 1.0 ladder Greatswords (poe.ninja Xenohoy-5458) carry desecrated "Adds # to # Cold Damage" and "% increased Physical Damage + Accuracy".
+  - The pool for bones now holds Abyss mods plus regular mods (`RULES.desecratedIncludesBase`).
+  - Offer weights are unknown, so every eligible tier is drawn equally.
+  - The simulated reveal keeps the option that meets a target's tier, best tier first.
+  - The advisor offers Jawbone + side Necromancy (with or without Abyssal Echoes) for missing regular mods on a side with room. It does this only when prices are loaded, so the bone competes on cost.
+- **Essence-only targets.**
+  - Recipes can target craft-only mods, e.g. Perfect Essence of Battle's +3 to all attack skills.
+  - The advisor keeps the last crafted slot for such a target.
+  - It applies the removing essence only after the other required mods are on the item, so later rerolls don't remove it.
+- **New recipe: MT-phys-greatsword.**
+  - Source: YouTube "PoE2 Patch 1.0 | How To Craft Endgame Sword 700 DPS".
+  - Greatsword has the highest two-handed sword base damage (81-190 at 1.0 APS).
+  - Targets: % physical T3+ (bought), flat physical T3+, attack speed T3+, +3 attack skills.
+  - Two-handed sword mod weights on poe2db are placeholders, so its odds are estimates.
+- **Bone grades in the planner.**
+  - Source: poe2db item pages.
+    - Gnawed Rib, Jawbone and Collarbone: "Maximum Item Level: 64".
+    - Ancient Rib, Jawbone and Collarbone: "Minimum Modifier Level: 40".
+    - Preserved bones have no limit. Cranium exists only as Preserved.
+  - The advisor offers every grade that fits the item and lets prices decide.
+  - Without prices it offers Preserved only, because ranking by chance alone would always pick the dearer Ancient.
+  - The simulator refuses a Gnawed bone above item level 64 and applies the Ancient mod-level floor.

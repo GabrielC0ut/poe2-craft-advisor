@@ -1,5 +1,5 @@
 import { craftOptions } from "./advisor";
-import { forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
+import { BONE_GRADES, boneGradeOf, bloodmarkStep, bloodvialTag, forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
 import { applyFlux, canFlux, isFlux } from "./flux";
 /**
@@ -144,7 +144,11 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     };
   }
   if (key.startsWith("bone_")) {
-    // Desecrate + reveal: three options from the desecrated pool on that side; pick a wanted one.
+    // Gnawed bones only work up to item level 64; Ancient ones roll mod level 40+ (minLevelOf).
+    const grade = BONE_GRADES[boneGradeOf(key)];
+    if (grade.maxItemLevel !== undefined && (item.itemLevel ?? 0) > grade.maxItemLevel) return null;
+    // Desecrate + reveal: three options from the desecrated pool on that side (with the base's regular
+    // mods when RULES.desecratedIncludesBase); pick a wanted one.
     // Abyssal Echoes rerolls the three options once. Option weights are unknown: equal draw.
     // Lands on an open slot; on a full side it replaces a random mod of that side. A Necromancy
     // omen picks the side (on a full item it replaces a mod of that side).
@@ -158,15 +162,20 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     const offer = () => {
       const opts: ModDef[] = [];
       for (let i = 0; i < 3; i++) {
-        const m = draw(data, base, it, { domain: "desecrated", side: dSide }, r);
+        const m = draw(data, base, it, withMin({ domain: "desecrated", side: dSide }), r);
         if (m) opts.push(m);
       }
       return opts;
     };
+    // Pick like a player: the option that meets a target's tier (best tier first), else one of a
+    // wanted family, else the first. Abyssal Echoes rerolls when nothing meets a target.
+    const tierOk = (m: ModDef) =>
+      target.mods.some((t) => t.family === `${m.domain}|${m.side}|${m.type}` && (data.tierOf(m, base) ?? 99) <= t.maxTier);
+    const best = (o: ModDef[]) =>
+      o.filter(tierOk).sort((a, b) => (data.tierOf(a, base) ?? 99) - (data.tierOf(b, base) ?? 99))[0];
     let options = offer();
-    const fits = (o: ModDef[]) => o.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`));
-    if (!fits(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
-    const chosen = fits(options) ?? options[0];
+    if (!best(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
+    const chosen = best(options) ?? options.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`)) ?? options[0];
     return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
   }
   if (isFlux(key)) {
@@ -187,12 +196,13 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
   }
   if (key.startsWith("blood:")) {
     // Bloodmark: replaces the chosen suffix; Reforging turns it into a Bloodforged mod (one per item).
-    if (!canBloodmark(item) || !step.on || step.on.side !== "suffix") return null;
+    const vialTag = bloodvialTag(key);
+    if (!canBloodmark(item) || !step.on || step.on.side !== "suffix" || !vialTag || !bloodmarkStep(base.itemClass, key.slice(6))) return null;
     const cands = item.explicits.filter((m) => !m.fractured && !m.unrevealed && m.side === "suffix");
     const pick = cands.find((m) => m.modId === step.on!.modId) ?? cands[0];
     if (!pick) return null;
     const mark: ItemMod = {
-      modId: null, side: "suffix", name: "Bloodmark", tier: null, tags: ["bloodmark"], lines: [], values: [],
+      modId: null, side: "suffix", name: "Bloodmark", tier: null, tags: ["bloodmark", `vial:${vialTag}`], lines: [], values: [],
       fractured: false, desecrated: false, crafted: false, unrevealed: true,
     };
     return { ...item, explicits: item.explicits.map((m) => (m === pick ? mark : m)) };
@@ -202,7 +212,9 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     let it = item;
     for (const mark of item.explicits.filter((m) => m.tags.includes("bloodmark"))) {
       it = { ...it, explicits: it.explicits.filter((m) => m !== mark) };
-      const m = draw(data, base, it, { domain: "conquerors", side: "suffix" }, r);
+      // Only the Bloodforged mods of the Bloodvial used (its tag).
+      const tag = mark.tags.find((t) => t.startsWith("vial:"))?.slice(5);
+      const m = draw(data, base, it, { domain: "conquerors", side: "suffix", ...(tag ? { lordTag: tag } : {}) }, r);
       if (m) it = { ...it, fracturedItem: true, explicits: [...it.explicits, toItemMod(data, base, m, { fractured: true })] };
     }
     for (const mark of item.explicits.filter((m) => m.tags.some((t) => t.startsWith("forgemark:")))) {

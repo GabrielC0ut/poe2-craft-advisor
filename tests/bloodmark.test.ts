@@ -5,7 +5,7 @@ import { advise } from "../src/engine/advisor";
 import { compareToTarget, familiesForBase, validateTarget, type Target } from "../src/engine/target";
 import { applyStep, rng, strategiesFor, maxActionsFor } from "../src/engine/simulate";
 import { buildPool } from "../src/engine/pool";
-import { useRules, PATCH_0_5_5, PATCH_1_0_0, bloodvialFor, bloodmarkStep, canBloodmark, forgemarkStep } from "../src/engine/rules";
+import { useRules, PATCH_0_5_5, PATCH_1_0_0, bloodvialFor, bloodvialsFor, bloodmarkStep, canBloodmark, forgemarkStep } from "../src/engine/rules";
 import type { EngineData, ItemState } from "../src/engine/types";
 
 // 1.0 league crafting: Bloodmarks (one per item, revealed as an exclusive Bloodforged suffix on Reforge)
@@ -55,7 +55,9 @@ describe("Bloodmarks (1.0)", () => {
   it("knows which Bloodvial fits each item class", () => {
     expect(bloodvialFor("Ring")).toMatch(/Rithva/);
     expect(bloodvialFor("Belt")).toMatch(/Sevira/);
-    expect(bloodvialFor("Amulet")).toMatch(/Sevira/);
+    expect(bloodvialsFor("Amulet").map((v) => v.name)).toEqual(["Bloodvial of Rithva", "Bloodvial of Sevira"]);
+    expect(bloodvialFor("Focus")).toBeNull(); // no Bloodforged mods for foci/shields/quivers
+    expect(bloodvialFor("Quiver")).toBeNull();
     expect(bloodvialFor("Body Armour")).toMatch(/Eldra/);
     expect(bloodvialFor("Bow")).toMatch(/Komaki/);
     expect(bloodvialFor("Jewel")).toBeNull();
@@ -177,6 +179,43 @@ describe("Forgemark item levels (1.0)", () => {
     const life = top("prefix", "maximum Life");
     expect(canBloodmark(item([life], { itemLevel: 64 }))).toBe(false);
     expect(canBloodmark(item([life], { itemLevel: 65 }))).toBe(true);
+  });
+});
+
+describe("Bloodvial pools (poe2db fossil tags)", () => {
+  const amulet = () => data.findBase("Stellar Amulet")!;
+  const amuletItem = (ids: string[]) => ({ ...item([]), itemClass: amulet().itemClass, baseName: amulet().name, baseId: amulet().id,
+    explicits: ids.map((id) => { const d = data.modsById.get(id)!; return { modId: id, side: d.side, name: d.name, tier: data.tierOf(d, amulet()), tags: [], lines: [], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false }; }) });
+  const reveal = (vial: string, seed: number) => {
+    const res = familiesForBase(data, amulet(), 82).find((f) => f.side === "suffix" && f.label.includes("Fire Resistance"))!.tiers.at(-1)!.id;
+    const it = amuletItem([res]);
+    const t: Target = { name: "t", baseId: amulet().id, itemLevel: 82, mods: [] };
+    let s = applyStep(data, amulet(), it, { key: `blood:${vial}`, omens: [], on: { side: "suffix", modId: res, label: "" } }, t, rng(seed))!;
+    s = applyStep(data, amulet(), s, { key: "reforge", omens: [] }, t, rng(seed))!;
+    return s.explicits.find((m) => m.fractured)!.modId!;
+  };
+  it("each Bloodvial reveals only its own Bloodforged mods on an amulet", () => {
+    const rith = new Set<string>(), sev = new Set<string>();
+    for (let k = 1; k <= 60; k++) { rith.add(reveal("Bloodvial of Rithva", k)); sev.add(reveal("Bloodvial of Sevira", k)); }
+    for (const id of rith) expect(data.modsById.get(id)!.tags, id).toContain("conquerors_maraketh_mod");
+    for (const id of sev) expect(data.modsById.get(id)!.tags, id).toContain("conquerors_vampire_mod");
+    expect(rith.has("ConquerorsAmuletWarcrySkillLevels1")).toBe(true);
+    expect(sev.has("ConquerorsAmuletWarcrySkillLevels1")).toBe(false);
+  });
+  it("advises the Bloodvial that can give the wanted amulet mod", () => {
+    const life = familiesForBase(data, amulet(), 82).find((f) => f.side === "prefix" && f.label.includes("maximum Life"))!.tiers[0]!.id;
+    const junk = familiesForBase(data, amulet(), 82).find((f) => f.side === "suffix" && f.label.includes("Light Radius"))?.tiers[0]?.id
+      ?? familiesForBase(data, amulet(), 82).find((f) => f.side === "suffix" && f.label.includes("Rarity"))!.tiers[0]!.id;
+    const want = (id: string): Target => { const d = data.modsById.get(id)!; const l = data.modsById.get(life)!;
+      return { name: "t", baseId: amulet().id, itemLevel: 82, mods: [
+        { family: ladderKey(l), side: "prefix", maxTier: data.tierOf(l, amulet())!, required: true, label: l.text },
+        { family: ladderKey(d), side: "suffix", maxTier: 1, required: true, label: d.text }] }; };
+    const warcry = advise(data, amuletItem([life, junk]), want("ConquerorsAmuletWarcrySkillLevels1"));
+    expect(warcry.steps[0]!.key).toBe("blood:Bloodvial of Rithva");
+    const leech = advise(data, amuletItem([life, junk]), want("ConquerorsAmuletOpeningStrikeLeech1"));
+    expect(leech.steps[0]!.key).toBe("blood:Bloodvial of Sevira");
+    expect(warcry.chance!).toBeCloseTo(1 / 6, 2);
+    expect(leech.chance!).toBeCloseTo(1 / 5, 2);
   });
 });
 

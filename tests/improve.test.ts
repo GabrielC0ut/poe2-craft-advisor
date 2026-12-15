@@ -4,6 +4,7 @@ import { GameData } from "../src/engine/data";
 import { parseItemText } from "../src/engine/parser";
 import { familyWeight, improveItem, itemGroup, type ImproveOption } from "../src/engine/improve";
 import { itemNameOfStep } from "../src/engine/rules";
+import { applyStep, rng } from "../src/engine/simulate";
 import type { EngineData, ModDef } from "../src/engine/types";
 import { RareItem, RareWithImplicit, HighDamageRareItem, MagicItem } from "./fixtures/ee2-items";
 
@@ -188,5 +189,61 @@ describe("improve mode (no goal)", () => {
     const t0 = performance.now();
     improveItem(data, item, null);
     expect(performance.now() - t0).toBeLessThan(1000); // ~100 ms here; generous for slow CI
+  });
+
+  describe("items that already have a Fractured or unrevealed mod", () => {
+    const fracture = (text: string, header: string) => text.replace(`{ ${header}`, `{ Fractured ${header}`);
+
+    it("a good Fractured mod: crafting base, no Forgemark/Bloodmark offered", () => {
+      const item = parseItemText(fracture(Boots, 'Prefix Modifier "Fleet"'), data);
+      expect(item.explicits.find((m) => m.fractured)?.lines.join(" ")).toMatch(/Movement Speed/);
+      const rep = improveItem(data, item, null, 60, { top: 99 });
+      expect(rep.notes).toContain("fractured_good");
+      expect(rep.notes).toContain("no_marks");
+      expect(rep.options.some((o) => o.steps.some((s) => s.key.startsWith("mark:") || s.key.startsWith("blood:")))).toBe(false);
+      expect(rep.options.length).toBeGreaterThan(0);
+      expect(rep.options.every((o) => !o.replaces.join(" ").includes("Movement Speed"))).toBe(true);
+      for (const o of rep.options) checkStats(o);
+    });
+
+    it("a weak Fractured mod: flagged as permanent, never offered for replacement", () => {
+      const item = parseItemText(fracture(Boots, 'Suffix Modifier "of the Wrestler"'), data);
+      const rep = improveItem(data, item, null, 60, { top: 99 });
+      expect(rep.notes).toContain("fractured_bad");
+      expect(rep.ratings.find((r) => r.mod.fractured)?.reason).toBe("fractured");
+      for (const o of rep.options) expect(o.replaces.join(" ")).not.toMatch(/Strength/);
+    });
+
+    it("an unrevealed desecrated mod: reveal first (pinned, can't be 'worse')", () => {
+      const text = Boots.replace(/\{ Desecrated Suffix Modifier "of Amanamu"[^\n]*\n[^\n]*\n/, "Desecrated Suffix\n");
+      const item = parseItemText(text, data);
+      expect(item.explicits.some((m) => m.unrevealed && m.desecrated)).toBe(true);
+      const rep = improveItem(data, item, null, 60, { top: 99 });
+      expect(rep.notes).toContain("unrevealed");
+      expect(rep.options[0]!.kind).toBe("reveal");
+      expect(rep.options[0]!.steps[0]!.omens).toEqual([]);
+      expect(rep.options.filter((o) => o.kind === "reveal").every((o) => o.pWorse === 0)).toBe(true);
+      expect(rep.options.some((o) => o.kind === "reveal" && o.steps[0]!.omens.includes("Omen of Abyssal Echoes"))).toBe(true);
+    });
+  });
+
+  it("simulator: Fracturing Orb locks one revealed non-desecrated mod; reveal replaces the hidden mod", () => {
+    const item = parseItemText(Boots, data);
+    const base = data.basesById.get(item.baseId!)!;
+    const target = { name: "t", baseId: base.id, itemLevel: 60, mods: [] };
+    for (let i = 0; i < 20; i++) {
+      const out = applyStep(data, base, item, { key: "fracture", omens: [] }, target, rng(i))!;
+      const fr = out.explicits.filter((m) => m.fractured);
+      expect(fr).toHaveLength(1);
+      expect(fr[0]!.desecrated).toBe(false);
+      // A second Fracturing Orb is refused.
+      expect(applyStep(data, base, out, { key: "fracture", omens: [] }, target, rng(i))).toBeNull();
+    }
+    const hiddenText = Boots.replace(/\{ Desecrated Suffix Modifier "of Amanamu"[^\n]*\n[^\n]*\n/, "Desecrated Suffix\n");
+    const hidden = parseItemText(hiddenText, data);
+    const revealed = applyStep(data, base, hidden, { key: "reveal", omens: [] }, target, rng(3))!;
+    expect(revealed.explicits.some((m) => m.unrevealed)).toBe(false);
+    expect(revealed.explicits.filter((m) => m.desecrated && m.side === "suffix" && m.modId)).toHaveLength(1);
+    expect(revealed.explicits).toHaveLength(hidden.explicits.length);
   });
 });

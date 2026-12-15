@@ -21,7 +21,7 @@ import type { Target, TargetMod } from "./target";
 import { activeRecipes, recipeToTarget } from "./recipes";
 import { applyStep, rng } from "./simulate";
 import { costOfSteps, type PriceSnapshot } from "./prices";
-import { RULES, bloodvialsFor, boneVariants, canBloodmark, canForgemark, forgemarkStep, orbVariants, sideOmen, type ForgemarkTier } from "./rules";
+import { RULES, bloodvialsFor, boneVariants, canBloodmark, canForgemark, canFracture, forgemarkStep, orbVariants, sideOmen, type ForgemarkTier } from "./rules";
 import { displayModText } from "./text";
 import { KEY_MODS, sourcedValue } from "./modValue";
 
@@ -32,13 +32,14 @@ export interface ModRating {
   weight: number;
   bad: boolean;
   /** Why it counts as bad: "filler" (nobody pays for it), "minor" (good tier of a low-value mod) or "low_tier". */
-  reason: "filler" | "minor" | "low_tier" | null;
+  reason: "filler" | "minor" | "low_tier" | "fractured" | null;
 }
 
 export type ImproveKind =
   | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "bloodmark" | "bloodmark_forgemark"
   | "exalt" | "exalt_two" | "bone" | "regal" | "aug" | "essence"
-  | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence";
+  | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence"
+  | "reveal" | "fracture";
 
 export interface ImproveOption {
   /** i18n key under "imp.kind.*". */
@@ -77,6 +78,12 @@ export interface ImproveReport {
   checkPrice: boolean;
   /** A mod this class needs to sell (Boots: Movement Speed) is missing: label, else null. */
   missingKey: string | null;
+  /**
+   * Situations to explain: "fractured_good" (a good Fractured mod: a crafting base, Chaos/Annul never touch
+   * it), "fractured_bad" (weak Fractured mod: permanent, limits the item), "no_marks" (a Fractured mod
+   * blocks Forgemarks/Bloodmarks), "unrevealed" (reveal the desecrated mod first).
+   */
+  notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed">;
   options: ImproveOption[];
 }
 
@@ -90,6 +97,8 @@ const OPEN_SLOT = 0.2;
 const FRACTURED_JUNK = 0.15;
 /** Bonus for having the class's key mod (Boots: Movement Speed): without it the item barely sells. */
 const KEY_BONUS = 1;
+/** A good Fractured mod makes the item a crafting base crafters pay for (Mobalytics pricing guide). */
+const FRACTURED_GOOD = 0.3;
 
 // ---- Value model -------------------------------------------------------------------------
 
@@ -276,6 +285,7 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
         const r = mod(m).score;
         s += r;
         if (m.fractured && r < BAD_MOD) s -= FRACTURED_JUNK;
+        if (m.fractured && r >= GOOD_MOD) s += FRACTURED_GOOD;
       }
       return s;
     },
@@ -286,7 +296,7 @@ function rate(sc: Scorer, m: ItemMod): ModRating {
   if (!m.modId || m.unrevealed) return { mod: m, score: 0.5, weight: 0.5, bad: false, reason: null };
   const { score, weight } = sc.mod(m);
   const bad = score < BAD_MOD;
-  const reason = !bad ? null : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
+  const reason = !bad ? null : m.fractured ? "fractured" : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
   return { mod: m, score, weight, bad, reason };
 }
 
@@ -309,7 +319,7 @@ interface Plan {
 export function improveItem(data: GameData, item: ItemState, prices: PriceSnapshot | null, runs = 200, { top = 5 } = {}): ImproveReport {
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, notes: [], options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
@@ -339,7 +349,19 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   const other = (side: Side): Side => (side === "prefix" ? "suffix" : "prefix");
 
   const plans: Plan[] = [];
+  const hidden = item.explicits.some((m) => m.unrevealed && m.desecrated);
+  if (hidden) {
+    // Reveal first: it's free of risk and decides what the item is. Echoes rerolls the three options once.
+    plans.push({ kind: "reveal", steps: [{ key: "reveal", omens: [] }], replaces: [], permanent: false });
+    plans.push({ kind: "reveal", steps: [{ key: "reveal", omens: [RULES.omens.abyssalEchoes] }], replaces: [], permanent: false, group: "echoes" });
+  }
   if (item.rarity === "Rare") {
+    // Fracturing Orb: locks one random revealed non-desecrated mod. Worth it when most of them are good.
+    if (canFracture(item) && !hidden) {
+      const eligible = ratings.filter((r) => !r.mod.unrevealed && !r.mod.desecrated && !r.mod.fractured);
+      const goodShare = eligible.filter((r) => r.score >= GOOD_MOD).length / Math.max(1, eligible.length);
+      if (goodShare >= 0.5) plans.push({ kind: "fracture", steps: [{ key: "fracture", omens: [] }], replaces: [], permanent: true });
+    }
     const wp = worst("prefix");
     const ws = worst("suffix");
     // Forgemarks / Bloodmarks: replace the chosen weak mod with a Fractured reveal.
@@ -485,9 +507,12 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     }
     if (!done) continue;
     const cost = priceOf(p.steps, prices);
+    // Revealing can't lose anything (the mod's value was unknown and you pick 1 of 3): "better" is
+    // the chance of a good mod, never "worse".
+    const reveal = p.kind === "reveal";
     options.push({
       kind: p.kind, steps: p.steps, replaces: p.replaces.map(label),
-      pBetter: better / done, pWorse: worse / done, pGood: good / done, meanGain: gain / done,
+      pBetter: (reveal ? good : better) / done, pWorse: reveal ? 0 : worse / done, pGood: good / done, meanGain: gain / done,
       expTier: tierN ? tierSum / tierN : null,
       cost: cost.divine, costEstimated: cost.estimated, permanent: p.permanent,
       outcomes: [...seen.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l, n]) => ({ label: l, share: n / done })),
@@ -504,15 +529,22 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     const prev = bestByKind.get(k);
     if (!prev || value(o) > value(prev)) bestByKind.set(k, o);
   }
+  // An unrevealed mod is revealed first (pinned on top, plain before Echoes), whatever the score says.
   const ranked = [...bestByKind.values()]
-    .filter((o) => o.meanGain > 0.02 && o.pBetter > 0)
-    .sort((a, b) => value(b) - value(a))
+    .filter((o) => o.kind === "reveal" || (o.meanGain > 0.02 && o.pBetter > 0))
+    .sort((a, b) => (a.kind === "reveal" ? (a.group ? 1 : 0) : 2) - (b.kind === "reveal" ? (b.group ? 1 : 0) : 2) || value(b) - value(a))
     .slice(0, top)
     .map(({ group: _group, ...o }): ImproveOption => o);
   const weak = ratings.filter((r) => r.bad).length;
   const missingKey = sc.missingKey(item);
+  const notes: ImproveReport["notes"] = [];
+  const fr = ratings.filter((r) => r.mod.fractured);
+  if (fr.some((r) => !r.bad)) notes.push("fractured_good");
+  if (fr.some((r) => r.bad)) notes.push("fractured_bad");
+  if (fr.length && item.rarity === "Rare") notes.push("no_marks");
+  if (hidden) notes.push("unrevealed");
   const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
-  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, options: verdict === "good" ? [] : ranked };
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, notes, options: verdict === "good" && !hidden ? [] : ranked };
 }
 
 /** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */

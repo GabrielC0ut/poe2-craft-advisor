@@ -59,7 +59,10 @@ export function formatPrice(divine: number, prices: PriceSnapshot): string {
 }
 
 export function iconUrl(entry: PriceEntry | undefined): string | null {
-  return entry?.image ? `https://web.poecdn.com${entry.image}` : null;
+  const img = entry?.image;
+  if (!img) return null;
+  // poe.ninja now sends full URLs (assets.poe.ninja); older snapshots have web.poecdn.com paths.
+  return /^https?:\/\//.test(img) ? img : `https://web.poecdn.com${img.startsWith("/") ? "" : "/"}${img}`;
 }
 
 /** Inventory icon of a base item (poe2db CDN), or null when the art is unknown. */

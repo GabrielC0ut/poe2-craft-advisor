@@ -166,6 +166,13 @@ export const PATCH_0_5_5: RuleSet = {
     bone_jawbone: "Preserved Jawbone",
     bone_collarbone: "Preserved Collarbone",
     bone_cranium: "Preserved Cranium",
+    // Gnawed: "Maximum Item Level: 64"; Ancient: "Minimum Modifier Level: 40" (poe2db item pages).
+    bone_rib_gnawed: "Gnawed Rib",
+    bone_jawbone_gnawed: "Gnawed Jawbone",
+    bone_collarbone_gnawed: "Gnawed Collarbone",
+    bone_rib_ancient: "Ancient Rib",
+    bone_jawbone_ancient: "Ancient Jawbone",
+    bone_collarbone_ancient: "Ancient Collarbone",
   },
   sideOmenWords: {
     exalt: "Exaltation",
@@ -319,6 +326,7 @@ export function orbVariants(family: OrbFamily): Array<{ key: string; min: number
 /** Minimum modifier level for a step key (Greater/Perfect orbs), or undefined. */
 export function minModLevelOf(key: string): number | undefined {
   if (key.startsWith("blood:")) return RULES.bloodmark?.minModLevel;
+  if (key.startsWith("bone_")) return BONE_GRADES[boneGradeOf(key)].minModLevel || undefined;
   if (key.startsWith("mark:")) {
     const tier = forgemarkTierOf(key);
     return (tier && RULES.forgemark?.minModLevel[tier]) || undefined;
@@ -362,6 +370,30 @@ export function sideOfOmens(omens: string[]): Side | undefined {
 export function boneFor(itemClass: string): BoneKey {
   for (const [bone, classes] of Object.entries(RULES.bones)) if (classes.includes(itemClass)) return bone as BoneKey;
   return RULES.boneDefault;
+}
+
+/** Bone grades: Preserved (no limit), Gnawed (item level 64 or lower), Ancient (mod level 40 or higher). */
+export const BONE_GRADES = {
+  preserved: { suffix: "", maxItemLevel: undefined as number | undefined, minModLevel: 0 },
+  gnawed: { suffix: "_gnawed", maxItemLevel: 64 as number | undefined, minModLevel: 0 },
+  ancient: { suffix: "_ancient", maxItemLevel: undefined as number | undefined, minModLevel: 40 },
+};
+export type BoneGrade = keyof typeof BONE_GRADES;
+
+/** Grade of a bone step key ("bone_jawbone_ancient" -> ancient). */
+export function boneGradeOf(key: string): BoneGrade {
+  if (key.endsWith("_ancient")) return "ancient";
+  if (key.endsWith("_gnawed")) return "gnawed";
+  return "preserved";
+}
+
+/** Bone step keys for an item class that exist as items (Cranium only comes Preserved), with their limits. */
+export function boneVariants(itemClass: string): Array<{ key: string; grade: BoneGrade; maxItemLevel?: number; minModLevel: number }> {
+  const bone = boneFor(itemClass);
+  return (Object.keys(BONE_GRADES) as BoneGrade[])
+    .map((grade) => ({ key: bone + BONE_GRADES[grade].suffix, grade, ...BONE_GRADES[grade] }))
+    .filter((v) => itemNameOfStep(v.key) !== null)
+    .map(({ key, grade, maxItemLevel, minModLevel }) => ({ key, grade, minModLevel, ...(maxItemLevel ? { maxItemLevel } : {}) }));
 }
 
 /** Can a Fracturing Orb be used on this item (rarity, mod count, no fractured mod yet)? */

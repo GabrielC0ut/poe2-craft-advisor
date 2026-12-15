@@ -1,5 +1,5 @@
 import { craftOptions } from "./advisor";
-import { bloodmarkStep, bloodvialTag, forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
+import { BONE_GRADES, boneGradeOf, bloodmarkStep, bloodvialTag, forgemarkUsable, canBloodmark, canForgemark, canFracture, minModLevelOf, RULES, sideOfOmens } from "./rules";
 import { catalystOf } from "./prices";
 import { applyFlux, canFlux, isFlux } from "./flux";
 /**
@@ -144,6 +144,9 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     };
   }
   if (key.startsWith("bone_")) {
+    // Gnawed bones only work up to item level 64; Ancient ones roll mod level 40+ (minLevelOf).
+    const grade = BONE_GRADES[boneGradeOf(key)];
+    if (grade.maxItemLevel !== undefined && (item.itemLevel ?? 0) > grade.maxItemLevel) return null;
     // Desecrate + reveal: three options from the desecrated pool on that side (with the base's regular
     // mods when RULES.desecratedIncludesBase); pick a wanted one.
     // Abyssal Echoes rerolls the three options once. Option weights are unknown: equal draw.
@@ -159,7 +162,7 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     const offer = () => {
       const opts: ModDef[] = [];
       for (let i = 0; i < 3; i++) {
-        const m = draw(data, base, it, { domain: "desecrated", side: dSide }, r);
+        const m = draw(data, base, it, withMin({ domain: "desecrated", side: dSide }), r);
         if (m) opts.push(m);
       }
       return opts;

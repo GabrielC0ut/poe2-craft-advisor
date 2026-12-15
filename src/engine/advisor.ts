@@ -1,4 +1,4 @@
-import { bloodvialsFor, boneFor as boneForClass, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
+import { bloodvialsFor, boneFor as boneForClass, boneVariants, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -491,33 +491,47 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   candidates.push(...catalystCandidates(data, base, item, cmp, missing));
   candidates.push(...fluxCandidates(data, base, item, missing, bad));
 
-  // ---- Desecrated targets: bone + Necromancy (+ Abyssal Echoes)
+  // ---- Bones: Preserved, Gnawed (item level 64 or lower) and Ancient (mod level 40+). Without prices
+  // only Preserved: unpriced ranking is by chance alone and would always pick the dearer grade.
+  const bones = boneVariants(base.itemClass).filter(
+    (b) => (activePrices || b.grade === "preserved") && (b.maxItemLevel === undefined || (item.itemLevel ?? 0) <= b.maxItemLevel),
+  );
+  const boneSteps = (key: string, side: Side, echoes: boolean): StepItem[] => [
+    { key, omens: [sideOmen("necro", side), ...(echoes ? [RULES.omens.abyssalEchoes] : [])] },
+    { key: "reveal", omens: [] },
+  ];
+  const bonePool = (b: (typeof bones)[number], side: Side) =>
+    buildPool(data, base, item, { domain: "desecrated", side, ...(b.minModLevel ? { minModLevel: b.minModLevel } : {}) });
+
+  // Desecrated targets: bone + Necromancy (+ Abyssal Echoes).
   if (desecratedMissing.length && !item.explicits.some((m) => m.desecrated)) {
     for (const side of ["prefix", "suffix"] as Side[]) {
       const want = desecratedMissing.filter((w) => w.side === side);
       if (!want.length) continue;
-      const pool = buildPool(data, base, item, { domain: "desecrated", side });
-      const p1 = hitChance(pool, want);
-      if (pool.check.legal && p1 > 0) {
-        const offers = 1 - (1 - p1) ** 6; // 3 options, rerolled once with Echoes (assumed equal draw)
-        candidates.push({ steps: [{ key: boneFor(base), omens: [sideOmen("necro", side), RULES.omens.abyssalEchoes] }, { key: "reveal", omens: [] }], chance: offers, estimated: true, aim: want });
+      for (const b of bones) {
+        const pool = bonePool(b, side);
+        const p1 = hitChance(pool, want);
+        if (!pool.check.legal || p1 <= 0) continue;
+        // 3 options, rerolled once with Echoes (assumed equal draw).
+        candidates.push({ steps: boneSteps(b.key, side, true), chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
       }
     }
   }
 
-  // ---- Regular targets from a bone: the reveal also offers the base's regular mods (1 of 3 per
-  // reveal, Echoes rerolls once). Only on a side with room: on a full side the bone replaces a mod.
-  // Only with prices: unpriced ranking is by chance alone, and a bone (+ omens) costs far more than an Exalt.
+  // Regular targets from a bone: the reveal also offers the base's regular mods (1 of 3 per reveal,
+  // Echoes rerolls once). Only on a side with room: on a full side the bone replaces a mod.
+  // Only with prices: a bone (+ omens) costs far more than an Exalt.
   if (activePrices && RULES.desecratedIncludesBase && item.rarity === "Rare" && !item.explicits.some((m) => m.desecrated)) {
     for (const side of ["prefix", "suffix"] as Side[]) {
       const want = missing[side];
       if (!want.length || (side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes) <= 0) continue;
-      const pool = buildPool(data, base, item, { domain: "desecrated", side });
-      const p1 = hitChance(pool, want);
-      if (!pool.check.legal || p1 <= 0) continue;
-      const bone = boneFor(base);
-      candidates.push({ steps: [{ key: bone, omens: [sideOmen("necro", side)] }, { key: "reveal", omens: [] }], chance: 1 - (1 - p1) ** 3, estimated: true, aim: want });
-      candidates.push({ steps: [{ key: bone, omens: [sideOmen("necro", side), RULES.omens.abyssalEchoes] }, { key: "reveal", omens: [] }], chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
+      for (const b of bones) {
+        const pool = bonePool(b, side);
+        const p1 = hitChance(pool, want);
+        if (!pool.check.legal || p1 <= 0) continue;
+        candidates.push({ steps: boneSteps(b.key, side, false), chance: 1 - (1 - p1) ** 3, estimated: true, aim: want });
+        candidates.push({ steps: boneSteps(b.key, side, true), chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
+      }
     }
   }
 

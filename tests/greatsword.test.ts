@@ -5,6 +5,7 @@ import { buildPool } from "../src/engine/pool";
 import { advise } from "../src/engine/advisor";
 import { applyStep, rng } from "../src/engine/simulate";
 import { activeRecipes, recipeToTarget } from "../src/engine/recipes";
+import { boneVariants, itemNameOfStep } from "../src/engine/rules";
 import type { EngineData, ItemMod, ItemState } from "../src/engine/types";
 
 let data: GameData;
@@ -76,5 +77,23 @@ describe("Greatsword recipe and bone reveals", () => {
     );
     expect(late.steps[0]!.key).toBe("item:Perfect Essence of Battle");
     expect(late.steps[0]!.omens).toContain("Omen of Dextral Crystallisation");
+  });
+
+  it("bone grades: Gnawed needs item level 64 or lower, Ancient rolls mod level 40+", () => {
+    const v = boneVariants("Two Hand Sword");
+    expect(v.map((b) => itemNameOfStep(b.key))).toEqual(["Preserved Jawbone", "Gnawed Jawbone", "Ancient Jawbone"]);
+    expect(boneVariants("Jewel").map((b) => b.key)).toEqual(["bone_cranium"]);
+    const base = data.findBase("Greatsword")!;
+    const { target } = recipeToTarget(data, recipe());
+    const start = sword("Rare", ["LocalIncreasedPhysicalDamagePercent7"]);
+    expect(applyStep(data, base, start, { key: "bone_jawbone_gnawed", omens: [] }, target!, rng(1))).toBeNull();
+    expect(applyStep(data, base, { ...start, itemLevel: 60 }, { key: "bone_jawbone_gnawed", omens: [] }, target!, rng(1))).not.toBeNull();
+    for (let i = 0; i < 200; i++) {
+      const out = applyStep(data, base, start, { key: "bone_jawbone_ancient", omens: ["Omen of Sinistral Necromancy"] }, target!, rng(i))!;
+      const d = data.modsById.get(out.explicits.find((m) => m.desecrated)!.modId!)!;
+      // A family with no tier at 40+ keeps only its best tier (Minimum Modifier Level rule).
+      const ladder = data.ladders(base).get(`${d.domain}|${d.side}|${d.type}`)!;
+      expect(d.level >= 40 || ladder.every((m) => m.level < 40)).toBe(true);
+    }
   });
 });

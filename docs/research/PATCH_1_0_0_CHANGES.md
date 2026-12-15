@@ -165,3 +165,11 @@ Not modelled yet:
   - Greatsword has the highest two-handed sword base damage (81-190 at 1.0 APS).
   - Targets: % physical T3+ (bought), flat physical T3+, attack speed T3+, +3 attack skills.
   - Two-handed sword mod weights on poe2db are placeholders, so its odds are estimates.
+- **Bone grades in the planner.**
+  - Source: poe2db item pages.
+    - Gnawed Rib, Jawbone and Collarbone: "Maximum Item Level: 64".
+    - Ancient Rib, Jawbone and Collarbone: "Minimum Modifier Level: 40".
+    - Preserved bones have no limit. Cranium exists only as Preserved.
+  - The advisor offers every grade that fits the item and lets prices decide.
+  - Without prices it offers Preserved only, because ranking by chance alone would always pick the dearer Ancient.
+  - The simulator refuses a Gnawed bone above item level 64 and applies the Ancient mod-level floor.

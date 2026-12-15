@@ -178,10 +178,26 @@ function buildPoolUncached(data: GameData, base: BaseItem, item: ItemState, acti
 
   const eligible = entries.filter((e) => !e.excluded);
   const weightsKnown = eligible.length > 0 && eligible.every((e) => e.weight !== null && !e.weightIsPlaceholder);
-  // Unknown weights fall back to equal weights (flagged via weightsKnown=false).
+  // A few unknown weights (still flagged via weightsKnown=false) are filled in from the nearest known
+  // tier of the same family, else the median known weight, so they don't throw away every known weight.
+  // Mostly unknown pools fall back to equal weights.
+  const known = (e: PoolEntry) => e.weight !== null && !e.weightIsPlaceholder;
+  const knownList = eligible.filter(known);
+  const useWeights = knownList.length > 0 && knownList.length * 2 >= eligible.length;
+  const filled = new Map<PoolEntry, number>();
+  if (useWeights && !weightsKnown) {
+    const sorted = knownList.map((e) => e.weight as number).sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)]!;
+    for (const e of eligible) {
+      if (known(e)) continue;
+      const fam = ladderKey(e.mod);
+      const near = knownList.filter((k) => ladderKey(k.mod) === fam).sort((a, b) => Math.abs(a.tier - e.tier) - Math.abs(b.tier - e.tier))[0];
+      filled.set(e, near ? (near.weight as number) : median);
+    }
+  }
   const cat = action.catalyst;
   const boost = (e: PoolEntry) => (cat && e.mod.tags.some((t) => cat.tags.includes(t)) ? cat.mult : 1);
-  const w = (e: PoolEntry) => (weightsKnown ? (e.weight as number) : 1) * boost(e);
+  const w = (e: PoolEntry) => (useWeights ? (filled.get(e) ?? (e.weight as number)) : 1) * boost(e);
   const total = eligible.reduce((s, e) => s + w(e), 0);
   if (check.legal && total > 0) for (const e of eligible) e.probability = w(e) / total;
 

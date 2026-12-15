@@ -22,7 +22,7 @@ import { activeRecipes, recipeToTarget } from "./recipes";
 import { applyStep, rng } from "./simulate";
 import { costOfSteps, type PriceSnapshot } from "./prices";
 import { RULES, bloodvialsFor, boneVariants, canBloodmark, canForgemark, canFracture, forgemarkStep, orbVariants, sideOmen, type ForgemarkTier } from "./rules";
-import { displayModText } from "./text";
+import { displayModText, modLines } from "./text";
 import { KEY_MODS, sourcedValue } from "./modValue";
 
 export interface ModRating {
@@ -65,6 +65,14 @@ export interface ImproveOption {
   permanent: boolean;
   /** Most common new mods, with their share of runs. */
   outcomes: Array<{ label: string; share: number }>;
+  /** Most common "clearly better" result, as trade stat filters (the mods a buyer pays for), or null. */
+  successStats: ValueStat[] | null;
+}
+
+/** A stat line for a trade price check: the line and the minimum value to search for. */
+export interface ValueStat {
+  line: string;
+  min: number | null;
 }
 
 export interface ImproveReport {
@@ -78,6 +86,8 @@ export interface ImproveReport {
   checkPrice: boolean;
   /** A mod this class needs to sell (Boots: Movement Speed) is missing: label, else null. */
   missingKey: string | null;
+  /** The item's mods a buyer pays for (not weak, revealed), as trade stat filters. */
+  valueStats: ValueStat[];
   /**
    * Situations to explain: "fractured_good" (a good Fractured mod: a crafting base, Chaos/Annul never touch
    * it), "fractured_bad" (weak Fractured mod: permanent, limits the item), "no_marks" (a Fractured mod
@@ -319,7 +329,7 @@ interface Plan {
 export function improveItem(data: GameData, item: ItemState, prices: PriceSnapshot | null, runs = 200, { top = 5 } = {}): ImproveReport {
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, notes: [], options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: [], options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
@@ -477,6 +487,7 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   for (const p of plans) {
     let better = 0, worse = 0, good = 0, gain = 0, done = 0, tierSum = 0, tierN = 0;
     const seen = new Map<string, number>();
+    const wins = new Map<string, { n: number; stats: ValueStat[] }>();
     for (let i = 0; i < runs; i++) {
       const r = rng(1000 + i);
       let it: ItemState | null = item;
@@ -504,6 +515,13 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
         seen.set(key, (seen.get(key) ?? 0) + 1);
       }
       if (gotGood) good++;
+      if (d >= 0.2) {
+        const kept = it.explicits.filter((m) => m.modId && !m.unrevealed && !rate(sc, m).bad);
+        const k = kept.map((m) => m.modId).sort().join(",");
+        const w = wins.get(k) ?? { n: 0, stats: kept.flatMap((m) => valueStatsOf(data, m)) };
+        w.n++;
+        wins.set(k, w);
+      }
     }
     if (!done) continue;
     const cost = priceOf(p.steps, prices);
@@ -516,6 +534,7 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
       expTier: tierN ? tierSum / tierN : null,
       cost: cost.divine, costEstimated: cost.estimated, permanent: p.permanent,
       outcomes: [...seen.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l, n]) => ({ label: l, share: n / done })),
+      successStats: [...wins.values()].sort((a, b) => b.n - a.n)[0]?.stats ?? null,
       group: p.group ?? "",
     });
   }
@@ -544,7 +563,8 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   if (fr.length && item.rarity === "Rare") notes.push("no_marks");
   if (hidden) notes.push("unrevealed");
   const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
-  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, notes, options: verdict === "good" && !hidden ? [] : ranked };
+  const valueStats = ratings.filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed).flatMap((r) => valueStatsOf(data, r.mod));
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, options: verdict === "good" && !hidden ? [] : ranked };
 }
 
 /** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */
@@ -574,4 +594,48 @@ function bestCrafts(data: GameData, base: BaseItem, item: ItemState, sc: Scorer,
     if (!prev || c.level > prev.level) byFamily.set(k, c);
   }
   return [...byFamily.values()].sort((a, b) => sc.def(b.mod).score - sc.def(a.mod).score).slice(0, 4);
+}
+
+/** Number a trade search uses for a line: the rolled value (avg for "# to #"), ranges in brackets ignored. */
+export function rolledValue(line: string): number | null {
+  const nums = [...line.replace(/\([^)]*\)/g, "").matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+  if (!nums.length) return null;
+  return nums.length === 2 ? (nums[0]! + nums[1]!) / 2 : nums[0]!;
+}
+
+/**
+ * Trade filters for one mod. Copied mods: 90% of the rolled value (like the Price tab's "close" mode).
+ * Simulated mods (no rolled value): the low end of the tier's range.
+ */
+export function valueStatsOf(data: GameData, m: ItemMod): ValueStat[] {
+  if (m.lines.length) {
+    return m.lines.map((line) => {
+      const v = rolledValue(line);
+      return { line, min: v === null ? null : Math.floor(v * 0.9) };
+    });
+  }
+  const def = m.modId ? data.modsById.get(m.modId) : undefined;
+  if (!def) return [];
+  return modLines(def.text).map((l) => {
+    const line = l.replace(/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g, (_all, a: string, b: string) => String(Math.min(Number(a), Number(b))));
+    const v = rolledValue(line);
+    return { line, min: v === null ? null : Math.floor(v) };
+  });
+}
+
+export interface Worth {
+  /** Expected profit of one try, in Divine: pBetter x (price after - price now) - pWorse x price now - cost. */
+  ev: number;
+  verdict: "worth" | "not_worth";
+}
+
+/**
+ * Money check for one option, from trade prices (Divine) of the item now and of its likely better
+ * result. Conservative: a "worse" outcome counts as losing the item's current value. Null when a
+ * price or the cost is unknown.
+ */
+export function worthOf(o: Pick<ImproveOption, "pBetter" | "pWorse" | "cost">, now: number | null, after: number | null): Worth | null {
+  if (now === null || after === null || o.cost === null) return null;
+  const ev = o.pBetter * (after - now) - o.pWorse * now - o.cost;
+  return { ev, verdict: ev > 0 ? "worth" : "not_worth" };
 }

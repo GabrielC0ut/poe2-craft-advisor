@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { GameData } from "../src/engine/data";
 import { parseItemText } from "../src/engine/parser";
 import { buildPool, chanceToHit, checkAction } from "../src/engine/pool";
+import { displayModText } from "../src/engine/text";
 import type { EngineData, ItemState } from "../src/engine/types";
 import * as ee2 from "./fixtures/ee2-items";
 
@@ -245,5 +246,24 @@ describe("currency stacks", () => {
     const txt = "Item Class: Stackable Currency\nRarity: Currency\nExalted Orb\n--------\nStack Size: 1,234/5,000\n--------\nAugments a Rare item with a new random modifier";
     expect(parseCurrencyStack(txt)).toEqual({ name: "Exalted Orb", qty: 1234 });
     expect(parseCurrencyStack("Item Class: Helmets\nRarity: Rare\nDoom Spiral\nAncestral Tiara")).toBeNull();
+  });
+});
+
+describe("mod domains follow the base", () => {
+  it("flask mods (spawn tag 'default') never roll on equipment; flasks keep theirs", () => {
+    for (const n of ["Gold Ring", "Withered Wand", "Vile Robe", "Vaal Greaves"]) {
+      const mods = data.modsForBase(data.findBase(n)!);
+      expect(mods.filter((m) => m.domain === "flask" || m.domain === "misc")).toEqual([]);
+      expect(mods.some((m) => /Charges (gained|per use)/.test(m.text))).toBe(false);
+    }
+    const flask = [...data.basesById.values()].find((b) => /Flask$/.test(b.itemClass))!;
+    const fm = data.modsForBase(flask);
+    expect(fm.length).toBeGreaterThan(0);
+    expect(fm.every((m) => m.domain === "flask")).toBe(true);
+  });
+
+  it("reversed 'reduced' ranges display low-high like the game", () => {
+    expect(displayModText("(45-41)% reduced Duration of [Bleeding] on You")).toBe("(41-45)% reduced Duration of Bleeding on You");
+    expect(displayModText("+(41-45)% to [Resistances|Fire Resistance]")).toBe("+(41-45)% to Fire Resistance");
   });
 });

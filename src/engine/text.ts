@@ -1,6 +1,10 @@
 /** Turns RePoE mod text markup into display text: "[EnergyShield|Energy Shield]" -> "Energy Shield". */
 export function displayModText(text: string): string {
-  return text.replace(/\[([^\]|]+)\|([^\]]+)\]/g, "$2").replace(/\[([^\]]+)\]/g, "$1");
+  return text
+    .replace(/\[([^\]|]+)\|([^\]]+)\]/g, "$2")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    // Negative stats shown as "reduced" come reversed from the data ("(45-41)% reduced"): the game shows (41-45).
+    .replace(/\((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\)/g, (all, a: string, b: string) => (Number(a) > Number(b) ? `(${b}-${a})` : all));
 }
 
 /** Lines of a mod's display text (hybrid mods have several). */

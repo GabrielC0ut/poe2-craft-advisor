@@ -56,6 +56,13 @@ export interface RuleSet {
   /** Which bone desecrates which item classes; anything else uses `boneDefault`. */
   bones: Record<Exclude<BoneKey, "bone_jawbone">, string[]>;
   boneDefault: BoneKey;
+  /**
+   * Revealing a desecrated mod at the Well of Souls can also offer the base's regular mods
+   * (poe2db Desecrated_Modifiers: "Reveal desecrated modifiers may include base modifiers"; Mobalytics
+   * Abyss guide; 1.0 ladder items carry desecrated regular mods such as flat cold or % physical + accuracy).
+   * Offer weights are unknown: the simulator draws every eligible tier equally.
+   */
+  desecratedIncludesBase: boolean;
   limits: {
     /** Affixes a magic item can hold per side. */
     magicPerSide: number;
@@ -196,6 +203,7 @@ export const PATCH_0_5_5: RuleSet = {
     ordinaryClasses: ["Ring", "Amulet"],
     refinedClasses: ["Jewel"],
   },
+  desecratedIncludesBase: true,
   bones: {
     bone_collarbone: ["Amulet", "Ring", "Belt"],
     bone_rib: ["Body Armour", "Helmet", "Gloves", "Boots", "Shield", "Buckler", "Focus"],

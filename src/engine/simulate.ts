@@ -144,7 +144,8 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     };
   }
   if (key.startsWith("bone_")) {
-    // Desecrate + reveal: three options from the desecrated pool on that side; pick a wanted one.
+    // Desecrate + reveal: three options from the desecrated pool on that side (with the base's regular
+    // mods when RULES.desecratedIncludesBase); pick a wanted one.
     // Abyssal Echoes rerolls the three options once. Option weights are unknown: equal draw.
     // Lands on an open slot; on a full side it replaces a random mod of that side. A Necromancy
     // omen picks the side (on a full item it replaces a mod of that side).
@@ -163,10 +164,15 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
       }
       return opts;
     };
+    // Pick like a player: the option that meets a target's tier (best tier first), else one of a
+    // wanted family, else the first. Abyssal Echoes rerolls when nothing meets a target.
+    const tierOk = (m: ModDef) =>
+      target.mods.some((t) => t.family === `${m.domain}|${m.side}|${m.type}` && (data.tierOf(m, base) ?? 99) <= t.maxTier);
+    const best = (o: ModDef[]) =>
+      o.filter(tierOk).sort((a, b) => (data.tierOf(a, base) ?? 99) - (data.tierOf(b, base) ?? 99))[0];
     let options = offer();
-    const fits = (o: ModDef[]) => o.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`));
-    if (!fits(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
-    const chosen = fits(options) ?? options[0];
+    if (!best(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
+    const chosen = best(options) ?? options.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`)) ?? options[0];
     return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
   }
   if (isFlux(key)) {

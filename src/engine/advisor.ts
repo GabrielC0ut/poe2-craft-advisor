@@ -195,9 +195,18 @@ function craftCandidates(data: GameData, base: BaseItem, item: ItemState, cmp: I
   const bad = new Set([...cmp.unwanted, ...cmp.lowTier]);
   const removable = (side?: Side) => item.explicits.filter((m) => !m.fractured && !m.unrevealed && (!side || m.side === side));
   const best = new Map<string, Candidate & { level: number }>();
+  // Target mods that only a craft can give (e.g. Perfect Essence of Battle's +3 attack skills): keep the
+  // last crafted slot for them instead of spending it on a mod regular currency can also roll.
+  const craftOnly = new Set(data.craftOnlyModsForBase(base).map((m) => ladderKey(m)));
+  const reserved = cmp.progress.filter((p) => p.status !== "hit" && craftOnly.has(p.mod.family)).map((p) => p.mod.family);
+  const lastSlot = crafted + 1 >= craftedAllowance(item);
+  const regularMissing = cmp.progress.some((p) => p.mod.required && p.status !== "hit" && !craftOnly.has(p.mod.family));
 
   for (const c of data.craftsForBase(base)) {
     if (c.mod.level > ilvl) continue;
+    if (lastSlot && reserved.length && !reserved.includes(ladderKey(c.mod))) continue;
+    // A removing craft for a craft-only target goes last: later rerolls (Chaos) would remove it again.
+    if (c.removes && reserved.includes(ladderKey(c.mod)) && regularMissing) continue;
     const key = ladderKey({ ...c.mod, side: c.side });
     const direct = wanted.find((x) => x.family === key || x.family.endsWith(`|${c.side}|${c.mod.type}`));
     // A crafted hybrid can also carry a wanted stat (Transcendent Alloy: cast speed + extra cold).
@@ -493,6 +502,22 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
         const offers = 1 - (1 - p1) ** 6; // 3 options, rerolled once with Echoes (assumed equal draw)
         candidates.push({ steps: [{ key: boneFor(base), omens: [sideOmen("necro", side), RULES.omens.abyssalEchoes] }, { key: "reveal", omens: [] }], chance: offers, estimated: true, aim: want });
       }
+    }
+  }
+
+  // ---- Regular targets from a bone: the reveal also offers the base's regular mods (1 of 3 per
+  // reveal, Echoes rerolls once). Only on a side with room: on a full side the bone replaces a mod.
+  // Only with prices: unpriced ranking is by chance alone, and a bone (+ omens) costs far more than an Exalt.
+  if (activePrices && RULES.desecratedIncludesBase && item.rarity === "Rare" && !item.explicits.some((m) => m.desecrated)) {
+    for (const side of ["prefix", "suffix"] as Side[]) {
+      const want = missing[side];
+      if (!want.length || (side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes) <= 0) continue;
+      const pool = buildPool(data, base, item, { domain: "desecrated", side });
+      const p1 = hitChance(pool, want);
+      if (!pool.check.legal || p1 <= 0) continue;
+      const bone = boneFor(base);
+      candidates.push({ steps: [{ key: bone, omens: [sideOmen("necro", side)] }, { key: "reveal", omens: [] }], chance: 1 - (1 - p1) ** 3, estimated: true, aim: want });
+      candidates.push({ steps: [{ key: bone, omens: [sideOmen("necro", side), RULES.omens.abyssalEchoes] }, { key: "reveal", omens: [] }], chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
     }
   }
 

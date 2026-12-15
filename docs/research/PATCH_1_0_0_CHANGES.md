@@ -144,3 +144,24 @@ Not modelled yet:
 
 - **Influence runes.** These unlock extra mods while socketed. Katla's Gloom unlocks Decay mods on gloves, including Damaging Ailments deal damage 8–20% faster. Kolr's Hunt, Vorana's Carnage, Thrud's Might, Medved's Tending and Uhtred's Sidereus work the same way.
 - **Why not.** RePoE has these mods with the spawn tags `decay`, `marksman`, `berserking`, `destruction`, `soul` and `chronomancy`, but poe2db shows every weight as 1, so the real weights are unknown. Adding them with guessed weights would give wrong odds.
+
+## Bone reveals offer regular mods; Greatsword recipe (Dec 15)
+
+- **Desecrated reveals include the base's regular mods.**
+  - Sources:
+    - poe2db Desecrated_Modifiers: "Reveal desecrated modifiers may include base modifiers".
+    - Mobalytics Abyss guide.
+    - 1.0 ladder Greatswords (poe.ninja Xenohoy-5458) carry desecrated "Adds # to # Cold Damage" and "% increased Physical Damage + Accuracy".
+  - The pool for bones now holds Abyss mods plus regular mods (`RULES.desecratedIncludesBase`).
+  - Offer weights are unknown, so every eligible tier is drawn equally.
+  - The simulated reveal keeps the option that meets a target's tier, best tier first.
+  - The advisor offers Jawbone + side Necromancy (with or without Abyssal Echoes) for missing regular mods on a side with room. It does this only when prices are loaded, so the bone competes on cost.
+- **Essence-only targets.**
+  - Recipes can target craft-only mods, e.g. Perfect Essence of Battle's +3 to all attack skills.
+  - The advisor keeps the last crafted slot for such a target.
+  - It applies the removing essence only after the other required mods are on the item, so later rerolls don't remove it.
+- **New recipe: MT-phys-greatsword.**
+  - Source: YouTube "PoE2 Patch 1.0 | How To Craft Endgame Sword 700 DPS".
+  - Greatsword has the highest two-handed sword base damage (81-190 at 1.0 APS).
+  - Targets: % physical T3+ (bought), flat physical T3+, attack speed T3+, +3 attack skills.
+  - Two-handed sword mod weights on poe2db are placeholders, so its odds are estimates.

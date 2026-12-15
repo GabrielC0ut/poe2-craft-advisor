@@ -496,6 +496,35 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
+    id: "MT-phys-greatsword",
+    idea: { en: "Greatsword has the highest base damage of any two-handed sword (81-190, 1.0 attacks per second, +25% melee strike range), so physical prefixes scale it the most; slow heavy hitters (Sunder, slams) want it. Route from a 1.0 video (700+ DPS for about 5 div on day 3): magic base with a good physical prefix, Perfect Regal, a Jawbone with Sinistral Necromancy for a physical prefix at the Well of Souls, Greater Exaltation for the rest, then Perfect Essence of Battle with Dextral Crystallisation for +3 attack skills.", pt: "A Greatsword tem o maior dano base das espadas de duas mãos (81-190, 1,0 ataque por segundo, +25% de alcance corpo a corpo), então prefixos físicos escalam ela mais que qualquer outra; golpes lentos e pesados (Sunder, slams) querem ela. Rota de um vídeo da 1.0 (mais de 700 DPS por cerca de 5 div no dia 3): base mágica com um bom prefixo físico, Perfect Regal, Jawbone com Sinistral Necromancy para um prefixo físico no Poço das Almas, Greater Exaltation para o resto, depois Perfect Essence of Battle com Dextral Crystallisation para +3 em skills de ataque." },
+    audience: "attack",
+    name: "Physical Greatsword with +3 attack skills",
+    base: "Greatsword",
+    itemLevel: 82,
+    luck: "medium",
+    technique: "moderate",
+    materials: ["Perfect Regal Orb", "Preserved Jawbone", "Omen of Sinistral Necromancy", "Omen of Greater Exaltation", "Greater Exalted Orb", "Perfect Essence of Battle", "Omen of Dextral Crystallisation"],
+    steps: [
+      "Buy or roll magic Greatswords of item level 82+ (T1 % physical needs 82); keep the ones with high % physical damage or flat physical damage.",
+      "Perfect Regal Orb the best one.",
+      "Preserved Jawbone with Omen of Sinistral Necromancy: the hidden mod is a prefix; at the Well of Souls pick the physical one of the 3 options (regular mods can show up).",
+      "Fill the rest with Greater Exalted Orbs and Omen of Greater Exaltation (two mods per click); side omens steer them.",
+      "Perfect Essence of Battle with Omen of Dextral Crystallisation: +3 to all attack skills, replacing a random suffix (it can hit attack speed).",
+      "Finish: 20% quality (Blacksmith's Whetstone), 2 sockets (Artificer's Orb), 2 Greater Iron Runes. Needs 114 Strength: keep 'reduced attribute requirements' if you are short.",
+    ],
+    sell: "Master at Arms is about 19% of the ladder and the Greatsword's 25% strike range suits heavy hitters; physical + attack speed + attack levels sells fast.",
+    source: "YouTube: PoE2 Patch 1.0 | How To Craft Endgame Sword 700 DPS",
+    sourceUrl: "https://www.youtube.com/watch?v=5FQFzJffOYE",
+    confidence: "medium",
+    targets: [
+      { side: "prefix", shape: "#% increased physical damage", maxTier: 3, required: true, start: "bought" },
+      { side: "prefix", shape: "adds # to # physical damage", maxTier: 3, required: true },
+      { side: "suffix", shape: "#% increased attack speed", maxTier: 3, required: true },
+      { side: "suffix", shape: "+# to level of all attack skills", maxTier: 1, required: true },
+    ],
+  },
+  {
     id: "MT-phys-crossbow",
     idea: { en: "1.0 meta: crossbows are on about 7% of characters. +projectile levels is the valuable suffix; add % and flat physical damage around it.", pt: "Meta 1.0: bestas estão em cerca de 7% dos personagens. +níveis de projétil é o sufixo valioso; adicione dano físico % e fixo em volta." },
     audience: "attack",
@@ -557,6 +586,13 @@ export function recipeToTarget(data: GameData, recipe: Recipe): { target: Target
         };
         break;
       }
+    }
+    // Essence/alloy-only mods (e.g. Perfect Essence of Battle's +3 attack skills) have no ladder.
+    if (!found && !spec.desecrated && !spec.bloodforged) {
+      const craft = data.craftOnlyModsForBase(base).find(
+        (m) => m.side === spec.side && m.level <= recipe.itemLevel && displayModText(m.text).split("\n").length === 1 && statShape(displayModText(m.text)) === spec.shape,
+      );
+      if (craft) found = { family: ladderKey(craft), side: spec.side, maxTier: 1, required: spec.required, label: displayModText(craft.text) };
     }
     if (found && !mods.some((m) => m.family === found!.family)) mods.push(found);
     else if (!found) unmatched.push(spec.shape);

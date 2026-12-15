@@ -89,15 +89,39 @@ export async function checkForUpdate(parent: BrowserWindow | null, manual = fals
   }
 }
 
+/**
+ * electron-updater is CommonJS with `autoUpdater` as a getter: a native `import()` (esbuild keeps
+ * it for external packages) only exposes it on `default` (0.2.88 bug: "setting 'autoDownload'").
+ */
+export function pickAutoUpdater<T>(mod: { autoUpdater?: T; default?: { autoUpdater?: T } }): T | undefined {
+  return mod.autoUpdater ?? mod.default?.autoUpdater;
+}
+
 /** Installed copy (setup exe): electron-updater downloads the new installer and restarts silently. */
 async function installInstalledUpdate() {
-  const { autoUpdater } = await import("electron-updater");
-  autoUpdater.autoDownload = false;
-  autoUpdater.autoInstallOnAppQuit = true;
-  const res = await autoUpdater.checkForUpdates();
-  if (!res?.isUpdateAvailable) return;
-  await autoUpdater.downloadUpdate();
-  autoUpdater.quitAndInstall(true, true);
+  try {
+    const autoUpdater = pickAutoUpdater(await import("electron-updater"));
+    if (!autoUpdater) throw Error("electron-updater not available");
+    autoUpdater.autoDownload = false;
+    autoUpdater.autoInstallOnAppQuit = true;
+    const res = await autoUpdater.checkForUpdates();
+    if (!res?.isUpdateAvailable) return;
+    await autoUpdater.downloadUpdate();
+    autoUpdater.quitAndInstall(true, true);
+  } catch {
+    // Fallback: download the installer and run it silently; it replaces this copy and restarts.
+    await runSetupInstaller();
+  }
+}
+
+async function runSetupInstaller() {
+  const file = path.join(app.getPath("temp"), "PoE2-Craft-Advisor-Setup.exe");
+  const res = await fetch(BASE + "PoE2-Craft-Advisor-Setup.exe", { headers: { "User-Agent": "poe2-craft-advisor" } });
+  if (!res.ok || !res.body) throw Error("Download failed: HTTP " + res.status);
+  await pipeline(Readable.fromWeb(res.body as import("node:stream/web").ReadableStream), createWriteStream(file));
+  // One-click NSIS: /S installs silently over the current copy, --force-run starts the app after.
+  spawn(file, ["/S", "--force-run"], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+  app.exit(0);
 }
 
 /**

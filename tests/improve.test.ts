@@ -201,6 +201,8 @@ describe("improve mode (no goal)", () => {
       expect(rep.notes).toContain("fractured_good");
       expect(rep.notes).toContain("no_marks");
       expect(rep.options.some((o) => o.steps.some((s) => s.key.startsWith("mark:") || s.key.startsWith("blood:")))).toBe(false);
+      expect(rep.options.length).toBeGreaterThan(0);
+      expect(rep.options.every((o) => !o.replaces.join(" ").includes("Movement Speed"))).toBe(true);
       for (const o of rep.options) checkStats(o);
     });
 

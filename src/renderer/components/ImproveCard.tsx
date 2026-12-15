@@ -16,6 +16,11 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   return (
     <div className="improve">
       {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}
+      {rep.notes.map((n) => (
+        <p key={n} className={`notice small${n === "fractured_bad" ? " bad" : ""}`}>
+          {t(`imp.note.${n}` as StringKey)}
+        </p>
+      ))}
       {rep.verdict === "good" && <p className="notice small">{t("imp.good")}</p>}
       {rep.verdict !== "good" && rep.checkPrice && <p className="notice small">{t("imp.checkPrice").replace("{n}", String(rep.strong))}</p>}
       {bad.length > 0 && (

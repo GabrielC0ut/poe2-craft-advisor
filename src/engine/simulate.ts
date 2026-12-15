@@ -62,6 +62,32 @@ function removeRandom(item: ItemState, r: () => number, filter: (m: ItemMod) => 
 const sideOf = sideOfOmens;
 
 /** The "add a random mod" part of a step (what pool it draws from), or null for other steps. */
+/**
+ * Desecrated reveal: three options from the desecrated pool on that side; pick like a player: the option
+ * that meets a target's tier (best tier first), else one of a wanted family, else the first. Abyssal
+ * Echoes rerolls the three once when nothing meets a target. Option weights are unknown: equal draw.
+ */
+function revealPick(
+  data: GameData, base: BaseItem, it: ItemState, side: "prefix" | "suffix", echoes: boolean, target: Target, r: () => number,
+  adjust: (a: AddAction) => AddAction,
+): ModDef | undefined {
+  const wantedFamilies = new Set(target.mods.map((m) => m.family));
+  const offer = () => {
+    const opts: ModDef[] = [];
+    for (let i = 0; i < 3; i++) {
+      const m = draw(data, base, it, adjust({ domain: "desecrated", side }), r);
+      if (m) opts.push(m);
+    }
+    return opts;
+  };
+  const tierOk = (m: ModDef) =>
+    target.mods.some((t) => t.family === `${m.domain}|${m.side}|${m.type}` && (data.tierOf(m, base) ?? 99) <= t.maxTier);
+  const best = (o: ModDef[]) => o.filter(tierOk).sort((a, b) => (data.tierOf(a, base) ?? 99) - (data.tierOf(b, base) ?? 99))[0];
+  let options = offer();
+  if (!best(options) && echoes) options = offer();
+  return best(options) ?? options.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`)) ?? options[0];
+}
+
 export function addActionForStep(step: StepItem): AddAction | null {
   const side = sideOf(step.omens);
   const min = minLevelOf(step.key);
@@ -158,25 +184,16 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
       side ?? (open("prefix") && !open("suffix") ? "prefix" : open("suffix") && !open("prefix") ? "suffix" : r() < 0.5 ? "prefix" : "suffix");
     let it = item;
     if (!open(dSide)) it = removeRandom(it, r, (m) => m.side === dSide);
-    const wantedFamilies = new Set(target.mods.map((m) => m.family));
-    const offer = () => {
-      const opts: ModDef[] = [];
-      for (let i = 0; i < 3; i++) {
-        const m = draw(data, base, it, withMin({ domain: "desecrated", side: dSide }), r);
-        if (m) opts.push(m);
-      }
-      return opts;
-    };
-    // Pick like a player: the option that meets a target's tier (best tier first), else one of a
-    // wanted family, else the first. Abyssal Echoes rerolls when nothing meets a target.
-    const tierOk = (m: ModDef) =>
-      target.mods.some((t) => t.family === `${m.domain}|${m.side}|${m.type}` && (data.tierOf(m, base) ?? 99) <= t.maxTier);
-    const best = (o: ModDef[]) =>
-      o.filter(tierOk).sort((a, b) => (data.tierOf(a, base) ?? 99) - (data.tierOf(b, base) ?? 99))[0];
-    let options = offer();
-    if (!best(options) && step.omens.includes(RULES.omens.abyssalEchoes)) options = offer();
-    const chosen = best(options) ?? options.find((m) => wantedFamilies.has(`${m.domain}|${m.side}|${m.type}`)) ?? options[0];
+    const chosen = revealPick(data, base, it, dSide, step.omens.includes(RULES.omens.abyssalEchoes), target, r, withMin);
     return chosen ? { ...it, explicits: [...it.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : it;
+  }
+  if (key === "fracture") {
+    // Fracturing Orb: one random revealed, non-desecrated mod becomes Fractured (permanent).
+    if (!canFracture(item)) return null;
+    const cands = item.explicits.filter((m) => !m.unrevealed && !m.desecrated && !m.fractured);
+    if (!cands.length) return null;
+    const pick = cands[Math.floor(r() * cands.length)]!;
+    return { ...item, fracturedItem: true, explicits: item.explicits.map((m) => (m === pick ? { ...m, fractured: true } : m)) };
   }
   if (isFlux(key)) {
     if (!canFlux(data, item, key)) return null;
@@ -225,7 +242,15 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     }
     return it;
   }
-  if (key === "reveal") return item; // handled together with the bone
+  if (key === "reveal") {
+    // After a bone the reveal is done with it. A desecrated mod that came unrevealed on the item (not a
+    // Forgemark/Bloodmark, those reveal at the Reforging Bench) is revealed the same way: three options.
+    const hidden = item.explicits.find((m) => m.unrevealed && m.desecrated && !m.tags.some((t) => t.startsWith("forgemark") || t === "bloodmark"));
+    if (!hidden || !hidden.side) return item;
+    const rest = { ...item, explicits: item.explicits.filter((m) => m !== hidden) };
+    const chosen = revealPick(data, base, rest, hidden.side as "prefix" | "suffix", step.omens.includes(RULES.omens.abyssalEchoes), target, r, (a) => a);
+    return chosen ? { ...rest, explicits: [...rest.explicits, toItemMod(data, base, chosen, { desecrated: true })] } : item;
+  }
   return null;
 }
 

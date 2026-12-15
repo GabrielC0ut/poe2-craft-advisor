@@ -74,8 +74,15 @@ describe("improve: value model", () => {
     expect(familyWeight(top("LocalIncreasedAttackSpeed", "Bow"), none, "Bow")).toBe(1);
     // Jewellery: life, resistances, spirit on amulets.
     expect(familyWeight(top("IncreasedLife", "Ring"), none, "Ring")).toBe(1);
-    expect(familyWeight(top("AllResistances", "Amulet"), none, "Amulet")).toBe(1);
+    expect(familyWeight(top("AllResistances", "Amulet"), none, "Amulet")).toBeGreaterThanOrEqual(0.8);
     expect(familyWeight(top("BaseSpirit", "Amulet"), none, "Amulet")).toBe(1);
+    // Guide-sourced (modValue.ts): boots need movement speed; gloves trade resistances for damage;
+    // ES helmets with crit sell; regen / stun threshold / ailment duration are filler on armour.
+    expect(familyWeight(top("MovementVelocity", "Boots"), none, "Boots")).toBe(1);
+    expect(familyWeight(top("CriticalStrikeChance", "Helmet"), none, "Helmet")).toBe(1);
+    expect(familyWeight(top("FireResistance", "Gloves"), none, "Gloves")).toBeLessThan(familyWeight(top("LightningDamage", "Gloves"), none, "Gloves"));
+    expect(familyWeight(top("ChaosResistance", "Boots"), none, "Boots")).toBeGreaterThan(familyWeight(top("ColdResistance", "Boots"), none, "Boots"));
+    for (const ty of ["LifeRegeneration", "StunThreshold"]) expect(familyWeight(top(ty, "Body Armour"), none, "Body Armour"), ty).toBeLessThan(0.3);
     // Filler stays filler.
     expect(familyWeight(top("LifeGainedFromEnemyDeath", "Bow"), none, "Bow")).toBeLessThan(0.3);
     expect(familyWeight(top("LocalLightRadiusAndAccuracy", "Bow"), none, "Bow")).toBeLessThan(0.3);
@@ -103,6 +110,15 @@ describe("improve mode (no goal)", () => {
     if (fm) expect(fm.replaces.join(" ")).not.toMatch(/Lightning/);
   });
 
+  it("boots without movement speed: flagged, and options that add it come first", () => {
+    const noMs = parseItemText(Boots.replace(/\{ Prefix Modifier "Fleet"[^\n]*\n[^\n]*\n/, ""), data);
+    const rep = improveItem(data, noMs, null, 120, { top: 99 });
+    expect(rep.missingKey).toBe("Movement Speed");
+    expect(rep.verdict).not.toBe("good");
+    expect(rep.options.some((o) => o.outcomes.some((x) => /Movement Speed/.test(x.label)))).toBe(true);
+    expect(improveItem(data, parseItemText(Boots, data), null, 20).missingKey).toBeNull();
+  });
+
   it("rerolls and annulments can make the item worse", () => {
     const rep = improveItem(data, parseItemText(Boots, data), null, 120, { top: 99 });
     const rerolls = rep.options.filter((o) => ["chaos", "chaos_erasure", "annul_exalt"].includes(o.kind));
@@ -117,7 +133,9 @@ describe("improve mode (no goal)", () => {
   it("offers Omen of Light + Exalt only for a weak desecrated mod", () => {
     const boots = parseItemText(Boots, data);
     const plain = improveItem(data, boots, null, 40, { top: 99 });
-    expect(plain.options.some((o) => o.kind === "light_exalt")).toBe(false);
+    // "Reduced ignite duration on you" is filler (guide S1 19:42): Omen of Light removes just that one.
+    const lightPlain = plain.options.find((o) => o.kind === "light_exalt");
+    if (lightPlain) expect(lightPlain.replaces.join(" ")).toMatch(/Ignite/);
     // Mark the weak Strength suffix as the desecrated one (and drop the other desecrated mod).
     const item = {
       ...boots,

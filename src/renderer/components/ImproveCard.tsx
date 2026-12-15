@@ -15,6 +15,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   if (rep.verdict === "not_craftable") return <p className="notice small">{t("imp.notCraftable")}</p>;
   return (
     <div className="improve">
+      {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}
       {rep.verdict === "good" && <p className="notice small">{t("imp.good")}</p>}
       {rep.verdict !== "good" && rep.checkPrice && <p className="notice small">{t("imp.checkPrice").replace("{n}", String(rep.strong))}</p>}
       {bad.length > 0 && (

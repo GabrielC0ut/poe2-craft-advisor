@@ -23,6 +23,7 @@ import { applyStep, rng } from "./simulate";
 import { costOfSteps, type PriceSnapshot } from "./prices";
 import { RULES, bloodvialsFor, boneVariants, canBloodmark, canForgemark, forgemarkStep, orbVariants, sideOmen, type ForgemarkTier } from "./rules";
 import { displayModText } from "./text";
+import { KEY_MODS, sourcedValue } from "./modValue";
 
 export interface ModRating {
   mod: ItemMod;
@@ -74,6 +75,8 @@ export interface ImproveReport {
   verdict: "good" | "craft" | "none" | "not_craftable";
   /** Already worth a price check before crafting (3+ strong mods): risky options can lose value. */
   checkPrice: boolean;
+  /** A mod this class needs to sell (Boots: Movement Speed) is missing: label, else null. */
+  missingKey: string | null;
   options: ImproveOption[];
 }
 
@@ -85,6 +88,8 @@ const BAD_MOD = 0.4;
 const OPEN_SLOT = 0.2;
 /** Extra cost of a weak Fractured mod: it can never be removed or rerolled. */
 const FRACTURED_JUNK = 0.15;
+/** Bonus for having the class's key mod (Boots: Movement Speed): without it the item barely sells. */
+const KEY_BONUS = 1;
 
 // ---- Value model -------------------------------------------------------------------------
 
@@ -192,8 +197,10 @@ function classWeight(def: ModDef, itemClass: string): number {
  * class, only the class-independent rules apply.
  */
 export function familyWeight(def: ModDef, valued: Set<string>, itemClass = ""): number {
-  if (valued.has(ladderKey(def))) return 1;
-  const w = classWeight(def, itemClass);
+  // Guide-sourced values per item class first (modValue.ts), then the class-group heuristics.
+  let w = (itemClass ? sourcedValue(itemClass, def.type) : null) ?? classWeight(def, itemClass);
+  // A family the app's recipes aim for on this class is wanted by someone: at least "good".
+  if (valued.has(ladderKey(def))) w = Math.max(w, 0.8);
   // Bloodforged mods are the league's chase mods (build-specific, so not all are 1).
   if (def.domain === "conquerors") return Math.max(GOOD_MOD, w);
   return w;
@@ -230,13 +237,21 @@ interface Scorer {
   def(def: ModDef): { score: number; weight: number };
   /** Score of a mod on an item. */
   mod(m: ItemMod): { score: number; weight: number };
-  /** Comparison score of a whole item: mods + open slots - Fractured junk. */
+  /** Comparison score of a whole item: mods + open slots - Fractured junk + key mod. */
   item(it: ItemState): number;
+  /** Label of the class's key mod when the item lacks it. */
+  missingKey(it: ItemState): string | null;
 }
 
 function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<string>): Scorer {
   const memo = new Map<string, { score: number; weight: number }>();
   const capacity = base.maxPrefixes + base.maxSuffixes;
+  const key = KEY_MODS[base.itemClass];
+  const hasKey = (it: ItemState) =>
+    it.explicits.some((m) => {
+      const d = m.modId ? data.modsById.get(m.modId) : undefined;
+      return !!d && !m.unrevealed && key!.type.test(d.type);
+    });
   const def = (d: ModDef) => {
     let r = memo.get(d.id);
     if (!r) {
@@ -253,8 +268,10 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
   return {
     def,
     mod,
+    missingKey: (it) => (key && !hasKey(it) ? key.label : null),
     item(it) {
       let s = OPEN_SLOT * Math.max(0, capacity - it.explicits.length);
+      if (key && hasKey(it)) s += KEY_BONUS;
       for (const m of it.explicits) {
         const r = mod(m).score;
         s += r;
@@ -292,7 +309,7 @@ interface Plan {
 export function improveItem(data: GameData, item: ItemState, prices: PriceSnapshot | null, runs = 200, { top = 5 } = {}): ImproveReport {
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
@@ -493,8 +510,9 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     .slice(0, top)
     .map(({ group: _group, ...o }): ImproveOption => o);
   const weak = ratings.filter((r) => r.bad).length;
-  const verdict = strong >= 4 && weak <= 1 ? "good" : ranked.length ? "craft" : "none";
-  return { ratings, score, strong, verdict, checkPrice: strong >= 3, options: verdict === "good" ? [] : ranked };
+  const missingKey = sc.missingKey(item);
+  const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, options: verdict === "good" ? [] : ranked };
 }
 
 /** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */

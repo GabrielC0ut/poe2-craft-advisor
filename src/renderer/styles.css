@@ -396,3 +396,10 @@ nav button { white-space: nowrap; flex: none; }
 .mod-tag.craft { background: #3a2f17; color: var(--gold); }
 .tiers th { padding: 3px 9px; font-size: 11px; font-weight: 600; color: var(--dim); text-align: left; }
 .tiers th.num { text-align: right; }
+/* Improve tab (no goal): weak mods and ranked fixes. */
+.improve { display: flex; flex-direction: column; gap: 8px; }
+.imp-bad { margin: 4px 0 0; padding-left: 18px; color: var(--dim); }
+.imp-option { background: var(--panel); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.imp-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.improve b.go { color: var(--go); } .improve b.stop { color: var(--bad); }
+.warn-text { color: #f0b35a; }

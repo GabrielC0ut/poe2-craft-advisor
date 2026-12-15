@@ -10,6 +10,7 @@ import { useI18n } from "../i18n/i18n";
 import { useLayout } from "../layoutStore";
 import { useGuide } from "../useGuide";
 import { GuideCard } from "./GuideCard";
+import { ImproveCard } from "./ImproveCard";
 
 /** In-game overlay: shown next to the cursor on Ctrl+D. Esc or clicking the game hides it. */
 export function Overlay() {
@@ -33,9 +34,13 @@ export function Overlay() {
   const close = () => void window.advisor?.hideOverlay?.();
   // Crafting guide and price check on separate tabs; each new item opens the useful one.
   const canPrice = !!item && item.rarity !== "Unique" && item.rarity !== "Normal";
-  const [tab, setTab] = useState<"craft" | "price">("craft");
-  useEffect(() => setTab(target || !canPrice ? "craft" : "price"), [text]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Items found on the ground (magic/rare, no goal): open "Improve" first.
+  const canImprove = canPrice && !item?.corrupted;
+  const [tab, setTab] = useState<"craft" | "price" | "improve">("craft");
+  useEffect(() => setTab(target ? "craft" : canImprove ? "improve" : canPrice ? "price" : "craft"), [text]); // eslint-disable-line react-hooks/exhaustive-deps
   const showPrice = canPrice && tab === "price";
+  const showImprove = canImprove && tab === "improve";
+  const showCraft = !showPrice && !showImprove;
   const mods = (side: "prefix" | "suffix") => item?.explicits.filter((m: ItemMod) => m.side === side) ?? [];
 
   if (stack) return <CurrencyToast name={stack.name} qty={stack.qty} />;
@@ -54,9 +59,14 @@ export function Overlay() {
       </div>
       {canPrice && (
         <div className="ov-tabs" role="tablist">
-          <button role="tab" aria-selected={!showPrice} className={!showPrice ? "on" : ""} onClick={() => setTab("craft")}>
+          <button role="tab" aria-selected={showCraft} className={showCraft ? "on" : ""} onClick={() => setTab("craft")}>
             {t("overlay.tabCraft")}
           </button>
+          {canImprove && (
+            <button role="tab" aria-selected={showImprove} className={showImprove ? "on" : ""} onClick={() => setTab("improve")}>
+              {t("overlay.tabImprove")}
+            </button>
+          )}
           <button role="tab" aria-selected={showPrice} className={showPrice ? "on" : ""} onClick={() => setTab("price")}>
             {t("pc.title")}
           </button>
@@ -65,7 +75,8 @@ export function Overlay() {
       <div className="ov-body">
         {!item && <p className="muted small">{t("overlay.empty")}</p>}
         {showPrice && item && <PriceCheck item={item} compact />}
-        {!showPrice && item && !target && (
+        {showImprove && item && <ImproveCard item={item} prices={prices} />}
+        {showCraft && item && !target && (
           <p className="notice small">
             {t("guide.noTarget")}{" "}
             <button className="linkish" onClick={() => void window.advisor?.openApp?.("build")}>
@@ -73,7 +84,7 @@ export function Overlay() {
             </button>
           </p>
         )}
-        {!showPrice && advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
+        {showCraft && advice && target && <GuideCard advice={advice} target={target} prices={prices} sell={sell} />}
         {!showPrice && item && (
           <div className="ov-mods">
             {(["prefix", "suffix"] as const).map((side) => (

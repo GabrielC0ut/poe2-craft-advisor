@@ -1,6 +1,7 @@
 import { saveSearch } from "../savedSearches";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatPrice, type ItemState } from "../../engine";
+import { sameStat, type ListingItem } from "../../engine/tradeQuery";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { savedLeague, usePrices } from "../priceStore";
@@ -20,6 +21,62 @@ interface Listing {
   instant: boolean;
   online: "online" | "afk" | "offline";
   itemLevel: number | null;
+  item?: ListingItem | null;
+}
+
+/** Hover preview of a listed item, compared line by line with the player's item. */
+function ListingTip({ it, mine, x, y }: { it: ListingItem; mine: ItemState; x: number; y: number }) {
+  const { t } = useI18n();
+  const myLines = mine.explicits.filter((m) => !m.unrevealed).flatMap((m) => m.lines);
+  const theirs = [...it.fractured, ...it.explicits, ...it.desecrated, ...it.crafted];
+  const onlyMine = myLines.filter((l) => !sameStat(l, theirs));
+  const W = Math.min(340, window.innerWidth - 16);
+  const left = Math.max(8, Math.min(x + 16, window.innerWidth - W - 8));
+  // Below the cursor when it fits, else above it; never off screen.
+  const ref = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState(0);
+  useLayoutEffect(() => setH(ref.current?.offsetHeight ?? 0));
+  const top = y + 12 + h <= window.innerHeight - 8 ? y + 12 : Math.max(8, y - 12 - h);
+  /** Just the numbers of my line ("20", "+52"), short enough to sit next to theirs. */
+  const nums = (l: string) => (l.replace(/\([^)]*\)/g, "").match(/[+-]?\d+(?:\.\d+)?/g) ?? []).join("–");
+  const mod = (l: string, kind: string, i: number) => {
+    const my = sameStat(l, myLines);
+    return (
+      <div key={`${kind}${i}`} className={`tip-mod ${kind}${my ? " have" : " extra"}`}>
+        {l}
+        {my && <span className="muted"> ({t("pc.tip.yours")} {nums(my) || "✓"})</span>}
+      </div>
+    );
+  };
+  return (
+    <div ref={ref} className="pc-tip" style={{ left, top, width: W, visibility: h ? "visible" : "hidden" }} role="tooltip">
+      <div className={`tip-head r-${it.rarity.toLowerCase()}`}>
+        {it.name && <div>{it.name}</div>}
+        <div>{it.typeLine}</div>
+      </div>
+      <div className="tip-sec muted small">
+        {it.ilvl !== null && <div>{t("pc.tip.ilvl")}: {it.ilvl}</div>}
+        {it.properties.map((p, i) => <div key={i}>{p}</div>)}
+      </div>
+      {[...it.enchants, ...it.runes, ...it.implicits].length > 0 && (
+        <div className="tip-sec">{[...it.enchants, ...it.runes, ...it.implicits].map((l, i) => <div key={i} className="tip-mod implicit">{l}</div>)}</div>
+      )}
+      <div className="tip-sec">
+        {it.fractured.map((l, i) => mod(l, "fractured", i))}
+        {it.explicits.map((l, i) => mod(l, "explicit", i))}
+        {it.desecrated.map((l, i) => mod(l, "desecrated", i))}
+        {it.crafted.map((l, i) => mod(l, "crafted", i))}
+      </div>
+      {it.corrupted && <div className="tip-sec stop">{t("pc.tip.corrupted")}</div>}
+      {onlyMine.length > 0 && (
+        <div className="tip-sec small">
+          <b>{t("pc.tip.onlyMine")}</b>
+          {onlyMine.map((l, i) => <div key={i} className="tip-mod mine">{l.replace(/\([^)]*\)/g, "")}</div>)}
+        </div>
+      )}
+      <div className="tip-legend muted small">{t("pc.tip.legend")}</div>
+    </div>
+  );
 }
 type Answer =
   | { ok: true; total: number; listings: Listing[]; median: number | null; url: string; unmatched: string[]; cached: boolean }
@@ -54,6 +111,7 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
   const [ilvl, setIlvl] = useState(false);
   const [busy, setBusy] = useState(false);
   const [ans, setAns] = useState<Answer | null>(null);
+  const [tip, setTip] = useState<{ i: number; x: number; y: number } | null>(null);
 
   const initial = useMemo<Row[]>(
     () =>
@@ -183,7 +241,13 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
           ) : (
             <ul className="pc-list">
               {ans.listings.slice(0, compact ? 8 : 20).map((l, i) => (
-                <li key={i}>
+                <li
+                  key={i}
+                  className={l.item ? "has-tip" : undefined}
+                  onMouseEnter={(e) => l.item && setTip({ i, x: e.clientX, y: e.clientY })}
+                  onMouseMove={(e) => l.item && setTip({ i, x: e.clientX, y: e.clientY })}
+                  onMouseLeave={() => setTip(null)}
+                >
                   <span className="pc-price">
                     <CurrencyIcon name={l.currency} prices={prices} size={20} />
                     <b>{l.amount}</b>
@@ -197,6 +261,8 @@ export function PriceCheck({ item, compact = false }: { item: ItemState; compact
               ))}
             </ul>
           )}
+          {tip && ans.listings[tip.i]?.item && <ListingTip it={ans.listings[tip.i]!.item!} mine={item} x={tip.x} y={tip.y} />}
+          {ans.listings.some((l) => l.item) && <p className="muted small">{t("pc.tip.hint")}</p>}
         </>
       )}
     </section>

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { GameData } from "../src/engine/data";
 import { buildPool } from "../src/engine/pool";
 import { advise } from "../src/engine/advisor";
+import { parseItemText } from "../src/engine";
 import { applyStep, rng } from "../src/engine/simulate";
 import { activeRecipes, recipeToTarget } from "../src/engine/recipes";
 import { boneVariants, itemNameOfStep } from "../src/engine/rules";
@@ -95,5 +96,30 @@ describe("Greatsword recipe and bone reveals", () => {
       const ladder = data.ladders(base).get(`${d.domain}|${d.side}|${d.type}`)!;
       expect(d.level >= 40 || ladder.every((m) => m.level < 40)).toBe(true);
     }
+  });
+});
+
+describe("magic sword with an open suffix", () => {
+  it("augments before regaling when a junk suffix still leaves room for the target", () => {
+    const text = `Item Class: Two Hand Swords
+Rarity: Magic
+Tyrannical Holy Longsword
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Tyrannical" (Tier: 2) — Damage, Physical, Attack }
+169(155-169)% increased Physical Damage
+`;
+    const item = parseItemText(text, data);
+    const { target } = recipeToTarget(data, activeRecipes().find((r) => r.id === "MT-phys-greatsword")!);
+    const prices = {
+      league: "Test", fetchedAt: new Date().toISOString(), exaltedPerDivine: 400, source: "test",
+      items: Object.fromEntries(
+        [["Orb of Augmentation", 0.0005], ["Regal Orb", 0.003], ["Orb of Annulment", 0.17], ["Orb of Transmutation", 0.0003], ["Exalted Orb", 0.0025]]
+          .map(([n, d]) => [n, { divine: d as number, image: null }]),
+      ),
+    };
+    const a = advise(data, item, { ...target!, baseId: item.baseId! }, prices);
+    expect(a.steps[0]?.key.startsWith("aug")).toBe(true);
   });
 });

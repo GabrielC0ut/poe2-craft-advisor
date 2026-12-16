@@ -27,6 +27,10 @@ import { KEY_MODS, sourcedValue } from "./modValue";
 
 export interface ModRating {
   mod: ItemMod;
+  /** Mod family (its type, e.g. "Strength"): what "I want this mod" keeps. Null when unknown. */
+  family: string | null;
+  /** The user wants this mod on the item for now: never weak or a removal target (its score is unchanged). */
+  kept: boolean;
   /** 0..1: weight x tier quality. */
   score: number;
   weight: number;
@@ -143,6 +147,8 @@ const OPEN_SLOT = 0.2;
 const FRACTURED_JUNK = 0.15;
 /** Bonus for having the class's key mod (Boots: Movement Speed): without it the item barely sells. */
 const KEY_BONUS = 1;
+/** Score lost when an option removes a mod the user keeps: enough to make that run "worse". */
+const KEPT_LOSS = 1;
 /** Bloodforged mod that only some builds want: neither weak nor good. */
 const BUILD_SPECIFIC = 0.5;
 /** What such a mod adds when comparing outcomes: most buyers don't want it, so little more than filler. */
@@ -344,12 +350,14 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
   };
 }
 
-function rate(sc: Scorer, m: ItemMod): ModRating {
-  if (!m.modId || m.unrevealed) return { mod: m, score: 0.5, weight: 0.5, bad: false, reason: null };
+function rate(sc: Scorer, m: ItemMod, data?: GameData, keep?: Set<string>): ModRating {
+  const family = (m.modId && data?.modsById.get(m.modId)?.type) || null;
+  const kept = !!family && !!keep?.has(family);
+  if (!m.modId || m.unrevealed) return { mod: m, family, kept, score: 0.5, weight: 0.5, bad: false, reason: null };
   const { score, weight } = sc.mod(m);
-  const bad = score < BAD_MOD;
+  const bad = score < BAD_MOD && !kept;
   const reason = !bad ? null : m.fractured ? "fractured" : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
-  return { mod: m, score, weight, bad, reason };
+  return { mod: m, family, kept, score, weight, bad, reason };
 }
 
 const label = (m: ItemMod) => m.lines.join(" · ") || m.name || "?";
@@ -368,7 +376,18 @@ interface Plan {
  * Rates the item's mods and simulates the options. `runs` per option (the overlay uses 200); `top` options
  * are returned (best per kind, ranked by expected gain per Divine).
  */
-export function improveItem(data: GameData, item: ItemState, prices: PriceSnapshot | null, runs = 200, { top = 5 } = {}): ImproveReport {
+/**
+ * `keep`: mod families (types, e.g. "Strength") the user wants to stay on the item. Not rated good, but
+ * never a weak mod to replace, and an option that removes one counts as making the item worse.
+ */
+export function improveItem(
+  data: GameData,
+  item: ItemState,
+  prices: PriceSnapshot | null,
+  runs = 200,
+  { top = 5, keep = [] as Iterable<string> } = {},
+): ImproveReport {
+  const keepSet = new Set(keep);
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
     // A white base has nothing to improve yet: it's a crafting start (the recipes), not a dead item.
@@ -378,7 +397,7 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
   const sc = makeScorer(data, base, ilvl, valued);
-  const ratings = item.explicits.map((m) => rate(sc, m));
+  const ratings = item.explicits.map((m) => rate(sc, m, data, keepSet));
   const score = ratings.reduce((s, r) => s + r.score, 0);
   const strong = ratings.filter((r) => r.score >= GOOD_MOD).length;
 
@@ -547,7 +566,15 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   }
 
   const before = new Set(item.explicits.map((m) => m.modId));
-  const baseCmp = sc.item(item);
+  // Mods the user keeps: a result that lost one is worse, whatever else it gained.
+  const keptHere = ratings.filter((r) => r.kept).map((r) => r.family!);
+  const typesOf = (it: ItemState) => new Set(it.explicits.map((m) => (m.modId ? data.modsById.get(m.modId)?.type : undefined)));
+  const cmp = (it: ItemState) => {
+    if (!keptHere.length) return sc.item(it);
+    const has = typesOf(it);
+    return sc.item(it) - KEPT_LOSS * keptHere.filter((f) => !has.has(f)).length;
+  };
+  const baseCmp = cmp(item);
   const options: Array<ImproveOption & { group: string }> = [];
   for (const p of plans) {
     let better = 0, worse = 0, good = 0, gain = 0, done = 0, tierSum = 0, tierN = 0;
@@ -562,7 +589,7 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
       }
       if (!it) break; // the simulator refuses this step on this item
       done++;
-      const d = sc.item(it) - baseCmp;
+      const d = cmp(it) - baseCmp;
       gain += d;
       if (d >= 0.2) better++;
       else if (d <= -0.1) worse++;

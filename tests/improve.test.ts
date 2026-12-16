@@ -378,3 +378,20 @@ describe("catalyst tip", () => {
     expect(q.mods!.length).toBeGreaterThan(0);
   });
 });
+
+describe("mods the user keeps", () => {
+  it("are not weak, not replaced, and options that remove them count as worse", () => {
+    const boots = parseItemText(Boots, data);
+    const str = improveItem(data, boots, null).ratings.find((r) => /Strength/.test(r.mod.lines.join(" ")))!;
+    expect(str.bad).toBe(true);
+    const rep = improveItem(data, boots, null, 200, { top: 40, keep: [str.family!] });
+    const kept = rep.ratings.find((r) => r.family === str.family)!;
+    expect(kept.kept).toBe(true);
+    expect(kept.bad).toBe(false);
+    expect(kept.score).toBe(str.score); // not upgraded to "good"
+    for (const o of rep.options) expect(o.replaces.join(" ")).not.toMatch(/Strength/);
+    // A random removal on the suffix side can now hit something the user wants.
+    const erase = rep.options.find((o) => o.kind === "chaos_erasure" && o.steps[0]!.omens.some((x) => /Dextral/.test(x)));
+    if (erase) expect(erase.pWorse).toBeGreaterThan(0);
+  });
+});

@@ -5,6 +5,7 @@ import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { Steps } from "./GuideCard";
+import { keptFamilies, setKept } from "../keepStore";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -22,8 +23,13 @@ const PRICED = 3;
 /** No goal needed: rates the item's mods and lists the best ways to fix its weak ones. */
 export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
-  const rep = useMemo(() => improveItem(gameData, item, prices), [item, prices]);
+  const cls = item.itemClass ?? "";
+  const [keep, setKeep] = useState<string[]>(() => keptFamilies(cls));
+  useEffect(() => setKeep(keptFamilies(cls)), [cls]);
+  const toggleKeep = (family: string, on: boolean) => setKeep(setKept(cls, family, on));
+  const rep = useMemo(() => improveItem(gameData, item, prices, 200, { keep }), [item, prices, keep]);
   const bad = rep.ratings.filter((r) => r.bad);
+  const kept = rep.ratings.filter((r) => r.kept);
   const [money, setMoney] = useState<Money | null>(null);
   useEffect(() => setMoney(null), [rep]);
   const canTrade = !!window.advisor?.priceCheck && !!item.baseName;
@@ -94,7 +100,27 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
             {bad.map((r, i) => (
               <li key={i}>
                 {r.mod.lines.join(" · ")} {r.mod.tier !== null && <span className="tier-badge">T{r.mod.tier}</span>}{" "}
-                <span className="muted">({t(`imp.reason.${r.reason ?? "low_tier"}` as StringKey)})</span>
+                <span className="muted">({t(`imp.reason.${r.reason ?? "low_tier"}` as StringKey)})</span>{" "}
+                {r.family && !r.mod.fractured && (
+                  <button className="link-btn" title={t("imp.keepHint")} onClick={() => toggleKeep(r.family!, true)}>
+                    {t("imp.keep")}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {kept.length > 0 && (
+        <div className="small">
+          <b>{t("imp.kept")}</b>
+          <ul className="imp-bad">
+            {kept.map((r, i) => (
+              <li key={i}>
+                🔒 {r.mod.lines.join(" · ")}{" "}
+                <button className="link-btn" onClick={() => toggleKeep(r.family!, false)}>
+                  {t("imp.unkeep")}
+                </button>
               </li>
             ))}
           </ul>

@@ -61,7 +61,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   const fmtDiv = (n: number) => (prices ? formatPrice(n, prices) : `${n.toFixed(2)} div`);
   const verdicts = rep.options.slice(0, PRICED).map((o, i) => (money && i in money.after ? worthOf(o, money.now, money.after[i] ?? null) : null));
   const anyWorth = verdicts.some((v) => v?.verdict === "worth");
-  if (rep.verdict === "not_craftable") return <p className="notice small">{t("imp.notCraftable")}</p>;
+  if (rep.verdict === "not_craftable") return <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>;
   return (
     <div className="improve">
       {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}
@@ -146,6 +146,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
             </div>
           )}
           {o.permanent && <div className="small warn-text">{t("imp.permanent")}</div>}
+          {o.kind.startsWith("bloodmark") && <div className="small muted">{t("imp.bloodBuild")}</div>}
           {money && i in money.after && (
             <div className="small" title={t("imp.money.hint")}>
               {t("imp.money.after")}: <b>{money.after[i] === null ? t("imp.money.noListings") : fmtDiv(money.after[i]!)}</b>

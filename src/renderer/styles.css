@@ -406,3 +406,20 @@ nav button { white-space: nowrap; flex: none; }
 .warn-text { color: #f0b35a; }
 .imp-money { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
 .imp-money button { align-self: flex-start; }
+.pc-list li.has-tip { cursor: help; }
+.pc-list li.has-tip:hover { background: var(--panel-2); }
+.pc-tip { position: fixed; z-index: 50; background: var(--bg); border: 1px solid var(--edge); border-radius: 6px; padding: 8px 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6); pointer-events: none; font-size: 13px; max-height: calc(100vh - 16px); overflow: hidden; }
+.pc-tip .tip-head { text-align: center; font-weight: 600; padding-bottom: 4px; border-bottom: 1px solid var(--edge); }
+.pc-tip .tip-head.r-rare { color: var(--rare); }
+.pc-tip .tip-head.r-magic { color: var(--magic); }
+.pc-tip .tip-head.r-unique { color: var(--unique); }
+.pc-tip .tip-sec { padding: 4px 0; border-bottom: 1px solid var(--panel-2); }
+.pc-tip .tip-sec:last-of-type { border-bottom: 0; }
+.pc-tip .tip-mod { color: var(--magic); }
+.pc-tip .tip-mod.extra { font-weight: 700; }
+.pc-tip .tip-mod.fractured { color: var(--fractured); }
+.pc-tip .tip-mod.desecrated { color: var(--desecrated); }
+.pc-tip .tip-mod.crafted { color: var(--crafted); }
+.pc-tip .tip-mod.implicit { color: var(--dim); }
+.pc-tip .tip-mod.mine { color: var(--ink); }
+.pc-tip .tip-legend { padding-top: 4px; }

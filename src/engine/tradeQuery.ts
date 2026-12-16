@@ -86,3 +86,57 @@ export function matchTradeStat(
   }
   return null;
 }
+
+/** A listed item as the trade site shows it (for the hover preview in the price check). */
+export interface ListingItem {
+  name: string;
+  typeLine: string;
+  rarity: string;
+  ilvl: number | null;
+  corrupted: boolean;
+  icon: string | null;
+  /** Properties as "Name: value" (Armour, Physical Damage, Quality...). */
+  properties: string[];
+  implicits: string[];
+  enchants: string[];
+  runes: string[];
+  fractured: string[];
+  explicits: string[];
+  desecrated: string[];
+  crafted: string[];
+}
+
+/** Raw trade "fetch" item -> ListingItem (markup like [Tag|Text] removed). */
+export function toListingItem(raw: Record<string, unknown> | undefined): ListingItem | null {
+  if (!raw) return null;
+  const mods = (k: string) => ((raw[k] as string[] | undefined) ?? []).flatMap((l) => displayModText(l).split("\n"));
+  const props = ((raw.properties as Array<{ name: string; values?: Array<[string, number]> }> | undefined) ?? []).map((p) => {
+    const name = displayModText(p.name);
+    const vals = (p.values ?? []).map((v) => v[0]);
+    if (!vals.length) return name;
+    // "{0}" placeholders: "Grants {0} Life", otherwise "Name: value".
+    return /\{\d\}/.test(name) ? name.replace(/\{(\d)\}/g, (_a, i: string) => vals[Number(i)] ?? "") : `${name}: ${vals.join(", ")}`;
+  });
+  return {
+    name: String(raw.name ?? ""),
+    typeLine: String(raw.typeLine ?? raw.baseType ?? ""),
+    rarity: String(raw.rarity ?? ""),
+    ilvl: typeof raw.ilvl === "number" ? raw.ilvl : null,
+    corrupted: raw.corrupted === true,
+    icon: typeof raw.icon === "string" ? raw.icon : null,
+    properties: props,
+    implicits: mods("implicitMods"),
+    enchants: mods("enchantMods"),
+    runes: mods("runeMods"),
+    fractured: mods("fracturedMods"),
+    explicits: mods("explicitMods"),
+    desecrated: mods("desecratedMods"),
+    crafted: mods("craftedMods"),
+  };
+}
+
+/** My line with the same stat as a listed line ("+52 to maximum Life" vs "+80 to maximum Life"), or null. */
+export function sameStat(line: string, mine: string[]): string | null {
+  const shape = tradeShape(line.replace(/\([^)]*\)/g, ""));
+  return mine.find((m) => tradeShape(m.replace(/\([^)]*\)/g, "")) === shape) ?? null;
+}

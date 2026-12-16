@@ -4,7 +4,7 @@
  * site's rate-limit headers (docs/PROFIT_FINDER.md §4). Prices are ASKING prices.
  */
 import type { PriceSnapshot } from "../engine/prices";
-import { buildStatIndex, matchTradeStat } from "../engine/tradeQuery";
+import { buildStatIndex, matchTradeStat, toListingItem, type ListingItem } from "../engine/tradeQuery";
 
 const UA = "OAuth poe2-craft-advisor/0.1 (contact: github.com/GabrielC0ut/poe2-craft-advisor)";
 const BASE = "https://www.pathofexile.com";
@@ -217,6 +217,8 @@ export interface Listing {
   instant: boolean;
   online: "online" | "afk" | "offline";
   itemLevel: number | null;
+  /** The listed item, for the hover preview. */
+  item: ListingItem | null;
 }
 
 export interface PriceCheckResult {
@@ -319,7 +321,7 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
     const fr = (await f.json()) as {
       result: Array<{
         listing?: { indexed: string; fee?: number; price?: { amount: number; currency: string }; account?: { online?: { status?: string } | null } };
-        item?: { ilvl?: number };
+        item?: Record<string, unknown> & { ilvl?: number };
       } | null>;
     };
     for (const r of fr.result) {
@@ -335,6 +337,7 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
         instant: r.listing!.fee != null,
         online: r.listing!.account?.online ? (r.listing!.account.online.status === "afk" ? "afk" : "online") : "offline",
         itemLevel: r.item?.ilvl ?? null,
+        item: toListingItem(r.item),
       });
     }
   }

@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { buildStatIndex, matchTradeStat } from "../src/engine/tradeQuery";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -32,5 +34,33 @@ describe("price check (QA fixes)", () => {
     const r2 = await p2;
     expect(r2.cached).toBe(false);
     vi.useRealTimers();
+  });
+});
+
+describe("trade stat matching (real trade stat texts)", () => {
+  const sample = JSON.parse(readFileSync("tests/fixtures/trade-stats-sample.json", "utf8")) as { entries: Array<{ id: string; text: string }> };
+  const index = buildStatIndex(sample.entries);
+  const id = (text: string) => sample.entries.find((e) => e.text === text)!.id;
+
+  it("item lines with '+' match trade stats written without it", () => {
+    expect(matchTradeStat(index, "+52(50-59) to maximum Life", 46)).toEqual({ id: id("# to maximum Life"), value: { min: 46 } });
+    expect(matchTradeStat(index, "+12(9-12) to Strength", 10)!.id).toBe(id("# to Strength"));
+    expect(matchTradeStat(index, "+30% to Critical Damage Bonus", 27)!.id).toBe(id("#% to Critical Damage Bonus"));
+    expect(matchTradeStat(index, "+7 to Level of all Projectile Skills", 6)!.id).toBe(id("# to Level of all Projectile Skills"));
+    // Stats the site does write with "+" still match.
+    expect(matchTradeStat(index, "+20% Monster Elemental Resistances", 20)!.id).toBe(id("+#% Monster Elemental Resistances"));
+  });
+
+  it("'reduced' lines flip to the site's 'increased' stat with a negative bound", () => {
+    expect(matchTradeStat(index, "41% reduced Duration of Bleeding on You", 36)).toEqual({ id: id("#% increased Duration of Bleeding on You"), value: { max: -36 } });
+    // ...unless the site has the "reduced" stat itself.
+    expect(matchTradeStat(index, "37% reduced Ignite Duration on you", 33)).toEqual({ id: id("#% reduced Ignite Duration on you"), value: { min: 33 } });
+  });
+
+  it("plural lines match the site's singular wording; radius-jewel stats don't steal plain ones", () => {
+    expect(matchTradeStat(index, "Loads 2 additional bolts", 1)!.id).toBe(id("Loads an additional bolt"));
+    expect(matchTradeStat(index, "+100 to maximum Life", 100)!.id).not.toBe(id("Small Passive Skills in Radius also grant # to maximum Life"));
+    expect(matchTradeStat(index, "Adds 54(37-55) to 94(63-94) Physical Damage", 48)!.id).toBe(id("Adds # to # Physical Damage"));
+    expect(matchTradeStat(index, "Something the site doesn't have", 1)).toBeNull();
   });
 });

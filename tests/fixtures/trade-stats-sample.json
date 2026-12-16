@@ -1,0 +1,53 @@
+{
+ "source": "https://www.pathofexile.com/api/trade2/data/stats (explicit group, sample, 2026-12-16)",
+ "entries": [
+  {
+   "id": "explicit.stat_3299347043",
+   "text": "# to maximum Life"
+  },
+  {
+   "id": "explicit.stat_4080418644",
+   "text": "# to Strength"
+  },
+  {
+   "id": "explicit.stat_803737631",
+   "text": "# to Accuracy Rating"
+  },
+  {
+   "id": "explicit.stat_2250533757",
+   "text": "#% increased Movement Speed"
+  },
+  {
+   "id": "explicit.stat_1940865751",
+   "text": "Adds # to # Physical Damage"
+  },
+  {
+   "id": "explicit.stat_2694482655",
+   "text": "#% to Critical Damage Bonus"
+  },
+  {
+   "id": "explicit.stat_986397080",
+   "text": "#% reduced Ignite Duration on you"
+  },
+  {
+   "id": "explicit.stat_1692879867",
+   "text": "#% increased Duration of Bleeding on You"
+  },
+  {
+   "id": "explicit.stat_1967051901",
+   "text": "Loads an additional bolt"
+  },
+  {
+   "id": "explicit.stat_1316656343",
+   "text": "Small Passive Skills in Radius also grant # to maximum Life"
+  },
+  {
+   "id": "explicit.stat_1202301673",
+   "text": "# to Level of all Projectile Skills"
+  },
+  {
+   "id": "explicit.stat_1054098949",
+   "text": "+#% Monster Elemental Resistances"
+  }
+ ]
+}

@@ -411,3 +411,14 @@ Unidentified
     expect(rep.options).toEqual([]);
   });
 });
+
+describe("advanced copy with names that don't match the values", () => {
+  it("resolves by stat text and rolled value, like a plain copy", () => {
+    const adv = parseItemText(Boots, data);
+    const plain = parseItemText(Boots.split("\n").filter((l) => !l.startsWith("{")).map((l) => l.replace(/\(\d+-\d+\)/g, "")).join("\n"), data);
+    const ids = (it: typeof adv) => it.explicits.filter((m) => !m.desecrated).map((m) => m.modId).sort();
+    expect(ids(adv).filter((x) => !/Abyss/.test(x ?? ""))).toEqual(ids(plain).filter((x) => !/Abyss/.test(x ?? "")));
+    const armour = adv.explicits.find((m) => /to Armour/.test(m.lines[0] ?? ""))!;
+    expect(data.modsById.get(armour.modId!)!.text).not.toMatch(/increased/);
+  });
+});

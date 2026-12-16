@@ -190,6 +190,18 @@ export function resolveAgainstData(item: ItemState, data: GameData): void {
       const sameDomain = candidates.filter((c) => c.domain === domainPref);
       if (sameDomain.length) candidates = sameDomain;
     }
+    // One affix name can cover several stats ("Reinforced": flat Armour or % Armour): the text decides.
+    if (candidates.length && em.lines.length) {
+      const shape = em.lines.map(statShape).join(" | ");
+      const sameText = candidates.filter((c) => displayModText(c.text).split("\n").map(statShape).join(" | ") === shape);
+      if (sameText.length) candidates = sameText;
+      else {
+        const byText: ItemMod = { ...em, modId: null, tier: null };
+        matchByText(byText, base, data);
+        const alt = byText.modId ? data.modsById.get(byText.modId) : undefined;
+        if (alt) candidates = [alt];
+      }
+    }
     if (candidates.length > 1 && em.values.length) {
       // Pick the candidate whose stat ranges contain the rolled values.
       const fits = candidates.filter((c) => valuesFit(c.stats, em.values));
@@ -199,7 +211,16 @@ export function resolveAgainstData(item: ItemState, data: GameData): void {
       const byTier = candidates.filter((c) => data.tierOf(c, base) === em.tier);
       if (byTier.length) candidates = byTier;
     }
-    const pick = candidates[0];
+    let pick = candidates[0];
+    // The affix name points at a tier whose range doesn't hold the rolled value (renamed or shifted
+    // tiers between the game and the data): trust the stat text and value for the mod. The tier shown
+    // stays the game's header.
+    if (pick && em.values.length && !valuesFit(pick.stats, em.values)) {
+      const byText: ItemMod = { ...em, modId: null, tier: null };
+      matchByText(byText, base, data);
+      const alt = byText.modId ? data.modsById.get(byText.modId) : undefined;
+      if (alt && valuesFit(alt.stats, em.values)) pick = alt;
+    }
     if (pick) {
       em.modId = pick.id;
       em.side = pick.side;

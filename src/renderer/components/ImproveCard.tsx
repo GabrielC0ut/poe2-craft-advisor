@@ -5,6 +5,7 @@ import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { Steps } from "./GuideCard";
+import { keptFamilies, setKept } from "../keepStore";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -22,8 +23,13 @@ const PRICED = 3;
 /** No goal needed: rates the item's mods and lists the best ways to fix its weak ones. */
 export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSnapshot | null }) {
   const { t } = useI18n();
-  const rep = useMemo(() => improveItem(gameData, item, prices), [item, prices]);
+  const cls = item.itemClass ?? "";
+  const [keep, setKeep] = useState<string[]>(() => keptFamilies(cls));
+  useEffect(() => setKeep(keptFamilies(cls)), [cls]);
+  const toggleKeep = (family: string, on: boolean) => setKeep(setKept(cls, family, on));
+  const rep = useMemo(() => improveItem(gameData, item, prices, 200, { keep }), [item, prices, keep]);
   const bad = rep.ratings.filter((r) => r.bad);
+  const kept = rep.ratings.filter((r) => r.kept);
   const [money, setMoney] = useState<Money | null>(null);
   useEffect(() => setMoney(null), [rep]);
   const canTrade = !!window.advisor?.priceCheck && !!item.baseName;
@@ -61,9 +67,24 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   const fmtDiv = (n: number) => (prices ? formatPrice(n, prices) : `${n.toFixed(2)} div`);
   const verdicts = rep.options.slice(0, PRICED).map((o, i) => (money && i in money.after ? worthOf(o, money.now, money.after[i] ?? null) : null));
   const anyWorth = verdicts.some((v) => v?.verdict === "worth");
-  if (rep.verdict === "not_craftable") return <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>;
+  const qualityTip = rep.quality && (
+    <p className="notice small">
+      {t(rep.quality.boosts === "physical_damage" ? "imp.quality.weapon" : rep.quality.boosts === "defences" ? "imp.quality.armour" : "imp.quality.catalyst")
+        .replace("{now}", String(rep.quality.now))
+        .replace("{item}", rep.quality.item)
+        .replace("{mods}", (rep.quality.mods ?? []).join(" · "))}
+    </p>
+  );
+  if (rep.verdict === "not_craftable")
+    return (
+      <>
+        <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>
+        {qualityTip}
+      </>
+    );
   return (
     <div className="improve">
+      {qualityTip}
       {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}
       {rep.notes.map((n) => (
         <p key={n} className={`notice small${n === "fractured_bad" ? " bad" : ""}`}>
@@ -79,7 +100,27 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
             {bad.map((r, i) => (
               <li key={i}>
                 {r.mod.lines.join(" · ")} {r.mod.tier !== null && <span className="tier-badge">T{r.mod.tier}</span>}{" "}
-                <span className="muted">({t(`imp.reason.${r.reason ?? "low_tier"}` as StringKey)})</span>
+                <span className="muted">({t(`imp.reason.${r.reason ?? "low_tier"}` as StringKey)})</span>{" "}
+                {r.family && !r.mod.fractured && (
+                  <button className="link-btn" title={t("imp.keepHint")} onClick={() => toggleKeep(r.family!, true)}>
+                    {t("imp.keep")}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {kept.length > 0 && (
+        <div className="small">
+          <b>{t("imp.kept")}</b>
+          <ul className="imp-bad">
+            {kept.map((r, i) => (
+              <li key={i}>
+                🔒 {r.mod.lines.join(" · ")}{" "}
+                <button className="link-btn" onClick={() => toggleKeep(r.family!, false)}>
+                  {t("imp.unkeep")}
+                </button>
               </li>
             ))}
           </ul>
@@ -125,9 +166,11 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
                 {t("imp.worse")} <b className="stop">{pct(o.pWorse)}</b>
               </span>
             )}
-            <span title={t("imp.goodModHint")}>
-              {t("imp.goodMod")} <b>{pct(o.pGood)}</b>
-            </span>
+            {o.kind !== "fracture" && (
+              <span title={t("imp.goodModHint")}>
+                {t("imp.goodMod")} <b>{pct(o.pGood)}</b>
+              </span>
+            )}
             {o.expTier !== null && (
               <span className="muted" title={t("imp.expTierHint")}>
                 ~T{o.expTier.toFixed(1)}

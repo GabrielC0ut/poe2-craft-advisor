@@ -423,3 +423,5 @@ nav button { white-space: nowrap; flex: none; }
 .pc-tip .tip-mod.implicit { color: var(--dim); }
 .pc-tip .tip-mod.mine { color: var(--ink); }
 .pc-tip .tip-legend { padding-top: 4px; }
+.link-btn { background: transparent; border: 1px solid var(--edge); border-radius: 999px; color: var(--gold); font-size: 11px; padding: 0 7px; cursor: pointer; }
+.link-btn:hover { border-color: var(--gold); }

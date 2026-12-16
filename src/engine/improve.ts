@@ -27,6 +27,10 @@ import { KEY_MODS, sourcedValue } from "./modValue";
 
 export interface ModRating {
   mod: ItemMod;
+  /** Mod family (its type, e.g. "Strength"): what "I want this mod" keeps. Null when unknown. */
+  family: string | null;
+  /** The user wants this mod on the item for now: never weak or a removal target (its score is unchanged). */
+  kept: boolean;
   /** 0..1: weight x tier quality. */
   score: number;
   weight: number;
@@ -39,7 +43,7 @@ export type ImproveKind =
   | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "bloodmark" | "bloodmark_forgemark"
   | "exalt" | "exalt_two" | "bone" | "regal" | "aug" | "essence"
   | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence"
-  | "reveal" | "fracture";
+  | "reveal" | "fracture" | "annul_aug";
 
 export interface ImproveOption {
   /** i18n key under "imp.kind.*". */
@@ -75,6 +79,40 @@ export interface ValueStat {
   min: number | null;
 }
 
+/** Raise quality to 20%: more physical damage (weapons) or defences (armour) shown to buyers. */
+export interface QualityTip {
+  /** Currency name (Blacksmith's Whetstone or Armourer's Scrap). */
+  item: string;
+  now: number;
+  /** What the quality raises. */
+  boosts: "physical_damage" | "defences" | "mods";
+  /** For a catalyst: the mods whose values it raises. */
+  mods?: string[];
+}
+
+/**
+ * Quality currency per item class (poe2db): Whetstone on martial weapons, Scrap on armour; on rings and
+ * amulets the Catalyst whose type matches most of the item's good mods (its quality raises their values).
+ */
+export function qualityTip(item: ItemState, good: Array<{ def: ModDef; label: string; score: number }> = []): QualityTip | null {
+  const q = item.quality ?? 0;
+  if (q >= 20 || item.corrupted || item.mirrored || item.sanctified) return null;
+  const cls = item.itemClass ?? "";
+  if (ATTACK.has(cls) && cls !== "TrapTool") return { item: "Blacksmith's Whetstone", now: q, boosts: "physical_damage" };
+  if (ARMOUR.has(cls)) return { item: "Armourer's Scrap", now: q, boosts: "defences" };
+  if (RULES.catalysts.ordinaryClasses.includes(cls) && good.length) {
+    // The catalyst whose matching mods are worth the most here (sum of their scores).
+    let best: { name: string; mods: string[]; value: number } | null = null;
+    for (const [name, tags] of Object.entries(RULES.catalysts.tags)) {
+      const hit = good.filter((g) => g.def.tags.some((t) => tags.includes(t)));
+      const value = hit.reduce((s, g) => s + g.score, 0);
+      if (hit.length && (!best || value > best.value + 1e-9)) best = { name, mods: hit.map((g) => g.label), value };
+    }
+    if (best) return { item: `${best.name} Catalyst`, now: q, boosts: "mods", mods: best.mods };
+  }
+  return null;
+}
+
 export interface ImproveReport {
   ratings: ModRating[];
   score: number;
@@ -94,6 +132,8 @@ export interface ImproveReport {
    * blocks Forgemarks/Bloodmarks), "unrevealed" (reveal the desecrated mod first).
    */
   notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base">;
+  /** Quality below 20% on a martial weapon or armour: the currency that raises it, else null. */
+  quality: QualityTip | null;
   options: ImproveOption[];
 }
 
@@ -107,6 +147,8 @@ const OPEN_SLOT = 0.2;
 const FRACTURED_JUNK = 0.15;
 /** Bonus for having the class's key mod (Boots: Movement Speed): without it the item barely sells. */
 const KEY_BONUS = 1;
+/** Score lost when an option removes a mod the user keeps: enough to make that run "worse". */
+const KEPT_LOSS = 1;
 /** Bloodforged mod that only some builds want: neither weak nor good. */
 const BUILD_SPECIFIC = 0.5;
 /** What such a mod adds when comparing outcomes: most buyers don't want it, so little more than filler. */
@@ -308,12 +350,14 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
   };
 }
 
-function rate(sc: Scorer, m: ItemMod): ModRating {
-  if (!m.modId || m.unrevealed) return { mod: m, score: 0.5, weight: 0.5, bad: false, reason: null };
+function rate(sc: Scorer, m: ItemMod, data?: GameData, keep?: Set<string>): ModRating {
+  const family = (m.modId && data?.modsById.get(m.modId)?.type) || null;
+  const kept = !!family && !!keep?.has(family);
+  if (!m.modId || m.unrevealed) return { mod: m, family, kept, score: 0.5, weight: 0.5, bad: false, reason: null };
   const { score, weight } = sc.mod(m);
-  const bad = score < BAD_MOD;
+  const bad = score < BAD_MOD && !kept;
   const reason = !bad ? null : m.fractured ? "fractured" : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
-  return { mod: m, score, weight, bad, reason };
+  return { mod: m, family, kept, score, weight, bad, reason };
 }
 
 const label = (m: ItemMod) => m.lines.join(" · ") || m.name || "?";
@@ -332,17 +376,28 @@ interface Plan {
  * Rates the item's mods and simulates the options. `runs` per option (the overlay uses 200); `top` options
  * are returned (best per kind, ranked by expected gain per Divine).
  */
-export function improveItem(data: GameData, item: ItemState, prices: PriceSnapshot | null, runs = 200, { top = 5 } = {}): ImproveReport {
+/**
+ * `keep`: mod families (types, e.g. "Strength") the user wants to stay on the item. Not rated good, but
+ * never a weak mod to replace, and an option that removes one counts as making the item worse.
+ */
+export function improveItem(
+  data: GameData,
+  item: ItemState,
+  prices: PriceSnapshot | null,
+  runs = 200,
+  { top = 5, keep = [] as Iterable<string> } = {},
+): ImproveReport {
+  const keepSet = new Set(keep);
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
     // A white base has nothing to improve yet: it's a crafting start (the recipes), not a dead item.
     const white = !!base && item.rarity === "Normal" && !item.corrupted && !item.mirrored && !item.sanctified;
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], quality: white ? qualityTip(item) : null, options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
   const sc = makeScorer(data, base, ilvl, valued);
-  const ratings = item.explicits.map((m) => rate(sc, m));
+  const ratings = item.explicits.map((m) => rate(sc, m, data, keepSet));
   const score = ratings.reduce((s, r) => s + r.score, 0);
   const strong = ratings.filter((r) => r.score >= GOOD_MOD).length;
 
@@ -374,11 +429,12 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     plans.push({ kind: "reveal", steps: [{ key: "reveal", omens: [RULES.omens.abyssalEchoes] }], replaces: [], permanent: false, group: "echoes" });
   }
   if (item.rarity === "Rare") {
-    // Fracturing Orb: locks one random revealed non-desecrated mod. Worth it when most of them are good.
+    // Fracturing Orb: locks one random revealed non-desecrated mod. Worth it only when most of them are good.
     if (canFracture(item) && !hidden) {
       const eligible = ratings.filter((r) => !r.mod.unrevealed && !r.mod.desecrated && !r.mod.fractured);
       const goodShare = eligible.filter((r) => r.score >= GOOD_MOD).length / Math.max(1, eligible.length);
-      if (goodShare >= 0.5) plans.push({ kind: "fracture", steps: [{ key: "fracture", omens: [] }], replaces: [], permanent: true });
+      // Strictly more good than weak: at 50/50 it's a coin flip between a crafting base and a bricked item.
+      if (goodShare > 0.5) plans.push({ kind: "fracture", steps: [{ key: "fracture", omens: [] }], replaces: [], permanent: true });
     }
     const wp = worst("prefix");
     const ws = worst("suffix");
@@ -411,6 +467,13 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     // Open slots: Exalt (side omen when both sides are open), Greater Exaltation (two mods), bones.
     const exalts = orbVariants("exalt").filter(usable);
     const hasDesecrated = item.explicits.some((m) => m.desecrated);
+    // Both sides open: a plain Exalt (no side omen) is the cheap slam; the ranking weighs it against the omen.
+    if (open("prefix") && open("suffix")) {
+      for (const v of exalts) {
+        plans.push({ kind: "exalt", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+        plans.push({ kind: "exalt_two", steps: [{ key: v.key, omens: [RULES.omens.greaterExaltation] }], replaces: [], permanent: false });
+      }
+    }
     for (const side of ["prefix", "suffix"] as Side[]) {
       if (!open(side)) continue;
       const omen = open(other(side)) ? [sideOmen("exalt", side)] : [];
@@ -484,13 +547,34 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
       for (const s of ["prefix", "suffix"] as Side[]) plans.push({ kind: "regal", steps: [{ key: v.key, omens: [sideOmen("regal", s)] }], replaces: [], permanent: false });
     }
     if (open("prefix") || open("suffix")) for (const v of orbVariants("aug").filter(usable)) plans.push({ kind: "aug", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+    // A weak mod next to a good one: Annul it (a side omen makes it certain), then Augment the freed slot.
+    // A plain Annul removes either mod at random; the ranking weighs its 50% risk against the omen's price.
+    if (ratings.some((r) => !r.bad)) {
+      const augs = orbVariants("aug").filter(usable);
+      for (const side of ["prefix", "suffix"] as Side[]) {
+        const w = worst(side);
+        if (!w) continue;
+        for (const v of augs) plans.push({ kind: "annul_aug", steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, { key: v.key, omens: [] }], replaces: [w], permanent: false });
+      }
+      if (ratings.some((r) => r.bad && removable(r.mod))) {
+        for (const v of augs) plans.push({ kind: "annul_aug", steps: [{ key: "annul", omens: [] }, { key: v.key, omens: [] }], replaces: [], permanent: false, group: "plain" });
+      }
+    }
     for (const c of bestCrafts(data, base, item, sc, false)) {
       plans.push({ kind: "essence", steps: [{ key: `item:${c.item}`, omens: [] }], replaces: [], permanent: false, group: ladderKey(c.mod) });
     }
   }
 
   const before = new Set(item.explicits.map((m) => m.modId));
-  const baseCmp = sc.item(item);
+  // Mods the user keeps: a result that lost one is worse, whatever else it gained.
+  const keptHere = ratings.filter((r) => r.kept).map((r) => r.family!);
+  const typesOf = (it: ItemState) => new Set(it.explicits.map((m) => (m.modId ? data.modsById.get(m.modId)?.type : undefined)));
+  const cmp = (it: ItemState) => {
+    if (!keptHere.length) return sc.item(it);
+    const has = typesOf(it);
+    return sc.item(it) - KEPT_LOSS * keptHere.filter((f) => !has.has(f)).length;
+  };
+  const baseCmp = cmp(item);
   const options: Array<ImproveOption & { group: string }> = [];
   for (const p of plans) {
     let better = 0, worse = 0, good = 0, gain = 0, done = 0, tierSum = 0, tierN = 0;
@@ -505,7 +589,7 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
       }
       if (!it) break; // the simulator refuses this step on this item
       done++;
-      const d = sc.item(it) - baseCmp;
+      const d = cmp(it) - baseCmp;
       gain += d;
       if (d >= 0.2) better++;
       else if (d <= -0.1) worse++;
@@ -558,7 +642,8 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   }
   // An unrevealed mod is revealed first (pinned on top, plain before Echoes), whatever the score says.
   const ranked = [...bestByKind.values()]
-    .filter((o) => o.kind === "reveal" || (o.meanGain > 0.02 && o.pBetter > 0))
+    // Never suggest a try that more often makes the item worse than better.
+    .filter((o) => o.kind === "reveal" || (o.meanGain > 0.02 && o.pBetter > 0 && o.pBetter >= o.pWorse))
     .sort((a, b) => (a.kind === "reveal" ? (a.group ? 1 : 0) : 2) - (b.kind === "reveal" ? (b.group ? 1 : 0) : 2) || value(b) - value(a))
     .slice(0, top)
     .map(({ group: _group, ...o }): ImproveOption => o);
@@ -571,8 +656,12 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   if (fr.length && item.rarity === "Rare") notes.push("no_marks");
   if (hidden) notes.push("unrevealed");
   const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
+  const goodDefs = ratings
+    .filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed)
+    .map((r) => ({ def: data.modsById.get(r.mod.modId!)!, score: r.score, label: displayModText(r.mod.lines[0] ?? r.mod.name ?? "").split("\n")[0]! }))
+    .filter((g) => g.def);
   const valueStats = ratings.filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed).flatMap((r) => valueStatsOf(data, r.mod));
-  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, options: verdict === "good" && !hidden ? [] : ranked };
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, quality: qualityTip(item, goodDefs), options: verdict === "good" && !hidden ? [] : ranked };
 }
 
 /** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */

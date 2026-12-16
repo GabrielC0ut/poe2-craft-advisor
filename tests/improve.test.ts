@@ -326,3 +326,72 @@ Item Level: 82
     expect(rep.notes).toEqual(["white_base"]);
   });
 });
+
+describe("option filters", () => {
+  it("never suggests a try that is more likely to make the item worse", () => {
+    for (const lvl of ["60", "80"]) {
+      const rep = improveItem(data, parseItemText(Boots.replace("Item Level: 60", `Item Level: ${lvl}`), data), null, 200, { top: 40 });
+      for (const o of rep.options) if (o.kind !== "reveal") expect(o.pBetter, o.kind).toBeGreaterThanOrEqual(o.pWorse);
+    }
+  });
+});
+
+describe("quality tip", () => {
+  it("suggests the right quality currency below 20%", () => {
+    const boots = parseItemText(Boots, data);
+    expect(improveItem(data, { ...boots, quality: 0 }, null).quality).toEqual({ item: "Armourer's Scrap", now: 0, boosts: "defences" });
+    expect(improveItem(data, { ...boots, quality: 20 }, null).quality).toBeNull();
+    expect(improveItem(data, { ...boots, quality: 5, corrupted: true }, null).quality).toBeNull();
+  });
+});
+
+describe("magic item with a weak mod", () => {
+  it("offers Annul (side omen removes the weak mod) then Augment", () => {
+    const base = data.findBase("Gold Ring")!;
+    const lad = [...data.ladders(base).values()];
+    const top = (type: string) => lad.find((l) => l[0]!.type === type && l[0]!.domain === "item")![0]!;
+    const explicits = ["IncreasedLife", "LightRadiusAndManaRegeneration"].map((ty) => {
+      const d = top(ty);
+      return { modId: d.id, side: d.side, name: d.name, tier: 1, tags: d.tags, lines: [d.text], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false };
+    });
+    const ring = { itemClass: base.itemClass, rarity: "Magic", name: "T", baseName: base.name, baseId: base.id, itemLevel: 82, quality: 0, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false, unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [] } as unknown as ItemState;
+    const opts = improveItem(data, ring, null, 200, { top: 40 }).options.filter((o) => o.kind === "annul_aug");
+    const sure = opts.find((o) => o.steps[0]!.omens.length);
+    expect(sure?.replaces).toHaveLength(1);
+    expect(sure!.pWorse).toBe(0);
+  });
+});
+
+describe("catalyst tip", () => {
+  it("picks the catalyst that matches the ring's good mods", () => {
+    const base = data.findBase("Gold Ring")!;
+    const lad = [...data.ladders(base).values()];
+    const top = (type: string) => lad.find((l) => l[0]!.type === type && l[0]!.domain === "item")![0]!;
+    const explicits = ["IncreasedLife", "FireResistance"].map((ty) => {
+      const d = top(ty);
+      return { modId: d.id, side: d.side, name: d.name, tier: 1, tags: d.tags, lines: [d.text], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false };
+    });
+    const ring = { itemClass: base.itemClass, rarity: "Rare", name: "T", baseName: base.name, baseId: base.id, itemLevel: 82, quality: 0, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false, unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [] } as unknown as ItemState;
+    const q = improveItem(data, ring, null).quality!;
+    expect(q.boosts).toBe("mods");
+    expect(q.item).toMatch(/Catalyst$/);
+    expect(q.mods!.length).toBeGreaterThan(0);
+  });
+});
+
+describe("mods the user keeps", () => {
+  it("are not weak, not replaced, and options that remove them count as worse", () => {
+    const boots = parseItemText(Boots, data);
+    const str = improveItem(data, boots, null).ratings.find((r) => /Strength/.test(r.mod.lines.join(" ")))!;
+    expect(str.bad).toBe(true);
+    const rep = improveItem(data, boots, null, 200, { top: 40, keep: [str.family!] });
+    const kept = rep.ratings.find((r) => r.family === str.family)!;
+    expect(kept.kept).toBe(true);
+    expect(kept.bad).toBe(false);
+    expect(kept.score).toBe(str.score); // not upgraded to "good"
+    for (const o of rep.options) expect(o.replaces.join(" ")).not.toMatch(/Strength/);
+    // A random removal on the suffix side can now hit something the user wants.
+    const erase = rep.options.find((o) => o.kind === "chaos_erasure" && o.steps[0]!.omens.some((x) => /Dextral/.test(x)));
+    if (erase) expect(erase.pWorse).toBeGreaterThan(0);
+  });
+});

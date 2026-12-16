@@ -429,13 +429,23 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     if (!item.explicits.some((m) => m.side === "prefix")) sidesOpen.push("prefix");
     if (!item.explicits.some((m) => m.side === "suffix")) sidesOpen.push("suffix");
     const wantOnOpen = wantedAll.filter((w) => sidesOpen.includes(w.side));
+    // A junk mod (a missed Augment or Regal) only has to be removed when the rare would run out of room
+    // on that side for the mods still missing; otherwise it just sits in a slot the target doesn't need,
+    // and the item can still be Regaled (a missed Augment is not a restart).
+    const junkMustGo = (side: Side) =>
+      item.explicits.filter((m) => m.side === side).length + 1 + missing[side].length > (side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+    const annulCost = activePrices ? costOfSteps([{ key: "annul", omens: [] }], activePrices).divine : null;
     if (item.explicits.length < 2 && wantOnOpen.length) {
       const c = bestAddVariant(data, base, item, AUG_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantOnOpen, []);
-      // A wrong augment fills the magic item: recovering costs an Annulment (bought base) or a fresh base.
+      const side = sidesOpen.length === 1 ? sidesOpen[0]! : null;
       if (c && activePrices) {
-        const bought = target.mods.some((m) => m.start);
-        const rec = costOfSteps(bought ? [{ key: "annul", omens: [] }] : [{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine;
-        if (rec !== null) c.missCost = rec;
+        if (side && !junkMustGo(side)) c.missCost = 0;
+        else {
+          // No room for junk: recovering costs an Annulment (bought base) or a fresh base.
+          const bought = target.mods.some((m) => m.start);
+          const rec = costOfSteps(bought ? [{ key: "annul", omens: [] }] : [{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine;
+          if (rec !== null) c.missCost = rec;
+        }
       }
       if (c) candidates.push(c);
     }
@@ -445,11 +455,8 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     // Side Coronation omens can no longer be obtained (0.3.0): plain Regal only.
     if (regalWanted.length) {
       const c = bestAddVariant(data, base, { ...item, rarity: "Rare" }, REGAL_VARIANTS, { domain: "item" }, regalWanted, []);
-      // A Regal that misses leaves a junk mod that will need removing later.
-      if (c && activePrices) {
-        const rec = costOfSteps([{ key: "annul", omens: [] }], activePrices).divine;
-        if (rec !== null) c.missCost = rec;
-      }
+      // A Regal that misses leaves a junk mod that needs removing later, unless both sides have room for it.
+      if (c && annulCost !== null) c.missCost = junkMustGo("prefix") || junkMustGo("suffix") ? annulCost : 0;
       if (c) candidates.push(c);
     }
     candidates.push(...fluxCandidates(data, base, item, missing, bad));

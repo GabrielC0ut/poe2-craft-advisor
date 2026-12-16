@@ -380,6 +380,8 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   if (!base || !targetBase) return empty("check", "unknown_base", blankCmp);
   if (base.itemClass !== targetBase.itemClass) return empty("check", "wrong_class", blankCmp, targetBase.itemClass);
 
+  // An unidentified magic/rare shows no mods: any advice would treat it as empty.
+  if (item.unidentified && item.rarity !== "Normal") return empty("check", "unidentified", blankCmp);
   if (target.mode === "putrefaction") return putrefactionGuide(data, base, item, target);
   const cmp = compareToTarget(data, base, item, target);
   if (cmp.allDone || (cmp.requiredDone && !hasOpenOptional(cmp))) return empty("done", "done", cmp);

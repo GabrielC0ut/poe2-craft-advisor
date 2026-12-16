@@ -78,7 +78,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   if (rep.verdict === "not_craftable")
     return (
       <>
-        <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>
+        <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : rep.notes.includes("unidentified") ? "imp.note.unidentified" : "imp.notCraftable")}</p>
         {qualityTip}
       </>
     );

@@ -525,3 +525,12 @@ describe("crafted hybrids and Astrid's rune", () => {
     expect(target!.runeLines).toContain("Allows an additional Crafted Modifier");
   });
 });
+
+describe("unidentified item in the Craft tab", () => {
+  it("says to identify it", () => {
+    const it = { ...item("Rare", []), unidentified: true };
+    const a = advise(data, it, target([topMod("prefix", "maximum Life")]));
+    expect(a.why).toBe("unidentified");
+    expect(a.steps).toEqual([]);
+  });
+});

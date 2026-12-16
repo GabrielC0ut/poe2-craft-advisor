@@ -131,7 +131,7 @@ export interface ImproveReport {
    * it), "fractured_bad" (weak Fractured mod: permanent, limits the item), "no_marks" (a Fractured mod
    * blocks Forgemarks/Bloodmarks), "unrevealed" (reveal the desecrated mod first).
    */
-  notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base">;
+  notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base" | "unidentified">;
   /** Quality below 20% on a martial weapon or armour: the currency that raises it, else null. */
   quality: QualityTip | null;
   options: ImproveOption[];
@@ -393,6 +393,9 @@ export function improveItem(
     // A white base has nothing to improve yet: it's a crafting start (the recipes), not a dead item.
     const white = !!base && item.rarity === "Normal" && !item.corrupted && !item.mirrored && !item.sanctified;
     return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], quality: white ? qualityTip(item) : null, options: [] };
+  }
+  if (item.unidentified) {
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: ["unidentified"], quality: null, options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);

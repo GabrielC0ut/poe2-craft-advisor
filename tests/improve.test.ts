@@ -395,3 +395,19 @@ describe("mods the user keeps", () => {
     if (erase) expect(erase.pWorse).toBeGreaterThan(0);
   });
 });
+
+describe("unidentified items", () => {
+  it("asks to identify first instead of treating the item as empty", () => {
+    const text = `Item Class: Boots
+Rarity: Rare
+Vaal Greaves
+--------
+Item Level: 82
+--------
+Unidentified
+`;
+    const rep = improveItem(data, parseItemText(text, data), null);
+    expect(rep.notes).toEqual(["unidentified"]);
+    expect(rep.options).toEqual([]);
+  });
+});

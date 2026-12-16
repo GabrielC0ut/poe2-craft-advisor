@@ -146,6 +146,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
             </div>
           )}
           {o.permanent && <div className="small warn-text">{t("imp.permanent")}</div>}
+          {o.kind.startsWith("bloodmark") && <div className="small muted">{t("imp.bloodBuild")}</div>}
           {money && i in money.after && (
             <div className="small" title={t("imp.money.hint")}>
               {t("imp.money.after")}: <b>{money.after[i] === null ? t("imp.money.noListings") : fmtDiv(money.after[i]!)}</b>

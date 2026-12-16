@@ -107,6 +107,10 @@ const OPEN_SLOT = 0.2;
 const FRACTURED_JUNK = 0.15;
 /** Bonus for having the class's key mod (Boots: Movement Speed): without it the item barely sells. */
 const KEY_BONUS = 1;
+/** Bloodforged mod that only some builds want: neither weak nor good. */
+const BUILD_SPECIFIC = 0.5;
+/** What such a mod adds when comparing outcomes: most buyers don't want it, so little more than filler. */
+const BUILD_SPECIFIC_GAIN = 0.25;
 /** A good Fractured mod makes the item a crafting base crafters pay for (Mobalytics pricing guide). */
 const FRACTURED_GOOD = 0.3;
 
@@ -220,8 +224,9 @@ export function familyWeight(def: ModDef, valued: Set<string>, itemClass = ""): 
   let w = (itemClass ? sourcedValue(itemClass, def.type) : null) ?? classWeight(def, itemClass);
   // A family the app's recipes aim for on this class is wanted by someone: at least "good".
   if (valued.has(ladderKey(def))) w = Math.max(w, 0.8);
-  // Bloodforged mods are the league's chase mods (build-specific, so not all are 1).
-  if (def.domain === "conquerors") return Math.max(GOOD_MOD, w);
+  // Bloodforged mods are build-specific ("Grants Skill: X", "Warcries inflict Blind"): a sure buyer only
+  // for gem levels or a family a recipe aims for; the rest count as neutral, not as good.
+  if (def.domain === "conquerors") return valued.has(ladderKey(def)) || /GemLevel|SkillLevel/.test(def.type) ? Math.max(GOOD_MOD, w) : BUILD_SPECIFIC;
   return w;
 }
 
@@ -292,7 +297,8 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
       let s = OPEN_SLOT * Math.max(0, capacity - it.explicits.length);
       if (key && hasKey(it)) s += KEY_BONUS;
       for (const m of it.explicits) {
-        const r = mod(m).score;
+        const d = m.modId && !m.unrevealed ? data.modsById.get(m.modId) : undefined;
+        const r = d?.domain === "conquerors" && def(d).score === BUILD_SPECIFIC ? BUILD_SPECIFIC_GAIN : mod(m).score;
         s += r;
         if (m.fractured && r < BAD_MOD) s -= FRACTURED_JUNK;
         if (m.fractured && r >= GOOD_MOD) s += FRACTURED_GOOD;

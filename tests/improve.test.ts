@@ -6,7 +6,7 @@ import { familyWeight, improveItem, itemGroup, valueStatsOf, worthOf, type Impro
 import { statShape } from "../src/engine/parser";
 import { itemNameOfStep } from "../src/engine/rules";
 import { applyStep, rng } from "../src/engine/simulate";
-import type { EngineData, ModDef } from "../src/engine/types";
+import type { EngineData, ItemState, ModDef } from "../src/engine/types";
 import { RareItem, RareWithImplicit, HighDamageRareItem, MagicItem } from "./fixtures/ee2-items";
 
 let data: GameData;
@@ -281,5 +281,34 @@ describe("improve mode (no goal)", () => {
       expect(o.successStats?.length).toBeGreaterThan(rep.valueStats.length - 1);
       expect(o.successStats!.some((s) => /Movement Speed/.test(s.line))).toBe(true);
     });
+  });
+});
+
+describe("Bloodforged mods", () => {
+  it("count as neutral unless they are gem levels", () => {
+    const amu = data.findBase("Gold Amulet")!;
+    const cq = data.modsForBase(amu).filter((m) => m.domain === "conquerors");
+    const blind = cq.find((m) => m.type === "BlindOnWarcry")!;
+    const gems = cq.find((m) => m.type === "GlobalIncreaseWarcrySkillGemLevel")!;
+    expect(familyWeight(blind, new Set(), "Amulet")).toBe(0.5);
+    expect(familyWeight(gems, new Set(), "Amulet")).toBeGreaterThanOrEqual(0.7);
+  });
+
+  it("a Bloodmark is only 'better' when the Bloodforged mod is a good one", () => {
+    // Rare ring: fire res and life, a Light Radius filler suffix to Bloodmark.
+    const base = data.findBase("Gold Ring")!;
+    const lad = [...data.ladders(base).values()];
+    const pick = (type: string) => lad.find((l) => l[0]!.type === type && l[0]!.domain === "item")![0]!;
+    const explicits = ["FireResistance", "IncreasedLife", "LightRadiusAndManaRegeneration"].map((ty) => {
+      const d = pick(ty);
+      return { modId: d.id, side: d.side, name: d.name, tier: 1, tags: d.tags, lines: [d.text], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false };
+    });
+    const ring = { itemClass: base.itemClass, rarity: "Rare", name: "T", baseName: base.name, baseId: base.id, itemLevel: 82, quality: 0, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false, unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [] } as unknown as ItemState;
+    const blood = improveItem(data, ring, null, 200, { top: 40 }).options.filter((o) => o.kind === "bloodmark");
+    expect(blood.length).toBeGreaterThan(0);
+    for (const o of blood) {
+      expect(o.pBetter).toBeLessThan(1);
+      expect(o.pBetter).toBeLessThanOrEqual(o.pGood + 1e-9);
+    }
   });
 });

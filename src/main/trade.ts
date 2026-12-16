@@ -4,7 +4,7 @@
  * site's rate-limit headers (docs/PROFIT_FINDER.md §4). Prices are ASKING prices.
  */
 import type { PriceSnapshot } from "../engine/prices";
-import { statShape } from "../engine/parser";
+import { buildStatIndex, matchTradeStat } from "../engine/tradeQuery";
 
 const UA = "OAuth poe2-craft-advisor/0.1 (contact: github.com/GabrielC0ut/poe2-craft-advisor)";
 const BASE = "https://www.pathofexile.com";
@@ -37,6 +37,13 @@ async function throttled(url: string, init: RequestInit = {}): Promise<Response>
   return res;
 }
 
+/** Readable trade errors: the site now asks for a signed-in account for some searches. */
+function httpError(what: string, status: number): string {
+  if (status === 429) return "rate-limited";
+  if (status === 401 || status === 403) return `${what}: HTTP ${status} — the trade site asked for a sign-in. Open the trade link in your browser (signed in) instead.`;
+  return `${what}: HTTP ${status}`;
+}
+
 /** Seconds until the next trade request may go out (for the UI). */
 export function tradeCooldown(): number {
   return Math.max(0, Math.ceil((nextAllowed - Date.now()) / 1000));
@@ -51,10 +58,9 @@ async function stats(): Promise<Map<string, string>> {
   const res = await throttled(`${BASE}/api/trade2/data/stats`);
   if (!res.ok) throw new Error(`stats: HTTP ${res.status}`);
   const d = (await res.json()) as { result: Array<{ id: string; entries: Array<{ id: string; text: string }> }> };
-  statIndex = new Map();
+  statIndex = buildStatIndex(d.result.find((g) => g.id === "explicit")?.entries ?? []);
   pseudoIndex = new Map();
   for (const group of d.result) {
-    if (group.id === "explicit") for (const e of group.entries) statIndex.set(statShape(e.text), e.id);
     if (group.id === "pseudo") for (const e of group.entries) pseudoIndex.set(e.text.toLowerCase(), e.id);
   }
   return statIndex;
@@ -131,13 +137,13 @@ export async function searchTrade(
   else if (chaos) rest.push(...filters.filter((f) => /chaos resistance/i.test(f.line)));
   filters = rest;
   for (const f of filters) {
-    const id = index.get(statShape(f.line));
-    if (!id) {
+    const min = f.min !== null && similar ? Math.floor(f.min * 0.95) : f.min; // filtersForItem already uses 90%
+    const m = matchTradeStat(index, f.line, min);
+    if (!m) {
       unmatched.push(f.line);
       continue;
     }
-    const min = f.min !== null && similar ? Math.floor(f.min * 0.95) : f.min; // filtersForItem already uses 90%
-    statFilters.push({ id, value: min !== null ? { min } : {}, disabled: false });
+    statFilters.push({ ...m, disabled: false });
   }
   // Similar: allow one missing mod when there are 3+ filters.
   const stats2 =
@@ -155,7 +161,7 @@ export async function searchTrade(
   };
   const lg = encodeURIComponent(league);
   const s = await throttled(`${BASE}/api/trade2/search/poe2/${lg}`, { method: "POST", body: JSON.stringify(query) });
-  if (!s.ok) throw new Error(`search: HTTP ${s.status}`);
+  if (!s.ok) throw new Error(httpError("search", s.status));
   const sr = (await s.json()) as { id: string; result: string[]; total: number };
   const url = `${BASE}/trade2/search/poe2/${lg}/${sr.id}`;
   const ids = sr.result.slice(0, 10);
@@ -256,15 +262,12 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
       eleLines.push(st);
       continue;
     }
-    const id = index.get(statShape(st.line));
-    if (!id) {
+    const m = matchTradeStat(index, st.line, st.min, st.max);
+    if (!m) {
       unmatched.push(st.line);
       continue;
     }
-    const value: { min?: number; max?: number } = {};
-    if (st.min !== null) value.min = st.min;
-    if (st.max !== null) value.max = st.max;
-    filters.push({ id, value, disabled: false });
+    filters.push({ ...m, disabled: false });
   }
   const eleId = ele ? findPseudo(["total", "elemental resistance"]) : null;
   const chaosId = chaos ? findPseudo(["total", "chaos resistance"]) : null;
@@ -272,8 +275,8 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
   // on its own. A selected resistance is never dropped silently.
   const addLines = (lines: PriceCheckStat[]) => {
     for (const st of lines) {
-      const id = index.get(statShape(st.line));
-      if (id) filters.push({ id, value: { min: st.min ?? undefined }, disabled: false });
+      const m = matchTradeStat(index, st.line, st.min);
+      if (m) filters.push({ ...m, disabled: false });
       else unmatched.push(st.line);
     }
   };
@@ -304,7 +307,7 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
   };
   const lg = encodeURIComponent(league);
   const s = await throttled(`${BASE}/api/trade2/search/poe2/${lg}`, { method: "POST", body: JSON.stringify(query) });
-  if (!s.ok) throw new Error(s.status === 429 ? "rate-limited" : `search: HTTP ${s.status}`);
+  if (!s.ok) throw new Error(httpError("search", s.status));
   const sr = (await s.json()) as { id: string; result: string[]; total: number };
   const url = `${BASE}/trade2/search/poe2/${lg}/${sr.id}`;
   const listings: Listing[] = [];
@@ -312,7 +315,7 @@ export async function priceCheck(league: string, req: PriceCheckRequest, prices:
   for (let i = 0; i < ids.length; i += 10) {
     const f = await throttled(`${BASE}/api/trade2/fetch/${ids.slice(i, i + 10).join(",")}?query=${sr.id}`);
     // A failed fetch must not look like an empty market (and must not be cached).
-    if (!f.ok) throw new Error(f.status === 429 ? "rate-limited" : `fetch: HTTP ${f.status}`);
+    if (!f.ok) throw new Error(httpError("fetch", f.status));
     const fr = (await f.json()) as {
       result: Array<{
         listing?: { indexed: string; fee?: number; price?: { amount: number; currency: string }; account?: { online?: { status?: string } | null } };

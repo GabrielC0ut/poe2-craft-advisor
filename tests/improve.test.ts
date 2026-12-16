@@ -2,7 +2,8 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { GameData } from "../src/engine/data";
 import { parseItemText } from "../src/engine/parser";
-import { familyWeight, improveItem, itemGroup, type ImproveOption } from "../src/engine/improve";
+import { familyWeight, improveItem, itemGroup, valueStatsOf, worthOf, type ImproveOption } from "../src/engine/improve";
+import { statShape } from "../src/engine/parser";
 import { itemNameOfStep } from "../src/engine/rules";
 import { applyStep, rng } from "../src/engine/simulate";
 import type { EngineData, ModDef } from "../src/engine/types";
@@ -245,5 +246,40 @@ describe("improve mode (no goal)", () => {
     expect(revealed.explicits.some((m) => m.unrevealed)).toBe(false);
     expect(revealed.explicits.filter((m) => m.desecrated && m.side === "suffix" && m.modId)).toHaveLength(1);
     expect(revealed.explicits).toHaveLength(hidden.explicits.length);
+  });
+
+  describe("money check (is it worth it?)", () => {
+    it("worthOf: profit = pBetter x gain - pWorse x value now - cost; null without prices", () => {
+      expect(worthOf({ pBetter: 0.5, pWorse: 0.1, cost: 0.2 }, 1, 3)!.ev).toBeCloseTo(0.5 * 2 - 0.1 * 1 - 0.2);
+      expect(worthOf({ pBetter: 0.5, pWorse: 0.1, cost: 0.2 }, 1, 3)!.verdict).toBe("worth");
+      expect(worthOf({ pBetter: 0.2, pWorse: 0.3, cost: 0.5 }, 2, 3)!.verdict).toBe("not_worth");
+      expect(worthOf({ pBetter: 0.5, pWorse: 0, cost: null }, 1, 3)).toBeNull();
+      expect(worthOf({ pBetter: 0.5, pWorse: 0, cost: 1 }, 1, null)).toBeNull();
+    });
+
+    it("value stats: the good mods only, trade-searchable lines (same shape as copied lines)", () => {
+      const item = parseItemText(Boots, data);
+      const rep = improveItem(data, item, null, 60);
+      const lines = rep.valueStats.map((s) => s.line).join(" | ");
+      expect(lines).toMatch(/Movement Speed/);
+      expect(lines).not.toMatch(/Strength|Ignite/); // weak mods don't add value
+      expect(rep.valueStats.find((s) => /Movement/.test(s.line))!.min).toBe(18); // 90% of 20
+    });
+
+    it("simulated mods: range replaced by its low end, shape matches the copied line", () => {
+      const base = data.findBase("Rough Greaves")!;
+      const life = [...data.ladders(base).values()].find((l) => l[0]!.type === "IncreasedLife")![0]!;
+      const [st] = valueStatsOf(data, { modId: life.id, side: life.side, name: life.name, tier: 1, tags: [], lines: [], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false });
+      expect(st!.line).not.toMatch(/[()[\]]/);
+      expect(statShape(st!.line)).toBe(statShape("+52(50-59) to maximum Life"));
+      expect(st!.min).toBe(life.stats[0]!.min);
+    });
+
+    it("options carry the likely better result to price", () => {
+      const rep = improveItem(data, parseItemText(Boots, data), null, 60, { top: 99 });
+      const o = rep.options.find((x) => x.pBetter > 0.2)!;
+      expect(o.successStats?.length).toBeGreaterThan(rep.valueStats.length - 1);
+      expect(o.successStats!.some((s) => /Movement Speed/.test(s.line))).toBe(true);
+    });
   });
 });

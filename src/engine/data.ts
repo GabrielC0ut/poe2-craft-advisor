@@ -35,11 +35,23 @@ export class GameData {
     return false;
   }
 
+  /**
+   * Mod domains follow the base: flask mods only roll on flasks (several carry the catch-all "default"
+   * spawn tag, which every equipment base has), jewel ("misc") mods only on jewels.
+   */
+  static domainFits(mod: ModDef, base: BaseItem): boolean {
+    const flask = /Flask$/.test(base.itemClass);
+    if (mod.domain === "flask") return flask;
+    if (flask) return false;
+    if (mod.domain === "misc") return base.itemClass === "Jewel";
+    return true;
+  }
+
   /** All prefix/suffix mods that can naturally spawn on this base (any item level). */
   modsForBase(base: BaseItem): ModDef[] {
     let list = this.spawnCache.get(base.id);
     if (!list) {
-      list = this.raw.mods.filter((m) => !m.essenceOnly && GameData.spawnsOn(m, base));
+      list = this.raw.mods.filter((m) => !m.essenceOnly && GameData.domainFits(m, base) && GameData.spawnsOn(m, base));
       this.spawnCache.set(base.id, list);
     }
     return list;

@@ -61,9 +61,24 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   const fmtDiv = (n: number) => (prices ? formatPrice(n, prices) : `${n.toFixed(2)} div`);
   const verdicts = rep.options.slice(0, PRICED).map((o, i) => (money && i in money.after ? worthOf(o, money.now, money.after[i] ?? null) : null));
   const anyWorth = verdicts.some((v) => v?.verdict === "worth");
-  if (rep.verdict === "not_craftable") return <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>;
+  const qualityTip = rep.quality && (
+    <p className="notice small">
+      {t(rep.quality.boosts === "physical_damage" ? "imp.quality.weapon" : rep.quality.boosts === "defences" ? "imp.quality.armour" : "imp.quality.catalyst")
+        .replace("{now}", String(rep.quality.now))
+        .replace("{item}", rep.quality.item)
+        .replace("{mods}", (rep.quality.mods ?? []).join(" · "))}
+    </p>
+  );
+  if (rep.verdict === "not_craftable")
+    return (
+      <>
+        <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>
+        {qualityTip}
+      </>
+    );
   return (
     <div className="improve">
+      {qualityTip}
       {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}
       {rep.notes.map((n) => (
         <p key={n} className={`notice small${n === "fractured_bad" ? " bad" : ""}`}>

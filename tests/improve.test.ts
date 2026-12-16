@@ -335,3 +335,46 @@ describe("option filters", () => {
     }
   });
 });
+
+describe("quality tip", () => {
+  it("suggests the right quality currency below 20%", () => {
+    const boots = parseItemText(Boots, data);
+    expect(improveItem(data, { ...boots, quality: 0 }, null).quality).toEqual({ item: "Armourer's Scrap", now: 0, boosts: "defences" });
+    expect(improveItem(data, { ...boots, quality: 20 }, null).quality).toBeNull();
+    expect(improveItem(data, { ...boots, quality: 5, corrupted: true }, null).quality).toBeNull();
+  });
+});
+
+describe("magic item with a weak mod", () => {
+  it("offers Annul (side omen removes the weak mod) then Augment", () => {
+    const base = data.findBase("Gold Ring")!;
+    const lad = [...data.ladders(base).values()];
+    const top = (type: string) => lad.find((l) => l[0]!.type === type && l[0]!.domain === "item")![0]!;
+    const explicits = ["IncreasedLife", "LightRadiusAndManaRegeneration"].map((ty) => {
+      const d = top(ty);
+      return { modId: d.id, side: d.side, name: d.name, tier: 1, tags: d.tags, lines: [d.text], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false };
+    });
+    const ring = { itemClass: base.itemClass, rarity: "Magic", name: "T", baseName: base.name, baseId: base.id, itemLevel: 82, quality: 0, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false, unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [] } as unknown as ItemState;
+    const opts = improveItem(data, ring, null, 200, { top: 40 }).options.filter((o) => o.kind === "annul_aug");
+    const sure = opts.find((o) => o.steps[0]!.omens.length);
+    expect(sure?.replaces).toHaveLength(1);
+    expect(sure!.pWorse).toBe(0);
+  });
+});
+
+describe("catalyst tip", () => {
+  it("picks the catalyst that matches the ring's good mods", () => {
+    const base = data.findBase("Gold Ring")!;
+    const lad = [...data.ladders(base).values()];
+    const top = (type: string) => lad.find((l) => l[0]!.type === type && l[0]!.domain === "item")![0]!;
+    const explicits = ["IncreasedLife", "FireResistance"].map((ty) => {
+      const d = top(ty);
+      return { modId: d.id, side: d.side, name: d.name, tier: 1, tags: d.tags, lines: [d.text], values: [], fractured: false, desecrated: false, crafted: false, unrevealed: false };
+    });
+    const ring = { itemClass: base.itemClass, rarity: "Rare", name: "T", baseName: base.name, baseId: base.id, itemLevel: 82, quality: 0, sockets: 0, corrupted: false, doubleCorrupted: false, sanctified: false, mirrored: false, fracturedItem: false, unidentified: false, implicits: [], enchants: [], runeLines: [], explicits, advanced: true, warnings: [] } as unknown as ItemState;
+    const q = improveItem(data, ring, null).quality!;
+    expect(q.boosts).toBe("mods");
+    expect(q.item).toMatch(/Catalyst$/);
+    expect(q.mods!.length).toBeGreaterThan(0);
+  });
+});

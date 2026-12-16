@@ -39,7 +39,7 @@ export type ImproveKind =
   | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "bloodmark" | "bloodmark_forgemark"
   | "exalt" | "exalt_two" | "bone" | "regal" | "aug" | "essence"
   | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence"
-  | "reveal" | "fracture";
+  | "reveal" | "fracture" | "annul_aug";
 
 export interface ImproveOption {
   /** i18n key under "imp.kind.*". */
@@ -75,6 +75,40 @@ export interface ValueStat {
   min: number | null;
 }
 
+/** Raise quality to 20%: more physical damage (weapons) or defences (armour) shown to buyers. */
+export interface QualityTip {
+  /** Currency name (Blacksmith's Whetstone or Armourer's Scrap). */
+  item: string;
+  now: number;
+  /** What the quality raises. */
+  boosts: "physical_damage" | "defences" | "mods";
+  /** For a catalyst: the mods whose values it raises. */
+  mods?: string[];
+}
+
+/**
+ * Quality currency per item class (poe2db): Whetstone on martial weapons, Scrap on armour; on rings and
+ * amulets the Catalyst whose type matches most of the item's good mods (its quality raises their values).
+ */
+export function qualityTip(item: ItemState, good: Array<{ def: ModDef; label: string; score: number }> = []): QualityTip | null {
+  const q = item.quality ?? 0;
+  if (q >= 20 || item.corrupted || item.mirrored || item.sanctified) return null;
+  const cls = item.itemClass ?? "";
+  if (ATTACK.has(cls) && cls !== "TrapTool") return { item: "Blacksmith's Whetstone", now: q, boosts: "physical_damage" };
+  if (ARMOUR.has(cls)) return { item: "Armourer's Scrap", now: q, boosts: "defences" };
+  if (RULES.catalysts.ordinaryClasses.includes(cls) && good.length) {
+    // The catalyst whose matching mods are worth the most here (sum of their scores).
+    let best: { name: string; mods: string[]; value: number } | null = null;
+    for (const [name, tags] of Object.entries(RULES.catalysts.tags)) {
+      const hit = good.filter((g) => g.def.tags.some((t) => tags.includes(t)));
+      const value = hit.reduce((s, g) => s + g.score, 0);
+      if (hit.length && (!best || value > best.value + 1e-9)) best = { name, mods: hit.map((g) => g.label), value };
+    }
+    if (best) return { item: `${best.name} Catalyst`, now: q, boosts: "mods", mods: best.mods };
+  }
+  return null;
+}
+
 export interface ImproveReport {
   ratings: ModRating[];
   score: number;
@@ -94,6 +128,8 @@ export interface ImproveReport {
    * blocks Forgemarks/Bloodmarks), "unrevealed" (reveal the desecrated mod first).
    */
   notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base">;
+  /** Quality below 20% on a martial weapon or armour: the currency that raises it, else null. */
+  quality: QualityTip | null;
   options: ImproveOption[];
 }
 
@@ -337,7 +373,7 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
     // A white base has nothing to improve yet: it's a crafting start (the recipes), not a dead item.
     const white = !!base && item.rarity === "Normal" && !item.corrupted && !item.mirrored && !item.sanctified;
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], quality: white ? qualityTip(item) : null, options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
@@ -492,6 +528,19 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
       for (const s of ["prefix", "suffix"] as Side[]) plans.push({ kind: "regal", steps: [{ key: v.key, omens: [sideOmen("regal", s)] }], replaces: [], permanent: false });
     }
     if (open("prefix") || open("suffix")) for (const v of orbVariants("aug").filter(usable)) plans.push({ kind: "aug", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+    // A weak mod next to a good one: Annul it (a side omen makes it certain), then Augment the freed slot.
+    // A plain Annul removes either mod at random; the ranking weighs its 50% risk against the omen's price.
+    if (ratings.some((r) => !r.bad)) {
+      const augs = orbVariants("aug").filter(usable);
+      for (const side of ["prefix", "suffix"] as Side[]) {
+        const w = worst(side);
+        if (!w) continue;
+        for (const v of augs) plans.push({ kind: "annul_aug", steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, { key: v.key, omens: [] }], replaces: [w], permanent: false });
+      }
+      if (ratings.some((r) => r.bad && removable(r.mod))) {
+        for (const v of augs) plans.push({ kind: "annul_aug", steps: [{ key: "annul", omens: [] }, { key: v.key, omens: [] }], replaces: [], permanent: false, group: "plain" });
+      }
+    }
     for (const c of bestCrafts(data, base, item, sc, false)) {
       plans.push({ kind: "essence", steps: [{ key: `item:${c.item}`, omens: [] }], replaces: [], permanent: false, group: ladderKey(c.mod) });
     }
@@ -580,8 +629,12 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   if (fr.length && item.rarity === "Rare") notes.push("no_marks");
   if (hidden) notes.push("unrevealed");
   const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
+  const goodDefs = ratings
+    .filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed)
+    .map((r) => ({ def: data.modsById.get(r.mod.modId!)!, score: r.score, label: displayModText(r.mod.lines[0] ?? r.mod.name ?? "").split("\n")[0]! }))
+    .filter((g) => g.def);
   const valueStats = ratings.filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed).flatMap((r) => valueStatsOf(data, r.mod));
-  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, options: verdict === "good" && !hidden ? [] : ranked };
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, quality: qualityTip(item, goodDefs), options: verdict === "good" && !hidden ? [] : ranked };
 }
 
 /** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */

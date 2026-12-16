@@ -374,11 +374,12 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     plans.push({ kind: "reveal", steps: [{ key: "reveal", omens: [RULES.omens.abyssalEchoes] }], replaces: [], permanent: false, group: "echoes" });
   }
   if (item.rarity === "Rare") {
-    // Fracturing Orb: locks one random revealed non-desecrated mod. Worth it when most of them are good.
+    // Fracturing Orb: locks one random revealed non-desecrated mod. Worth it only when most of them are good.
     if (canFracture(item) && !hidden) {
       const eligible = ratings.filter((r) => !r.mod.unrevealed && !r.mod.desecrated && !r.mod.fractured);
       const goodShare = eligible.filter((r) => r.score >= GOOD_MOD).length / Math.max(1, eligible.length);
-      if (goodShare >= 0.5) plans.push({ kind: "fracture", steps: [{ key: "fracture", omens: [] }], replaces: [], permanent: true });
+      // Strictly more good than weak: at 50/50 it's a coin flip between a crafting base and a bricked item.
+      if (goodShare > 0.5) plans.push({ kind: "fracture", steps: [{ key: "fracture", omens: [] }], replaces: [], permanent: true });
     }
     const wp = worst("prefix");
     const ws = worst("suffix");
@@ -411,6 +412,13 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
     // Open slots: Exalt (side omen when both sides are open), Greater Exaltation (two mods), bones.
     const exalts = orbVariants("exalt").filter(usable);
     const hasDesecrated = item.explicits.some((m) => m.desecrated);
+    // Both sides open: a plain Exalt (no side omen) is the cheap slam; the ranking weighs it against the omen.
+    if (open("prefix") && open("suffix")) {
+      for (const v of exalts) {
+        plans.push({ kind: "exalt", steps: [{ key: v.key, omens: [] }], replaces: [], permanent: false });
+        plans.push({ kind: "exalt_two", steps: [{ key: v.key, omens: [RULES.omens.greaterExaltation] }], replaces: [], permanent: false });
+      }
+    }
     for (const side of ["prefix", "suffix"] as Side[]) {
       if (!open(side)) continue;
       const omen = open(other(side)) ? [sideOmen("exalt", side)] : [];
@@ -558,7 +566,8 @@ export function improveItem(data: GameData, item: ItemState, prices: PriceSnapsh
   }
   // An unrevealed mod is revealed first (pinned on top, plain before Echoes), whatever the score says.
   const ranked = [...bestByKind.values()]
-    .filter((o) => o.kind === "reveal" || (o.meanGain > 0.02 && o.pBetter > 0))
+    // Never suggest a try that more often makes the item worse than better.
+    .filter((o) => o.kind === "reveal" || (o.meanGain > 0.02 && o.pBetter > 0 && o.pBetter >= o.pWorse))
     .sort((a, b) => (a.kind === "reveal" ? (a.group ? 1 : 0) : 2) - (b.kind === "reveal" ? (b.group ? 1 : 0) : 2) || value(b) - value(a))
     .slice(0, top)
     .map(({ group: _group, ...o }): ImproveOption => o);

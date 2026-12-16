@@ -125,9 +125,11 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
                 {t("imp.worse")} <b className="stop">{pct(o.pWorse)}</b>
               </span>
             )}
-            <span title={t("imp.goodModHint")}>
-              {t("imp.goodMod")} <b>{pct(o.pGood)}</b>
-            </span>
+            {o.kind !== "fracture" && (
+              <span title={t("imp.goodModHint")}>
+                {t("imp.goodMod")} <b>{pct(o.pGood)}</b>
+              </span>
+            )}
             {o.expTier !== null && (
               <span className="muted" title={t("imp.expTierHint")}>
                 ~T{o.expTier.toFixed(1)}

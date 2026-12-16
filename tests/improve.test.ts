@@ -326,3 +326,12 @@ Item Level: 82
     expect(rep.notes).toEqual(["white_base"]);
   });
 });
+
+describe("option filters", () => {
+  it("never suggests a try that is more likely to make the item worse", () => {
+    for (const lvl of ["60", "80"]) {
+      const rep = improveItem(data, parseItemText(Boots.replace("Item Level: 60", `Item Level: ${lvl}`), data), null, 200, { top: 40 });
+      for (const o of rep.options) if (o.kind !== "reveal") expect(o.pBetter, o.kind).toBeGreaterThanOrEqual(o.pWorse);
+    }
+  });
+});

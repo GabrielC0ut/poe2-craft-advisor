@@ -113,6 +113,29 @@ export function qualityTip(item: ItemState, good: Array<{ def: ModDef; label: st
   return null;
 }
 
+/** A good mod whose numbers rolled low: `roll` 0 = bottom of the range, 1 = top. */
+export interface LowRoll {
+  label: string;
+  roll: number;
+}
+
+/** Where the rolled numbers sit in their ranges ("169(155-169)" -> 1), averaged; null without ranges. */
+export function rollPosition(lines: string[]): number | null {
+  const pos: number[] = [];
+  for (const l of lines) {
+    for (const m of l.matchAll(/(-?\d+(?:\.\d+)?)\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g)) {
+      const v = Number(m[1]);
+      const lo = Math.min(Number(m[2]), Number(m[3]));
+      const hi = Math.max(Number(m[2]), Number(m[3]));
+      if (hi > lo) pos.push((v - lo) / (hi - lo));
+    }
+  }
+  return pos.length ? Math.min(1, Math.max(0, pos.reduce((s, x) => s + x, 0) / pos.length)) : null;
+}
+
+/** Below this roll position a good mod counts as "rolled low". */
+const LOW_ROLL = 0.4;
+
 export interface ImproveReport {
   ratings: ModRating[];
   score: number;
@@ -134,6 +157,8 @@ export interface ImproveReport {
   notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base" | "unidentified">;
   /** Quality below 20% on a martial weapon or armour: the currency that raises it, else null. */
   quality: QualityTip | null;
+  /** Good mods that rolled low in their range (Divine Orb rerolls the numbers); empty when none. */
+  lowRolls: LowRoll[];
   options: ImproveOption[];
 }
 
@@ -392,10 +417,10 @@ export function improveItem(
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
     // A white base has nothing to improve yet: it's a crafting start (the recipes), not a dead item.
     const white = !!base && item.rarity === "Normal" && !item.corrupted && !item.mirrored && !item.sanctified;
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], quality: white ? qualityTip(item) : null, options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: white ? ["white_base"] : [], quality: white ? qualityTip(item) : null, lowRolls: [], options: [] };
   }
   if (item.unidentified) {
-    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: ["unidentified"], quality: null, options: [] };
+    return { ratings: [], score: 0, strong: 0, verdict: "not_craftable", checkPrice: false, missingKey: null, valueStats: [], notes: ["unidentified"], quality: null, lowRolls: [], options: [] };
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
@@ -663,8 +688,16 @@ export function improveItem(
     .filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed)
     .map((r) => ({ def: data.modsById.get(r.mod.modId!)!, score: r.score, label: displayModText(r.mod.lines[0] ?? r.mod.name ?? "").split("\n")[0]! }))
     .filter((g) => g.def);
+  // Divine Orb rerolls the numbers of the mods. Fractured mods are left out: unverified whether it moves them.
+  const lowRolls: LowRoll[] = hidden
+    ? []
+    : ratings
+        // Mods buyers pay for (high family weight), not weak ones: their numbers move the price.
+        .filter((r) => !r.bad && r.weight >= 0.8 && !r.mod.fractured)
+        .map((r) => ({ label: r.mod.lines.join(" · "), roll: rollPosition(r.mod.lines) }))
+        .filter((x): x is LowRoll => x.roll !== null && x.roll < LOW_ROLL);
   const valueStats = ratings.filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed).flatMap((r) => valueStatsOf(data, r.mod));
-  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, quality: qualityTip(item, goodDefs), options: verdict === "good" && !hidden ? [] : ranked };
+  return { ratings, score, strong, verdict, checkPrice: strong >= 3 && !missingKey, missingKey, valueStats, notes, quality: qualityTip(item, goodDefs), lowRolls, options: verdict === "good" && !hidden ? [] : ranked };
 }
 
 /** Divine for the steps; unpriced items count at RULES.unknownItemDivine (reported as estimated). */

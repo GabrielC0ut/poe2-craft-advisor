@@ -61,7 +61,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   const fmtDiv = (n: number) => (prices ? formatPrice(n, prices) : `${n.toFixed(2)} div`);
   const verdicts = rep.options.slice(0, PRICED).map((o, i) => (money && i in money.after ? worthOf(o, money.now, money.after[i] ?? null) : null));
   const anyWorth = verdicts.some((v) => v?.verdict === "worth");
-  if (rep.verdict === "not_craftable") return <p className="notice small">{t("imp.notCraftable")}</p>;
+  if (rep.verdict === "not_craftable") return <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>;
   return (
     <div className="improve">
       {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}

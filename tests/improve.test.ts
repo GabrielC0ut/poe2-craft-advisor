@@ -312,3 +312,17 @@ describe("Bloodforged mods", () => {
     }
   });
 });
+
+describe("white bases", () => {
+  it("points a normal base to the recipes instead of calling it unchangeable", () => {
+    const white = `Item Class: Boots
+Rarity: Normal
+Vaal Greaves
+--------
+Item Level: 82
+`;
+    const rep = improveItem(data, parseItemText(white, data), null);
+    expect(rep.verdict).toBe("not_craftable");
+    expect(rep.notes).toEqual(["white_base"]);
+  });
+});

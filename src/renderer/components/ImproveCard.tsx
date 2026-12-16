@@ -78,13 +78,25 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   if (rep.verdict === "not_craftable")
     return (
       <>
-        <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : "imp.notCraftable")}</p>
+        <p className="notice small">{t(rep.notes.includes("white_base") ? "imp.note.white_base" : rep.notes.includes("unidentified") ? "imp.note.unidentified" : "imp.notCraftable")}</p>
         {qualityTip}
       </>
     );
   return (
     <div className="improve">
       {qualityTip}
+      {rep.lowRolls.length > 0 && (
+        <div className="notice small">
+          {t("imp.lowRolls")}
+          <ul className="imp-bad">
+            {rep.lowRolls.map((x, i) => (
+              <li key={i}>
+                {x.label} <span className="muted">({t("imp.rollPos").replace("{pct}", pct(x.roll))})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {rep.missingKey && <p className="notice bad small">{t("imp.missingKey").replace("{mod}", rep.missingKey)}</p>}
       {rep.notes.map((n) => (
         <p key={n} className={`notice small${n === "fractured_bad" ? " bad" : ""}`}>

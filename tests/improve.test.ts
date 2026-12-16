@@ -395,3 +395,45 @@ describe("mods the user keeps", () => {
     if (erase) expect(erase.pWorse).toBeGreaterThan(0);
   });
 });
+
+describe("unidentified items", () => {
+  it("asks to identify first instead of treating the item as empty", () => {
+    const text = `Item Class: Boots
+Rarity: Rare
+Vaal Greaves
+--------
+Item Level: 82
+--------
+Unidentified
+`;
+    const rep = improveItem(data, parseItemText(text, data), null);
+    expect(rep.notes).toEqual(["unidentified"]);
+    expect(rep.options).toEqual([]);
+  });
+});
+
+describe("advanced copy with names that don't match the values", () => {
+  it("resolves by stat text and rolled value, like a plain copy", () => {
+    const adv = parseItemText(Boots, data);
+    const plain = parseItemText(Boots.split("\n").filter((l) => !l.startsWith("{")).map((l) => l.replace(/\(\d+-\d+\)/g, "")).join("\n"), data);
+    const ids = (it: typeof adv) => it.explicits.filter((m) => !m.desecrated).map((m) => m.modId).sort();
+    expect(ids(adv).filter((x) => !/Abyss/.test(x ?? ""))).toEqual(ids(plain).filter((x) => !/Abyss/.test(x ?? "")));
+    const armour = adv.explicits.find((m) => /to Armour/.test(m.lines[0] ?? ""))!;
+    expect(data.modsById.get(armour.modId!)!.text).not.toMatch(/increased/);
+  });
+});
+
+describe("Divine Orb tip", () => {
+  it("reads where a roll sits in its range", async () => {
+    const { rollPosition } = await import("../src/engine/improve");
+    expect(rollPosition(["169(155-169)% increased Physical Damage"])).toBe(1);
+    expect(rollPosition(["155(155-169)% increased Physical Damage"])).toBe(0);
+    expect(rollPosition(["Adds 30(30-40) to 65(55-65) Physical Damage"])).toBeCloseTo(0.5);
+    expect(rollPosition(["+52 to maximum Life"])).toBeNull();
+  });
+  it("lists good mods that rolled low", () => {
+    const low = Boots.replace("20% increased Movement Speed", "20% increased Movement Speed").replace('{ Prefix Modifier "Fleet" (Tier: 3) — Speed }\n20% increased Movement Speed', '{ Prefix Modifier "Fleet" (Tier: 3) — Speed }\n20(20-25)% increased Movement Speed');
+    const rep = improveItem(data, parseItemText(low, data), null);
+    expect(rep.lowRolls.map((x) => x.label).join()).toMatch(/Movement Speed/);
+  });
+});

@@ -5,7 +5,7 @@ import { gameData } from "../gameData";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 import { Steps } from "./GuideCard";
-import { keptFamilies, setKept } from "../keepStore";
+import { droppedFamilies, keptFamilies, setDropped, setKept } from "../keepStore";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -26,10 +26,15 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
   const cls = item.itemClass ?? "";
   const [keep, setKeep] = useState<string[]>(() => keptFamilies(cls));
   useEffect(() => setKeep(keptFamilies(cls)), [cls]);
+  const [drop, setDrop] = useState<string[]>(() => droppedFamilies(cls));
+  useEffect(() => setDrop(droppedFamilies(cls)), [cls]);
   const toggleKeep = (family: string, on: boolean) => setKeep(setKept(cls, family, on));
-  const rep = useMemo(() => improveItem(gameData, item, prices, 200, { keep }), [item, prices, keep]);
+  const toggleDrop = (family: string, on: boolean) => setDrop(setDropped(cls, family, on));
+  const rep = useMemo(() => improveItem(gameData, item, prices, 200, { keep, drop }), [item, prices, keep, drop]);
   const bad = rep.ratings.filter((r) => r.bad);
   const kept = rep.ratings.filter((r) => r.kept);
+  // Good mods the user may not need (e.g. resistances once capped): offered behind a small toggle.
+  const droppable = rep.ratings.filter((r) => !r.bad && !r.kept && r.family && !r.mod.fractured);
   const [money, setMoney] = useState<Money | null>(null);
   useEffect(() => setMoney(null), [rep]);
   const canTrade = !!window.advisor?.priceCheck && !!item.baseName;
@@ -113,10 +118,17 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
               <li key={i}>
                 {r.mod.lines.join(" · ")} {r.mod.tier !== null && <span className="tier-badge">T{r.mod.tier}</span>}{" "}
                 <span className="muted">({t(`imp.reason.${r.reason ?? "low_tier"}` as StringKey)})</span>{" "}
-                {r.family && !r.mod.fractured && (
-                  <button className="link-btn" title={t("imp.keepHint")} onClick={() => toggleKeep(r.family!, true)}>
-                    {t("imp.keep")}
+                {r.dropped ? (
+                  <button className="link-btn" onClick={() => toggleDrop(r.family!, false)}>
+                    {t("imp.undrop")}
                   </button>
+                ) : (
+                  r.family &&
+                  !r.mod.fractured && (
+                    <button className="link-btn" title={t("imp.keepHint")} onClick={() => toggleKeep(r.family!, true)}>
+                      {t("imp.keep")}
+                    </button>
+                  )
                 )}
               </li>
             ))}
@@ -137,6 +149,21 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
             ))}
           </ul>
         </div>
+      )}
+      {droppable.length > 0 && (
+        <details className="small">
+          <summary className="muted">{t("imp.dropTitle")}</summary>
+          <ul className="imp-bad">
+            {droppable.map((r, i) => (
+              <li key={i}>
+                {r.mod.lines.join(" · ")}{" "}
+                <button className="link-btn" title={t("imp.dropHint")} onClick={() => toggleDrop(r.family!, true)}>
+                  {t("imp.drop")}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       {rep.verdict === "none" && <p className="notice small">{t("imp.none")}</p>}
       {rep.options.length > 0 && (
@@ -178,6 +205,11 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
                 {t("imp.worse")} <b className="stop">{pct(o.pWorse)}</b>
               </span>
             )}
+            {o.brickRisk !== undefined && (
+              <span title={t("imp.brickHint")}>
+                {t("imp.brick")} <b className={o.brickRisk >= 0.25 ? "stop" : o.brickRisk > 0.005 ? "warn-text" : "go"}>{pct(o.brickRisk)}</b>
+              </span>
+            )}
             {o.kind !== "fracture" && (
               <span title={t("imp.goodModHint")}>
                 {t("imp.goodMod")} <b>{pct(o.pGood)}</b>
@@ -201,6 +233,7 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
             </div>
           )}
           {o.permanent && <div className="small warn-text">{t("imp.permanent")}</div>}
+          {o.whittleNext && <div className="small warn-text">{t("imp.whittleNext").replace("{mod}", o.whittleNext)}</div>}
           {o.kind.startsWith("bloodmark") && <div className="small muted">{t("imp.bloodBuild")}</div>}
           {money && i in money.after && (
             <div className="small" title={t("imp.money.hint")}>

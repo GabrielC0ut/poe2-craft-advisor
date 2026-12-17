@@ -205,6 +205,11 @@ export function ImproveCard({ item, prices }: { item: ItemState; prices: PriceSn
                 {t("imp.worse")} <b className="stop">{pct(o.pWorse)}</b>
               </span>
             )}
+            {o.brickRisk !== undefined && (
+              <span title={t("imp.brickHint")}>
+                {t("imp.brick")} <b className={o.brickRisk >= 0.25 ? "stop" : o.brickRisk > 0.005 ? "warn-text" : "go"}>{pct(o.brickRisk)}</b>
+              </span>
+            )}
             {o.kind !== "fracture" && (
               <span title={t("imp.goodModHint")}>
                 {t("imp.goodMod")} <b>{pct(o.pGood)}</b>

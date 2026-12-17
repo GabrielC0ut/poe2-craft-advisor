@@ -73,6 +73,11 @@ export interface ImproveOption {
   outcomes: Array<{ label: string; share: number }>;
   /** Most common "clearly better" result, as trade stat filters (the mods a buyer pays for), or null. */
   successStats: ValueStat[] | null;
+  /**
+   * Chance the item ends "bricked": a weak mod Fractured on it for good (no Chaos/Annul removes it, and no
+   * further Fracturing Orb, Forgemark or Bloodmark). Only for permanent options; undefined otherwise.
+   */
+  brickRisk?: number;
   /** Omen of Whittling: after this removal, the next lowest-level mod is a good or kept one (don't repeat). */
   whittleNext?: string;
 }
@@ -619,6 +624,7 @@ export function improveItem(
   }
 
   const before = new Set(item.explicits.map((m) => m.modId));
+  const wasFractured = new Set(item.explicits.filter((m) => m.fractured).map((m) => m.modId));
   // Mods the user keeps: a result that lost one is worse, whatever else it gained.
   const keptHere = ratings.filter((r) => r.kept).map((r) => r.family!);
   const typesOf = (it: ItemState) => new Set(it.explicits.map((m) => (m.modId ? data.modsById.get(m.modId)?.type : undefined)));
@@ -630,7 +636,7 @@ export function improveItem(
   const baseCmp = cmp(item);
   const options: Array<ImproveOption & { group: string }> = [];
   for (const p of plans) {
-    let better = 0, worse = 0, good = 0, gain = 0, done = 0, tierSum = 0, tierN = 0;
+    let better = 0, worse = 0, good = 0, gain = 0, done = 0, tierSum = 0, tierN = 0, bricked = 0;
     const seen = new Map<string, number>();
     const wins = new Map<string, { n: number; stats: ValueStat[] }>();
     for (let i = 0; i < runs; i++) {
@@ -660,6 +666,7 @@ export function improveItem(
         seen.set(key, (seen.get(key) ?? 0) + 1);
       }
       if (gotGood) good++;
+      if (p.permanent && it.explicits.some((m) => m.fractured && !wasFractured.has(m.modId) && rate(sc, m, data, keepSet, dropSet).bad)) bricked++;
       if (d >= 0.2) {
         const kept = it.explicits.filter((m) => m.modId && !m.unrevealed && !rate(sc, m).bad);
         const k = kept.map((m) => m.modId).sort().join(",");
@@ -682,6 +689,7 @@ export function improveItem(
       successStats: [...wins.values()].sort((a, b) => b.n - a.n)[0]?.stats ?? null,
       group: p.group ?? "",
       ...(p.whittleNext ? { whittleNext: p.whittleNext } : {}),
+      ...(p.permanent ? { brickRisk: bricked / done } : {}),
     });
   }
 

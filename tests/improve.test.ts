@@ -477,6 +477,13 @@ ${last}
     expect(all!.replaces!.length).toBeGreaterThanOrEqual(3);
     expect(all!.permanent).toBe(true);
     for (const o of rep.options) checkStats(o);
+    // Brick risk: only on permanent options, and marking more weak mods risks more Fractured junk.
+    for (const o of rep.options) {
+      if (o.permanent) expect(o.brickRisk).toBeGreaterThanOrEqual(0);
+      else expect(o.brickRisk).toBeUndefined();
+    }
+    const one = rep.options.find((o) => o.kind === "forgemark_prefix" || o.kind === "forgemark_suffix")!;
+    expect(all!.brickRisk!).toBeGreaterThan(one.brickRisk!);
   });
 
   it("warns when another Chaos Whittling would remove a good mod", () => {

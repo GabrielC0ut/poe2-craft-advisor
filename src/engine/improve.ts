@@ -31,16 +31,18 @@ export interface ModRating {
   family: string | null;
   /** The user wants this mod on the item for now: never weak or a removal target (its score is unchanged). */
   kept: boolean;
+  /** The user doesn't need this mod: rated as weak and a target to replace, and worth nothing as a result. */
+  dropped: boolean;
   /** 0..1: weight x tier quality. */
   score: number;
   weight: number;
   bad: boolean;
   /** Why it counts as bad: "filler" (nobody pays for it), "minor" (good tier of a low-value mod) or "low_tier". */
-  reason: "filler" | "minor" | "low_tier" | "fractured" | null;
+  reason: "filler" | "minor" | "low_tier" | "fractured" | "unwanted" | null;
 }
 
 export type ImproveKind =
-  | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "bloodmark" | "bloodmark_forgemark"
+  | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "forgemark_all" | "bloodmark" | "bloodmark_forgemark"
   | "exalt" | "exalt_two" | "bone" | "regal" | "aug" | "essence"
   | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence"
   | "reveal" | "fracture" | "annul_aug";
@@ -71,6 +73,8 @@ export interface ImproveOption {
   outcomes: Array<{ label: string; share: number }>;
   /** Most common "clearly better" result, as trade stat filters (the mods a buyer pays for), or null. */
   successStats: ValueStat[] | null;
+  /** Omen of Whittling: after this removal, the next lowest-level mod is a good or kept one (don't repeat). */
+  whittleNext?: string;
 }
 
 /** A stat line for a trade price check: the line and the minimum value to search for. */
@@ -154,7 +158,7 @@ export interface ImproveReport {
    * it), "fractured_bad" (weak Fractured mod: permanent, limits the item), "no_marks" (a Fractured mod
    * blocks Forgemarks/Bloodmarks), "unrevealed" (reveal the desecrated mod first).
    */
-  notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base" | "unidentified">;
+  notes: Array<"fractured_good" | "fractured_bad" | "no_marks" | "unrevealed" | "white_base" | "unidentified" | "exalt_before_forgemark">;
   /** Quality below 20% on a martial weapon or armour: the currency that raises it, else null. */
   quality: QualityTip | null;
   /** Good mods that rolled low in their range (Divine Orb rerolls the numbers); empty when none. */
@@ -174,6 +178,8 @@ const FRACTURED_JUNK = 0.15;
 const KEY_BONUS = 1;
 /** Score lost when an option removes a mod the user keeps: enough to make that run "worse". */
 const KEPT_LOSS = 1;
+/** Weight of a family the user said they don't need: weak, and worth nothing as a result. */
+const DROPPED_WEIGHT = 0.05;
 /** Bloodforged mod that only some builds want: neither weak nor good. */
 const BUILD_SPECIFIC = 0.5;
 /** What such a mod adds when comparing outcomes: most buyers don't want it, so little more than filler. */
@@ -334,7 +340,7 @@ interface Scorer {
   missingKey(it: ItemState): string | null;
 }
 
-function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<string>): Scorer {
+function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<string>, drop: Set<string> = new Set()): Scorer {
   const memo = new Map<string, { score: number; weight: number }>();
   const capacity = base.maxPrefixes + base.maxSuffixes;
   const key = KEY_MODS[base.itemClass];
@@ -346,7 +352,7 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
   const def = (d: ModDef) => {
     let r = memo.get(d.id);
     if (!r) {
-      const weight = familyWeight(d, valued, base.itemClass);
+      const weight = drop.has(d.type) ? DROPPED_WEIGHT : familyWeight(d, valued, base.itemClass);
       r = { weight, score: weight * tierQuality(data, base, d, ilvl) };
       memo.set(d.id, r);
     }
@@ -375,14 +381,15 @@ function makeScorer(data: GameData, base: BaseItem, ilvl: number, valued: Set<st
   };
 }
 
-function rate(sc: Scorer, m: ItemMod, data?: GameData, keep?: Set<string>): ModRating {
+function rate(sc: Scorer, m: ItemMod, data?: GameData, keep?: Set<string>, drop?: Set<string>): ModRating {
   const family = (m.modId && data?.modsById.get(m.modId)?.type) || null;
   const kept = !!family && !!keep?.has(family);
-  if (!m.modId || m.unrevealed) return { mod: m, family, kept, score: 0.5, weight: 0.5, bad: false, reason: null };
+  const dropped = !kept && !!family && !!drop?.has(family);
+  if (!m.modId || m.unrevealed) return { mod: m, family, kept, dropped: false, score: 0.5, weight: 0.5, bad: false, reason: null };
   const { score, weight } = sc.mod(m);
   const bad = score < BAD_MOD && !kept;
-  const reason = !bad ? null : m.fractured ? "fractured" : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
-  return { mod: m, family, kept, score, weight, bad, reason };
+  const reason = !bad ? null : m.fractured ? "fractured" : dropped ? "unwanted" : weight < 0.3 ? "filler" : score / weight >= 0.6 ? "minor" : "low_tier";
+  return { mod: m, family, kept, dropped, score, weight, bad, reason };
 }
 
 const label = (m: ItemMod) => m.lines.join(" · ") || m.name || "?";
@@ -395,6 +402,7 @@ interface Plan {
   permanent: boolean;
   /** Extra grouping key (e.g. the essence's family) so different essences can all be shown. */
   group?: string;
+  whittleNext?: string;
 }
 
 /**
@@ -404,15 +412,18 @@ interface Plan {
 /**
  * `keep`: mod families (types, e.g. "Strength") the user wants to stay on the item. Not rated good, but
  * never a weak mod to replace, and an option that removes one counts as making the item worse.
+ * `drop`: families the user doesn't need (e.g. resistances once capped): rated weak, worth nothing as a result.
+ * Keep wins when a family is in both.
  */
 export function improveItem(
   data: GameData,
   item: ItemState,
   prices: PriceSnapshot | null,
   runs = 200,
-  { top = 5, keep = [] as Iterable<string> } = {},
+  { top = 5, keep = [] as Iterable<string>, drop = [] as Iterable<string> } = {},
 ): ImproveReport {
   const keepSet = new Set(keep);
+  const dropSet = new Set([...drop].filter((f) => !keepSet.has(f)));
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (!base || item.corrupted || item.mirrored || item.sanctified || (item.rarity !== "Rare" && item.rarity !== "Magic")) {
     // A white base has nothing to improve yet: it's a crafting start (the recipes), not a dead item.
@@ -424,8 +435,8 @@ export function improveItem(
   }
   const ilvl = item.itemLevel ?? 0;
   const valued = valuedFamilies(data, base.itemClass);
-  const sc = makeScorer(data, base, ilvl, valued);
-  const ratings = item.explicits.map((m) => rate(sc, m, data, keepSet));
+  const sc = makeScorer(data, base, ilvl, valued, dropSet);
+  const ratings = item.explicits.map((m) => rate(sc, m, data, keepSet, dropSet));
   const score = ratings.reduce((s, r) => s + r.score, 0);
   const strong = ratings.filter((r) => r.score >= GOOD_MOD).length;
 
@@ -433,7 +444,7 @@ export function improveItem(
   const wanted: TargetMod[] = [];
   for (const [key, ladder] of data.ladders(base)) {
     const top = ladder[0]!;
-    if ((top.domain === "item" || top.domain === "desecrated") && familyWeight(top, valued, base.itemClass) >= 0.5) {
+    if ((top.domain === "item" || top.domain === "desecrated") && !dropSet.has(top.type) && familyWeight(top, valued, base.itemClass) >= 0.5) {
       wanted.push({ family: key, side: top.side, maxTier: ladder.length, required: false, label: top.text });
     }
   }
@@ -478,6 +489,15 @@ export function improveItem(
             kind: "forgemark_both",
             steps: [{ key: fk, omens: [], on: markOn(wp, "prefix") }, { key: fk, omens: [], on: markOn(ws, "suffix") }, { key: "reforge", omens: [] }],
             replaces: [wp, ws], permanent: true,
+          });
+        }
+        // Three or more weak mods: mark them all, one Reforge reveals every mark (it can only be done once).
+        const allBad = (["prefix", "suffix"] as Side[]).flatMap((side) => badOn(side).map((r) => ({ m: r.mod, side })));
+        if (allBad.length >= 3) {
+          plans.push({
+            kind: "forgemark_all",
+            steps: [...allBad.map(({ m, side }): StepItem => ({ key: fk, omens: [], on: markOn(m, side) })), { key: "reforge", omens: [] }],
+            replaces: allBad.map((x) => x.m), permanent: true,
           });
         }
       }
@@ -529,7 +549,12 @@ export function improveItem(
       const lowest = live.filter((m) => lvl(m) === minLvl);
       const lowBad = lowest.filter((m) => ratings.find((r) => r.mod === m)?.bad);
       if (lowBad.length) {
-        for (const v of chaos) plans.push({ kind: "chaos_whittling", steps: [{ key: v.key, omens: [RULES.omens.whittling] }], replaces: lowest.length === 1 ? lowBad : [], permanent: false });
+        // The next Whittling takes the next lowest-level mod: warn when that one is worth keeping.
+        const rest = live.filter((m) => !lowest.includes(m));
+        const nextLvl = rest.length ? Math.min(...rest.map(lvl)) : null;
+        const nextGood = nextLvl === null ? undefined : rest.find((m) => lvl(m) === nextLvl && !ratings.find((r) => r.mod === m)?.bad);
+        const whittleNext = lowest.length === 1 && nextGood ? label(nextGood) : undefined;
+        for (const v of chaos) plans.push({ kind: "chaos_whittling", steps: [{ key: v.key, omens: [RULES.omens.whittling] }], replaces: lowest.length === 1 ? lowBad : [], permanent: false, whittleNext });
       }
       // Plain Chaos when at least half the removable mods are weak.
       const badLive = live.filter((m) => ratings.find((r) => r.mod === m)?.bad);
@@ -656,6 +681,7 @@ export function improveItem(
       outcomes: [...seen.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l, n]) => ({ label: l, share: n / done })),
       successStats: [...wins.values()].sort((a, b) => b.n - a.n)[0]?.stats ?? null,
       group: p.group ?? "",
+      ...(p.whittleNext ? { whittleNext: p.whittleNext } : {}),
     });
   }
 
@@ -683,6 +709,8 @@ export function improveItem(
   if (fr.some((r) => r.bad)) notes.push("fractured_bad");
   if (fr.length && item.rarity === "Rare") notes.push("no_marks");
   if (hidden) notes.push("unrevealed");
+  // A Reforge can be done once: with open slots, slam them first so the misses can be marked in the same Reforge.
+  if ((open("prefix") || open("suffix")) && ranked.some((o) => o.kind.startsWith("forgemark") || o.kind.startsWith("bloodmark"))) notes.push("exalt_before_forgemark");
   const verdict = strong >= 4 && weak <= 1 && !missingKey ? "good" : ranked.length ? "craft" : "none";
   const goodDefs = ratings
     .filter((r) => !r.bad && r.mod.modId && !r.mod.unrevealed)

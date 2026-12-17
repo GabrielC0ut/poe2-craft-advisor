@@ -437,3 +437,59 @@ describe("Divine Orb tip", () => {
     expect(rep.lowRolls.map((x) => x.label).join()).toMatch(/Movement Speed/);
   });
 });
+
+describe("improve: mods the user doesn't need", () => {
+  const Doom = (last: string) => `Item Class: Amulets
+Rarity: Rare
+Doom Medallion
+Lapis Amulet
+--------
+Item Level: 82
+--------
++14 to Intelligence (implicit)
+--------
+45% increased maximum Energy Shield
++60 to maximum Mana
++50 to Spirit
++3 to Level of all Melee Skills
++32% to Fire Resistance
+${last}
+`;
+  const keep = ["GlobalIncreaseMeleeSkillGemLevel", "BaseSpirit"];
+  const drop = ["FireResistance", "GlobalEnergyShieldPercent"];
+
+  it("rates dropped families as unwanted and marks every weak mod in one Reforge", () => {
+    const item = parseItemText(Doom("12% of Damage taken Recouped as Mana"), data);
+    const plain = improveItem(data, item, null, 400, { top: 99, keep });
+    expect(plain.ratings.find((r) => r.family === "FireResistance")?.bad).toBe(false);
+    const rep = improveItem(data, item, null, 400, { top: 99, keep, drop });
+    for (const f of drop) {
+      const r = rep.ratings.find((x) => x.family === f)!;
+      expect(r.bad).toBe(true);
+      expect(r.dropped).toBe(true);
+      expect(r.reason).toBe("unwanted");
+    }
+    // Keep wins over drop.
+    const both = improveItem(data, item, null, 400, { top: 99, keep, drop: [...drop, "BaseSpirit"] });
+    expect(both.ratings.find((r) => r.family === "BaseSpirit")?.kept).toBe(true);
+    const all = rep.options.find((o) => o.kind === "forgemark_all");
+    expect(all).toBeTruthy();
+    expect(all!.replaces!.length).toBeGreaterThanOrEqual(3);
+    expect(all!.permanent).toBe(true);
+    for (const o of rep.options) checkStats(o);
+  });
+
+  it("warns when another Chaos Whittling would remove a good mod", () => {
+    const item = parseItemText(Doom("+30 to Strength"), data);
+    const rep = improveItem(data, item, null, 400, { top: 99, keep, drop });
+    const w = rep.options.find((o) => o.kind === "chaos_whittling");
+    expect(w?.whittleNext).toBeTruthy();
+  });
+
+  it("says to exalt before the one-time Reforge while slots are open", () => {
+    const item = parseItemText(Doom("").replace("+32% to Fire Resistance\n", ""), data);
+    const rep = improveItem(data, item, null, 400, { top: 99, keep, drop });
+    expect(rep.options.some((o) => o.kind.startsWith("forgemark"))).toBe(true);
+    expect(rep.notes).toContain("exalt_before_forgemark");
+  });
+});

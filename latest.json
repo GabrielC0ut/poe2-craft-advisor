@@ -1,60 +1,60 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "divine",
-  "checked": "2026-12-17T11:00:23.470Z",
+  "checked": "2026-12-17T12:00:22.044Z",
   "rows": [
     {
       "name": "greater-chaos-orb → 3 × chaos-orb",
-      "cost": 0.104,
-      "margin": 0.00544
+      "cost": 0.1057,
+      "margin": 0.005510000000000001
     },
     {
       "name": "greater-orb-of-augmentation → 3 × orb-of-augmentation",
-      "cost": 0.002627,
-      "margin": -0.0003055999999999996
+      "cost": 0.002726,
+      "margin": -0.0002630000000000002
     },
     {
       "name": "greater-regal-orb → 3 × regal-orb",
-      "cost": 0.01229,
-      "margin": -0.000674000000000001
+      "cost": 0.01176,
+      "margin": -0.0003420000000000003
     },
     {
       "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
-      "cost": 0.00408,
-      "margin": -0.0018837000000000003
+      "cost": 0.004271,
+      "margin": -0.0019750999999999996
     },
     {
       "name": "greater-exalted-orb → 3 × exalted-orb",
-      "cost": 0.0755,
-      "margin": -0.060974
+      "cost": 0.07329,
+      "margin": -0.058976999999999995
     },
     {
       "name": "perfect-orb-of-transmutation → 3 × greater-orb-of-transmutation",
-      "cost": 0.09947,
-      "margin": -0.08723
+      "cost": 0.09925,
+      "margin": -0.08643700000000001
     },
     {
       "name": "perfect-regal-orb → 3 × greater-regal-orb",
-      "cost": 0.1524,
-      "margin": -0.11553000000000001
+      "cost": 0.1465,
+      "margin": -0.11121999999999999
     },
     {
       "name": "perfect-orb-of-augmentation → 3 × greater-orb-of-augmentation",
-      "cost": 0.202,
-      "margin": -0.194119
+      "cost": 0.2003,
+      "margin": -0.19212200000000001
     },
     {
       "name": "perfect-chaos-orb → 3 × greater-chaos-orb",
-      "cost": 1.34,
-      "margin": -1.028
+      "cost": 1.37,
+      "margin": -1.0529000000000002
     },
     {
       "name": "perfect-exalted-orb → 3 × greater-exalted-orb",
-      "cost": 1.69,
-      "margin": -1.4635
+      "cost": 1.63,
+      "margin": -1.4101299999999999
     }
   ],
-  "previousCheck": "2026-12-17T10:00:25.691Z",
+  "previousCheck": "2026-12-17T11:00:23.470Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -62,8 +62,8 @@
         "omen-of-putrefaction",
         "preserved-rib"
       ],
-      "cost": 0.24934,
-      "change": -0.0043999999999999595,
+      "cost": 0.23807,
+      "change": -0.011270000000000002,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -75,8 +75,8 @@
         "preserved-jawbone",
         "omen-of-the-liege"
       ],
-      "cost": 0.049586,
-      "change": -0.0018839999999999968,
+      "cost": 0.048146999999999995,
+      "change": -0.0014390000000000028,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -87,8 +87,8 @@
         "regal-orb",
         "exalted-orb"
       ],
-      "cost": 0.008714,
-      "change": -0.0001260000000000011,
+      "cost": 0.008577,
+      "change": -0.00013699999999999997,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -103,8 +103,8 @@
         "greater-exalted-orb",
         "omen-of-greater-exaltation"
       ],
-      "cost": 3.0292599999999994,
-      "change": -0.010470000000000645,
+      "cost": 3.03375,
+      "change": 0.004490000000000549,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -118,8 +118,8 @@
         "omen-of-sinistral-crystallisation",
         "perfect-exalted-orb"
       ],
-      "cost": 3.413639,
-      "change": -0.01493000000000011,
+      "cost": 3.296792,
+      "change": -0.11684699999999992,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -131,8 +131,8 @@
         "preserved-rib",
         "omen-of-abyssal-echoes"
       ],
-      "cost": 3.02934,
-      "change": -0.01440000000000019,
+      "cost": 3.02807,
+      "change": -0.0012699999999998823,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -144,8 +144,8 @@
         "greater-exalted-orb",
         "omen-of-dextral-exaltation"
       ],
-      "cost": 0.16937000000000002,
-      "change": -0.003439999999999971,
+      "cost": 0.16481,
+      "change": -0.0045600000000000085,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -158,8 +158,8 @@
         "omen-of-sinistral-exaltation",
         "exalted-orb"
       ],
-      "cost": 0.17284200000000002,
-      "change": -0.00402999999999995,
+      "cost": 0.167291,
+      "change": -0.005551000000000028,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -173,8 +173,8 @@
         "omen-of-abyssal-echoes",
         "potent-liquid-ferocity"
       ],
-      "cost": 4.451779999999999,
-      "change": -0.06503000000000103,
+      "cost": 4.41647,
+      "change": -0.035309999999999064,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-17T11:00:23.470Z",
+    "observedAt": "2026-12-17T12:00:22.044Z",
     "status": "unavailable"
   },
   "candidates": []

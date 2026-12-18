@@ -30,8 +30,9 @@ export type FarmBudget = "low" | "mid" | "high" | "extreme";
 export interface Farm {
   id: string;
   name: string;
-  /** Maxroll Endgame Farming Tier List, 17 Dec 2026. */
+  /** Maxroll Endgame Farming Tier List (17 Dec 2026); when Maxroll doesn't rank it, `tierBy` names who did. */
   tier: FarmTier;
+  tierBy?: string;
   budget: FarmBudget;
   /** Atlas Master the guide uses (none for mechanics that don't need one). */
   master?: string;
@@ -68,6 +69,18 @@ export const FARM_BASICS: Bi[] = [
     pt: "Cultivate the Sea (árvore de Expedition) faz os mapas Ocean contarem também como bioma Water ou Mountain: o canto inferior direito do Atlas ganha esse bônus.",
   },
   {
+    en: "1.0 removed the Chaotic map omens and the Waystone-crafting omens: buy good Waystones, or Alch + Exalt + Vaal and keep the best ones.",
+    pt: "A 1.0 removeu os omens Chaotic de mapa e os omens de craft de Waystone: compre Waystones boas, ou Alch + Exalt + Vaal e fique com as melhores.",
+  },
+  {
+    en: "Patch 1.0.0c reworked Desert Adept (no more doubled rare effectiveness). Guides from before ~16 Dec that use the Desert biome are outdated; gold farms moved to Water.",
+    pt: "O patch 1.0.0c refez o Desert Adept (acabou o dobro de effectiveness nos raros). Guias de antes de ~16/12 que usam bioma Desert estão desatualizados; farm de gold foi para Water.",
+  },
+  {
+    en: "No timed div/hour session for 1.0 existed as of 18 Dec: every div/hour in this tab is what the creator said, marked \"measured\" only when they showed a count over many maps.",
+    pt: "Até 18/12 não havia sessão cronometrada de div/hora na 1.0: todo div/hora desta aba é o que o criador disse, marcado \"medido\" só quando ele mostrou a contagem em vários mapas.",
+  },
+  {
     en: "Unexpected Missions (Jado): corrupted Waystones get 1 extra random modifier and open a random map layout; the biome bonus of the original map stays.",
     pt: "Unexpected Missions (Jado): Waystone corrompida ganha 1 modificador aleatório extra e abre um layout aleatório; o bônus de bioma do mapa original continua.",
   },
@@ -99,24 +112,34 @@ export const FARMS: Farm[] = [
     name: "Expedition / Grand Expedition",
     tier: "S",
     budget: "low",
+    master: "Doryani",
     idea: {
-      en: "Top of the tier list. Grand Expeditions (jagged edges on the Atlas, Tier 6+ Waystone) are one huge Expedition with no normal monsters and 15 explosives: route through the best Remnants and leave.",
-      pt: "Topo do tier list. Grand Expeditions (borda serrilhada no Atlas, Waystone Tier 6+) são uma Expedition gigante sem monstros normais e com 15 explosivos: passe pelos melhores Remnants e saia.",
+      en: "Top of every 1.0 tier list (Maxroll, ConquestCapped, Divine Exile). Grand Expeditions (jagged edges on the Atlas, Tier 6+ Waystone) are one huge Expedition with no normal monsters and 15 explosives: route through the best Remnants and leave.",
+      pt: "Topo de todos os tier lists da 1.0 (Maxroll, ConquestCapped, Divine Exile). Grand Expeditions (borda serrilhada no Atlas, Waystone Tier 6+) são uma Expedition gigante sem monstros normais e com 15 explosivos: passe pelos melhores Remnants e saia.",
     },
     setup: [
-      { en: "Expedition Tablets; the Expedition tree's small nodes give +60% Logbooks from Runic Monsters.", pt: "Expedition Tablets; os nós pequenos da árvore de Expedition dão +60% de Logbooks dos Runic Monsters." },
+      { en: "Master: Doryani (every creator). Evolutionary Pressure scales with each explicit Waystone mod, so 8-mod T15 Waystones; plus Improved Calibration, Stitch the Flesh, and the extra revive. Jado (Partial Translations) is the easier alternative.", pt: "Master: Doryani (todos os criadores). Evolutionary Pressure escala com cada mod explícito da Waystone, então Waystone T15 com 8 mods; mais Improved Calibration, Stitch the Flesh e o revive extra. Jado (Partial Translations) é a alternativa mais fácil." },
+      { en: "Grand Expeditions only take Irradiated Tablets. Best: \"+1 random map modifier\" plus Monster Effectiveness / Monster Rarity / Item Rarity. Fubgun: pay 1–3 div for a 3-mod tablet, never ~10.", pt: "Grand Expedition só aceita Irradiated Tablet. Melhor: \"+1 random map modifier\" com Monster Effectiveness / Monster Rarity / Item Rarity. Fubgun: pague 1–3 div numa tablet de 3 mods, nunca ~10." },
+      { en: "Waystones: Monster Effectiveness, Monster Rarity, Item Rarity; Fubgun avoids pack size. Atlas: Nemesis Rising / The Journey Ahead on Effectiveness (Item Rarity if your build is weak).", pt: "Waystones: Monster Effectiveness, Monster Rarity, Item Rarity; Fubgun evita pack size. Atlas: Nemesis Rising / The Journey Ahead em Effectiveness (Item Rarity se a build for fraca)." },
+      { en: "Expedition tree (juiced): extra runic modifiers, additional Remnant, extra Verisium encounter, increased quantity per runic modifier. Budget: 1 Remnant node and Water biome (chests +currency). Skip Double or Nothing until your build is strong.", pt: "Árvore de Expedition (juiced): runic modifiers extras, Remnant adicional, encontro de Verisium extra, increased quantity per runic modifier. Barato: 1 nó de Remnant e bioma Water (baús com mais currency). Pule Double or Nothing até a build ficar forte." },
+      { en: "The Expedition tree's small nodes give +60% Logbooks from Runic Monsters.", pt: "Os nós pequenos da árvore de Expedition dão +60% de Logbooks dos Runic Monsters." },
       { en: "Steady Development: Explosives gives one more explosive.", pt: "Steady Development: Explosives dá um explosivo a mais." },
       { en: "An active Saga (Medved's, Vorana's, Uhtred's, Olroth's) in your inventory upgrades the Logbook when you expand the Ocean.", pt: "Uma Saga ativa (Medved's, Vorana's, Uhtred's, Olroth's) no inventário melhora o Logbook ao expandir o Ocean." },
     ],
     loop: [
+      { en: "Use Logbooks on islands with 3+ rumours and only path to clusters of 2–4 Grand Expeditions. DEADRABB1T: self-sustain Logbooks by blowing up red flags in normal maps (2 Expedition Tablets on travel maps).", pt: "Use Logbooks em ilhas com 3+ rumores e só siga para grupos de 2–4 Grand Expeditions. DEADRABB1T: sustente Logbooks explodindo as bandeiras vermelhas nos mapas normais (2 Expedition Tablets nos mapas de passagem)." },
+      { en: "Early league (Fubgun \"alch & go\"): alch T15, no tablets, open every currency chest, only do Remnants worth ≥1 div.", pt: "Começo de liga (Fubgun \"alch & go\"): alch T15, sem tablet, abra todo baú de currency, só faça Remnant que valha ≥1 div." },
+      { en: "Always do Mirror of the Fallen Skies (the \"Fallen Stars\" rumour): guaranteed Perfect Flux. Juiced: take Opulent runes and 7+ rune Remnants, reroll with Liquid Verisium.", pt: "Sempre faça Mirror of the Fallen Skies (rumor \"Fallen Stars\"): Perfect Flux garantido. Juiced: pegue runa Opulent e Remnants de 7+ runas, rerrole com Liquid Verisium." },
+      { en: "The 4 questline bosses (Medved, Vorana, Uhtred, Olroth) give 6 Atlas points each, 24 in total; Sagas force them. Expedition kept 6 points in 1.0 (other pinnacles dropped to 3). Vorana's invulnerability bug was fixed in 1.0.0c.", pt: "Os 4 bosses da questline (Medved, Vorana, Uhtred, Olroth) dão 6 pontos de Atlas cada, 24 no total; as Sagas forçam o boss. Expedition manteve 6 pontos na 1.0 (os outros pinnacles caíram para 3). O bug do Vorana invulnerável foi corrigido no 1.0.0c." },
       { en: "Click each Remnant to see its loot options and pick the best. Remnants have 3–10 runes; more runes and purple pre-sockets mean better loot (and more monster waves).", pt: "Clique em cada Remnant para ver as opções e escolha a melhor. Remnants têm 3–10 runas; mais runas e pré-socket roxo = loot melhor (e mais ondas de monstros)." },
       { en: "Chain the explosives so your best Remnant detonates last (buff objects in the chain boost it). No good Remnant? Detonate one explosive by the start and move on.", pt: "Encadeie os explosivos para o melhor Remnant explodir por último (objetos de buff na corrente o fortalecem). Sem Remnant bom? Exploda um perto do início e siga." },
       { en: "Mysterious Chests drop a large pile of one reward type, often currency.", pt: "Mysterious Chests dropam uma pilha grande de um tipo de recompensa, muitas vezes currency." },
       { en: "Remnant rewards include up to 10 Divines at once, and one-time picks of +1 passive point, +10 Spirit or +5% elemental resistances.", pt: "Remnants podem dar até 10 Divines de uma vez, e escolhas únicas de +1 ponto de passiva, +10 Spirit ou +5% de resistências elementais." },
     ],
-    drops: ["Divine Orb", "Expedition Logbook", "Uhtred's Saga", "Celestial Alloy", "The Runefather's Alloy", "Sovereign Alloy", "Perfect Flux"],
+    drops: ["Divine Orb", "Perfect Flux", "Expedition Logbook", "Liquid Verisium", "Uhtred's Saga", "Celestial Alloy", "The Runefather's Alloy", "Sovereign Alloy"],
     notes: [
-      { en: "Fubgun reported 20+ raw Divines in 3–4 hours on day 2 of 1.0 (his estimate, not a tracked session).", pt: "Fubgun relatou 20+ Divines em 3–4 horas no dia 2 da 1.0 (estimativa dele, não sessão medida)." },
+      { en: "Claims (none timed): Fubgun 20+ raw div in 3–4 h of alch & go; BawLoch ~250 div in one day; Moxsy one map worth 50+ div and says that's not typical.", pt: "O que dizem (nada cronometrado): Fubgun 20+ div em 3–4 h de alch & go; BawLoch ~250 div num dia; Moxsy um mapa de 50+ div e diz que não é normal." },
+      { en: "Fubgun: the Star Drinker map spawns Uhtred, who drops a once-per-character quest item worth ~100 div (only he says it).", pt: "Fubgun: o mapa Star Drinker gera o Uhtred, que dropa um item de quest (1 por personagem) de ~100 div (só ele diz isso)." },
       { en: "Expedition monsters hit hard: don't detonate everything at once if your build is weak against big packs.", pt: "Monstros de Expedition batem forte: não detone tudo de uma vez se sua build sofre com packs grandes." },
     ],
     sources: [
@@ -132,34 +155,42 @@ export const FARMS: Farm[] = [
       { title: "How to Make Your First 50 Divines! Ultimate Expedition Guide", channel: "Moxsy", url: "https://www.youtube.com/watch?v=rhr1NCbrztQ", date: "2026-12-16" },
       { title: "Why You Should Farm Expedition! – PoE 2 1.0", channel: "Path of Evening", url: "https://www.youtube.com/watch?v=UruLD2zed9c", date: "2026-12-18" },
       { title: "Best 1.0 Starter Farm! Grand Expedition Complete Guide", channel: "KiraSaveTheWorld", url: "https://www.youtube.com/watch?v=ilXvC559VdA", date: "2026-12-14" },
+      { title: "Updated Atlas & Tree Guide for 1.0", channel: "Fubgun", url: "https://www.youtube.com/watch?v=bWgTECplAQQ", date: "2026-12-15" },
     ],
   },
   {
     id: "deli-abyss",
-    name: "200% Delirium Abyss (Omens)",
+    name: "Abyss (Omens) – Ulaman",
     tier: "A",
     budget: "extreme",
     master: "Hilda",
     idea: {
-      en: "Hilda's Ancient Inscriptions (+8% tablet effect per different tablet type) with the unique tablet Unforeseen Consequences adds about two dozen Abysses per map. Omens and raw currency.",
-      pt: "Ancient Inscriptions da Hilda (+8% de efeito por tipo diferente de tablet) com a tablet única Unforeseen Consequences coloca umas duas dúzias de Abysses por mapa. Omens e currency bruta.",
+      en: "Nerfed in 1.0 (official): Amanamu's omens are only a chance now and all Abyss omens have a lower base chance (they scale with quantity). Omens now come mainly from the final rare of Abyssal Depths; with Ulaman it splits into 1–3 copies, each rolling the omen.",
+      pt: "Nerfado na 1.0 (oficial): os omens de Amanamu agora são só chance e todos os omens de Abyss têm chance base menor (escalam com quantity). Os omens agora vêm principalmente do raro final das Abyssal Depths; com Ulaman ele se divide em 1–3 cópias, cada uma rolando o omen.",
     },
     setup: [
+      { en: "Budget (Sheepishly, Redviles): speed-run Abyssal Depths with cheap 1–2 mod tablets (\"10–20% chance to lead to Abyssal Depths\", \"pits twice as likely to have rewards\"), Doryani, 6-mod Waystones. Save 3–4 mod tablets for the Abyssal Fissures on the Atlas.", pt: "Barato (Sheepishly, Redviles): rode Abyssal Depths rápido com tablets baratas de 1–2 mods (\"10–20% chance to lead to Abyssal Depths\", \"pits twice as likely to have rewards\"), Doryani, Waystone de 6 mods. Guarde tablets de 3–4 mods para as Abyssal Fissures do Atlas." },
+      { en: "High budget (Maxroll, Redviles): City maps, Hilda's Ancient Inscriptions (+8% tablet effect per different tablet type) with the unique Unforeseen Consequences (~20 Abysses per map) + 3 different non-Abyss tablets.", pt: "Caro (Maxroll, Redviles): mapas City, Ancient Inscriptions da Hilda (+8% de efeito por tipo diferente de tablet) com a única Unforeseen Consequences (~20 Abysses por mapa) + 3 tablets de tipos diferentes, sem ser Abyss." },
       { en: "Abyss tree: Vile Treasures (Omens) and Balance of Power (Ulaman). Atlas: History of the Ezomytes/Vaal/Faridun (Grass, Forest, Desert) and History of the Precursors (4th tablet on Cities, −25% tablet effect).", pt: "Árvore de Abyss: Vile Treasures (Omens) e Balance of Power (Ulaman). Atlas: History of the Ezomytes/Vaal/Faridun (Grass, Forest, Desert) e History of the Precursors (4ª tablet em City, −25% de efeito)." },
       { en: "Hilda: Ancient Inscriptions and Breeding Season (15% more rares, 25% more chance of monster modifiers).", pt: "Hilda: Ancient Inscriptions e Breeding Season (15% mais raros, 25% mais chance de modificadores nos monstros)." },
       { en: "Tablets: Unforeseen Consequences (roll doesn't matter) + 3 different non-Abyss tablets with \"1 additional random modifier\" and \"increased number of Rare Monsters\". Duplicate tablet types lose Hilda's 8%.", pt: "Tablets: Unforeseen Consequences (o roll não importa) + 3 tablets de tipos diferentes (não Abyss) com \"1 additional random modifier\" e \"increased number of Rare Monsters\". Tipo repetido perde os 8% da Hilda." },
       { en: "Waystone: T15 with high Monster Rarity; Maxroll's regex: r rar.*(5[5-9]|[6-9].|\\d..)%", pt: "Waystone: T15 com Monster Rarity alta; regex da Maxroll: r rar.*(5[5-9]|[6-9].|\\d..)%" },
     ],
     loop: [
-      { en: "Only on City maps with Delirium fog built to 200% (see the chain above).", pt: "Só em mapas City com névoa de Delirium em 200% (veja a sequência acima)." },
-      { en: "Full clear; kill Amanamu's Void monsters.", pt: "Limpe o mapa todo; mate os monstros Void de Amanamu." },
+      { en: "Kill every Abyss monster, open the pits, enter as many Abyssal Depths as possible; the Depths' final rare is where the omens are.", pt: "Mate todos os monstros do Abyss, abra os pits e entre no máximo de Abyssal Depths; o raro final da Depth é onde estão os omens." },
+      { en: "Maxroll's top version runs it on City maps with Delirium fog at 200% (see the chain above).", pt: "A versão máxima da Maxroll roda em mapas City com névoa de Delirium a 200% (veja a sequência acima)." },
     ],
-    drops: ["Omen of Light", "Omen of Abyssal Echoes", "Omen of Sinistral Necromancy", "Omen of Dextral Necromancy", "Omen of Putrefaction", "Divine Orb"],
+    drops: ["Omen of Light", "Omen of Abyssal Echoes", "Fracturing Orb", "Omen of Sinistral Necromancy", "Omen of Dextral Necromancy", "Omen of Putrefaction", "Divine Orb"],
     notes: [
-      { en: "Maxroll rates difficulty and investment as extreme. Players also say Abyss was nerfed hard in 1.0, so don't start here.", pt: "A Maxroll classifica dificuldade e investimento como extremos. Jogadores também dizem que Abyss levou nerf forte na 1.0: não comece por aqui." },
+      { en: "Redviles, measured over 30 maps (high budget): ~2 raw div per map, one Light/Echoes omen every ~10 maps. His \"20–30 div/h\" title is not timed.", pt: "Redviles, medido em 30 mapas (versão cara): ~2 div por mapa, um omen Light/Echoes a cada ~10 mapas. O \"20–30 div/h\" do título não foi cronometrado." },
+      { en: "Rogue Exiles near an Abyss no longer always become Lichborn (official 1.0), so Heart of the Well farming is much weaker.", pt: "Rogue Exile perto de Abyss não vira mais sempre Lichborn (oficial 1.0), então farmar Heart of the Well ficou bem mais fraco." },
+      { en: "Exile Desk posted \"Abyss Is Completely Cooked\" on 18 Dec; its content wasn't checked. Watch before investing.", pt: "O Exile Desk postou \"Abyss Is Completely Cooked\" em 18/12; o conteúdo não foi conferido. Assista antes de investir." },
     ],
     sources: [{ label: "Maxroll: 200% Delirium Abyss", url: `${MAXROLL}/currency/200-delirium-abyss-farming-strategy` }],
     videos: [
+      { title: "How to PROPERLY farm ABYSS 20-30+d/hr", channel: "Redviles", url: "https://www.youtube.com/watch?v=WFi_nNA63wE", date: "2026-12-18" },
+      { title: "Ulaman is the best Abyss Faction for Omen Farming", channel: "Sheepishly", url: "https://www.youtube.com/watch?v=N6JVFDjMFWQ", date: "2026-12-17" },
+      { title: "'Abyss Is Completely Cooked': Did GGG Kill PoE2's Abyss?", channel: "Exile Desk", url: "https://www.youtube.com/watch?v=3YSYTgJrjNk", date: "2026-12-18" },
       { title: "Abyss is PRINTING Out Divines! – PoE 2 1.0", channel: "Path of Evening", url: "https://www.youtube.com/watch?v=3hZmDkiFF2A", date: "2026-12-17" },
       { title: "Printing divines with abyss – POE2 1.0 league start farm", channel: "DropGrifter", url: "https://www.youtube.com/watch?v=I1qG0_UDn-o", date: "2026-12-14" },
     ],
@@ -179,9 +210,11 @@ export const FARMS: Farm[] = [
     ],
     loop: [
       { en: "Path outward along coastlines and don't backtrack. Beams in the fog: blue = Iron Citadel, orange = Copper, red = Stone, smooth orange = Halls.", pt: "Avance para fora seguindo o litoral, sem voltar. Feixes na névoa: azul = Iron Citadel, laranja = Copper, vermelho = Stone, laranja liso = Halls." },
+      { en: "ronarray's boss rush: carry An Audience with the King and a Breachstone in your inventory (not the stash) so the Atlas reveals boss nodes; go straight to the boss, under a minute per map.", pt: "Boss rush do ronarray: carregue An Audience with the King e um Breachstone no inventário (não no baú) para o Atlas revelar os bosses; vá direto ao boss, menos de um minuto por mapa." },
+      { en: "Repeat Arbiter kills give 3 Atlas points each in 1.0 (was 6).", pt: "Matar os Arbiters de novo dá 3 pontos de Atlas cada na 1.0 (era 6)." },
       { en: "Each map inside the Halls' walls grants 1 Atlas passive point; after the boss, pull the lever toward the side with most unfinished maps.", pt: "Cada mapa dentro das muralhas dos Halls dá 1 ponto de passiva do Atlas; depois do boss, puxe a alavanca para o lado com mais mapas por fazer." },
     ],
-    drops: ["Weathered Crisis Fragment", "Ancient Crisis Fragment", "Faded Crisis Fragment", "Origin Spark", "Origin Cradle", "Origin Core"],
+    drops: ["Weathered Crisis Fragment", "Ancient Crisis Fragment", "Faded Crisis Fragment", "Origin Spark", "Origin Cradle", "Origin Core", "An Audience with the King", "Breachstone"],
     sources: [{ label: "Maxroll: Citadel Farming", url: `${MAXROLL}/resources/citadel-farming` }],
     videos: [{ title: "How I FARM My Divines! – Full Atlas Farming Strategy (boss rush)", channel: "ronarray", url: "https://www.youtube.com/watch?v=fyya0-rJvsE", date: "2026-12-15" }],
   },
@@ -203,9 +236,18 @@ export const FARMS: Farm[] = [
       { en: "Defer expensive items you can't afford: they come back later at a lower price.", pt: "Defira itens caros que não dá para pegar: voltam depois mais baratos." },
       { en: "Offer what's left to the King for An Audience with the King. Tribute does not carry over between maps.", pt: "Ofereça o resto ao King para ganhar An Audience with the King. Tribute não passa para o próximo mapa." },
     ],
-    drops: ["Omen of Dextral Annulment", "Omen of Sinistral Annulment", "Omen of Dextral Erasure", "Omen of Sinistral Erasure", "Omen of Whittling", "Omen of Light", "An Audience with the King", "Call of the Shadows"],
+    drops: ["Omen of Dextral Annulment", "Omen of Sinistral Annulment", "Omen of Dextral Erasure", "Omen of Sinistral Erasure", "Omen of Whittling", "Omen of Chance", "An Audience with the King", "Call of the Shadows"],
+    notes: [
+      { en: "Best version: Rite of the Nameless (Head of the King) chains. Freedom of Faith (unique tablet: twice the rerolls, 5 uses) only on those chains (Bording, PT-BR: 200+ div in 4 days, self-reported).", pt: "Melhor versão: correntes do Rite of the Nameless (Head of the King). Freedom of Faith (tablet única: dobro de rerolls, 5 usos) só nessas correntes (Bording, PT-BR: 200+ div em 4 dias, relato dele)." },
+      { en: "Rare Ritual tablet priority (Warlug): extra rerolls, monster effectiveness, cheaper reroll/defer, \"rerolling favours … chance to be Omens\", more tribute. A newly taken Ritual Atlas passive doesn't apply to the map you're already in.", pt: "Prioridade na tablet rara de Ritual (Warlug): rerolls extras, monster effectiveness, reroll/defer mais barato, \"rerolling favours … chance to be Omens\", mais tribute. Passiva de Ritual recém-pega não vale no mapa em que você já está." },
+      { en: "Players report Headhunter and Mageblood from Ritual pages; it's a lottery on top of the omen income.", pt: "Jogadores relatam Headhunter e Mageblood nas páginas do Ritual; é loteria em cima da renda de omens." },
+    ],
     sources: [{ label: "Maxroll: Ritual", url: `${MAXROLL}/resources/ritual` }],
-    videos: [{ title: "Ritual Currency Farming Made EASY! Beginner's Guide – PoE 2 1.0", channel: "Warlug", url: "https://www.youtube.com/watch?v=DQFTTmivoJA", date: "2026-12-18" }],
+    videos: [
+      { title: "Ritual Currency Farming Made EASY! Beginner's Guide – PoE 2 1.0", channel: "Warlug", url: "https://www.youtube.com/watch?v=DQFTTmivoJA", date: "2026-12-18" },
+      { title: "How I farmed my Headhunter with Ritual! (PT-BR)", channel: "Bording", url: "https://www.youtube.com/watch?v=siS-YNaWt3M", date: "2026-12-17" },
+      { title: "How to Get Ritual Atlas Points in PoE 2 1.0 – Caer Tarth and the +2 Book", channel: "Recoil Mojo", url: "https://www.youtube.com/watch?v=uOlAuiLwkLY", date: "2026-12-15" },
+    ],
   },
   {
     id: "breach-gold",
@@ -225,11 +267,18 @@ export const FARMS: Farm[] = [
       { en: "Optional gear: Atziri's Splendour with 6 Soul Core of Azcapa (+60–72% gold quantity); gloves with Essence of Horror + Azcapa cores.", pt: "Equipamento opcional: Atziri's Splendour com 6 Soul Core of Azcapa (+60–72% de gold); luvas com Essence of Horror + cores de Azcapa." },
     ],
     loop: [
-      { en: "3 Breaches per map, 50–100k gold each (80–130k with gold gear). Spend the gold on gambling/reforging for profit.", pt: "3 Breaches por mapa, 50–100k de gold cada (80–130k com equipamento de gold). Gaste o gold em gamble/reforge para lucrar." },
+      { en: "3 Breaches per map, 50–100k gold each (80–130k with gold gear). Skip strongbox monsters (no gold).", pt: "3 Breaches por mapa, 50–100k de gold cada (80–130k com equipamento de gold). Pule monstros de strongbox (não dão gold)." },
+    ],
+    notes: [
+      { en: "BawLoch, measured over 10 maps: ~560k gold/map with gold gear, ~350k without, for ~1 div of tablets and Waystones in total. He moved from Desert to Water after the 1.0.0c Desert Adept rework.", pt: "BawLoch, medido em 10 mapas: ~560k de gold/mapa com equipamento de gold, ~350k sem, gastando ~1 div no total em tablets e Waystones. Ele trocou Desert por Water depois do rework do Desert Adept no 1.0.0c." },
+      { en: "Gold matters this league: Conquerors troops, Reforging and trading all cost gold (1.0.0c halved troop costs).", pt: "Gold importa nesta liga: tropas do Conquerors, Reforging e trade gastam gold (o 1.0.0c cortou pela metade o custo das tropas)." },
     ],
     drops: ["Breach Splinter", "Breachstone", "Reaver Catalyst", "Sibilant Catalyst"],
     sources: [{ label: "Maxroll: Gold Farming", url: `${MAXROLL}/currency/gold-farming-strategy` }],
-    videos: [{ title: "Turn GOLD Into DIVINES With This Insane Method! (profit craft)", channel: "AdoniasHope", url: "https://www.youtube.com/watch?v=Ln6LiKxHdh8", date: "2026-12-15" }],
+    videos: [
+      { title: "One of the Best Gold Farms – Unstable Breach Gold Farming – 500k+ Gold/Map", channel: "BawLoch", url: "https://www.youtube.com/watch?v=4-IBQ6n9IGI", date: "2026-12-17" },
+      { title: "Turn GOLD Into DIVINES With This Insane Method! (profit craft)", channel: "AdoniasHope", url: "https://www.youtube.com/watch?v=Ln6LiKxHdh8", date: "2026-12-15" },
+    ],
   },
   {
     id: "sekhemas",
@@ -285,18 +334,23 @@ export const FARMS: Farm[] = [
       pt: "Wraeclast Besieged + Breach Tablets dão 20+ raros por Unstable Breach em City com Delirium a 200%. Gaste Hiveblood em Lavish Wombgifts para fazer Catalysts na Genesis Tree.",
     },
     setup: [
-      { en: "Shape the Chains; History of the Ezomytes/Vaal/Faridun; Desert Adept is the best node for rare-monster rewards.", pt: "Shape the Chains; History of the Ezomytes/Vaal/Faridun; Desert Adept é o melhor nó para recompensa de raros." },
+      { en: "Shape the Chains; History of the Ezomytes/Vaal/Faridun. Maxroll's page (11 Dec) calls Desert Adept the best node, but 1.0.0c reworked it: check the guide's date.", pt: "Shape the Chains; History of the Ezomytes/Vaal/Faridun. A página da Maxroll (11/12) chama o Desert Adept de melhor nó, mas o 1.0.0c o refez: confira a data do guia." },
       { en: "Wraeclast Besieged (\"5 additional Rare Monsters\") + 2 Breach Tablets with \"2 additional Rare Monsters when Stabilised\".", pt: "Wraeclast Besieged (\"5 additional Rare Monsters\") + 2 Breach Tablets com \"2 additional Rare Monsters when Stabilised\"." },
       { en: "Waystone T15 with 40%+ Item Rarity + Monster Effectiveness combined, corrupted.", pt: "Waystone T15 com 40%+ de Item Rarity + Monster Effectiveness somados, corrompida." },
     ],
     loop: [
       { en: "Circle the edge of the Breach until it stabilises, then kill the rares in the centre. Full clear: the juice affects the whole map.", pt: "Circule a borda do Breach até estabilizar e mate os raros no centro. Limpe tudo: o juice vale para o mapa inteiro." },
+      { en: "Genesis Tree: Lavish Wombgifts → Catalysts is the steady option. SaVeQ sold minion belts for 85–90 div and some Absent Amulets (ilvl 75+ Ornate gifts) for ~100 div, but his odds are from 0.5. Avoid the node that spawns a Hive in nearby maps.", pt: "Genesis Tree: Lavish Wombgifts → Catalysts é a opção estável. SaVeQ vendeu cintos de minion por 85–90 div e alguns Absent Amulets (Ornate ilvl 75+) por ~100 div, mas as chances dele são da 0.5. Evite o nó que gera Hive em mapas próximos." },
+    ],
+    notes: [
+      { en: "Allie: about 1 div every 2–3 maps with Wraeclast Besieged + two \"+2 rare monsters\" tablets; runs it in Conquerors league maps first (small layouts, gold-positive). 1.0.0c lets Unstable Breaches spawn together with Breach Hives.", pt: "Allie: ~1 div a cada 2–3 mapas com Wraeclast Besieged + duas tablets \"+2 rare monsters\"; roda primeiro nos mapas da liga Conquerors (layout pequeno, dá gold). O 1.0.0c deixa Unstable Breach aparecer junto com Breach Hive." },
     ],
     drops: ["Refined Reaver Catalyst", "Reaver Catalyst", "Refined Sibilant Catalyst", "Sibilant Catalyst", "Refined Necrotic Catalyst", "Divine Orb"],
     sources: [{ label: "Maxroll: Breach Rare Monster", url: `${MAXROLL}/currency/breach-rare-monster-farming-strategy` }],
     videos: [
       { title: "1.0 How I farmed Over 300 Divs in one day with Breach", channel: "SaVeQ", url: "https://www.youtube.com/watch?v=vey9jK_x7FQ", date: "2026-12-17" },
       { title: "My Favorite Breach Currency Farm", channel: "RHYME", url: "https://www.youtube.com/watch?v=tm1Z-HddObg", date: "2026-12-16" },
+      { title: "How I Make 100+ Divs A Day Doing Breach – 1.0 New Player Endgame Guide", channel: "Allie", url: "https://www.youtube.com/watch?v=SZzI6LFl0_w", date: "2026-12-18" },
     ],
   },
   {
@@ -344,6 +398,40 @@ export const FARMS: Farm[] = [
     videos: [],
   },
   {
+    id: "conquerors",
+    name: "Conquerors of Wraeclast (league)",
+    tier: "B",
+    tierBy: "Divine Exile",
+    budget: "mid",
+    idea: {
+      en: "The 1.0 league mechanic: Supplies from maps build your army, gold hires troops, and battles reopen faction castles whose bosses drop Sevira's Signets, Bloodvials and Perfect Forgemarks. Also a big gold source.",
+      pt: "A mecânica da liga 1.0: Supplies dos mapas constroem o exército, gold contrata tropas, e as batalhas reabrem castelos das facções cujos bosses dropam Sevira's Signets, Bloodvials e Perfect Forgemarks. Também rende muito gold.",
+    },
+    setup: [
+      { en: "Go east on the Atlas to the Last Bastion and pick a faction (Ezomyte, Maraketh or Karui). Buildings cost Supplies, troops cost gold (1.0.0c halved troop costs and added Veteran/Elite troops).", pt: "Vá para o leste do Atlas até o Last Bastion e escolha uma facção (Ezomyte, Maraketh ou Karui). Construções custam Supplies, tropas custam gold (o 1.0.0c cortou pela metade o custo das tropas e adicionou tropas Veteran/Elite)." },
+      { en: "A 6-mod T15 map gives ~3,500 Supplies; one battle and one castle cost ~3,500 each (Kowa). The Conquerors questline adds 1% faction rarity per castle (Fubgun).", pt: "Um mapa T15 de 6 mods dá ~3.500 Supplies; uma batalha e um castelo custam ~3.500 cada (Kowa). A questline do Conquerors dá 1% de raridade da facção por castelo (Fubgun)." },
+    ],
+    loop: [
+      { en: "Kowa: run 3 battles, then the 3 castles they reopen. Battles with flaming swords end in a Beacon Warlord orb that reopens a castle. The castle boss drops a Sevira's Signet and a treasury key (gold, rares, Forgemarks, a Bloodvial that depends on the castle).", pt: "Kowa: faça 3 batalhas e depois os 3 castelos que elas reabrem. Batalhas com espadas em chamas terminam num orb Beacon Warlord que reabre um castelo. O boss do castelo dropa um Sevira's Signet e uma chave do tesouro (gold, raros, Forgemarks, um Bloodvial que depende do castelo)." },
+      { en: "Don't use Generals yet (Kowa: broken timers, performance bugs, lost him 50k army power in one map).", pt: "Não use Generals por enquanto (Kowa: timers quebrados, bugs de desempenho, perdeu 50k de army power num mapa)." },
+    ],
+    drops: ["Sevira's Second Signet", "Sevira's Third Signet", "Sevira's First Signet", "Eternal Gold", "Undying Hide", "Sovereign Iron", "Bloodvial of Komaki", "Bloodvial of Sevira", "Bloodvial of Eldra"],
+    notes: [
+      { en: "Kowa, measured: 12 maps in under an hour, ~25 div/h (35–40 with jackpots) plus ~1.5M gold. Kondyss: Signets ~2–2.5 div, Sevira is high variance.", pt: "Kowa, medido: 12 mapas em menos de uma hora, ~25 div/h (35–40 com jackpots) mais ~1,5M de gold. Kondyss: Signets ~2–2,5 div, Sevira tem muita variância." },
+      { en: "Hotfix 5 (18 Dec): invading Citadel bosses no longer respawn after you die, and enemy army power has a floor of 1,800, so the \"keep enemy power low\" trick is likely gone.", pt: "Hotfix 5 (18/12): bosses de Citadel invasores não renascem mais quando você morre, e o army power inimigo tem piso de 1.800, então o truque de \"manter o poder inimigo baixo\" provavelmente acabou." },
+    ],
+    sources: [
+      { label: "Maxroll: Conquerors of Wraeclast", url: `${MAXROLL}/resources/conquerors-of-wraeclast-overview` },
+      { label: "ConquestCapped: Conquerors of Wraeclast", url: "https://conquestcapped.com/guides/path-of-exile-2/conquerors-of-wraeclast/" },
+    ],
+    videos: [
+      { title: "The New Mechanic Funded My Headhunter in 1 Day (Conquerors)", channel: "Kowa", url: "https://www.youtube.com/watch?v=sYDEcDuOl4A", date: "2026-12-16" },
+      { title: "Why Your Conquerors Loot & Gold Sucks in Path of Exile 2 1.0", channel: "Kowa", url: "https://www.youtube.com/watch?v=JbQ_ZwpWA0s", date: "2026-12-17" },
+      { title: "Conquerors of Wraeclast krok po kroku! (Polish)", channel: "Kondyss", url: "https://www.youtube.com/watch?v=BQuq7S2UA0I", date: "2026-12-18" },
+      { title: "One Million Gold, All Dead: PoE2's League Mechanic in Maps", channel: "Exile Desk", url: "https://www.youtube.com/watch?v=UMgwfFEDAJQ", date: "2026-12-14" },
+    ],
+  },
+  {
     id: "abyssal-chests",
     name: "Abyssal Chest Farming",
     tier: "C",
@@ -358,7 +446,7 @@ export const FARMS: Farm[] = [
       { en: "3 Abyss Tablets: one \"30–40% chance for Four additional Abysses\" and two \"Abyss Pits twice as likely to have rewards\" (two of these = always rewards).", pt: "3 Abyss Tablets: uma \"30–40% de chance de Four additional Abysses\" e duas \"Abyss Pits twice as likely to have rewards\" (duas = sempre com recompensa)." },
     ],
     loop: [
-      { en: "Kill every Abyss monster to activate the pit, finish the pit to spawn the coffer. Lichborn Rogue Exiles (exile on top of an Abyss) drop Heart of the Well.", pt: "Mate todos os monstros do Abyss para ativar o pit e complete o pit para gerar o coffer. Lichborn Rogue Exiles (exile em cima de um Abyss) dropam Heart of the Well." },
+      { en: "Kill every Abyss monster to activate the pit, finish the pit to spawn the coffer. Lichborn Rogue Exiles drop Heart of the Well, but since 1.0 exiles near an Abyss no longer always become Lichborn.", pt: "Mate todos os monstros do Abyss para ativar o pit e complete o pit para gerar o coffer. Lichborn Rogue Exiles dropam Heart of the Well, mas desde a 1.0 exile perto de Abyss não vira mais sempre Lichborn." },
     ],
     drops: ["Divine Orb"],
     sources: [{ label: "Maxroll: Abyssal Chest Farming", url: `${MAXROLL}/currency/abyssal-chest-farming` }],
@@ -393,7 +481,7 @@ export const FARM_VIDEOS: FarmVideo[] = [
   { title: "BEST POE 2 1.0 WEEK 1 Divine Farming Strategy Explained!", channel: "Mattjestic Life", url: "https://www.youtube.com/watch?v=FgQUBayXh7s", date: "2026-12-18" },
   { title: "What To Do After the Campaign in PoE2 1.0 – Quick Endgame Atlas Guide", channel: "GhazzyTV", url: "https://www.youtube.com/watch?v=J8eQQMGDiXo", date: "2026-12-14" },
   { title: "How to Progress Your Atlas FAST in PoE 2 1.0", channel: "rhino9192", url: "https://www.youtube.com/watch?v=ncinDTrbOh0", date: "2026-12-13" },
-  { title: "The New Mechanic Funded My Headhunter in 1 Day (Conquerors)", channel: "Kowa", url: "https://www.youtube.com/watch?v=sYDEcDuOl4A", date: "2026-12-16" },
+  { title: "1 Exalt Into 10+ Mirrors Every League (Zero to Mirror) | Currency Farm Tier List", channel: "MazBro", url: "https://www.youtube.com/watch?v=Sf1sf1_5ImY", date: "2026-12-15" },
   { title: "HOW I MADE 150+ DIVINES DAY 1 ON POE2 LAUNCH (profit crafting)", channel: "ElektroPOE", url: "https://www.youtube.com/watch?v=1XaflUScR3k", date: "2026-12-13" },
 ];
 

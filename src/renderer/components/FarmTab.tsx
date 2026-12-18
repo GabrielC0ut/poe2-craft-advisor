@@ -49,10 +49,11 @@ export function FarmTab() {
         return (
           <article key={f.id} className="card recipe">
             <button className="recipe-head" onClick={() => setOpen(isOpen ? null : f.id)} aria-expanded={isOpen}>
-              <span className={`farm-tier tier-${f.tier}`}>{f.tier}</span>
+              <span className={`farm-tier tier-${f.tier}`} title={f.tierBy ?? "Maxroll"}>{f.tier}</span>
               <span className="grow-text">
                 <b>{f.name}</b>
                 {f.master && <span className="small muted"> · {f.master}</span>}
+                {f.tierBy && <span className="small muted"> · tier: {f.tierBy}</span>}
               </span>
               <span className="chips">
                 <span className={`pill budget-${f.budget}`}>{t(`farm.budget.${f.budget}` as StringKey)}</span>

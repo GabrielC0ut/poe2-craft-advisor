@@ -24,7 +24,7 @@ describe("farm guide data", () => {
     const f = FARMS.find((x) => x.id === "citadels")!;
     const rows = farmDropValues(f, { "Origin Core": { divine: 3 }, "Weathered Crisis Fragment": { divine: 2 } });
     expect(rows[0]).toEqual({ name: "Origin Core", divine: 3 });
-    expect(rows[1].name).toBe("Weathered Crisis Fragment");
+    expect(rows[1]?.name).toBe("Weathered Crisis Fragment");
     expect(rows.at(-1)!.divine).toBeNull();
   });
 });

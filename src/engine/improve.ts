@@ -44,7 +44,7 @@ export interface ModRating {
 export type ImproveKind =
   | "forgemark_prefix" | "forgemark_suffix" | "forgemark_both" | "forgemark_all" | "bloodmark" | "bloodmark_forgemark"
   | "exalt" | "exalt_two" | "bone" | "regal" | "aug" | "essence"
-  | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "light_exalt" | "perfect_essence"
+  | "chaos" | "chaos_whittling" | "chaos_erasure" | "annul_exalt" | "annul2_exalt2" | "light_exalt" | "perfect_essence"
   | "reveal" | "fracture" | "annul_aug";
 
 export interface ImproveOption {
@@ -576,6 +576,23 @@ export function improveItem(
       if (!open(side)) {
         for (const v of exalts) {
           plans.push({ kind: "annul_exalt", steps: [{ key: "annul", omens: [sideOmen("annul", side)] }, { key: v.key, omens: [sideOmen("exalt", side)] }], replaces: only, permanent: false });
+        }
+        // Two weak mods on a full side: Greater + side Annulment removes two of that side, then a
+        // Greater + side Exalt refills both slots. Exactly two removable mods there makes it certain.
+        const badHere = bad.filter((r) => removable(r.mod));
+        if (badHere.length >= 2) {
+          const both = onSide.length === 2 ? onSide : [];
+          for (const v of exalts) {
+            plans.push({
+              kind: "annul2_exalt2",
+              steps: [
+                { key: "annul", omens: [sideOmen("annul", side), RULES.omens.greaterAnnulment] },
+                { key: v.key, omens: [sideOmen("exalt", side), RULES.omens.greaterExaltation] },
+              ],
+              replaces: both,
+              permanent: false,
+            });
+          }
         }
       }
       // Omen of Light: Annulment removes only the desecrated mod (deterministic with one), then Exalt that side.

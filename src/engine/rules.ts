@@ -41,6 +41,8 @@ export interface RuleSet {
     abyssalEchoes: string;
     putrefaction: string;
     catalysingExaltation: string;
+    /** Annulment removes two modifiers (stacks with a Sinistral/Dextral Annulment omen). */
+    greaterAnnulment: string;
   };
   catalysts: {
     /** Catalyst name (without "Catalyst"/"Refined") -> mod tags it favours. */
@@ -189,6 +191,7 @@ export const PATCH_0_5_5: RuleSet = {
     abyssalEchoes: "Omen of Abyssal Echoes",
     putrefaction: "Omen of Putrefaction",
     catalysingExaltation: "Omen of Catalysing Exaltation",
+    greaterAnnulment: "Omen of Greater Annulment",
   },
   catalysts: {
     tags: {

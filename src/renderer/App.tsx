@@ -9,12 +9,13 @@ import { useLayout } from "./layoutStore";
 
 import { ProfitFeed } from "./components/ProfitFeed";
 import { RecipesTab } from "./components/RecipesTab";
+import { FarmTab } from "./components/FarmTab";
 import { Home } from "./components/Home";
 import { loadTarget } from "./targetStore";
 
-type Tab = "home" | "profit" | "build" | "item" | "price" | "recipes" | "browser" | "settings";
+type Tab = "home" | "profit" | "build" | "item" | "price" | "recipes" | "farm" | "browser" | "settings";
 
-const TABS: Tab[] = ["home", "build", "item", "price", "recipes", "profit", "browser", "settings"];
+const TABS: Tab[] = ["home", "build", "item", "price", "recipes", "profit", "farm", "browser", "settings"];
 
 export function App() {
   const { t } = useI18n();
@@ -48,6 +49,7 @@ export function App() {
         {tab === "recipes" && <RecipesTab onUse={() => setTab("item")} />}
         {tab === "browser" && <AffixBrowser />}
         {tab === "profit" && <ProfitFeed onUse={() => setTab("item")} />}
+        {tab === "farm" && <FarmTab />}
         {tab === "settings" && <Settings />}
       </main>
     </div>

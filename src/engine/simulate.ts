@@ -133,8 +133,10 @@ export function applyStep(data: GameData, base: BaseItem, item: ItemState, step:
     return it;
   }
   if (key === "annul") {
-    if (step.omens.includes(RULES.omens.light)) return removeRandom(item, r, (m) => m.desecrated);
-    return removeRandom(item, r, (m) => !side || m.side === side);
+    const keep = step.omens.includes(RULES.omens.light) ? (m: ItemMod) => m.desecrated : (m: ItemMod) => !side || m.side === side;
+    const once = removeRandom(item, r, keep);
+    // Omen of Greater Annulment: a second removal from the same mods (side or desecrated only).
+    return step.omens.includes(RULES.omens.greaterAnnulment) ? removeRandom(once, r, keep) : once;
   }
   if (key.startsWith("chaos")) {
     let it: ItemState;

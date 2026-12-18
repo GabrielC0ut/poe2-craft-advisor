@@ -1,7 +1,7 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "divine",
-  "checked": "2026-12-18T19:43:05.971Z",
+  "checked": "2026-12-18T20:00:23.770Z",
   "rows": [
     {
       "name": "greater-chaos-orb → 3 × chaos-orb",
@@ -54,7 +54,7 @@
       "margin": -1.45065
     }
   ],
-  "previousCheck": "2026-12-18T18:00:25.617Z",
+  "previousCheck": "2026-12-18T19:43:05.971Z",
   "materials": [
     {
       "name": "Putrefaction helmet",
@@ -63,7 +63,7 @@
         "preserved-rib"
       ],
       "cost": 0.1525,
-      "change": -0.019540000000000002,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -76,7 +76,7 @@
         "omen-of-the-liege"
       ],
       "cost": 0.032959,
-      "change": -0.0013200000000000017,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -88,7 +88,7 @@
         "exalted-orb"
       ],
       "cost": 0.007229,
-      "change": -0.0003030000000000003,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -104,7 +104,7 @@
         "omen-of-greater-exaltation"
       ],
       "cost": 2.6153799999999996,
-      "change": -0.11526000000000014,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -119,7 +119,7 @@
         "perfect-exalted-orb"
       ],
       "cost": 3.706837,
-      "change": 0.023500999999999994,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -132,7 +132,7 @@
         "omen-of-abyssal-echoes"
       ],
       "cost": 2.5925,
-      "change": -0.1195400000000002,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -145,7 +145,7 @@
         "omen-of-dextral-exaltation"
       ],
       "cost": 0.08609,
-      "change": -0.009889999999999996,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -159,7 +159,7 @@
         "exalted-orb"
       ],
       "cost": 0.127304,
-      "change": -0.01017700000000002,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -174,7 +174,7 @@
         "potent-liquid-ferocity"
       ],
       "cost": 4.026199999999999,
-      "change": -0.1342800000000004,
+      "change": 0,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-18T19:43:05.971Z",
+    "observedAt": "2026-12-18T20:00:23.770Z",
     "status": "unavailable"
   },
   "candidates": []

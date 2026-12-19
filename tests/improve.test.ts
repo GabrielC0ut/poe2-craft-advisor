@@ -499,4 +499,26 @@ ${last}
     expect(rep.options.some((o) => o.kind.startsWith("forgemark"))).toBe(true);
     expect(rep.notes).toContain("exalt_before_forgemark");
   });
+
+  it("offers Greater + side Annulment when two weak mods share a full side", () => {
+    // Spirit fractured: the two other prefixes are the only removable ones, so both go for sure.
+    const item = parseItemText(Doom("12% of Damage taken Recouped as Mana").replace("+50 to Spirit", "+50 to Spirit (fractured)"), data);
+    const mana = improveItem(data, item, null, 50).ratings.find((r) => /maximum Mana/.test(r.mod.lines.join(" ")))!.family!;
+    const rep = improveItem(data, item, null, 400, { top: 99, keep, drop: [...drop, mana] });
+    const two = rep.options.find((o) => o.kind === "annul2_exalt2");
+    expect(two).toBeDefined();
+    expect(two!.steps[0]!.omens).toEqual(["Omen of Sinistral Annulment", "Omen of Greater Annulment"]);
+    expect(two!.steps[1]!.omens).toEqual(["Omen of Sinistral Exaltation", "Omen of Greater Exaltation"]);
+    expect(two!.replaces?.length).toBe(2);
+  });
+
+  it("Greater Annulment removes two mods of the chosen side only", () => {
+    const item = parseItemText(Doom("12% of Damage taken Recouped as Mana"), data);
+    const base = data.basesById.get(item.baseId!)!;
+    for (let i = 1; i <= 20; i++) {
+      const out = applyStep(data, base, item, { key: "annul", omens: ["Omen of Sinistral Annulment", "Omen of Greater Annulment"] }, null as never, rng(i))!;
+      expect(out.explicits.filter((m) => m.side === "prefix").length).toBe(1);
+      expect(out.explicits.filter((m) => m.side === "suffix").length).toBe(3);
+    }
+  });
 });

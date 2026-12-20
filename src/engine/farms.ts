@@ -396,6 +396,7 @@ export const FARMS: Farm[] = [
     drops: [],
     notes: [
       { en: "ChibaTTV, measured (20 Dec): 1 Irradiated + 2 Overseer Tablets on T16 Waystones with max Waystone Drop Chance, Mountain Mastery and Jado: 50 maps in ~5 h for 130–150 div, spending 1.5–2 div per 10 maps.", pt: "ChibaTTV, medido (20/12): 1 Irradiated + 2 Overseer Tablets em Waystone T16 com Waystone Drop Chance no máximo, Mountain Mastery e Jado: 50 mapas em ~5 h, 130–150 div, gastando 1,5–2 div a cada 10 mapas." },
+      { en: "ChibaTTV's Jado passives: Partial Translations, Unexpected Missions (corrupted Waystones), Long Days (20% more extra content) and Keen Appraisal (50% more Exceptional items). Tablets cost 2–3 chaos each. Part of his profit was ilvl 82 multi-socket Exceptional bases, which come from Keen Appraisal: with Doryani you lose that share.", pt: "Passivas do Jado no ChibaTTV: Partial Translations, Unexpected Missions (Waystone corrompida), Long Days (20% mais conteúdo extra) e Keen Appraisal (50% mais itens Exceptional). Tablets custam 2–3 chaos cada. Parte do lucro dele veio de bases Exceptional ilvl 82 com vários sockets, que vêm do Keen Appraisal: com Doryani você perde essa parte." },
       { en: "BawLoch claims 500+ div from farming and crafting every tablet (no sample shown).", pt: "BawLoch diz 500+ div farmando e craftando todas as tablets (sem amostra)." },
     ],
     sources: [{ label: "Maxroll: Tablet Farming", url: `${MAXROLL}/currency/tablet-farming-strategy` }],

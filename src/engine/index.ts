@@ -21,5 +21,5 @@ export { observeStep, learnFrom, sameItem } from "./learn";
 export type { CraftEvent, Learned } from "./learn";
 export { improveItem, familyWeight, worthOf, valueStatsOf } from "./improve";
 export type { ImproveReport, ImproveOption, ModRating, ValueStat, Worth } from "./improve";
-export { FARMS, FARM_BASICS, FARM_CHAIN, FARM_VIDEOS, farmDropValues } from "./farms";
-export type { Farm, FarmTier, FarmBudget, FarmVideo, FarmLink, Bi } from "./farms";
+export { FARMS, FARMS_UPDATED, FARM_BASICS, FARM_CHAIN, FARM_VIDEOS, farmDropValues } from "./farms";
+export type { Farm, FarmTier, FarmBudget, FarmMechanic, FarmVideo, FarmLink, Bi } from "./farms";

@@ -148,6 +148,7 @@ export const FARMS: Farm[] = [
       { label: "ConquestCapped: Expedition Farming (1.0)", url: "https://conquestcapped.com/guides/path-of-exile-2/expedition-farming-atlas/" },
     ],
     videos: [
+      { title: "Ultimate PoE2 Expedition Guide for Patch 1.0", channel: "Palsteron", url: "https://www.youtube.com/watch?v=LWTuJyAirXg", date: "2026-12-19" },
       { title: "How I Farmed a Mageblood in 24 hours – Grand / Encased Expedition", channel: "BawLoch", url: "https://www.youtube.com/watch?v=dZs5KQBRPo4", date: "2026-12-15" },
       { title: "How I farmed over 1,000 Divines, Full Expedition Juicing Guide for 1.0", channel: "Fubgun", url: "https://www.youtube.com/watch?v=dhq32DLp5wM", date: "2026-12-17" },
       { title: "The Best Early Divines Farm, Expedition Alch & Go", channel: "Fubgun", url: "https://www.youtube.com/watch?v=HwzXFKAIh_g", date: "2026-12-13" },
@@ -180,14 +181,17 @@ export const FARMS: Farm[] = [
       { en: "Kill every Abyss monster, open the pits, enter as many Abyssal Depths as possible; the Depths' final rare is where the omens are.", pt: "Mate todos os monstros do Abyss, abra os pits e entre no máximo de Abyssal Depths; o raro final da Depth é onde estão os omens." },
       { en: "Maxroll's top version runs it on City maps with Delirium fog at 200% (see the chain above).", pt: "A versão máxima da Maxroll roda em mapas City com névoa de Delirium a 200% (veja a sequência acima)." },
     ],
-    drops: ["Omen of Light", "Omen of Abyssal Echoes", "Fracturing Orb", "Omen of Sinistral Necromancy", "Omen of Dextral Necromancy", "Omen of Putrefaction", "Divine Orb"],
+    drops: ["Omen of Light", "Omen of Abyssal Echoes", "Kulemak's Invitation", "Fracturing Orb", "Omen of Sinistral Necromancy", "Omen of Dextral Necromancy", "Omen of Putrefaction", "Divine Orb"],
     notes: [
       { en: "Redviles, measured over 30 maps (high budget): ~2 raw div per map, one Light/Echoes omen every ~10 maps. His \"20–30 div/h\" title is not timed.", pt: "Redviles, medido em 30 mapas (versão cara): ~2 div por mapa, um omen Light/Echoes a cada ~10 mapas. O \"20–30 div/h\" do título não foi cronometrado." },
       { en: "Rogue Exiles near an Abyss no longer always become Lichborn (official 1.0), so Heart of the Well farming is much weaker.", pt: "Rogue Exile perto de Abyss não vira mais sempre Lichborn (oficial 1.0), então farmar Heart of the Well ficou bem mais fraco." },
-      { en: "Exile Desk posted \"Abyss Is Completely Cooked\" on 18 Dec; its content wasn't checked. Watch before investing.", pt: "O Exile Desk postou \"Abyss Is Completely Cooked\" em 18/12; o conteúdo não foi conferido. Assista antes de investir." },
+      { en: "MisoxShiru, measured over 20 maps (Amanamu/Depths after the nerf): ~22–23 div/h. Only the number of Abyss tablets changes the Depths, not their mods. Drops included Kulemak's Invitation.", pt: "MisoxShiru, medido em 20 mapas (Amanamu/Depths depois do nerf): ~22–23 div/h. Só a quantidade de tablets de Abyss muda as Depths, não os mods delas. Dropou até Kulemak's Invitation." },
+      { en: "Most streamers moved from Amanamu to Ulaman after the nerf (Exile Desk, 20 Dec).", pt: "A maioria dos streamers trocou Amanamu por Ulaman depois do nerf (Exile Desk, 20/12)." },
     ],
     sources: [{ label: "Maxroll: 200% Delirium Abyss", url: `${MAXROLL}/currency/200-delirium-abyss-farming-strategy` }],
     videos: [
+      { title: "'The Most Cancer Thing in the Game': Did PoE2's Nerf Kill Abyss?", channel: "Exile Desk", url: "https://www.youtube.com/watch?v=A55_KmuFq58", date: "2026-12-20" },
+      { title: "PoE 2 Abyss Farming in 1.0 – What Happened to Omens?", channel: "MisoxShiru", url: "https://www.youtube.com/watch?v=3OgR3Zv0zYw", date: "2026-12-19" },
       { title: "How to PROPERLY farm ABYSS 20-30+d/hr", channel: "Redviles", url: "https://www.youtube.com/watch?v=WFi_nNA63wE", date: "2026-12-18" },
       { title: "Ulaman is the best Abyss Faction for Omen Farming", channel: "Sheepishly", url: "https://www.youtube.com/watch?v=N6JVFDjMFWQ", date: "2026-12-17" },
       { title: "'Abyss Is Completely Cooked': Did GGG Kill PoE2's Abyss?", channel: "Exile Desk", url: "https://www.youtube.com/watch?v=3YSYTgJrjNk", date: "2026-12-18" },
@@ -244,6 +248,8 @@ export const FARMS: Farm[] = [
     ],
     sources: [{ label: "Maxroll: Ritual", url: `${MAXROLL}/resources/ritual` }],
     videos: [
+      { title: "[PoE 2] How to FARM Divines in RITUAL - Farming Guide + Atlas Tree Strategy", channel: "ronarray", url: "https://www.youtube.com/watch?v=mj7NNNy13Y8", date: "2026-12-20" },
+      { title: "Ritual Currency Farming Made EASY! Advanced Guide – PoE 2 1.0", channel: "Warlug", url: "https://www.youtube.com/watch?v=nQlQF7X13AI", date: "2026-12-20" },
       { title: "Ritual Currency Farming Made EASY! Beginner's Guide – PoE 2 1.0", channel: "Warlug", url: "https://www.youtube.com/watch?v=DQFTTmivoJA", date: "2026-12-18" },
       { title: "How I farmed my Headhunter with Ritual! (PT-BR)", channel: "Bording", url: "https://www.youtube.com/watch?v=siS-YNaWt3M", date: "2026-12-17" },
       { title: "How to Get Ritual Atlas Points in PoE 2 1.0 – Caer Tarth and the +2 Book", channel: "Recoil Mojo", url: "https://www.youtube.com/watch?v=uOlAuiLwkLY", date: "2026-12-15" },
@@ -271,6 +277,7 @@ export const FARMS: Farm[] = [
     ],
     notes: [
       { en: "BawLoch, measured over 10 maps: ~560k gold/map with gold gear, ~350k without, for ~1 div of tablets and Waystones in total. He moved from Desert to Water after the 1.0.0c Desert Adept rework.", pt: "BawLoch, medido em 10 mapas: ~560k de gold/mapa com equipamento de gold, ~350k sem, gastando ~1 div no total em tablets e Waystones. Ele trocou Desert por Water depois do rework do Desert Adept no 1.0.0c." },
+      { en: "Since 1.0.0c, Unstable Breaches can spawn alongside Breach Hives (BawLoch's Unstable Breach version: 2 Breach tablets with gold found + Wraeclast Besieged, Water, Jado; 500k/map is his claim).", pt: "Desde o 1.0.0c, Unstable Breaches podem aparecer junto com Breach Hives (versão Unstable Breach do BawLoch: 2 tablets de Breach com gold found + Wraeclast Besieged, Water, Jado; 500k/mapa é o que ele diz)." },
       { en: "Gold matters this league: Conquerors troops, Reforging and trading all cost gold (1.0.0c halved troop costs).", pt: "Gold importa nesta liga: tropas do Conquerors, Reforging e trade gastam gold (o 1.0.0c cortou pela metade o custo das tropas)." },
     ],
     drops: ["Breach Splinter", "Breachstone", "Reaver Catalyst", "Sibilant Catalyst"],
@@ -372,8 +379,15 @@ export const FARMS: Farm[] = [
       { en: "Craft tablets: Wisdom + Transmute + Aug; keep the good ones. Alchemy the bad ones (rerolls all 4 mods). Using 3 tablets of one mechanic gives almost none of that tablet back.", pt: "Craft das tablets: Wisdom + Transmute + Aug; guarde as boas. Alchemy nas ruins (rerrola os 4 mods). Usar 3 tablets da mesma mecânica quase não devolve essa tablet." },
     ],
     drops: [],
+    notes: [
+      { en: "ChibaTTV, measured (20 Dec): 1 Irradiated + 2 Overseer Tablets on T16 Waystones with max Waystone Drop Chance, Mountain Mastery and Jado: 50 maps in ~5 h for 130–150 div, spending 1.5–2 div per 10 maps.", pt: "ChibaTTV, medido (20/12): 1 Irradiated + 2 Overseer Tablets em Waystone T16 com Waystone Drop Chance no máximo, Mountain Mastery e Jado: 50 mapas em ~5 h, 130–150 div, gastando 1,5–2 div a cada 10 mapas." },
+      { en: "BawLoch claims 500+ div from farming and crafting every tablet (no sample shown).", pt: "BawLoch diz 500+ div farmando e craftando todas as tablets (sem amostra)." },
+    ],
     sources: [{ label: "Maxroll: Tablet Farming", url: `${MAXROLL}/currency/tablet-farming-strategy` }],
-    videos: [],
+    videos: [
+      { title: "FARM DE TABLETS no PoE2: 130+ DIVINES em 5 horas gastando pouco", channel: "ChibaTTV", url: "https://www.youtube.com/watch?v=cZX5fBEzcg0", date: "2026-12-20" },
+      { title: "PoE2 1.0 - How I made 500+ Divines Farming/Crafting Every Single Tablet - Irradiated Tablet Farm", channel: "BawLoch", url: "https://www.youtube.com/watch?v=QBpjmvO_3sw", date: "2026-12-19" },
+    ],
   },
   {
     id: "atziri",
@@ -413,11 +427,13 @@ export const FARMS: Farm[] = [
     ],
     loop: [
       { en: "Kowa: run 3 battles, then the 3 castles they reopen. Battles with flaming swords end in a Beacon Warlord orb that reopens a castle. The castle boss drops a Sevira's Signet and a treasury key (gold, rares, Forgemarks, a Bloodvial that depends on the castle).", pt: "Kowa: faça 3 batalhas e depois os 3 castelos que elas reabrem. Batalhas com espadas em chamas terminam num orb Beacon Warlord que reabre um castelo. O boss do castelo dropa um Sevira's Signet e uma chave do tesouro (gold, raros, Forgemarks, um Bloodvial que depende do castelo)." },
+      { en: "Castle reset (Bording, GhazzyTV): run 3 war battles in a row and click Beckon Warlord at the end of each, then the 3 castles; re-killing Sevira can drop Pale Sovereign's Demand (unique Diamond jewel), her Bloodvial and vault. Bording's 30+ div/h is a claim.", pt: "Reset dos castelos (Bording, GhazzyTV): faça 3 batalhas seguidas clicando em Beckon Warlord no fim de cada uma, depois os 3 castelos; matar Sevira de novo pode dropar Pale Sovereign's Demand (jewel Diamond único), o Bloodvial dela e o cofre. Os 30+ div/h do Bording são o que ele diz." },
       { en: "Don't use Generals yet (Kowa: broken timers, performance bugs, lost him 50k army power in one map).", pt: "Não use Generals por enquanto (Kowa: timers quebrados, bugs de desempenho, perdeu 50k de army power num mapa)." },
     ],
     drops: ["Sevira's Second Signet", "Sevira's Third Signet", "Sevira's First Signet", "Eternal Gold", "Undying Hide", "Sovereign Iron", "Bloodvial of Komaki", "Bloodvial of Sevira", "Bloodvial of Eldra"],
     notes: [
       { en: "Kowa, measured: 12 maps in under an hour, ~25 div/h (35–40 with jackpots) plus ~1.5M gold. Kondyss: Signets ~2–2.5 div, Sevira is high variance.", pt: "Kowa, medido: 12 mapas em menos de uma hora, ~25 div/h (35–40 com jackpots) mais ~1,5M de gold. Kondyss: Signets ~2–2,5 div, Sevira tem muita variância." },
+      { en: "No patch since Hotfix 5 (checked 20 Dec). GGG announced (not live yet): the Sevira castle army stops growing, a Retreat button, better Hunting Ground modifiers.", pt: "Nenhum patch depois do Hotfix 5 (conferido em 20/12). A GGG anunciou (ainda não está no jogo): o exército do castelo da Sevira para de crescer, botão de Retreat, modificadores de Hunting Ground melhores." },
       { en: "Hotfix 5 (18 Dec): invading Citadel bosses no longer respawn after you die, and enemy army power has a floor of 1,800, so the \"keep enemy power low\" trick is likely gone.", pt: "Hotfix 5 (18/12): bosses de Citadel invasores não renascem mais quando você morre, e o army power inimigo tem piso de 1.800, então o truque de \"manter o poder inimigo baixo\" provavelmente acabou." },
     ],
     sources: [
@@ -425,6 +441,10 @@ export const FARMS: Farm[] = [
       { label: "ConquestCapped: Conquerors of Wraeclast", url: "https://conquestcapped.com/guides/path-of-exile-2/conquerors-of-wraeclast/" },
     ],
     videos: [
+      { title: "How to FARM the NEW Castles in PoE2", channel: "GhazzyTV", url: "https://www.youtube.com/watch?v=jROFFM1aAGs", date: "2026-12-19" },
+      { title: "PoE2: Parece BUG, mas não é: o reset dos castelos pra farmar 30+ Div/h!", channel: "Bording", url: "https://www.youtube.com/watch?v=I2jrNaE6L6Q", date: "2026-12-18" },
+      { title: "How to Fix Enemy Power in PoE 2 1.0 (20 Maps Tested)", channel: "Kowa", url: "https://www.youtube.com/watch?v=9E7sNTHhQFM", date: "2026-12-18" },
+      { title: "Castle League Mechanic in Path of Exile 2 - FULLY EXPLAINED!", channel: "GhazzyTV", url: "https://www.youtube.com/watch?v=F5t722lnsGU", date: "2026-12-18" },
       { title: "The New Mechanic Funded My Headhunter in 1 Day (Conquerors)", channel: "Kowa", url: "https://www.youtube.com/watch?v=sYDEcDuOl4A", date: "2026-12-16" },
       { title: "Why Your Conquerors Loot & Gold Sucks in Path of Exile 2 1.0", channel: "Kowa", url: "https://www.youtube.com/watch?v=JbQ_ZwpWA0s", date: "2026-12-17" },
       { title: "Conquerors of Wraeclast krok po kroku! (Polish)", channel: "Kondyss", url: "https://www.youtube.com/watch?v=BQuq7S2UA0I", date: "2026-12-18" },

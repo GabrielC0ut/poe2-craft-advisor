@@ -692,7 +692,7 @@ export const RECIPES: Recipe[] = [
     name: "Greatsword +5 melee skills, physical, attack speed",
     base: "Greatsword",
     itemLevel: 82,
-    luck: "medium",
+    luck: "gamble",
     technique: "moderate",
     materials: ["Greater Essence of Abrasion", "Omen of Sinistral Exaltation", "Omen of Dextral Exaltation", "Greater Exalted Orb", "Perfect Exalted Orb", "Omen of Sinistral Annulment", "Orb of Annulment"],
     steps: [

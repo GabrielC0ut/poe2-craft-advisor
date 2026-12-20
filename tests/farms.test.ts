@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { FARMS, FARM_BASICS, FARM_CHAIN, FARM_VIDEOS, farmDropValues } from "../src/engine/farms";
+import { FARMS, FARMS_UPDATED, FARM_BASICS, FARM_CHAIN, FARM_VIDEOS, farmDropValues } from "../src/engine/farms";
 
 describe("farm guide data", () => {
+  it("every farm names a mechanic with an icon and the update date is ISO", () => {
+    const icons = ["expedition", "abyss", "boss", "ritual", "breach", "sekhemas", "delirium", "generic", "incursion", "conquerors"];
+    for (const f of FARMS) expect(icons).toContain(f.mechanic);
+    expect(FARMS_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
   it("has unique ids, tiers in tier-list order and both languages filled", () => {
     expect(new Set(FARMS.map((f) => f.id)).size).toBe(FARMS.length);
     const order = "SABCD";

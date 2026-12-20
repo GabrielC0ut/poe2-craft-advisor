@@ -26,6 +26,11 @@ export interface FarmVideo {
 
 export type FarmTier = "S" | "A" | "B" | "C" | "D";
 export type FarmBudget = "low" | "mid" | "high" | "extreme";
+/** League mechanic a farm is built on (the Farm tab shows its Precursor Tablet icon). */
+export type FarmMechanic = "expedition" | "abyss" | "boss" | "ritual" | "breach" | "sekhemas" | "delirium" | "generic" | "incursion" | "conquerors";
+
+/** Day the farm data (tiers, notes, videos) was last checked. */
+export const FARMS_UPDATED = "2026-12-20";
 
 export interface Farm {
   id: string;
@@ -34,6 +39,7 @@ export interface Farm {
   tier: FarmTier;
   tierBy?: string;
   budget: FarmBudget;
+  mechanic: FarmMechanic;
   /** Atlas Master the guide uses (none for mechanics that don't need one). */
   master?: string;
   idea: Bi;
@@ -112,6 +118,7 @@ export const FARMS: Farm[] = [
     name: "Expedition / Grand Expedition",
     tier: "S",
     budget: "low",
+    mechanic: "expedition",
     master: "Doryani",
     idea: {
       en: "Top of every 1.0 tier list (Maxroll, ConquestCapped, Divine Exile). Grand Expeditions (jagged edges on the Atlas, Tier 6+ Waystone) are one huge Expedition with no normal monsters and 15 explosives: route through the best Remnants and leave.",
@@ -164,6 +171,7 @@ export const FARMS: Farm[] = [
     name: "Abyss (Omens) – Ulaman",
     tier: "A",
     budget: "extreme",
+    mechanic: "abyss",
     master: "Hilda",
     idea: {
       en: "Nerfed in 1.0 (official): Amanamu's omens are only a chance now and all Abyss omens have a lower base chance (they scale with quantity). Omens now come mainly from the final rare of Abyssal Depths; with Ulaman it splits into 1–3 copies, each rolling the omen.",
@@ -204,6 +212,7 @@ export const FARMS: Farm[] = [
     name: "Citadel & Matriarch/Patriarch Halls",
     tier: "A",
     budget: "low",
+    mechanic: "boss",
     idea: {
       en: "Cover as much of the Atlas as possible to find Citadels (Crisis Fragments for the Arbiter of Ash) and Matriarch/Patriarch Halls (Origin Spark + Cradle = Origin Core). Works alongside any other strategy.",
       pt: "Cubra o máximo do Atlas para achar Citadels (Crisis Fragments para o Arbiter of Ash) e Matriarch/Patriarch Halls (Origin Spark + Cradle = Origin Core). Combina com qualquer outra estratégia.",
@@ -227,6 +236,7 @@ export const FARMS: Farm[] = [
     name: "Ritual",
     tier: "A",
     budget: "low",
+    mechanic: "ritual",
     idea: {
       en: "Kill monsters inside Ritual sites twice to earn Tribute, then spend it on Omens and Uniques from the Ritual pages. Scales with pack size and Delirium (Delirium bosses respawn too).",
       pt: "Mate os monstros dentro dos círculos de Ritual duas vezes para ganhar Tribute e gaste em Omens e Uniques nas páginas do Ritual. Escala com pack size e Delirium (bosses de Delirium também renascem).",
@@ -260,6 +270,7 @@ export const FARMS: Farm[] = [
     name: "Breach Gold Farming",
     tier: "A",
     budget: "mid",
+    mechanic: "breach",
     master: "Jado",
     idea: {
       en: "Rare Breach monsters on Water/Ocean maps drop a lot of gold: 250–350k per map, 400–600k with gold gear (Maxroll).",
@@ -292,6 +303,7 @@ export const FARMS: Farm[] = [
     name: "Trial of the Sekhemas",
     tier: "A",
     budget: "low",
+    mechanic: "sekhemas",
     idea: {
       en: "Area level 75+ Djinn Baryas open 4-floor Trials. Rewards: Time-Lost Jewels and chest loot; Zarokh drops Unique Relics for challenge runs.",
       pt: "Djinn Barya de nível de área 75+ abre Trial de 4 andares. Recompensas: Time-Lost Jewels e loot dos baús; Zarokh dropa Unique Relics para runs de desafio.",
@@ -312,6 +324,7 @@ export const FARMS: Farm[] = [
     name: "Delirium Boss Rush",
     tier: "B",
     budget: "low",
+    mechanic: "delirium",
     master: "Doryani",
     idea: {
       en: "Budget start of the high-end chain: rush the map boss under Delirium for Simulacrum Splinters, reveal Grand Mirrors and explore the Atlas faster than any other strategy.",
@@ -335,6 +348,7 @@ export const FARMS: Farm[] = [
     name: "Breach Rare Monsters",
     tier: "B",
     budget: "high",
+    mechanic: "breach",
     master: "Jado",
     idea: {
       en: "Wraeclast Besieged + Breach Tablets give 20+ rares per Unstable Breach on 200% Delirium Cities. Spend Hiveblood on Lavish Wombgifts to craft Catalysts in the Genesis Tree.",
@@ -365,6 +379,7 @@ export const FARMS: Farm[] = [
     name: "Tablet Farming",
     tier: "B",
     budget: "low",
+    mechanic: "generic",
     master: "Jado",
     idea: {
       en: "Irradiated Tablets add random league mechanics without lowering that mechanic's own tablet drop, so you farm every tablet type to use or sell (e.g. Temple tablets for Atziri, Ritual tablets).",
@@ -394,6 +409,7 @@ export const FARMS: Farm[] = [
     name: "Vaal Temple Atziri",
     tier: "B",
     budget: "mid",
+    mechanic: "incursion",
     master: "Jado",
     idea: {
       en: "Two Temple runs minimum: one to beat the Architect (Temple area level 75+) and unlock the Royal Access Chamber, one to connect to Atziri. Jackpot: Atziri's Communion.",
@@ -417,6 +433,7 @@ export const FARMS: Farm[] = [
     tier: "B",
     tierBy: "Divine Exile",
     budget: "mid",
+    mechanic: "conquerors",
     idea: {
       en: "The 1.0 league mechanic: Supplies from maps build your army, gold hires troops, and battles reopen faction castles whose bosses drop Sevira's Signets, Bloodvials and Perfect Forgemarks. Also a big gold source.",
       pt: "A mecânica da liga 1.0: Supplies dos mapas constroem o exército, gold contrata tropas, e as batalhas reabrem castelos das facções cujos bosses dropam Sevira's Signets, Bloodvials e Perfect Forgemarks. Também rende muito gold.",
@@ -456,6 +473,7 @@ export const FARMS: Farm[] = [
     name: "Abyssal Chest Farming",
     tier: "C",
     budget: "low",
+    mechanic: "abyss",
     master: "Jado",
     idea: {
       en: "Budget Abyss: Strange Aversions + Balance of Power (Ulaman) spawn Abyssal coffers that can drop Chaos and Divine Orbs.",
@@ -477,6 +495,7 @@ export const FARMS: Farm[] = [
     name: "Buried Strongboxes",
     tier: "D",
     budget: "low",
+    mechanic: "expedition",
     master: "Jado",
     idea: {
       en: "Low tier on its own, but the best way to build Delirium fog 0→200% in one map (100+ rares) and to farm Cryptic Keys.",

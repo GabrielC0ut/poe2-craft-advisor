@@ -7,7 +7,7 @@ export { displayModText, modLines, oneIn } from "./text";
 export { CURRENCY_PRESETS } from "./presets";
 export type { CurrencyPreset } from "./presets";
 export { advise, skipName } from "./advisor";
-export type { Advice, Verdict, StepItem } from "./advisor";
+export type { Advice, AdviceNote, Verdict, StepItem } from "./advisor";
 export { compareToTarget, familiesForBase, validateTarget } from "./target";
 export type { Target, TargetMod, ItemVsTarget, TargetProgress, TargetStatus } from "./target";
 export { costOfSteps, formatPrice, iconUrl, baseIconUrl, stepItemName, STEP_ITEM_NAMES } from "./prices";

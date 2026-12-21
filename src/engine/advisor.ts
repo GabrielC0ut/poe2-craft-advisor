@@ -1,4 +1,4 @@
-import { bloodvialsFor, boneFor as boneForClass, boneVariants, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOmen, type ForgemarkTier } from "./rules";
+import { bloodvialsFor, boneFor as boneForClass, boneVariants, canBloodmark, canForgemark, canFracture, forgemarkStep, forgemarkTierOf, itemNameOfStep, orbVariants, RULES, sideOfOmens, sideOmen, type ForgemarkTier } from "./rules";
 /**
  * Step-by-step guide: from the current item and a target, recommend the next action.
  *
@@ -129,11 +129,26 @@ export interface Advice {
   alternatives: Array<{ steps: StepItem[]; chance: number | null }>;
   comparison: ItemVsTarget;
   /**
+   * Single try: a miss fills the slot (Augmentation, last Exalt on a side, Forgemark), so the same step
+   * can't simply be repeated. The card shows what a miss costs instead of an "expected cost to hit".
+   */
+  oneShot?: boolean;
+  /** Divine to recover from a miss (side Annulment, a new base...), when priced. */
+  missCost?: number;
+  /** Extra guidance (i18n key under "note.*"): how to fix a miss, which omen to activate first... */
+  notes?: AdviceNote[];
+  /**
    * Optional Fracturing Orb before a risky step (one that can remove mods): locks a random
    * mod forever; `chance` = chance the locked mod is one you want. Needs a rare with ≥4 mods
    * and no fractured mod (docs/CRAFTING_RULES.md §2).
    */
   protect?: { chance: number };
+}
+
+export interface AdviceNote {
+  key: "miss_fix_now" | "last_slot" | "omen_first" | "whittle_removes" | "mark_permanent";
+  /** side: "prefix" | "suffix"; cost: Divine as a number string; others are display text. */
+  vars: Record<string, string>;
 }
 
 // Orb tiers and side omens come from the patch rule set (src/engine/rules.ts).
@@ -265,6 +280,8 @@ function bestAddVariant(
   baseAction: AddAction,
   wanted: TargetMod[],
   omens: string[],
+  /** Divine to recover from a miss: compared per variant, so a dearer orb that misses less can win. */
+  missCost?: number,
 ): Candidate | null {
   let best: Candidate | null = null;
   for (const v of variants) {
@@ -272,7 +289,7 @@ function bestAddVariant(
     const pool = buildPool(data, base, item, { ...baseAction, ...(v.min ? { minModLevel: v.min } : {}) });
     if (!pool.check.legal) continue;
     const chance = hitChance(pool, wanted);
-    const cand: Candidate = { steps: [{ key: v.key, omens }], chance, estimated: !pool.weightsKnown, aim: wanted };
+    const cand: Candidate = { steps: [{ key: v.key, omens }], chance, estimated: !pool.weightsKnown, aim: wanted, ...(missCost !== undefined ? { missCost } : {}) };
     if (!allowed(cand.steps)) continue;
     if (!best) best = cand;
     else if (activePrices && expectedCost(cand) !== null && expectedCost(best) !== null) {
@@ -360,6 +377,7 @@ export function advise(
   try {
     const adv = adviseInner(data, item, target);
     adv.protect = fractureOption(item, adv);
+    addGuidance(data, item, adv);
     return adv;
   } finally {
     activePrices = null;
@@ -420,12 +438,24 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
         const fresh = costOfSteps([{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine;
         if (annulCost !== null && fresh !== null && annulCost > fresh * 3) return empty("restart", "magic_reroll_cheaper", cmp);
       }
-      const pRemove = blocking.length / item.explicits.filter((m) => !m.fractured).length;
-      const annulCand: Candidate = { steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [] };
+      const free = item.explicits.filter((m) => !m.fractured);
+      const pRemove = blocking.length / free.length;
+      // A plain Annulment can take the mod you want instead (a bought +5 melee: the whole base).
+      const goodHere = free.filter((m) => !blocking.includes(m));
+      const bought = cmp.progress.some((p) => p.status === "hit" && p.mod.start && p.itemMod && goodHere.includes(p.itemMod));
+      const loss = goodHere.length ? (bought ? (target.basePrice ?? 0.5) : 0.5) : 0;
+      const annulCand: Candidate = { steps: [{ key: "annul", omens: [] }], chance: pRemove, estimated: false, aim: [], missCost: loss };
+      const removals: Candidate[] = [annulCand];
+      // Sinistral/Dextral Annulment: only that side, so a junk mod alone on its side goes for sure.
+      for (const side of ["prefix", "suffix"] as Side[]) {
+        const onSide = free.filter((m) => m.side === side);
+        const badHere = onSide.filter((m) => blocking.includes(m));
+        if (!badHere.length || !goodHere.length) continue;
+        removals.push({ steps: [{ key: "annul", omens: [sideOmen("annul", side)] }], chance: badHere.length / onSide.length, estimated: false, aim: [] });
+      }
       // Essences also turn the magic item rare with a guaranteed mod: compare them too.
       const ess = craftCandidates(data, base, item, cmp, wantedAll);
-      if (ess.length) return pick([annulCand, ...ess], cmp, "remove_bad");
-      return finish(annulCand, cmp, "remove_bad");
+      return pick([...removals, ...ess], cmp, "remove_bad");
     }
     const sidesOpen: Side[] = [];
     if (!item.explicits.some((m) => m.side === "prefix")) sidesOpen.push("prefix");
@@ -438,18 +468,26 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
       item.explicits.filter((m) => m.side === side).length + 1 + missing[side].length > (side === "prefix" ? base.maxPrefixes : base.maxSuffixes);
     const annulCost = activePrices ? costOfSteps([{ key: "annul", omens: [] }], activePrices).divine : null;
     if (item.explicits.length < 2 && wantOnOpen.length) {
-      const c = bestAddVariant(data, base, item, AUG_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantOnOpen, []);
       const side = sidesOpen.length === 1 ? sidesOpen[0]! : null;
-      if (c && activePrices) {
-        if (side && !junkMustGo(side)) c.missCost = 0;
+      // An Augmentation is a single try: a miss sits in the slot. It is free only when that side keeps a
+      // spare slot after the junk; otherwise the sure fix is a side Annulment now, while the junk is the
+      // only mod on its side (on the rare it becomes a 1-in-3 removal). A fresh base also works when
+      // nothing was bought on this one. A plain Annulment would risk the mod you already have.
+      let augMiss: number | undefined;
+      if (activePrices) {
+        const slack = side ? (side === "prefix" ? base.maxPrefixes : base.maxSuffixes) - (item.explicits.filter((m) => m.side === side).length + 1 + missing[side].length) : -1;
+        if (side && slack > 0) augMiss = 0;
         else {
-          // No room for junk: recovering costs an Annulment (bought base) or a fresh base.
           const bought = target.mods.some((m) => m.start);
-          const rec = costOfSteps(bought ? [{ key: "annul", omens: [] }] : [{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine;
-          if (rec !== null) c.missCost = rec;
+          const fixes = [
+            side ? costOfSteps([{ key: "annul", omens: [sideOmen("annul", side)] }], activePrices).divine : null,
+            bought ? null : costOfSteps([{ key: "transmute", omens: [] }, { key: "aug", omens: [] }], activePrices).divine,
+          ].filter((x): x is number => x !== null);
+          if (fixes.length) augMiss = Math.min(...fixes);
         }
       }
-      if (c) candidates.push(c);
+      const aug = bestAddVariant(data, base, item, AUG_VARIANTS, { domain: "item", resultRarity: "Magic" }, wantOnOpen, [], augMiss);
+      if (aug) candidates.push(aug);
     }
     candidates.push(...craftCandidates(data, base, item, cmp, wantedAll));
     // Regal to rare once the magic part is good.
@@ -482,11 +520,19 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
   candidates.push(...crafts);
 
   // ---- Rare: add a missing target on an open side
+  // A missed Exalt leaves junk in a slot. That is free while the side keeps room for its required mods;
+  // otherwise the fix is a side Annulment that picks 1 of the side's mods at random (n tries on average).
+  const junkCost = (side: Side): number => {
+    const open = side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes;
+    if (!activePrices || open - 1 >= missing[side].filter((w) => w.required).length) return 0;
+    const fix = costOfSteps([{ key: "annul", omens: [sideOmen("annul", side)] }], activePrices).divine;
+    return fix === null ? 0 : fix * (item.explicits.filter((m) => m.side === side && !m.fractured).length + 1);
+  };
   for (const side of ["prefix", "suffix"] as Side[]) {
     const open = side === "prefix" ? cmp.openPrefixes : cmp.openSuffixes;
     if (!open || !missing[side].length) continue;
     const omens = [sideOmen("exalt", side)];
-    const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], omens);
+    const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], omens, activePrices ? junkCost(side) : undefined);
     if (c) candidates.push(c);
     if (open >= 2) {
       const g = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item", side }, missing[side], [RULES.omens.greaterExaltation, ...omens]);
@@ -494,7 +540,14 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
     }
   }
   if ((cmp.openPrefixes || cmp.openSuffixes) && wantedAll.length) {
-    const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item" }, wantedAll, []);
+    let miss: number | undefined;
+    if (activePrices) {
+      // Without a side omen the junk lands on either side, in proportion to each side's pool.
+      const pool = buildPool(data, base, item, { domain: "item" });
+      const share = (s: Side) => pool.entries.filter((e) => !e.excluded && e.mod.side === s).reduce((t, e) => t + (e.probability ?? 0), 0);
+      miss = share("prefix") * junkCost("prefix") + share("suffix") * junkCost("suffix");
+    }
+    const c = bestAddVariant(data, base, item, EXALT_VARIANTS, { domain: "item" }, wantedAll, [], miss);
     if (c) candidates.push(c);
   }
   candidates.push(...catalystCandidates(data, base, item, cmp, missing));
@@ -758,11 +811,21 @@ function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
     estimated: c.estimated,
     alternatives: [],
     comparison: cmp,
+    ...(c.missCost !== undefined && activePrices ? { missCost: c.missCost } : {}),
   };
 }
 
+/** Steps that only chase optional mods rank behind required ones unless they are much cheaper. */
+const OPTIONAL_ONLY_PENALTY = 3;
+
+function rank(c: Candidate): number {
+  const s = score(c);
+  const optionalOnly = c.aim.length > 0 && c.aim.every((a) => !a.required);
+  return optionalOnly && s > 0 ? s * OPTIONAL_ONLY_PENALTY : s;
+}
+
 function pick(cands: Candidate[], cmp: ItemVsTarget, why: string): Advice {
-  const sorted = cands.filter((c) => c.chance > 0 && allowed(c.steps)).sort((a, b) => score(a) - score(b));
+  const sorted = cands.filter((c) => c.chance > 0 && allowed(c.steps)).sort((a, b) => rank(a) - rank(b));
   const best = sorted[0];
   if (!best) {
     return { verdict: "check", why: "no_action", steps: [], aim: [], chance: null, tries: null, estimated: false, alternatives: [], comparison: cmp };
@@ -817,6 +880,64 @@ function fractureOption(item: ItemState, adv: Advice): { chance: number } | unde
   const hits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod && eligible.includes(p.itemMod)).length;
   if (!hits || !eligible.length) return undefined;
   return { chance: hits / eligible.length };
+}
+
+/**
+ * Guidance a careful crafter would add to the bare step: what a miss costs and how to fix it, that a
+ * side omen must be active before the orb, and which mod Whittling will take.
+ */
+function addGuidance(data: GameData, item: ItemState, adv: Advice): void {
+  const first = adv.steps[0];
+  const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
+  if (adv.verdict !== "go" || !first || !base) return;
+  const notes: AdviceNote[] = [];
+  const max = (s: Side) => (s === "prefix" ? base.maxPrefixes : base.maxSuffixes);
+  const onSide = (s: Side) => item.explicits.filter((m) => m.side === s);
+  const label = (m: ItemMod) => m.lines.join(" / ") || m.name || "?";
+  const price = (steps: StepItem[]) => (activePrices ? costOfSteps(steps, activePrices).divine : null);
+  const fixCost = (s: Side) => price([{ key: "annul", omens: [sideOmen("annul", s)] }]);
+  const wantedHits = adv.comparison.progress.filter((p) => p.status === "hit" && p.itemMod).map((p) => ({ m: p.itemMod!, bought: !!p.mod.start }));
+
+  // Single-try additions.
+  if (/^aug/.test(first.key) && item.rarity === "Magic") {
+    adv.oneShot = true;
+    for (const s of ["prefix", "suffix"] as Side[]) {
+      // Only when something worth keeping sits on the other side: else a fresh base is the fix.
+      if (onSide(s).length || !wantedHits.length) continue;
+      const cost = fixCost(s);
+      notes.push({ key: "miss_fix_now", vars: { side: s, omen: sideOmen("annul", s), n: String(max(s)), ...(cost !== null ? { cost: String(cost) } : {}) } });
+    }
+  }
+  if (/^(exalt|bone_)/.test(first.key) && item.rarity === "Rare") {
+    const s = sideOfOmens(first.omens);
+    const adds = first.omens.includes(RULES.omens.greaterExaltation) ? 2 : 1;
+    if (s && onSide(s).length + adds >= max(s)) {
+      adv.oneShot = true;
+      notes.push({ key: "last_slot", vars: { side: s, omen: sideOmen("annul", s), n: String(max(s)) } });
+    }
+  }
+  if (adv.steps.some((st) => st.key.startsWith("mark:") || st.key.startsWith("blood:"))) {
+    adv.oneShot = true;
+    notes.push({ key: "mark_permanent", vars: {} });
+  }
+
+  // Side omens must be active before the orb, or the orb can hit the other side.
+  for (const st of adv.steps) {
+    const s = sideOfOmens(st.omens.filter((o) => /Annulment|Erasure/.test(o)));
+    if (!s) continue;
+    const risk = wantedHits.filter((h) => h.m.side !== s && !h.m.fractured).sort((a, b) => Number(b.bought) - Number(a.bought))[0];
+    if (risk) notes.push({ key: "omen_first", vars: { omen: st.omens.find((o) => /Annulment|Erasure/.test(o))!, mod: label(risk.m) } });
+    break;
+  }
+
+  // Whittling takes the lowest-level mod: name it, so the player can check before clicking.
+  if (adv.steps.some((st) => st.omens.includes(RULES.omens.whittling))) {
+    const lv = item.explicits.filter((m) => !m.fractured && m.modId).map((m) => ({ m, level: data.modsById.get(m.modId!)?.level ?? 0 }));
+    const min = Math.min(...lv.map((l) => l.level));
+    const low = lv.filter((l) => l.level === min).map((l) => label(l.m));
+    if (low.length) notes.push({ key: "whittle_removes", vars: { mod: low.join(" | ") } });
+  }
+  if (notes.length) adv.notes = notes;
 }
 
 export { tierOfItemMod };

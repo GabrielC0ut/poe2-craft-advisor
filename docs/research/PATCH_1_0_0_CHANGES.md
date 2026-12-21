@@ -72,6 +72,9 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - **Confirmed in game (Dec 21, a player's Greatsword):** a Forgemark on a prefix and a Bloodvial of Komaki on a
   suffix, revealed by one Reforge, both came out (Fractured "Adds 52 to 97 Fire Damage" and "Your Sand Disks are
   Vampiric / Trigger Blood Pool"). The advisor's "Bloodmark + Forgemarks in one Reforge" route matches the game.
+- **Three marks, one Reforge (Dec 21, second Greatsword):** Forgemark on a prefix (accuracy), Forgemark on a suffix
+  (reduced attribute requirements) and Bloodvial of Komaki on another suffix (mana leech) all revealed together:
+  Fractured "+299 to Accuracy Rating", Fractured "18% increased Attack Speed", and the Komaki Sand Disks mod.
 
 ## Single tries and miss recovery (advisor, Dec 21)
 

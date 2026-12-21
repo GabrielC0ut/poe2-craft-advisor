@@ -82,7 +82,8 @@ export function GuideCard({ advice, target, prices, sell }: { advice: Advice; ta
   const noteText = (n: AdviceNote) => {
     const side = n.vars.side ? t(`note.side.${n.vars.side}` as StringKey) : "";
     const cost = n.vars.cost && prices ? ` (~${formatPrice(Number(n.vars.cost), prices)})` : "";
-    return Object.entries({ ...n.vars, side, cost }).reduce((txt, [k, v]) => txt.split(`{${k}}`).join(v), t(`note.${n.key}` as StringKey));
+    const odds = n.vars.odds ? oneIn(Number(n.vars.odds)) : "";
+    return Object.entries({ ...n.vars, side, cost, odds }).reduce((txt, [k, v]) => txt.split(`{${k}}`).join(v), t(`note.${n.key}` as StringKey));
   };
   return (
     <section className={`guide ${cls}`} aria-live="polite">

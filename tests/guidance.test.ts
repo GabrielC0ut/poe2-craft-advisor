@@ -81,3 +81,29 @@ describe("guidance for single tries", () => {
     expect(a.notes?.find((n) => n.key === "last_slot")?.vars).toMatchObject({ side: "suffix", omen: "Omen of Dextral Annulment" });
   });
 });
+
+describe("desecrate, then Forgemark a bad reveal", () => {
+  it("picks the bone with a Forgemark fallback for the last open prefix", () => {
+    // Hybrid %phys/accuracy (T2) + flat physical + +5 melee: one prefix left for pure % physical.
+    const it = sword("Rare", ["74% increased Physical Damage", "+159 to Accuracy Rating", "Adds 22 to 50 Physical Damage", "+5 to Level of all Melee Skills"]);
+    const hybrid = it.explicits.find((m) => m.modId?.startsWith("LocalIncreasedPhysicalDamagePercent"))!;
+    hybrid.modId = "LocalIncreasedPhysicalDamagePercentAndAccuracyRating7";
+    it.explicits = it.explicits.filter((m) => !m.modId?.startsWith("LocalIncreasedAccuracy"));
+    const p: PriceSnapshot = {
+      ...prices,
+      items: {
+        ...prices.items,
+        "Preserved Jawbone": { divine: 0.011, image: null }, "Ancient Jawbone": { divine: 4.9, image: null },
+        "Omen of Sinistral Necromancy": { divine: 0.31, image: null }, "Omen of Abyssal Echoes": { divine: 2.38, image: null },
+        "Crimson Iron": { divine: 0.004, image: null }, "Sanguine Iron": { divine: 0.78, image: null }, "Sovereign Iron": { divine: 4.35, image: null },
+      },
+    };
+    const suffixWork = ["Omen of Dextral Exaltation", "Omen of Greater Exaltation", "Omen of Dextral Necromancy", "Exalted Orb", "Greater Exalted Orb", "Perfect Exalted Orb"];
+    const a = advise(data, it, target, p, { avoid: suffixWork });
+    expect(a.why).toBe("desecrate_mark");
+    expect(a.steps[0]!.omens).toContain("Omen of Sinistral Necromancy");
+    const note = a.notes?.find((n) => n.key === "desecrate_then_mark");
+    expect(note?.vars).toMatchObject({ side: "prefix", mark: "Sanguine Iron" });
+    expect(Number(note!.vars.odds)).toBeGreaterThan(0);
+  });
+});

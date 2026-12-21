@@ -81,10 +81,10 @@ function allowed(steps: StepItem[]): boolean {
 /** Price used for an item missing from the price feed (usually a cheap, rarely traded one). */
 
 
-function expectedCost(c: { steps: StepItem[]; chance: number; missCost?: number }): number | null {
+function expectedCost(c: { steps: StepItem[]; chance: number; missCost?: number; extraCost?: number }): number | null {
   if (!activePrices || c.chance <= 0) return null;
   const sc = costOfSteps(c.steps, activePrices);
-  const miss = (1 - c.chance) * (c.missCost ?? 0);
+  const miss = (1 - c.chance) * (c.missCost ?? 0) + (c.extraCost ?? 0);
   if (sc.divine !== null) return (sc.divine + miss) / c.chance;
   // Some items unpriced: known part + a small estimate for each missing one.
   const known = costOfSteps(c.steps, { ...activePrices, items: { ...activePrices.items, ...Object.fromEntries(sc.missing.map((n) => [n, { divine: RULES.unknownItemDivine, image: null }])) } }).divine;
@@ -92,7 +92,7 @@ function expectedCost(c: { steps: StepItem[]; chance: number; missCost?: number 
 }
 
 /** Lower is better: expected cost when priced, otherwise negative chance. */
-function score(c: { steps: StepItem[]; chance: number; missCost?: number }): number {
+function score(c: { steps: StepItem[]; chance: number; missCost?: number; extraCost?: number }): number {
   if (c.chance <= 0) return Infinity;
   const e = expectedCost(c);
   if (e !== null) return e;
@@ -146,7 +146,7 @@ export interface Advice {
 }
 
 export interface AdviceNote {
-  key: "miss_fix_now" | "last_slot" | "omen_first" | "whittle_removes" | "mark_permanent";
+  key: "miss_fix_now" | "last_slot" | "omen_first" | "whittle_removes" | "mark_permanent" | "desecrate_then_mark";
   /** side: "prefix" | "suffix"; cost: Divine as a number string; others are display text. */
   vars: Record<string, string>;
 }
@@ -179,6 +179,10 @@ interface Candidate {
   why?: string;
   /** Divine needed to recover when the step misses (e.g. annul a wrong mod that now blocks). */
   missCost?: number;
+  /** Divine spent on a later fallback, averaged over tries (desecrate, then Forgemark a bad reveal). */
+  extraCost?: number;
+  /** Guidance to show with this step. */
+  notes?: AdviceNote[];
 }
 
 /** Crafted-mod allowance: 1, or 2 with Astrid's Creativity socketed (docs/CRAFTING_RULES.md §1). */
@@ -591,8 +595,26 @@ function adviseInner(data: GameData, item: ItemState, target: Target): Advice {
         const pool = bonePool(b, side);
         const p1 = hitChance(pool, want);
         if (!pool.check.legal || p1 <= 0) continue;
-        candidates.push({ steps: boneSteps(b.key, side, false), chance: 1 - (1 - p1) ** 3, estimated: true, aim: want });
-        candidates.push({ steps: boneSteps(b.key, side, true), chance: 1 - (1 - p1) ** 6, estimated: true, aim: want });
+        // A reveal that misses still fills the slot, like a missed Exalt.
+        const boneMiss = junkCost(side);
+        candidates.push({ steps: boneSteps(b.key, side, false), chance: 1 - (1 - p1) ** 3, estimated: true, aim: want, missCost: boneMiss });
+        candidates.push({ steps: boneSteps(b.key, side, true), chance: 1 - (1 - p1) ** 6, estimated: true, aim: want, missCost: boneMiss });
+        // Desecrate, then Forgemark a bad reveal: pick the least bad option and mark it at the end, in the same
+        // Reforge as any other marks. Two looks at the slot for about the price of a bone plus a mark.
+        const fallback = desecrateMarkFallback(data, base, item, side, want);
+        if (fallback) {
+          const pBone = 1 - (1 - p1) ** 3;
+          candidates.push({
+            steps: boneSteps(b.key, side, false),
+            chance: 1 - (1 - pBone) * (1 - fallback.p),
+            estimated: true,
+            aim: want,
+            why: "desecrate_mark",
+            extraCost: (1 - pBone) * fallback.cost,
+            missCost: FORGEMARK_MISS_DIVINE,
+            notes: [{ key: "desecrate_then_mark", vars: { mark: fallback.name, odds: String(fallback.p), side } }],
+          });
+        }
       }
     }
   }
@@ -812,7 +834,29 @@ function finish(c: Candidate, cmp: ItemVsTarget, why: string): Advice {
     alternatives: [],
     comparison: cmp,
     ...(c.missCost !== undefined && activePrices ? { missCost: c.missCost } : {}),
+    ...(c.notes ? { notes: [...c.notes] } : {}),
   };
+}
+
+/**
+ * Forgemark fallback for a desecrated reveal that missed: the cheapest Forgemark tier and its chance to turn
+ * the slot into a wanted mod. None when the item can't take a Forgemark (or they are switched off).
+ * Assumes a Forgemark can go on a desecrated mod: the item text says "a modifier of your choice".
+ */
+function desecrateMarkFallback(data: GameData, base: BaseItem, item: ItemState, side: Side, want: TargetMod[]): { name: string; p: number; cost: number } | null {
+  if (!activePrices || !canForgemark(item) || activeOpts.forgemark === false) return null;
+  let best: { name: string; p: number; cost: number; score: number } | null = null;
+  for (const tier of ["normal", "greater", "perfect"] as ForgemarkTier[]) {
+    const key = forgemarkStep(base.itemClass, tier, item.itemLevel ?? 0);
+    if (!key || !allowed([{ key, omens: [] }])) continue;
+    const min = RULES.forgemark!.minModLevel[tier];
+    const p = hitChance(buildPool(data, base, item, { domain: "item", side, ...(min ? { minModLevel: min } : {}) }), want);
+    const cost = costOfSteps([{ key, omens: [] }, { key: "reforge", omens: [] }], activePrices).divine;
+    if (p <= 0 || cost === null) continue;
+    const score = cost / p;
+    if (!best || score < best.score) best = { name: key.slice(5), p, cost, score };
+  }
+  return best && { name: best.name, p: best.p, cost: best.cost };
 }
 
 /** Steps that only chase optional mods rank behind required ones unless they are much cheaper. */
@@ -890,7 +934,7 @@ function addGuidance(data: GameData, item: ItemState, adv: Advice): void {
   const first = adv.steps[0];
   const base = item.baseId ? data.basesById.get(item.baseId) : undefined;
   if (adv.verdict !== "go" || !first || !base) return;
-  const notes: AdviceNote[] = [];
+  const notes: AdviceNote[] = [...(adv.notes ?? [])];
   const max = (s: Side) => (s === "prefix" ? base.maxPrefixes : base.maxSuffixes);
   const onSide = (s: Side) => item.explicits.filter((m) => m.side === s);
   const label = (m: ItemMod) => m.lines.join(" / ") || m.name || "?";

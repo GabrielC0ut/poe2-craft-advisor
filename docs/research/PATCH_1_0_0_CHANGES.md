@@ -88,6 +88,11 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Magic items: a plain Annulment that could take a bought mod is priced as losing the base, and the side
   Annulment is offered next to it.
 - Steps that only chase optional mods rank behind required ones (x3 on the expected cost).
+- **Desecrate, then Forgemark (Dec 21):** for the last open slot on a side, a bone + side Necromancy shows 3 options;
+  if none is a target, the least bad one is Forgemarked at the end (same Reforge as other marks). The advisor scores
+  it as 1 - (1 - p_bone)(1 - p_mark), paying the mark only on a bad reveal, and prices a plain bone or Exalt miss on
+  the last slot as junk to remove. Assumes a Forgemark can go on a desecrated mod ("a modifier of your choice";
+  not yet seen in game). Greatsword example: 9% bone alone, ~15% with the Sanguine Iron fallback.
 - Route planner strategies: no league mechanic, cheap (normal) Forgemarks only, Bloodmark last. Bloodforged
   targets get 400 actions per run.
 - **Normal Forgemarks have "Maximum Item Level: 64"** (keyword: "You cannot use this currency on items

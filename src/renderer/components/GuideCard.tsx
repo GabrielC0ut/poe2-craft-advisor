@@ -1,7 +1,7 @@
 import { useWallet } from "../walletStore";
 import { skipItem, unskipAll, useSkipped } from "../skipStore";
 import { useState } from "react";
-import { costOfSteps, formatPrice, iconUrl, oneIn, skipName, stepItemName, type Advice, type PriceSnapshot, type Target } from "../../engine";
+import { costOfSteps, formatPrice, iconUrl, oneIn, skipName, stepItemName, type Advice, type AdviceNote, type PriceSnapshot, type Target } from "../../engine";
 import { useI18n } from "../i18n/i18n";
 import type { StringKey } from "../i18n/strings";
 
@@ -79,6 +79,12 @@ export function GuideCard({ advice, target, prices, sell }: { advice: Advice; ta
   const ageMin = prices ? Math.max(0, Math.round((Date.now() - Date.parse(prices.fetchedAt)) / 60000)) : 0;
   const [showAlt, setShowAlt] = useState(false);
   const cls = sellBetter ? "done" : VERDICT_CLASS[advice.verdict];
+  const noteText = (n: AdviceNote) => {
+    const side = n.vars.side ? t(`note.side.${n.vars.side}` as StringKey) : "";
+    const cost = n.vars.cost && prices ? ` (~${formatPrice(Number(n.vars.cost), prices)})` : "";
+    const odds = n.vars.odds ? oneIn(Number(n.vars.odds)) : "";
+    return Object.entries({ ...n.vars, side, cost, odds }).reduce((txt, [k, v]) => txt.split(`{${k}}`).join(v), t(`note.${n.key}` as StringKey));
+  };
   return (
     <section className={`guide ${cls}`} aria-live="polite">
       <header className="guide-head">
@@ -122,11 +128,26 @@ export function GuideCard({ advice, target, prices, sell }: { advice: Advice; ta
             <small>{t("guide.costTry")}</small>
             <strong>{formatPrice(cost.divine, prices)}</strong>
           </div>
-          <div>
-            <small>{t("guide.costExpected")}</small>
-            <strong>{advice.chance ? formatPrice(cost.divine / advice.chance, prices) : "—"}</strong>
-          </div>
+          {advice.oneShot && advice.missCost !== undefined ? (
+            <div>
+              <small>{t("guide.costMiss")}</small>
+              <strong>{formatPrice(advice.missCost, prices)}</strong>
+            </div>
+          ) : (
+            <div>
+              <small>{t("guide.costExpected")}</small>
+              <strong>{advice.chance ? formatPrice(cost.divine / advice.chance, prices) : "—"}</strong>
+            </div>
+          )}
         </div>
+      )}
+      {advice.oneShot && <p className="small muted pad">{t("guide.oneShot")}</p>}
+      {advice.notes && advice.notes.length > 0 && (
+        <ul className="guide-notes small">
+          {advice.notes.map((n, i) => (
+            <li key={i}>{noteText(n)}</li>
+          ))}
+        </ul>
       )}
       {prices && sell && sell.now !== null && sell.keep !== null && (
         <div className="money">

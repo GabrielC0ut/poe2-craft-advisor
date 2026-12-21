@@ -69,6 +69,30 @@ ignite/freeze/shock suffixes; RePoE (game data) is followed.
 - Target builder: "Bloodforged" origin; at most one per target. Bloodforged mods never come from orbs.
 - Advisor: Bloodmark + Reforge on the worst suffix; Forgemarks are held back while a Bloodforged target is pending
   (a fractured mod would lock the Bloodmark out). Multi-mark (prefix + suffix Forgemarks, one Reforge) is offered too.
+- **Confirmed in game (Dec 21, a player's Greatsword):** a Forgemark on a prefix and a Bloodvial of Komaki on a
+  suffix, revealed by one Reforge, both came out (Fractured "Adds 52 to 97 Fire Damage" and "Your Sand Disks are
+  Vampiric / Trigger Blood Pool"). The advisor's "Bloodmark + Forgemarks in one Reforge" route matches the game.
+- **Three marks, one Reforge (Dec 21, second Greatsword):** Forgemark on a prefix (accuracy), Forgemark on a suffix
+  (reduced attribute requirements) and Bloodvial of Komaki on another suffix (mana leech) all revealed together:
+  Fractured "+299 to Accuracy Rating", Fractured "18% increased Attack Speed", and the Komaki Sand Disks mod.
+
+## Single tries and miss recovery (advisor, Dec 21)
+
+- An Augmentation on a magic item, an Exalt on a side's last open slot, and any Forgemark/Bloodmark are single
+  tries: a miss stays in the slot. The advisor prices the fix into the expected cost and compares orb tiers with
+  it, so a Perfect Augmentation (fewer, higher-level outcomes) beats a plain one when a miss would block a
+  needed slot. Live example: magic Greatsword with +5 melee, plain Augmentation 7% vs Perfect 23% for the
+  target prefixes; with the 5 div side-Annulment fix priced in, Perfect wins and the Essence wins over both.
+- The fix while the junk is the only mod on its side is a side Annulment (sure); on a rare it is 1 in n. The
+  guide card now says so, warns to activate the side omen before the orb, and names the mod Whittling removes.
+- Magic items: a plain Annulment that could take a bought mod is priced as losing the base, and the side
+  Annulment is offered next to it.
+- Steps that only chase optional mods rank behind required ones (x3 on the expected cost).
+- **Desecrate, then Forgemark (Dec 21):** for the last open slot on a side, a bone + side Necromancy shows 3 options;
+  if none is a target, the least bad one is Forgemarked at the end (same Reforge as other marks). The advisor scores
+  it as 1 - (1 - p_bone)(1 - p_mark), paying the mark only on a bad reveal, and prices a plain bone or Exalt miss on
+  the last slot as junk to remove. Assumes a Forgemark can go on a desecrated mod ("a modifier of your choice";
+  not yet seen in game). Greatsword example: 9% bone alone, ~15% with the Sanguine Iron fallback.
 - Route planner strategies: no league mechanic, cheap (normal) Forgemarks only, Bloodmark last. Bloodforged
   targets get 400 actions per run.
 - **Normal Forgemarks have "Maximum Item Level: 64"** (keyword: "You cannot use this currency on items

@@ -1,7 +1,7 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "divine",
-  "checked": "2026-12-24T21:00:26.283Z",
+  "checked": "2026-12-24T21:28:44.334Z",
   "rows": [
     {
       "name": "greater-chaos-orb → 3 × chaos-orb",
@@ -173,8 +173,8 @@
         "omen-of-abyssal-echoes",
         "potent-liquid-ferocity"
       ],
-      "cost": 4.68223,
-      "change": -0.07613000000000003,
+      "cost": 4.61723,
+      "change": -0.14112999999999953,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-24T21:00:26.283Z",
+    "observedAt": "2026-12-24T21:28:44.334Z",
     "status": "unavailable"
   },
   "candidates": []

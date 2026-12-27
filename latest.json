@@ -1,7 +1,7 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "divine",
-  "checked": "2026-12-27T10:00:25.416Z",
+  "checked": "2026-12-27T10:06:12.908Z",
   "rows": [
     {
       "name": "greater-chaos-orb → 3 × chaos-orb",
@@ -118,8 +118,8 @@
         "omen-of-sinistral-crystallisation",
         "perfect-exalted-orb"
       ],
-      "cost": 4.115773,
-      "change": 0.03109900000000021,
+      "cost": 4.135773,
+      "change": 0.05109900000000067,
       "attempts": 0,
       "profit": null,
       "lastSaleBatch": null
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-27T10:00:25.416Z",
+    "observedAt": "2026-12-27T10:06:12.908Z",
     "status": "unavailable"
   },
   "candidates": []

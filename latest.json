@@ -1,7 +1,7 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "divine",
-  "checked": "2026-12-31T03:00:46.964Z",
+  "checked": "2026-12-31T03:01:50.452Z",
   "rows": [
     {
       "name": "greater-chaos-orb → 3 × chaos-orb",
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2026-12-31T03:00:46.964Z",
+    "observedAt": "2026-12-31T03:01:50.452Z",
     "status": "unavailable"
   },
   "candidates": []

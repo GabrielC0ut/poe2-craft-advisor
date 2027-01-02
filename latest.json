@@ -1,7 +1,7 @@
 {
   "league": "Conquerors of Wraeclast",
   "unit": "divine",
-  "checked": "2027-01-02T17:00:19.950Z",
+  "checked": "2027-01-02T17:04:27.530Z",
   "rows": [
     {
       "name": "greater-orb-of-transmutation → 3 × orb-of-transmutation",
@@ -182,7 +182,7 @@
   ],
   "buildUsage": {
     "source": "https://pobarchives.com/meta?game=poe2",
-    "observedAt": "2027-01-02T17:00:19.950Z",
+    "observedAt": "2027-01-02T17:04:27.530Z",
     "status": "unavailable"
   },
   "candidates": []
